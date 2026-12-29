@@ -97,7 +97,7 @@
           "assignments": [
             {
               "name": "content_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "content_type",

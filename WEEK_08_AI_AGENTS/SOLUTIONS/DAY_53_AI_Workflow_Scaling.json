@@ -165,7 +165,7 @@
             },
             {
               "name": "total_processing_time_ms",
-              "value": "={{ $now.diff($('Init Batch Context').item.json.batch_start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Init Batch Context').item.json.batch_start_time, 'milliseconds') }}"
             }
           ]
         }

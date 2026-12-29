@@ -184,7 +184,7 @@
           "assignments": [
             {
               "name": "deployment_duration",
-              "value": "={{ $now.diff($('Initialize Deployment').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Deployment').item.json.start_time, 'milliseconds') }}"
             }
           ]
         }

@@ -214,7 +214,7 @@
           "assignments": [
             {
               "name": "integration_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "integration_type",
@@ -382,7 +382,7 @@
           "assignments": [
             {
               "name": "integration_report",
-              "value": "={{ { \"integration_id\": $json.integration_id, \"integration_type\": $json.integration_type, \"start_time\": $json.start_time, \"integration_targets\": $json.integration_targets, \"integration_status\": { \"ai_services_status\": $json.ai_services_status, \"data_sources_status\": $json.data_sources_status, \"apis_status\": $json.apis_status, \"workflows_status\": $json.workflows_status, \"overall_status\": $json.overall_status }, \"ai_integration_analysis\": $json.choices[0].message.content, \"integration_results\": $json, \"optimization_status\": $('⚠️ Optimize Integration (placeholder)').item.json.status, \"processing_time\": $now.diff($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"integration_id\": $json.integration_id, \"integration_type\": $json.integration_type, \"start_time\": $json.start_time, \"integration_targets\": $json.integration_targets, \"integration_status\": { \"ai_services_status\": $json.ai_services_status, \"data_sources_status\": $json.data_sources_status, \"apis_status\": $json.apis_status, \"workflows_status\": $json.workflows_status, \"overall_status\": $json.overall_status }, \"ai_integration_analysis\": $json.choices[0].message.content, \"integration_results\": $json, \"optimization_status\": $('⚠️ Optimize Integration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
             },
             {
               "name": "success_message",

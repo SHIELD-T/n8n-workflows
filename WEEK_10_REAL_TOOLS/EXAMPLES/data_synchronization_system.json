@@ -154,7 +154,7 @@
           "assignments": [
             {
               "name": "sync_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "sync_type",

@@ -169,7 +169,7 @@
           "assignments": [
             {
               "name": "learning_session_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "learning_type",
@@ -340,7 +340,7 @@
           "assignments": [
             {
               "name": "learning_report",
-              "value": "={{ { \"learning_session_id\": $json.learning_session_id, \"learning_type\": $json.learning_type, \"start_time\": $json.start_time, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_objectives\": $json.learning_objectives, \"reinforcement_results\": $json.reinforcement_results, \"supervised_results\": $json.supervised_results, \"unsupervised_results\": $json.unsupervised_results, \"learning_improvement\": $json.learning_improvement, \"adaptive_updates\": $json.choices[0].message.content, \"processing_time\": $now.diff($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"learning_session_id\": $json.learning_session_id, \"learning_type\": $json.learning_type, \"start_time\": $json.start_time, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_objectives\": $json.learning_objectives, \"reinforcement_results\": $json.reinforcement_results, \"supervised_results\": $json.supervised_results, \"unsupervised_results\": $json.unsupervised_results, \"learning_improvement\": $json.learning_improvement, \"adaptive_updates\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
             },
             {
               "name": "success_message",

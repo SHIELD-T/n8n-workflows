@@ -177,12 +177,12 @@
         "conditions": {
           "number": [
             {
-              "value1": "={{ $now.hour() }}",
+              "value1": "={{ $now.hour }}",
               "operation": "largerEqual",
               "value2": 9
             },
             {
-              "value1": "={{ $now.hour() }}",
+              "value1": "={{ $now.hour }}",
               "operation": "smaller",
               "value2": 17
             }

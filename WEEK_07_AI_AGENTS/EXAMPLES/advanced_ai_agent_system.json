@@ -186,7 +186,7 @@
           "assignments": [
             {
               "name": "agent_system_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "system_type",
@@ -412,7 +412,7 @@
           "assignments": [
             {
               "name": "advanced_agent_report",
-              "value": "={{ { \"agent_system_id\": $json.agent_system_id, \"system_type\": $json.system_type, \"start_time\": $json.start_time, \"complex_request\": $json.complex_request, \"request_complexity\": $json.request_complexity, \"required_agents\": $json.required_agents, \"agent_hierarchy\": $json.agent_hierarchy, \"master_agent_plan\": $json.choices[0].message.content, \"all_agent_results\": $json.all_agent_results, \"master_synthesis\": $json.choices[0].message.content, \"processing_time\": $now.diff($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"agent_system_id\": $json.agent_system_id, \"system_type\": $json.system_type, \"start_time\": $json.start_time, \"complex_request\": $json.complex_request, \"request_complexity\": $json.request_complexity, \"required_agents\": $json.required_agents, \"agent_hierarchy\": $json.agent_hierarchy, \"master_agent_plan\": $json.choices[0].message.content, \"all_agent_results\": $json.all_agent_results, \"master_synthesis\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
             },
             {
               "name": "success_message",

@@ -126,7 +126,7 @@
           "assignments": [
             {
               "name": "multimodal_session_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "ai_modalities",
@@ -389,7 +389,7 @@
           "assignments": [
             {
               "name": "multimodal_report",
-              "value": "={{ { \"multimodal_session_id\": $json.multimodal_session_id, \"ai_modalities\": $json.ai_modalities, \"content_types\": $json.content_types, \"text_analysis\": $json.text_analysis, \"text_confidence\": $json.text_confidence, \"image_analysis\": $json.image_analysis, \"image_confidence\": $json.image_confidence, \"audio_transcription\": $json.audio_transcription, \"audio_confidence\": $json.audio_confidence, \"cross_modal_analysis\": $json.choices[0].message.content, \"processing_time\": $now.diff($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"multimodal_session_id\": $json.multimodal_session_id, \"ai_modalities\": $json.ai_modalities, \"content_types\": $json.content_types, \"text_analysis\": $json.text_analysis, \"text_confidence\": $json.text_confidence, \"image_analysis\": $json.image_analysis, \"image_confidence\": $json.image_confidence, \"audio_transcription\": $json.audio_transcription, \"audio_confidence\": $json.audio_confidence, \"cross_modal_analysis\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
             },
             {
               "name": "success_message",

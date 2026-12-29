@@ -57,6 +57,10 @@
             {
               "name": "retry_delay",
               "value": 2000
+            },
+            {
+              "name": "start_time",
+              "value": "={{ $now }}"
             }
           ]
         }
@@ -154,7 +158,7 @@
           "assignments": [
             {
               "name": "success_log",
-              "value": "={{ '✅ API request successful after ' + $now.diff($('Set API Configuration').item.json.retry_delay, 'milliseconds') + 'ms' }}"
+              "value": "={{ '✅ API request successful after ' + $now.diffTo($('Set API Configuration').item.json.start_time, 'milliseconds') + 'ms' }}"
             }
           ]
         }

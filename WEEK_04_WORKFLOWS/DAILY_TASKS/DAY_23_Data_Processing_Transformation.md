@@ -16,7 +16,7 @@
 3. Add Set node "Clean and Validate Data": `cleaned_data` = `{{ $json.json_data.filter(item => item.name && item.email && item.age) }}`, `cleaned_count` = the same filter's `.length`. Test this by adding a 4th record missing `email` and confirming `cleaned_count` still shows 3, not 4.
 4. Add Set node "Transform to CSV Format": `csv_headers` = `"id,name,email,age,city"`, `csv_rows` = `{{ $json.cleaned_data.map(item => \`${item.id},${item.name},${item.email},${item.age},${item.city}\`).join('\n') }}`, `csv_content` = headers + rows joined.
 5. Add SplitInBatches (batch size 1) → "Enhance Record Data" Set node computing `enhanced_record` with `age_group` = `{{ $json.age > 30 ? "adult" : "young_adult" }}` and normalized `email` = `{{ $json.email.toLowerCase().trim() }}`.
-6. Add a final "Generate Final CSV" Set node building the complete CSV string with the header row plus all enhanced fields, and `csv_filename` = `processed_data_{{ $now.format('YYYYMMDDHHmmss') }}.csv`.
+6. Add a final "Generate Final CSV" Set node building the complete CSV string with the header row plus all enhanced fields, and `csv_filename` = `processed_data_{{ $now.format('yyyyMMddHHmmss') }}.csv`.
 7. Execute the full workflow and verify the final `csv_content` field, copy-pasted into a text file, opens correctly as a 3-row CSV in a spreadsheet app with columns aligned.
 
 **Stuck?** Import `WEEK_04_WORKFLOWS/EXAMPLES/data_processing_workflow.json` (Menu → Import from File in n8n) to see the working JSON-to-CSV pipeline (Clean → Transform → Enhance → Generate), then compare its `enhanced_record.age_group` ternary to your own.

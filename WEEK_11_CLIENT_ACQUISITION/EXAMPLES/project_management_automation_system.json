@@ -97,7 +97,7 @@
           "assignments": [
             {
               "name": "project_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "project_name",

@@ -212,7 +212,7 @@
           "assignments": [
             {
               "name": "automation_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "automation_type",
@@ -380,7 +380,7 @@
           "assignments": [
             {
               "name": "automation_report",
-              "value": "={{ { \"automation_id\": $json.automation_id, \"automation_type\": $json.automation_type, \"start_time\": $json.start_time, \"automation_targets\": $json.automation_targets, \"automation_status\": { \"decision_making_status\": $json.decision_making_status, \"learning_status\": $json.learning_status, \"adaptation_status\": $json.adaptation_status, \"optimization_status\": $json.optimization_status, \"overall_performance\": $json.overall_performance }, \"ai_automation_analysis\": $json.choices[0].message.content, \"automation_results\": $json, \"optimization_status\": $('⚠️ Optimize Automation (placeholder)').item.json.status, \"processing_time\": $now.diff($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"automation_id\": $json.automation_id, \"automation_type\": $json.automation_type, \"start_time\": $json.start_time, \"automation_targets\": $json.automation_targets, \"automation_status\": { \"decision_making_status\": $json.decision_making_status, \"learning_status\": $json.learning_status, \"adaptation_status\": $json.adaptation_status, \"optimization_status\": $json.optimization_status, \"overall_performance\": $json.overall_performance }, \"ai_automation_analysis\": $json.choices[0].message.content, \"automation_results\": $json, \"optimization_status\": $('⚠️ Optimize Automation (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
             },
             {
               "name": "success_message",

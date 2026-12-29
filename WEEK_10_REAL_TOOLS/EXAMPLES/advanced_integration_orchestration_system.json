@@ -169,7 +169,7 @@
           "assignments": [
             {
               "name": "orchestration_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "orchestration_type",
@@ -355,7 +355,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#integration-reports",
-        "text": "={{ '🔗 Advanced Integration Orchestration Completed\\nID: ' + $json.orchestration_id + '\\nServices: ' + $json.services.join(', ') + '\\nQuality Score: ' + $json.data_quality_score + '\\nProcessing Time: ' + $now.diff($json.start_time, 'milliseconds') + 'ms' }}"
+        "text": "={{ '🔗 Advanced Integration Orchestration Completed\\nID: ' + $json.orchestration_id + '\\nServices: ' + $json.services.join(', ') + '\\nQuality Score: ' + $json.data_quality_score + '\\nProcessing Time: ' + $now.diffTo($json.start_time, 'milliseconds') + 'ms' }}"
       },
       "name": "Send Integration Report",
       "type": "n8n-nodes-base.slack",

@@ -13,7 +13,7 @@
 ## 🛠️ Build It: Step-by-Step
 1. New workflow. Add a **Webhook** node "Form Submission Webhook" — Method `POST`, Path `form-submission`.
 2. Add **IF** node "Validate Form Data": String conditions `{{ $json.body.name }}` is not empty AND `{{ $json.body.email }}` is not empty.
-3. On the true branch, add **Set** node "Process Form Data": `submission_id` = `{{ $now.format('YYYYMMDDHHmmss') }}`, `processed_name` = `{{ $json.body.name.trim() }}`, `processed_email` = `{{ $json.body.email.toLowerCase().trim() }}`, `processed_message` = `{{ $json.body.message || 'No message provided' }}`, `submitted_at` = `{{ $now }}`.
+3. On the true branch, add **Set** node "Process Form Data": `submission_id` = `{{ $now.format('yyyyMMddHHmmss') }}`, `processed_name` = `{{ $json.body.name.trim() }}`, `processed_email` = `{{ $json.body.email.toLowerCase().trim() }}`, `processed_message` = `{{ $json.body.message || 'No message provided' }}`, `submitted_at` = `{{ $now }}`.
 4. Add **Set** node "Format Notification": `notification_message` = `*Name:* {{ $json.processed_name }}\n*Email:* {{ $json.processed_email }}\n*Message:* {{ $json.processed_message }}`.
 5. Add a **Slack** (or **Telegram**) node "Send Notification": connect your credential, set the channel/chat, Text = `{{ $json.notification_message }}`.
 6. Add a **Google Sheets** node "Log to Sheet": operation Append, pick your spreadsheet/sheet, map columns to `submission_id`, `processed_name`, `processed_email`, `processed_message`, `submitted_at`.

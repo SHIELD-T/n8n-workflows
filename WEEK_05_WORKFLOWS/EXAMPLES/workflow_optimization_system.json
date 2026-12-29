@@ -228,7 +228,7 @@
           "assignments": [
             {
               "name": "optimization_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "workflow_name",

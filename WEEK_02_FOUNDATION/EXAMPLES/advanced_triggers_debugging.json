@@ -123,7 +123,7 @@
           "assignments": [
             {
               "name": "trigger_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "trigger_type",
@@ -183,7 +183,7 @@
             },
             {
               "name": "processing_time",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
             },
             {
               "name": "processing_status",

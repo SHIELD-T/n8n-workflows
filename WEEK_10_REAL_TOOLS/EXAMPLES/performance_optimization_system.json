@@ -202,7 +202,7 @@
           "assignments": [
             {
               "name": "optimization_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "optimization_type",
@@ -460,7 +460,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#optimization-reports",
-        "text": "={{ '⚡ Performance Optimization Completed\\nID: ' + $json.optimization_id + '\\nIntegrations: ' + $json.target_integrations.join(', ') + '\\nGoals: ' + $json.optimization_goals.join(', ') + '\\nProcessing Time: ' + $now.diff($json.start_time, 'milliseconds') + 'ms' }}"
+        "text": "={{ '⚡ Performance Optimization Completed\\nID: ' + $json.optimization_id + '\\nIntegrations: ' + $json.target_integrations.join(', ') + '\\nGoals: ' + $json.optimization_goals.join(', ') + '\\nProcessing Time: ' + $now.diffTo($json.start_time, 'milliseconds') + 'ms' }}"
       },
       "name": "Send Optimization Report",
       "type": "n8n-nodes-base.slack",

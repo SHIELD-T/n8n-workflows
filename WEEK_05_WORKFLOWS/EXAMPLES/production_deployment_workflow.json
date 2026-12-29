@@ -167,7 +167,7 @@
           "assignments": [
             {
               "name": "deployment_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "deployment_type",
@@ -356,7 +356,7 @@
             },
             {
               "name": "deployment_duration",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
             },
             {
               "name": "success_report",

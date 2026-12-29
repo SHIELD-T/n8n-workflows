@@ -214,7 +214,7 @@
           "assignments": [
             {
               "name": "orchestration_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "orchestration_type",
@@ -382,7 +382,7 @@
           "assignments": [
             {
               "name": "orchestration_report",
-              "value": "={{ { \"orchestration_id\": $json.orchestration_id, \"orchestration_type\": $json.orchestration_type, \"start_time\": $json.start_time, \"orchestration_targets\": $json.orchestration_targets, \"orchestration_status\": { \"workflows_status\": $json.workflows_status, \"processes_status\": $json.processes_status, \"tasks_status\": $json.tasks_status, \"resources_status\": $json.resources_status, \"overall_status\": $json.overall_status }, \"ai_orchestration_analysis\": $json.choices[0].message.content, \"orchestration_results\": $json, \"optimization_status\": $('⚠️ Optimize Orchestration (placeholder)').item.json.status, \"processing_time\": $now.diff($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"orchestration_id\": $json.orchestration_id, \"orchestration_type\": $json.orchestration_type, \"start_time\": $json.start_time, \"orchestration_targets\": $json.orchestration_targets, \"orchestration_status\": { \"workflows_status\": $json.workflows_status, \"processes_status\": $json.processes_status, \"tasks_status\": $json.tasks_status, \"resources_status\": $json.resources_status, \"overall_status\": $json.overall_status }, \"ai_orchestration_analysis\": $json.choices[0].message.content, \"orchestration_results\": $json, \"optimization_status\": $('⚠️ Optimize Orchestration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
             },
             {
               "name": "success_message",

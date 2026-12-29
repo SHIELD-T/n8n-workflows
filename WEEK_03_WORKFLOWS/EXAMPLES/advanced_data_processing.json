@@ -130,7 +130,7 @@
             },
             {
               "name": "cleaning_duration",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
             }
           ]
         }
@@ -162,7 +162,7 @@
             },
             {
               "name": "transformation_duration",
-              "value": "={{ $now.diff($json.cleaning_completed, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.cleaning_completed, 'milliseconds') }}"
             }
           ]
         }
@@ -190,7 +190,7 @@
             },
             {
               "name": "total_duration",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
             }
           ]
         }

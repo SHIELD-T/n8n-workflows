@@ -97,7 +97,7 @@
           "assignments": [
             {
               "name": "lead_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "name",

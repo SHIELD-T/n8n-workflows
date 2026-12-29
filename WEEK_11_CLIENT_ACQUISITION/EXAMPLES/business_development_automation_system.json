@@ -99,7 +99,7 @@
           "assignments": [
             {
               "name": "business_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "business_name",

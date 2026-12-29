@@ -122,7 +122,7 @@
           "assignments": [
             {
               "name": "clone_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "source_workflow",
@@ -130,7 +130,7 @@
             },
             {
               "name": "target_workflow",
-              "value": "={{ $json.body.target_workflow || 'cloned_workflow_' + $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $json.body.target_workflow || 'cloned_workflow_' + $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "clone_type",

@@ -234,7 +234,7 @@
           "assignments": [
             {
               "name": "maintenance_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "maintenance_type",
@@ -486,7 +486,7 @@
           "assignments": [
             {
               "name": "next_maintenance",
-              "value": "={{ $now.add(6, 'hours') }}"
+              "value": "={{ $now.plus(6, 'hours') }}"
             },
             {
               "name": "maintenance_cycle",

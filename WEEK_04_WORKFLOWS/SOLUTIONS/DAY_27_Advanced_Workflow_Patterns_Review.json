@@ -18,7 +18,7 @@
         -320
       ],
       "parameters": {
-        "content": "## Day 27 Solution: Advanced Workflow Patterns Review\n\nA smaller demonstration combining exactly 2 patterns per the lesson's scope cap: Webhook -> fan out into 2 parallel branches (Day 22) -> merge/filter/transform with .filter()/.map() (Day 23) -> final Set measuring total_time with $now.diff() (Day 25). Credentials needed: None — jsonplaceholder.typicode.com covers the API branch.\n\nSee DAILY_TASKS/DAY_27_Advanced_Workflow_Patterns_Review.md.",
+        "content": "## Day 27 Solution: Advanced Workflow Patterns Review\n\nA smaller demonstration combining exactly 2 patterns per the lesson's scope cap: Webhook -> fan out into 2 parallel branches (Day 22) -> merge/filter/transform with .filter()/.map() (Day 23) -> final Set measuring total_time with $now.diffTo() (Day 25). Credentials needed: None — jsonplaceholder.typicode.com covers the API branch.\n\nSee DAILY_TASKS/DAY_27_Advanced_Workflow_Patterns_Review.md.",
         "height": 300,
         "width": 520
       }
@@ -153,7 +153,7 @@
           "assignments": [
             {
               "name": "total_time",
-              "value": "={{ $now.diff($('Initialize Demo').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Demo').item.json.start_time, 'milliseconds') }}"
             }
           ]
         }

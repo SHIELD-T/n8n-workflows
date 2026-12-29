@@ -92,7 +92,7 @@
           "assignments": [
             {
               "name": "processing_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "data_type",
@@ -242,7 +242,7 @@
             },
             {
               "name": "csv_filename",
-              "value": "processed_data_{{ $now.format('YYYYMMDDHHmmss') }}.csv"
+              "value": "processed_data_{{ $now.format('yyyyMMddHHmmss') }}.csv"
             },
             {
               "name": "generation_time",

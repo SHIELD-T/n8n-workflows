@@ -237,7 +237,7 @@
           "assignments": [
             {
               "name": "report_id",
-              "value": "={{ $now.format('YYYY-MM-DD-HH') }}"
+              "value": "={{ $now.format('yyyy-MM-dd-HH') }}"
             },
             {
               "name": "status",

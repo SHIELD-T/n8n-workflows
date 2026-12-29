@@ -121,7 +121,7 @@
           "assignments": [
             {
               "name": "submission_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
             },
             {
               "name": "processed_name",
@@ -165,7 +165,7 @@
             },
             {
               "name": "notification_message",
-              "value": "*Name:* {{ $json.processed_name }}\n*Email:* {{ $json.processed_email }}\n*Message:* {{ $json.processed_message }}\n*Submitted:* {{ $json.submitted_at.format('YYYY-MM-DD HH:mm:ss') }}\n*ID:* {{ $json.submission_id }}"
+              "value": "*Name:* {{ $json.processed_name }}\n*Email:* {{ $json.processed_email }}\n*Message:* {{ $json.processed_message }}\n*Submitted:* {{ $json.submitted_at.toDateTime().format('yyyy-MM-dd HH:mm:ss') }}\n*ID:* {{ $json.submission_id }}"
             }
           ]
         }

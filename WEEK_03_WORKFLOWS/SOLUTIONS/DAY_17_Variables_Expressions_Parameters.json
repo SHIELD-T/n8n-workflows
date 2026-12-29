@@ -104,7 +104,7 @@
             },
             {
               "name": "processing_duration",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
             },
             {
               "name": "future_date",
