@@ -70,20 +70,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "processing_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "data_sources",
-              "value": "={{ ['API', 'Database', 'Files', 'Webhooks'] }}"
+              "value": "={{ ['API', 'Database', 'Files', 'Webhooks'] }}",
+              "type": "array"
             },
             {
+              "id": "set1-3",
               "name": "start_time",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "payload",
-              "value": "={{ $json.body ? $json.body.data : 'scheduled run' }}"
+              "value": "={{ $json.body ? $json.body.data : 'scheduled run' }}",
+              "type": "string"
             }
           ]
         }
@@ -130,8 +138,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "file_data",
-              "value": "={{ { filename: 'nightly_export.csv', rows: 250 } }}"
+              "value": "={{ { filename: 'nightly_export.csv', rows: 250 } }}",
+              "type": "object"
             }
           ]
         }
@@ -164,8 +174,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "data",
-              "value": "={{ { payload: $('Initialize Advanced Processing').first().json.payload, branch1: $('Ingestion Branch 1').first().json, branch2: $('Ingestion Branch 2').first().json, file_data: $('Ingestion Branch 3').first().json.file_data } }}"
+              "value": "={{ { payload: $('Initialize Advanced Processing').first().json.payload, branch1: $('Ingestion Branch 1').first().json, branch2: $('Ingestion Branch 2').first().json, file_data: $('Ingestion Branch 3').first().json.file_data } }}",
+              "type": "object"
             }
           ]
         }
@@ -218,8 +230,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "transformed_data",
-              "value": "={{ { original: $json.data, processed: true, data_quality_score: Math.floor(Math.random() * 100) } }}"
+              "value": "={{ { original: $json.data, processed: true, data_quality_score: Math.floor(Math.random() * 100) } }}",
+              "type": "object"
             }
           ]
         }
@@ -266,12 +280,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "batch_id",
-              "value": "={{ $runIndex }}"
+              "value": "={{ $runIndex }}",
+              "type": "number"
             },
             {
+              "id": "set5-2",
               "name": "batch_processing_time",
-              "value": "={{ $now.diffTo($('Initialize Advanced Processing').first().json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Advanced Processing').first().json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -290,8 +308,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set6-1",
               "name": "performance_metrics",
-              "value": "={{ { processing_id: $('Initialize Advanced Processing').first().json.processing_id, batch_id: $json.batch_id, processing_time: $json.batch_processing_time, data_quality_score: $('Complex Data Transformation').first().json.transformed_data.data_quality_score } }}"
+              "value": "={{ { processing_id: $('Initialize Advanced Processing').first().json.processing_id, batch_id: $json.batch_id, processing_time: $json.batch_processing_time, data_quality_score: $('Complex Data Transformation').first().json.transformed_data.data_quality_score } }}",
+              "type": "object"
             }
           ]
         }
@@ -330,8 +350,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set7-1",
               "name": "system_report",
-              "value": "={{ { processing_id: $('Initialize Advanced Processing').first().json.processing_id, sources: $('Initialize Advanced Processing').first().json.data_sources, quality_score: $('Complex Data Transformation').first().json.transformed_data.data_quality_score, integration_status: 'success', completed_at: $now } }}"
+              "value": "={{ { processing_id: $('Initialize Advanced Processing').first().json.processing_id, sources: $('Initialize Advanced Processing').first().json.data_sources, quality_score: $('Complex Data Transformation').first().json.transformed_data.data_quality_score, integration_status: 'success', completed_at: $now } }}",
+              "type": "object"
             }
           ]
         }
@@ -350,8 +372,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set8-1",
               "name": "error",
-              "value": "The request had no data in it"
+              "value": "The request had no data in it",
+              "type": "string"
             }
           ]
         }

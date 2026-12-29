@@ -45,12 +45,27 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.data }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -67,8 +82,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "cleaned_data",
-              "value": "={{ $json.data.trim().toLowerCase() }}"
+              "value": "={{ $json.data.trim().toLowerCase() }}",
+              "type": "string"
             }
           ]
         }
@@ -87,8 +104,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "processed_data",
-              "value": "={{ $json.cleaned_data.split(' ').length }}"
+              "value": "={{ $json.cleaned_data.split(' ').length }}",
+              "type": "number"
             }
           ]
         }
@@ -107,8 +126,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "error",
-              "value": "Input data is empty"
+              "value": "Input data is empty",
+              "type": "string"
             }
           ]
         }
@@ -125,7 +146,9 @@
       ],
       "parameters": {
         "path": "conditional-processing",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {
@@ -139,13 +162,26 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.body.type }}",
-              "operation": "equal",
-              "value2": "urgent"
+              "id": "if2-1",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "urgent",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -162,8 +198,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "priority",
-              "value": "HIGH"
+              "value": "HIGH",
+              "type": "string"
             }
           ]
         }
@@ -182,8 +220,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "priority",
-              "value": "NORMAL"
+              "value": "NORMAL",
+              "type": "string"
             }
           ]
         }
@@ -236,12 +276,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set6-1",
               "name": "report_id",
-              "value": "={{ $now.format('YYYY-MM-DD-HH') }}"
+              "value": "={{ $now.format('yyyy-MM-dd-HH') }}",
+              "type": "string"
             },
             {
+              "id": "set6-2",
               "name": "status",
-              "value": "Completed"
+              "value": "Completed",
+              "type": "string"
             }
           ]
         }

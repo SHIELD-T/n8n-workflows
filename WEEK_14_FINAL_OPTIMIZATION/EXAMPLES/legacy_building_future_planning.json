@@ -93,31 +93,65 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "legacy-type-condition",
-              "leftValue": "={{ $json.body.legacyType }}",
-              "rightValue": "knowledge",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "legacy-type-condition-1",
+                    "leftValue": "={{ $json.body.legacyType }}",
+                    "rightValue": "knowledge",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "knowledge"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "legacy-type-condition-2",
+                    "leftValue": "={{ $json.body.legacyType }}",
+                    "rightValue": "process",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "process"
             }
-          ],
-          "combinator": "and"
+          ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "id": "legacy-type-router",
       "name": "Legacy Type Router",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         460,
         300
@@ -125,39 +159,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "knowledge-legacy-data-1",
               "name": "legacyName",
-              "value": "Knowledge Legacy System"
+              "value": "Knowledge Legacy System",
+              "type": "string"
             },
             {
+              "id": "knowledge-legacy-data-2",
               "name": "legacyDescription",
-              "value": "Comprehensive automation knowledge base and expertise transfer system"
+              "value": "Comprehensive automation knowledge base and expertise transfer system",
+              "type": "string"
             },
             {
+              "id": "knowledge-legacy-data-3",
               "name": "knowledgeDocumentation",
-              "value": "Automation methodologies, Best practices, Case studies, Troubleshooting guides"
+              "value": "Automation methodologies, Best practices, Case studies, Troubleshooting guides",
+              "type": "string"
             },
             {
+              "id": "knowledge-legacy-data-4",
               "name": "knowledgeSystems",
-              "value": "Knowledge base, Learning resources, Expertise sharing, Community education"
+              "value": "Knowledge base, Learning resources, Expertise sharing, Community education",
+              "type": "string"
             },
             {
+              "id": "knowledge-legacy-data-5",
               "name": "knowledgeTransfer",
-              "value": "Mentoring programs, Training programs, Certification programs, Knowledge sharing"
+              "value": "Mentoring programs, Training programs, Certification programs, Knowledge sharing",
+              "type": "string"
             },
             {
+              "id": "knowledge-legacy-data-6",
               "name": "knowledgeSustainability",
-              "value": "Documentation maintenance, Knowledge evolution, Expertise continuity, Community engagement"
+              "value": "Documentation maintenance, Knowledge evolution, Expertise continuity, Community engagement",
+              "type": "string"
             },
             {
+              "id": "knowledge-legacy-data-7",
               "name": "knowledgeImpact",
-              "value": "Industry expertise sharing, Community education, Knowledge advancement, Innovation contribution"
+              "value": "Industry expertise sharing, Community education, Knowledge advancement, Innovation contribution",
+              "type": "string"
             },
             {
+              "id": "knowledge-legacy-data-8",
               "name": "knowledgeTimeline",
-              "value": "6 months"
+              "value": "6 months",
+              "type": "string"
             }
           ]
         },
@@ -166,7 +216,7 @@
       "id": "knowledge-legacy-data",
       "name": "Knowledge Legacy Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -174,39 +224,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "process-legacy-data-1",
               "name": "legacyName",
-              "value": "Process Legacy System"
+              "value": "Process Legacy System",
+              "type": "string"
             },
             {
+              "id": "process-legacy-data-2",
               "name": "legacyDescription",
-              "value": "Standardized automation processes and workflow documentation system"
+              "value": "Standardized automation processes and workflow documentation system",
+              "type": "string"
             },
             {
+              "id": "process-legacy-data-3",
               "name": "processStandardization",
-              "value": "Automation processes, Quality processes, Delivery processes, Improvement processes"
+              "value": "Automation processes, Quality processes, Delivery processes, Improvement processes",
+              "type": "string"
             },
             {
+              "id": "process-legacy-data-4",
               "name": "processDocumentation",
-              "value": "Process manuals, Workflow documentation, Procedure guides, Process templates"
+              "value": "Process manuals, Workflow documentation, Procedure guides, Process templates",
+              "type": "string"
             },
             {
+              "id": "process-legacy-data-5",
               "name": "processSystems",
-              "value": "Process management, Quality systems, Delivery systems, Improvement systems"
+              "value": "Process management, Quality systems, Delivery systems, Improvement systems",
+              "type": "string"
             },
             {
+              "id": "process-legacy-data-6",
               "name": "processContinuity",
-              "value": "Process maintenance, Process evolution, Process transfer, Process sustainability"
+              "value": "Process maintenance, Process evolution, Process transfer, Process sustainability",
+              "type": "string"
             },
             {
+              "id": "process-legacy-data-7",
               "name": "processImpact",
-              "value": "Process improvement, Quality enhancement, Delivery optimization, Innovation contribution"
+              "value": "Process improvement, Quality enhancement, Delivery optimization, Innovation contribution",
+              "type": "string"
             },
             {
+              "id": "process-legacy-data-8",
               "name": "processTimeline",
-              "value": "4 months"
+              "value": "4 months",
+              "type": "string"
             }
           ]
         },
@@ -215,7 +281,7 @@
       "id": "process-legacy-data",
       "name": "Process Legacy Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -223,39 +289,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "future-planning-data-1",
               "name": "legacyName",
-              "value": "Future Planning System"
+              "value": "Future Planning System",
+              "type": "string"
             },
             {
+              "id": "future-planning-data-2",
               "name": "legacyDescription",
-              "value": "Comprehensive 5-year future planning and strategic development system"
+              "value": "Comprehensive 5-year future planning and strategic development system",
+              "type": "string"
             },
             {
+              "id": "future-planning-data-3",
               "name": "futureVision",
-              "value": "Leading automation solutions provider, $10M ARR, 10+ verticals, 50+ partnerships"
+              "value": "Leading automation solutions provider, $10M ARR, 10+ verticals, 50+ partnerships",
+              "type": "string"
             },
             {
+              "id": "future-planning-data-4",
               "name": "technologyFuture",
-              "value": "AI integration, Platform evolution, Innovation investment, Technology partnerships"
+              "value": "AI integration, Platform evolution, Innovation investment, Technology partnerships",
+              "type": "string"
             },
             {
+              "id": "future-planning-data-5",
               "name": "marketFuture",
-              "value": "Market evolution, Customer needs evolution, Competitive landscape, Market opportunities"
+              "value": "Market evolution, Customer needs evolution, Competitive landscape, Market opportunities",
+              "type": "string"
             },
             {
+              "id": "future-planning-data-6",
               "name": "businessFuture",
-              "value": "Business model evolution, Operational evolution, Strategic evolution, Growth evolution"
+              "value": "Business model evolution, Operational evolution, Strategic evolution, Growth evolution",
+              "type": "string"
             },
             {
+              "id": "future-planning-data-7",
               "name": "futureScenarios",
-              "value": "Optimistic scenario, Realistic scenario, Pessimistic scenario, Scenario responses"
+              "value": "Optimistic scenario, Realistic scenario, Pessimistic scenario, Scenario responses",
+              "type": "string"
             },
             {
+              "id": "future-planning-data-8",
               "name": "futureTimeline",
-              "value": "5 years"
+              "value": "5 years",
+              "type": "string"
             }
           ]
         },
@@ -264,7 +346,7 @@
       "id": "future-planning-data",
       "name": "Future Planning Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         600
@@ -279,7 +361,7 @@
           "propertyValues": [
             {
               "key": "Legacy Type",
-              "textValue": "={{ $json.legacyType }}"
+              "textValue": "={{ $('Legacy Future Trigger').item.json.body.legacyType }}"
             },
             {
               "key": "Description",
@@ -336,7 +418,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.legacySlackChannel }}",
-        "text": "🏆 New Legacy Building Plan!\n\n**{{ $json.legacyName }}**\n\n{{ $json.legacyDescription }}\n\n**Documentation:**\n{{ $json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
+        "text": "=🏆 New Legacy Building Plan!\n\n**{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName }}**\n\n{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyDescription }}\n\n**Documentation:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $('Knowledge Legacy Data').item.json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
         "options": {}
       },
       "id": "slack-legacy-plan",
@@ -354,7 +436,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.legacyTelegramChannel }}",
-        "text": "🏆 New Legacy Building Plan!\n\n**{{ $json.legacyName }}**\n\n{{ $json.legacyDescription }}\n\n**Documentation:**\n{{ $json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
+        "text": "=🏆 New Legacy Building Plan!\n\n**{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName }}**\n\n{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyDescription }}\n\n**Documentation:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $('Knowledge Legacy Data').item.json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
         "options": {}
       },
       "id": "telegram-legacy-plan",
@@ -409,7 +491,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Legacy building plan processed successfully',\n  legacyType: $json.legacyType,\n  legacyName: $json.legacyName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Legacy building plan processed successfully',\n  legacyType: $('Legacy Future Trigger').item.json.body.legacyType,\n  legacyName: ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "legacy-future-response",

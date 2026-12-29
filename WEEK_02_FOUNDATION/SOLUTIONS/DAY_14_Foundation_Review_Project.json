@@ -34,7 +34,9 @@
       ],
       "parameters": {
         "path": "foundation-project",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {
@@ -48,12 +50,27 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.body.data }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json.body.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -70,16 +87,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "processed_data",
-              "value": "={{ $json.body.data.trim().toUpperCase() }}"
+              "value": "={{ $json.body.data.trim().toUpperCase() }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "status",
-              "value": "processed"
+              "value": "processed",
+              "type": "string"
             }
           ]
         }
@@ -98,20 +121,20 @@
         "method": "POST",
         "url": "https://jsonplaceholder.typicode.com/posts",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { \"data\": $json.processed_data, \"timestamp\": $json.processed_at } }}",
         "options": {
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
-          },
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "id": "if2",
@@ -124,13 +147,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.statusCode || 201 }}",
-              "operation": "largerEqual",
-              "value2": 400
+              "id": "if2-1",
+              "leftValue": "={{ $json.statusCode || 201 }}",
+              "rightValue": 400,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -147,16 +183,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "error_type",
-              "value": "API_INTEGRATION_ERROR"
+              "value": "API_INTEGRATION_ERROR",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "error_message",
-              "value": "External API call failed"
+              "value": "External API call failed",
+              "type": "string"
             },
             {
+              "id": "set2-3",
               "name": "error_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -194,8 +236,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "success_logged_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -233,8 +277,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             }
           ]
         }

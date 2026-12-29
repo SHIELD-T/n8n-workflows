@@ -47,16 +47,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "api_url",
-              "value": "https://api.nonexistent-service.com/data"
+              "value": "https://api.nonexistent-service.com/data",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "max_retries",
-              "value": 3
+              "value": 3,
+              "type": "number"
             },
             {
+              "id": "set1-3",
               "name": "retry_delay",
-              "value": 2000
+              "value": 2000,
+              "type": "number"
+            },
+            {
+              "id": "set1-4",
+              "name": "start_time",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -90,14 +102,13 @@
         "method": "GET",
         "url": "={{ $json.api_url }}",
         "options": {
-          "timeout": 10000,
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
-          }
+          "timeout": 10000
         },
         "onError": "continueRegularOutput"
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "id": "if1",
@@ -110,13 +121,27 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.error !== undefined }}",
-              "operation": "equal",
-              "value2": "true"
+              "id": "if1-1",
+              "leftValue": "={{ $json.error !== undefined }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -133,8 +158,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "error_notification",
-              "value": "={{ 'API request failed after ' + $json.max_retries + ' retries: ' + ($json.error ? $json.error.message : 'unknown error') }}"
+              "value": "={{ 'API request failed after ' + $('Set API Configuration').item.json.max_retries + ' retries: ' + ($json.error ? $json.error.message : 'unknown error') }}",
+              "type": "string"
             }
           ]
         }
@@ -153,8 +180,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "success_log",
-              "value": "={{ '✅ API request successful after ' + $now.diff($('Set API Configuration').item.json.retry_delay, 'milliseconds') + 'ms' }}"
+              "value": "={{ '✅ API request successful after ' + $now.diffTo($('Set API Configuration').item.json.start_time, 'milliseconds') + 'ms' }}",
+              "type": "string"
             }
           ]
         }

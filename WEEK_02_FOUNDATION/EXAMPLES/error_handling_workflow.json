@@ -96,24 +96,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "error-analysis-3-1",
               "name": "error_type",
-              "value": "={{ $json.body.error_type || 'UNKNOWN' }}"
+              "value": "={{ $json.body.error_type || 'UNKNOWN' }}",
+              "type": "string"
             },
             {
+              "id": "error-analysis-3-2",
               "name": "error_message",
-              "value": "={{ $json.body.error_message || 'No error message provided' }}"
+              "value": "={{ $json.body.error_message || 'No error message provided' }}",
+              "type": "string"
             },
             {
+              "id": "error-analysis-3-3",
               "name": "error_code",
-              "value": "={{ $json.body.error_code || 'N/A' }}"
+              "value": "={{ $json.body.error_code || 'N/A' }}",
+              "type": "string"
             },
             {
+              "id": "error-analysis-3-4",
               "name": "error_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "error-analysis-3-5",
               "name": "severity",
-              "value": "={{ $json.body.severity || 'MEDIUM' }}"
+              "value": "={{ $json.body.severity || 'MEDIUM' }}",
+              "type": "string"
             }
           ]
         }
@@ -130,13 +140,26 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.severity }}",
-              "operation": "equal",
-              "value2": "HIGH"
+              "id": "severity-check-3-1",
+              "leftValue": "={{ $json.severity }}",
+              "rightValue": "HIGH",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "typeVersion": 2
@@ -153,16 +176,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "high-severity-3-1",
               "name": "alert_type",
-              "value": "HIGH_SEVERITY"
+              "value": "HIGH_SEVERITY",
+              "type": "string"
             },
             {
+              "id": "high-severity-3-2",
               "name": "alert_message",
-              "value": "🚨 HIGH SEVERITY ERROR ALERT\n\n*Error Type:* {{ $json.error_type }}\n*Error Code:* {{ $json.error_code }}\n*Error Message:* {{ $json.error_message }}\n*Time:* {{ $json.error_time }}"
+              "value": "🚨 HIGH SEVERITY ERROR ALERT\n\n*Error Type:* {{ $json.error_type }}\n*Error Code:* {{ $json.error_code }}\n*Error Message:* {{ $json.error_message }}\n*Time:* {{ $json.error_time }}",
+              "type": "string"
             },
             {
+              "id": "high-severity-3-3",
               "name": "alert_sent",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -181,16 +210,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "medium-severity-3-1",
               "name": "alert_type",
-              "value": "MEDIUM_SEVERITY"
+              "value": "MEDIUM_SEVERITY",
+              "type": "string"
             },
             {
+              "id": "medium-severity-3-2",
               "name": "alert_message",
-              "value": "⚠️ MEDIUM SEVERITY ERROR\n\n*Error Type:* {{ $json.error_type }}\n*Error Code:* {{ $json.error_code }}\n*Error Message:* {{ $json.error_message }}\n*Time:* {{ $json.error_time }}"
+              "value": "⚠️ MEDIUM SEVERITY ERROR\n\n*Error Type:* {{ $json.error_type }}\n*Error Code:* {{ $json.error_code }}\n*Error Message:* {{ $json.error_message }}\n*Time:* {{ $json.error_time }}",
+              "type": "string"
             },
             {
+              "id": "medium-severity-3-3",
               "name": "alert_sent",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -209,12 +244,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "log-error-3-1",
               "name": "log_entry",
-              "value": "={{ { \"error_type\": $json.error_type, \"error_code\": $json.error_code, \"error_message\": $json.error_message, \"severity\": $json.severity, \"timestamp\": $json.error_time, \"alert_sent\": $json.alert_sent } }}"
+              "value": "={{ { \"error_type\": $('Check Severity').item.json.error_type, \"error_code\": $('Check Severity').item.json.error_code, \"error_message\": $('Check Severity').item.json.error_message, \"severity\": $('Check Severity').item.json.severity, \"timestamp\": $('Check Severity').item.json.error_time, \"alert_sent\": $json.alert_sent } }}",
+              "type": "object"
             },
             {
+              "id": "log-error-3-2",
               "name": "logged_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -233,12 +272,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "send-alert-3-1",
               "name": "alert_delivered",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "send-alert-3-2",
               "name": "alert_status",
-              "value": "delivered"
+              "value": "delivered",
+              "type": "string"
             }
           ]
         }

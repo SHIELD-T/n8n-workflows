@@ -227,24 +227,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-optimization-1",
               "name": "optimization_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-2",
               "name": "workflow_name",
-              "value": "={{ $json.body.workflow_name || 'sample_workflow' }}"
+              "value": "={{ $json.body.workflow_name || 'sample_workflow' }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-3",
               "name": "optimization_type",
-              "value": "performance"
+              "value": "performance",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-4",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-5",
               "name": "optimization_targets",
-              "value": "={{ ['execution_time', 'memory_usage', 'cpu_usage', 'error_rate'] }}"
+              "value": "={{ ['execution_time', 'memory_usage', 'cpu_usage', 'error_rate'] }}",
+              "type": "array"
             }
           ]
         }
@@ -262,9 +272,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "workflow_name": "={{ $json.workflow_name }}",
-          "timeframe": "24h"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "workflow_name",
+              "value": "={{ $json.workflow_name }}"
+            },
+            {
+              "name": "timeframe",
+              "value": "24h"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -288,24 +307,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-performance-metrics-1",
               "name": "avg_execution_time",
-              "value": "={{ $json.avg_execution_time_ms }}"
+              "value": "={{ $json.avg_execution_time_ms }}",
+              "type": "number"
             },
             {
+              "id": "process-performance-metrics-2",
               "name": "memory_usage",
-              "value": "={{ $json.memory_usage_mb }}"
+              "value": "={{ $json.memory_usage_mb }}",
+              "type": "number"
             },
             {
+              "id": "process-performance-metrics-3",
               "name": "cpu_usage",
-              "value": "={{ $json.cpu_usage_percentage }}"
+              "value": "={{ $json.cpu_usage_percentage }}",
+              "type": "number"
             },
             {
+              "id": "process-performance-metrics-4",
               "name": "error_rate",
-              "value": "={{ $json.error_rate_percentage }}"
+              "value": "={{ $json.error_rate_percentage }}",
+              "type": "number"
             },
             {
+              "id": "process-performance-metrics-5",
               "name": "optimization_score",
-              "value": "={{ Math.round((100 - $json.avg_execution_time_ms / 100) * 0.3 + (100 - $json.memory_usage_mb) * 0.25 + (100 - $json.cpu_usage_percentage) * 0.25 + (100 - $json.error_rate_percentage) * 0.2) }}"
+              "value": "={{ Math.round((100 - $json.avg_execution_time_ms / 100) * 0.3 + (100 - $json.memory_usage_mb) * 0.25 + (100 - $json.cpu_usage_percentage) * 0.25 + (100 - $json.error_rate_percentage) * 0.2) }}",
+              "type": "number"
             }
           ]
         }
@@ -322,13 +351,26 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.optimization_score }}",
-              "operation": "smaller",
-              "value2": 70
+              "id": "check-optimization-need-1",
+              "leftValue": "={{ $json.optimization_score }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "check-optimization-need",
@@ -344,8 +386,9 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/optimize-execution",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"avg_execution_time\": $json.avg_execution_time, \"optimization_type\": \"execution_time\", \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"workflow_name\": $('Initialize Optimization').item.json.workflow_name, \"avg_execution_time\": $json.avg_execution_time, \"optimization_type\": \"execution_time\", \"timestamp\": $now } }}"
       },
       "id": "optimize-execution-time",
       "typeVersion": 4.2,
@@ -360,8 +403,9 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/optimize-memory",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"memory_usage\": $json.memory_usage, \"optimization_type\": \"memory_usage\", \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"workflow_name\": $('Initialize Optimization').item.json.workflow_name, \"memory_usage\": $json.memory_usage, \"optimization_type\": \"memory_usage\", \"timestamp\": $now } }}"
       },
       "id": "optimize-memory-usage",
       "typeVersion": 4.2,
@@ -376,8 +420,9 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/optimize-cpu",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"cpu_usage\": $json.cpu_usage, \"optimization_type\": \"cpu_usage\", \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"workflow_name\": $('Initialize Optimization').item.json.workflow_name, \"cpu_usage\": $json.cpu_usage, \"optimization_type\": \"cpu_usage\", \"timestamp\": $now } }}"
       },
       "id": "optimize-cpu-usage",
       "typeVersion": 4.2,
@@ -392,8 +437,9 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/optimize-errors",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"error_rate\": $json.error_rate, \"optimization_type\": \"error_rate\", \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"workflow_name\": $('Initialize Optimization').item.json.workflow_name, \"error_rate\": $json.error_rate, \"optimization_type\": \"error_rate\", \"timestamp\": $now } }}"
       },
       "id": "optimize-error-rate",
       "typeVersion": 4.2,
@@ -408,9 +454,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.optimization-monitor.com/results",
-        "qs": {
-          "optimization_id": "={{ $json.optimization_id }}",
-          "timeframe": "10m"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "optimization_id",
+              "value": "={{ $('Initialize Optimization').item.json.optimization_id }}"
+            },
+            {
+              "name": "timeframe",
+              "value": "10m"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -434,24 +489,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "analyze-optimization-results-1",
               "name": "execution_improvement",
-              "value": "={{ $json.execution_time_improvement_percentage }}"
+              "value": "={{ $json.execution_time_improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "analyze-optimization-results-2",
               "name": "memory_improvement",
-              "value": "={{ $json.memory_usage_improvement_percentage }}"
+              "value": "={{ $json.memory_usage_improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "analyze-optimization-results-3",
               "name": "cpu_improvement",
-              "value": "={{ $json.cpu_usage_improvement_percentage }}"
+              "value": "={{ $json.cpu_usage_improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "analyze-optimization-results-4",
               "name": "error_improvement",
-              "value": "={{ $json.error_rate_improvement_percentage }}"
+              "value": "={{ $json.error_rate_improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "analyze-optimization-results-5",
               "name": "overall_improvement",
-              "value": "={{ Math.round(($json.execution_time_improvement_percentage + $json.memory_usage_improvement_percentage + $json.cpu_usage_improvement_percentage + $json.error_rate_improvement_percentage) / 4) }}"
+              "value": "={{ Math.round(($json.execution_time_improvement_percentage + $json.memory_usage_improvement_percentage + $json.cpu_usage_improvement_percentage + $json.error_rate_improvement_percentage) / 4) }}",
+              "type": "number"
             }
           ]
         }
@@ -470,12 +535,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-optimization-report-1",
               "name": "optimization_report",
-              "value": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"optimization_type\": $json.optimization_type, \"start_time\": $json.start_time, \"initial_score\": $json.optimization_score, \"execution_improvement\": $json.execution_improvement, \"memory_improvement\": $json.memory_improvement, \"cpu_improvement\": $json.cpu_improvement, \"error_improvement\": $json.error_improvement, \"overall_improvement\": $json.overall_improvement, \"optimization_targets\": $json.optimization_targets, \"completed_at\": $now } }}"
+              "value": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"workflow_name\": $('Initialize Optimization').item.json.workflow_name, \"optimization_type\": $('Initialize Optimization').item.json.optimization_type, \"start_time\": $('Initialize Optimization').item.json.start_time, \"initial_score\": $('Check Optimization Need').item.json.optimization_score, \"execution_improvement\": $json.execution_improvement, \"memory_improvement\": $json.memory_improvement, \"cpu_improvement\": $json.cpu_improvement, \"error_improvement\": $json.error_improvement, \"overall_improvement\": $json.overall_improvement, \"optimization_targets\": $('Initialize Optimization').item.json.optimization_targets, \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-optimization-report-2",
               "name": "optimization_status",
-              "value": "completed"
+              "value": "completed",
+              "type": "string"
             }
           ]
         }
@@ -493,7 +562,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-dashboard.com/update",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"dashboard\": \"workflow-optimization\", \"data\": $json.optimization_report, \"timestamp\": $now } }}"
       },
       "id": "update-optimization-dashboard",
@@ -509,8 +579,9 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.slack.com/api/chat.postMessage",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"channel\": \"#optimization-alerts\", \"text\": \"⚡ Workflow Optimization Complete\", \"attachments\": [{ \"color\": \"good\", \"fields\": [{ \"title\": \"Optimization ID\", \"value\": $json.optimization_id, \"short\": true }, { \"title\": \"Workflow\", \"value\": $json.workflow_name, \"short\": true }, { \"title\": \"Overall Improvement\", \"value\": $json.overall_improvement + \"%\", \"short\": true }, { \"title\": \"Execution\", \"value\": $json.execution_improvement + \"%\", \"short\": true }, { \"title\": \"Memory\", \"value\": $json.memory_improvement + \"%\", \"short\": true }, { \"title\": \"CPU\", \"value\": $json.cpu_improvement + \"%\", \"short\": true }, { \"title\": \"Errors\", \"value\": $json.error_improvement + \"%\", \"short\": true }] }] } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"channel\": \"#optimization-alerts\", \"text\": \"⚡ Workflow Optimization Complete\", \"attachments\": [{ \"color\": \"good\", \"fields\": [{ \"title\": \"Optimization ID\", \"value\": $('Initialize Optimization').item.json.optimization_id, \"short\": true }, { \"title\": \"Workflow\", \"value\": $('Initialize Optimization').item.json.workflow_name, \"short\": true }, { \"title\": \"Overall Improvement\", \"value\": $('Analyze Optimization Results').item.json.overall_improvement + \"%\", \"short\": true }, { \"title\": \"Execution\", \"value\": $('Analyze Optimization Results').item.json.execution_improvement + \"%\", \"short\": true }, { \"title\": \"Memory\", \"value\": $('Analyze Optimization Results').item.json.memory_improvement + \"%\", \"short\": true }, { \"title\": \"CPU\", \"value\": $('Analyze Optimization Results').item.json.cpu_improvement + \"%\", \"short\": true }, { \"title\": \"Errors\", \"value\": $('Analyze Optimization Results').item.json.error_improvement + \"%\", \"short\": true }] }] } }}"
       },
       "id": "send-optimization-notification",
       "typeVersion": 4.2,
@@ -525,8 +596,9 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-log.com/log",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"type\": \"workflow_optimization\", \"data\": $json.optimization_report, \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"type\": \"workflow_optimization\", \"data\": $('Generate Optimization Report').item.json.optimization_report, \"timestamp\": $now } }}"
       },
       "id": "log-optimization-data",
       "typeVersion": 4.2,
@@ -546,12 +618,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-optimization-error-1",
               "name": "optimization_error",
-              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_id\": $json.optimization_id, \"message\": \"Workflow optimization failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"message\": \"Workflow optimization failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-optimization-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"optimization_id\": $json.optimization_id, \"message\": \"Workflow optimization error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"message\": \"Workflow optimization error\" } }}",
+              "type": "object"
             }
           ]
         }

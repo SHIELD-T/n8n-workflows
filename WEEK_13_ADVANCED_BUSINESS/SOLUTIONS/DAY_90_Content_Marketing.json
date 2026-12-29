@@ -122,12 +122,27 @@
       ],
       "parameters": {
         "conditions": {
-          "boolean": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.has_topic }}",
-              "value2": true
+              "id": "c557d7a4-2679-48d1-b9fe-1b17e0021cb1-1",
+              "leftValue": "={{ $json.has_topic }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -265,7 +280,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "#content-review",
-        "text": "={{ 'New draft ready for review \u2014 ' + $json.format + ': ' + $json.topic + '\\n\\n' + $json.draft_text }}",
+        "text": "={{ 'New draft ready for review \u2014 ' + $('Mark Drafted').item.json.format + ': ' + $('Mark Drafted').item.json.topic + '\\n\\n' + $('Mark Drafted').item.json.draft_text }}",
         "otherOptions": {}
       }
     },

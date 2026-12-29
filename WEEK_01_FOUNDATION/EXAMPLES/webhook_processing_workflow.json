@@ -81,11 +81,8 @@
       "parameters": {
         "path": "week1-example",
         "httpMethod": "POST",
-        "options": {
-          "response": {
-            "responseMode": "responseNode"
-          }
-        }
+        "responseMode": "responseNode",
+        "options": {}
       },
       "typeVersion": 2
     },
@@ -101,16 +98,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "data-processing-1-1",
               "name": "received_data",
-              "value": "={{ $json }}"
+              "value": "={{ $json }}",
+              "type": "object"
             },
             {
+              "id": "data-processing-1-2",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "data-processing-1-3",
               "name": "data_type",
-              "value": "webhook_data"
+              "value": "webhook_data",
+              "type": "string"
             }
           ]
         }
@@ -127,12 +130,27 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.received_data }}",
-              "operation": "isNotEmpty"
+              "id": "validation-1-1",
+              "leftValue": "={{ $json.received_data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "typeVersion": 2

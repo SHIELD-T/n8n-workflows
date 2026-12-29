@@ -19,7 +19,7 @@
    `curl -X POST <production-webhook-url> -H "Content-Type: application/json" -d '{"type":"urgent"}'`
    `curl -X POST <production-webhook-url> -H "Content-Type: application/json" -d '{"type":"other"}'`
    Confirm in Execution History that one run shows "Urgent Processing" executed and the other shows "Normal Processing".
-6. Create Workflow 3: **Schedule Trigger** (every 1 minute, for testing) → **Set** node recording `{{ $now }}`. Click **Publish** and let it run for 3 minutes, then filter Execution History by this workflow and confirm at least 2 automatic executions appear roughly 60 seconds apart. Unpublish it afterward (the arrow next to **Publish** → Unpublish, or `Ctrl/Cmd + U`).
+6. Create Workflow 3: **Schedule Trigger** (every 1 minute, for testing) → **Set** node recording `{{ $now.toISO() }}`. Click **Publish** and let it run for 3 minutes, then filter Execution History by this workflow and confirm at least 2 automatic executions appear roughly 60 seconds apart. Unpublish it afterward (the arrow next to **Publish** → Unpublish, or `Ctrl/Cmd + U`).
 7. In any run's Execution History, open a node's Output panel and toggle between Table view and JSON view.
 
 **Stuck?** Import `WEEK_02_FOUNDATION/EXAMPLES/advanced_triggers_debugging.json` (Menu → Import from File in n8n) to see a working version that combines Webhook, Schedule, and Manual triggers with shared validation logic, then compare it to what you built.

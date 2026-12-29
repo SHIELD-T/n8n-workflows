@@ -47,12 +47,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "api_url",
-              "value": "https://jsonplaceholder.typicode.com/posts"
+              "value": "https://jsonplaceholder.typicode.com/posts",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "batch_size",
-              "value": 5
+              "value": 5,
+              "type": "number"
             }
           ]
         }
@@ -83,12 +87,27 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -119,12 +138,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "batch_size",
-              "value": "={{ $json.length || 1 }}"
+              "value": "={{ $json.length || 1 }}",
+              "type": "number"
             },
             {
+              "id": "set2-2",
               "name": "batch_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             }
           ]
         }
@@ -141,13 +164,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.batch_size }}",
-              "operation": "larger",
-              "value2": 0
+              "id": "if2-1",
+              "leftValue": "={{ $('Set API Configuration').item.json.batch_size }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -164,8 +200,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "warning_message",
-              "value": "Batch contains no data"
+              "value": "Batch contains no data",
+              "type": "string"
             }
           ]
         }
@@ -184,8 +222,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "error",
-              "value": "API response was empty or invalid"
+              "value": "API response was empty or invalid",
+              "type": "string"
             }
           ]
         }

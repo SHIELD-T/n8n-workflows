@@ -153,31 +153,41 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-sync-process-1",
               "name": "sync_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-sync-process-2",
               "name": "sync_type",
-              "value": "={{ $json.body.sync_type || 'bidirectional' }}"
+              "value": "={{ $json.body.sync_type || 'bidirectional' }}",
+              "type": "string"
             },
             {
+              "id": "initialize-sync-process-3",
               "name": "source_system",
-              "value": "={{ $json.body.source_system }}"
+              "value": "={{ $json.body.source_system }}",
+              "type": "string"
             },
             {
+              "id": "initialize-sync-process-4",
               "name": "target_systems",
-              "value": "={{ $json.body.target_systems || ['system_b', 'system_c'] }}"
+              "value": "={{ $json.body.target_systems || ['system_b', 'system_c'] }}",
+              "type": "array"
             },
             {
+              "id": "initialize-sync-process-5",
               "name": "sync_data",
-              "value": "={{ $json.body.sync_data }}"
+              "value": "={{ $json.body.sync_data }}",
+              "type": "object"
             }
           ]
         }
       },
       "name": "Initialize Sync Process",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -188,12 +198,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.conflict-checker.com/check",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"sync_id\": $json.sync_id, \"source_system\": $json.source_system, \"target_systems\": $json.target_systems, \"sync_data\": $json.sync_data, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Check Data Conflicts (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         680,
         300
@@ -205,23 +216,29 @@
         "assignments": {
           "assignments": [
             {
+              "id": "resolve-data-conflicts-1",
               "name": "conflicts",
-              "value": "={{ $json.conflicts || [] }}"
+              "value": "={{ $json.conflicts || [] }}",
+              "type": "array"
             },
             {
+              "id": "resolve-data-conflicts-2",
               "name": "resolved_data",
-              "value": "={{ $json.conflicts.length > 0 ? $json.conflict_resolution : $json.sync_data }}"
+              "value": "={{ $json.conflicts.length > 0 ? $json.conflict_resolution : $json.sync_data }}",
+              "type": "object"
             },
             {
+              "id": "resolve-data-conflicts-3",
               "name": "conflict_resolution_strategy",
-              "value": "={{ $json.conflicts.length > 0 ? 'resolved' : 'no_conflicts' }}"
+              "value": "={{ $json.conflicts.length > 0 ? 'resolved' : 'no_conflicts' }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Resolve Data Conflicts",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         900,
         300
@@ -232,12 +249,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.system-b.com/sync",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"sync_id\": $json.sync_id, \"source_system\": $json.source_system, \"sync_data\": $json.resolved_data, \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"sync_id\": $('Initialize Sync Process').item.json.sync_id, \"source_system\": $('Initialize Sync Process').item.json.source_system, \"sync_data\": $json.resolved_data, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Sync to System B (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1120,
         300
@@ -248,12 +266,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.system-c.com/sync",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"sync_id\": $json.sync_id, \"source_system\": $json.source_system, \"sync_data\": $json.resolved_data, \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"sync_id\": $('Initialize Sync Process').item.json.sync_id, \"source_system\": $('Initialize Sync Process').item.json.source_system, \"sync_data\": $('Resolve Data Conflicts').item.json.resolved_data, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Sync to System C (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1340,
         300
@@ -264,9 +283,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.sync-validator.com/validate",
-        "qs": {
-          "sync_id": "={{ $json.sync_id }}",
-          "target_systems": "={{ $json.target_systems.join(',') }}"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "sync_id",
+              "value": "={{ $('Initialize Sync Process').item.json.sync_id }}"
+            },
+            {
+              "name": "target_systems",
+              "value": "={{ $('Initialize Sync Process').item.json.target_systems.join(',') }}"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -278,7 +306,7 @@
       },
       "name": "⚠️ Validate Sync Results (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1560,
         300
@@ -298,7 +326,7 @@
             },
             {
               "role": "user",
-              "content": "={{ 'Analyze this data sync process:\\nSync ID: ' + $json.sync_id + '\\nSource: ' + $json.source_system + '\\nTargets: ' + $json.target_systems.join(', ') + '\\nConflicts: ' + $json.conflicts.length + '\\nResolution: ' + $json.conflict_resolution_strategy + '\\nValidation: ' + $json.validation_status + '\\n\\nGenerate: sync insights, performance analysis, and optimization recommendations.' }}"
+              "content": "={{ 'Analyze this data sync process:\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nResolution: ' + $('Resolve Data Conflicts').item.json.conflict_resolution_strategy + '\\nValidation: ' + $json.validation_status + '\\n\\nGenerate: sync insights, performance analysis, and optimization recommendations.' }}"
             }
           ]
         }
@@ -318,12 +346,12 @@
         "base": "your_base_id",
         "table": "Data Sync Log",
         "fields": {
-          "Sync ID": "={{ $json.sync_id }}",
-          "Sync Type": "={{ $json.sync_type }}",
-          "Source System": "={{ $json.source_system }}",
-          "Target Systems": "={{ $json.target_systems.join(', ') }}",
-          "Conflicts": "={{ $json.conflicts.length }}",
-          "Resolution Strategy": "={{ $json.conflict_resolution_strategy }}",
+          "Sync ID": "={{ $('Initialize Sync Process').item.json.sync_id }}",
+          "Sync Type": "={{ $('Initialize Sync Process').item.json.sync_type }}",
+          "Source System": "={{ $('Initialize Sync Process').item.json.source_system }}",
+          "Target Systems": "={{ $('Initialize Sync Process').item.json.target_systems.join(', ') }}",
+          "Conflicts": "={{ $('Resolve Data Conflicts').item.json.conflicts.length }}",
+          "Resolution Strategy": "={{ $('Resolve Data Conflicts').item.json.conflict_resolution_strategy }}",
           "Validation Status": "={{ $json.validation_status }}",
           "AI Analysis": "={{ $json.choices[0].message.content }}",
           "Status": "Completed",
@@ -343,7 +371,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#data-sync-reports",
-        "text": "={{ '🔄 Data Sync Completed\\nSync ID: ' + $json.sync_id + '\\nSource: ' + $json.source_system + '\\nTargets: ' + $json.target_systems.join(', ') + '\\nConflicts: ' + $json.conflicts.length + '\\nStatus: ' + $json.validation_status }}"
+        "text": "={{ '🔄 Data Sync Completed\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nStatus: ' + $json.validation_status }}"
       },
       "name": "Send Sync Report",
       "type": "n8n-nodes-base.slack",

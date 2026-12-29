@@ -61,12 +61,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "total_posts",
-              "value": "={{ $json.length }}"
+              "value": "={{ $json.length }}",
+              "type": "number"
             },
             {
+              "id": "set1-2",
               "name": "first_post_title",
-              "value": "={{ $json[0].title }}"
+              "value": "={{ $json[0].title }}",
+              "type": "string"
             }
           ]
         }
@@ -116,16 +120,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "city",
-              "value": "={{ $json.name }}"
+              "value": "={{ $json.name }}",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "temperature",
-              "value": "={{ $json.main.temp }}°C"
+              "value": "={{ $json.main.temp }}°C",
+              "type": "string"
             },
             {
+              "id": "set2-3",
               "name": "description",
-              "value": "={{ $json.weather[0].description }}"
+              "value": "={{ $json.weather[0].description }}",
+              "type": "string"
             }
           ]
         }
@@ -146,6 +156,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -165,12 +176,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "status_code",
-              "value": "={{ $json.statusCode || 404 }}"
+              "value": "={{ $json.statusCode || 404 }}",
+              "type": "number"
             },
             {
+              "id": "set3-2",
               "name": "note",
-              "value": "404 = wrong URL/path, distinct from a 401 auth failure"
+              "value": "404 = wrong URL/path, distinct from a 401 auth failure",
+              "type": "string"
             }
           ]
         }

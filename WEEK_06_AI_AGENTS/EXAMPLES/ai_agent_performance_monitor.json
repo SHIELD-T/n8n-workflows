@@ -96,27 +96,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-performance-data-1",
               "name": "agent_id",
-              "value": "={{ $json.body.agent_id }}"
+              "value": "={{ $json.body.agent_id }}",
+              "type": "string"
             },
             {
+              "id": "set-performance-data-2",
               "name": "performance_metric",
-              "value": "={{ $json.body.performance_metric }}"
+              "value": "={{ $json.body.performance_metric }}",
+              "type": "string"
             },
             {
+              "id": "set-performance-data-3",
               "name": "performance_value",
-              "value": "={{ $json.body.performance_value }}"
+              "value": "={{ $json.body.performance_value }}",
+              "type": "string"
             },
             {
+              "id": "set-performance-data-4",
               "name": "monitoring_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-performance-data-5",
               "name": "performance_notes",
-              "value": "={{ $json.body.performance_notes }}"
+              "value": "={{ $json.body.performance_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -125,7 +135,7 @@
       "id": "set-performance-data",
       "name": "Set Performance Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -137,7 +147,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "AI Agent Performance Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -179,8 +189,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🤖 AI Agent Performance Update\n\nAgent: {{ $json.agent_id }}\nMetric: {{ $json.performance_metric }}\nValue: {{ $json.performance_value }}\nMonitored: {{ $json.monitoring_timestamp }}\nNotes: {{ $json.performance_notes }}",
+        "channel": "#your-channel",
+        "text": "=🤖 AI Agent Performance Update\n\nAgent: {{ $('Set Performance Data').item.json.agent_id }}\nMetric: {{ $('Set Performance Data').item.json.performance_metric }}\nValue: {{ $('Set Performance Data').item.json.performance_value }}\nMonitored: {{ $('Set Performance Data').item.json.monitoring_timestamp }}\nNotes: {{ $('Set Performance Data').item.json.performance_notes }}",
         "otherOptions": {}
       },
       "id": "send-performance-notification",

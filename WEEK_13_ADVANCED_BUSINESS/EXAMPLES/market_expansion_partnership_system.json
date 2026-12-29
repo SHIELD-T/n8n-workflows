@@ -93,31 +93,65 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "market-type-condition",
-              "leftValue": "={{ $json.body.marketType }}",
-              "rightValue": "healthcare",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "market-type-condition-1",
+                    "leftValue": "={{ $json.body.marketType }}",
+                    "rightValue": "healthcare",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "healthcare"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "market-type-condition-2",
+                    "leftValue": "={{ $json.body.marketType }}",
+                    "rightValue": "e-commerce",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "e-commerce"
             }
-          ],
-          "combinator": "and"
+          ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "id": "market-type-router",
       "name": "Market Type Router",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         460,
         300
@@ -125,43 +159,61 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "healthcare-market-data-1",
               "name": "marketName",
-              "value": "Healthcare Automation Market"
+              "value": "Healthcare Automation Market",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-2",
               "name": "marketSize",
-              "value": "$2.5B globally"
+              "value": "$2.5B globally",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-3",
               "name": "growthRate",
-              "value": "15% annually"
+              "value": "15% annually",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-4",
               "name": "entryStrategy",
-              "value": "Partnership with healthcare providers"
+              "value": "Partnership with healthcare providers",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-5",
               "name": "pricingModel",
-              "value": "Value-based pricing on ROI"
+              "value": "Value-based pricing on ROI",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-6",
               "name": "brandPositioning",
-              "value": "HIPAA-compliant automation expert"
+              "value": "HIPAA-compliant automation expert",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-7",
               "name": "partnershipApproach",
-              "value": "Joint ventures with healthcare IT firms"
+              "value": "Joint ventures with healthcare IT firms",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-8",
               "name": "timeline",
-              "value": "6-12 months"
+              "value": "6-12 months",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-9",
               "name": "investment",
-              "value": "$50K-100K"
+              "value": "$50K-100K",
+              "type": "string"
             }
           ]
         },
@@ -170,7 +222,7 @@
       "id": "healthcare-market-data",
       "name": "Healthcare Market Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -178,43 +230,61 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "ecommerce-market-data-1",
               "name": "marketName",
-              "value": "E-commerce Automation Market"
+              "value": "E-commerce Automation Market",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-2",
               "name": "marketSize",
-              "value": "$1.8B globally"
+              "value": "$1.8B globally",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-3",
               "name": "growthRate",
-              "value": "20% annually"
+              "value": "20% annually",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-4",
               "name": "entryStrategy",
-              "value": "Direct sales to e-commerce businesses"
+              "value": "Direct sales to e-commerce businesses",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-5",
               "name": "pricingModel",
-              "value": "Tiered pricing based on transaction volume"
+              "value": "Tiered pricing based on transaction volume",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-6",
               "name": "brandPositioning",
-              "value": "E-commerce automation specialist"
+              "value": "E-commerce automation specialist",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-7",
               "name": "partnershipApproach",
-              "value": "Platform partnerships with Shopify, WooCommerce"
+              "value": "Platform partnerships with Shopify, WooCommerce",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-8",
               "name": "timeline",
-              "value": "3-6 months"
+              "value": "3-6 months",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-9",
               "name": "investment",
-              "value": "$25K-50K"
+              "value": "$25K-50K",
+              "type": "string"
             }
           ]
         },
@@ -223,7 +293,7 @@
       "id": "ecommerce-market-data",
       "name": "E-commerce Market Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -231,43 +301,61 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "real-estate-market-data-1",
               "name": "marketName",
-              "value": "Real Estate Automation Market"
+              "value": "Real Estate Automation Market",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-2",
               "name": "marketSize",
-              "value": "$800M globally"
+              "value": "$800M globally",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-3",
               "name": "growthRate",
-              "value": "12% annually"
+              "value": "12% annually",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-4",
               "name": "entryStrategy",
-              "value": "Partner with real estate agencies"
+              "value": "Partner with real estate agencies",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-5",
               "name": "pricingModel",
-              "value": "Commission-based pricing"
+              "value": "Commission-based pricing",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-6",
               "name": "brandPositioning",
-              "value": "Real estate automation expert"
+              "value": "Real estate automation expert",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-7",
               "name": "partnershipApproach",
-              "value": "Referral partnerships with real estate platforms"
+              "value": "Referral partnerships with real estate platforms",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-8",
               "name": "timeline",
-              "value": "4-8 months"
+              "value": "4-8 months",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-9",
               "name": "investment",
-              "value": "$30K-75K"
+              "value": "$30K-75K",
+              "type": "string"
             }
           ]
         },
@@ -276,7 +364,7 @@
       "id": "real-estate-market-data",
       "name": "Real Estate Market Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         600
@@ -291,7 +379,7 @@
           "propertyValues": [
             {
               "key": "Market Type",
-              "textValue": "={{ $json.marketType }}"
+              "textValue": "={{ $('Market Expansion Trigger').item.json.body.marketType }}"
             },
             {
               "key": "Market Size",
@@ -352,7 +440,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.businessSlackChannel }}",
-        "text": "🎯 New Market Expansion Plan!\n\n**{{ $json.marketName }}**\n\n**Market Details:**\nSize: {{ $json.marketSize }}\nGrowth: {{ $json.growthRate }}\n\n**Strategy:**\nEntry: {{ $json.entryStrategy }}\nPricing: {{ $json.pricingModel }}\nBrand: {{ $json.brandPositioning }}\n\n**Partnership:**\n{{ $json.partnershipApproach }}\n\n**Timeline:** {{ $json.timeline }}\n**Investment:** {{ $json.investment }}\n\nReady to expand! 🚀",
+        "text": "=🎯 New Market Expansion Plan!\n\n**{{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketName }}**\n\n**Market Details:**\nSize: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketSize }}\nGrowth: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.growthRate }}\n\n**Strategy:**\nEntry: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.entryStrategy }}\nPricing: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.pricingModel }}\nBrand: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.brandPositioning }}\n\n**Partnership:**\n{{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.partnershipApproach }}\n\n**Timeline:** {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.timeline }}\n**Investment:** {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.investment }}\n\nReady to expand! 🚀",
         "options": {}
       },
       "id": "slack-market-expansion",
@@ -370,7 +458,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.businessTelegramChannel }}",
-        "text": "🎯 New Market Expansion Plan!\n\n**{{ $json.marketName }}**\n\n**Market Details:**\nSize: {{ $json.marketSize }}\nGrowth: {{ $json.growthRate }}\n\n**Strategy:**\nEntry: {{ $json.entryStrategy }}\nPricing: {{ $json.pricingModel }}\nBrand: {{ $json.brandPositioning }}\n\n**Partnership:**\n{{ $json.partnershipApproach }}\n\n**Timeline:** {{ $json.timeline }}\n**Investment:** {{ $json.investment }}\n\nReady to expand! 🚀",
+        "text": "=🎯 New Market Expansion Plan!\n\n**{{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketName }}**\n\n**Market Details:**\nSize: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketSize }}\nGrowth: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.growthRate }}\n\n**Strategy:**\nEntry: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.entryStrategy }}\nPricing: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.pricingModel }}\nBrand: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.brandPositioning }}\n\n**Partnership:**\n{{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.partnershipApproach }}\n\n**Timeline:** {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.timeline }}\n**Investment:** {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.investment }}\n\nReady to expand! 🚀",
         "options": {}
       },
       "id": "telegram-market-expansion",
@@ -425,7 +513,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Market expansion plan processed successfully',\n  marketType: $json.marketType,\n  marketName: $json.marketName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Market expansion plan processed successfully',\n  marketType: $('Market Expansion Trigger').item.json.body.marketType,\n  marketName: ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "market-expansion-response",

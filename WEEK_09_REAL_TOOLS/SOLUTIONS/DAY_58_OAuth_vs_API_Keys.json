@@ -152,44 +152,71 @@
       }
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        820,
+        460
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 5
+      }
+    },
+    {
       "id": "credential-test-summary",
       "name": "Credential Test Summary",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        820,
+        1040,
         460
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "credential-test-summary-1",
               "name": "slack_oauth_passed",
-              "value": "={{ $('Test Slack - List Channels').isExecuted }}"
+              "value": "={{ $('Test Slack - List Channels').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-2",
               "name": "notion_oauth_passed",
-              "value": "={{ $('Test Notion - List Databases').isExecuted }}"
+              "value": "={{ $('Test Notion - List Databases').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-3",
               "name": "airtable_api_key_passed",
-              "value": "={{ $('Test Airtable - List Records').isExecuted }}"
+              "value": "={{ $('Test Airtable - List Records').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-4",
               "name": "gmail_oauth_passed",
-              "value": "={{ $('Test Gmail - List Messages').isExecuted }}"
+              "value": "={{ $('Test Gmail - List Messages').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-5",
               "name": "openai_api_key_passed",
-              "value": "={{ $('Test OpenAI - Simple Completion').isExecuted }}"
+              "value": "={{ $('Test OpenAI - Simple Completion').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-6",
               "name": "tested_at",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     }
   ],
   "connections": {
@@ -228,7 +255,7 @@
       "main": [
         [
           {
-            "node": "Credential Test Summary",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -239,9 +266,9 @@
       "main": [
         [
           {
-            "node": "Credential Test Summary",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -250,9 +277,9 @@
       "main": [
         [
           {
-            "node": "Credential Test Summary",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -261,14 +288,25 @@
       "main": [
         [
           {
-            "node": "Credential Test Summary",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 3
           }
         ]
       ]
     },
     "Test OpenAI - Simple Completion": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
       "main": [
         [
           {

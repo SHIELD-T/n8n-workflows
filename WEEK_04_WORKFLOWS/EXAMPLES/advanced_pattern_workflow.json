@@ -91,20 +91,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-advanced-processing-1",
               "name": "processing_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-processing-2",
               "name": "pattern_type",
-              "value": "parallel_processing"
+              "value": "parallel_processing",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-processing-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-processing-4",
               "name": "data_sources",
-              "value": "={{ ['source1', 'source2', 'source3'] }}"
+              "value": "={{ ['source1', 'source2', 'source3'] }}",
+              "type": "array"
             }
           ]
         }
@@ -186,12 +194,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-branch-1-1",
               "name": "branch_1_data",
-              "value": "={{ { \"id\": $json.id, \"title\": $json.title, \"body\": $json.body, \"source\": \"branch1\", \"processed_at\": $now } }}"
+              "value": "={{ { \"id\": $json.id, \"title\": $json.title, \"body\": $json.body, \"source\": \"branch1\", \"processed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "process-branch-1-2",
               "name": "branch_1_status",
-              "value": "processed"
+              "value": "processed",
+              "type": "string"
             }
           ]
         }
@@ -210,12 +222,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-branch-2-1",
               "name": "branch_2_data",
-              "value": "={{ { \"id\": $json.id, \"title\": $json.title, \"body\": $json.body, \"source\": \"branch2\", \"processed_at\": $now } }}"
+              "value": "={{ { \"id\": $json.id, \"title\": $json.title, \"body\": $json.body, \"source\": \"branch2\", \"processed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "process-branch-2-2",
               "name": "branch_2_status",
-              "value": "processed"
+              "value": "processed",
+              "type": "string"
             }
           ]
         }
@@ -234,12 +250,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-branch-3-1",
               "name": "branch_3_data",
-              "value": "={{ { \"id\": $json.id, \"title\": $json.title, \"body\": $json.body, \"source\": \"branch3\", \"processed_at\": $now } }}"
+              "value": "={{ { \"id\": $json.id, \"title\": $json.title, \"body\": $json.body, \"source\": \"branch3\", \"processed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "process-branch-3-2",
               "name": "branch_3_status",
-              "value": "processed"
+              "value": "processed",
+              "type": "string"
             }
           ]
         }
@@ -252,22 +272,42 @@
       ]
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1200,
+        300
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
+    },
+    {
       "name": "Aggregate Results",
       "type": "n8n-nodes-base.set",
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "aggregate-results-1",
               "name": "aggregated_data",
-              "value": "={{ { \"branch1\": $('Process Branch 1').item.json.branch_1_data, \"branch2\": $('Process Branch 2').item.json.branch_2_data, \"branch3\": $('Process Branch 3').item.json.branch_3_data } }}"
+              "value": "={{ { \"branch1\": $('Process Branch 1').first().json.branch_1_data, \"branch2\": $('Process Branch 2').first().json.branch_2_data, \"branch3\": $('Process Branch 3').first().json.branch_3_data } }}",
+              "type": "object"
             },
             {
+              "id": "aggregate-results-2",
               "name": "total_branches",
-              "value": 3
+              "value": 3,
+              "type": "number"
             },
             {
+              "id": "aggregate-results-3",
               "name": "aggregation_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -275,9 +315,10 @@
       "id": "aggregate-results",
       "typeVersion": 3.4,
       "position": [
-        1200,
+        1420,
         300
-      ]
+      ],
+      "executeOnce": true
     },
     {
       "name": "Loop Through Results",
@@ -289,7 +330,7 @@
       "id": "loop-through-results",
       "typeVersion": 3,
       "position": [
-        1920,
+        2140,
         300
       ]
     },
@@ -300,16 +341,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-each-result-1",
               "name": "current_result",
-              "value": "={{ $json }}"
+              "value": "={{ $json }}",
+              "type": "object"
             },
             {
+              "id": "process-each-result-2",
               "name": "result_id",
-              "value": "={{ $json.id || 'unknown' }}"
+              "value": "={{ $json.id || 'unknown' }}",
+              "type": "string"
             },
             {
+              "id": "process-each-result-3",
               "name": "processed_in_loop",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -317,7 +364,7 @@
       "id": "process-each-result",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         300
       ]
     },
@@ -328,12 +375,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "final-processing-1",
               "name": "final_result",
-              "value": "={{ { \"processing_id\": $json.processing_id, \"pattern_type\": $json.pattern_type, \"total_branches\": $json.total_branches, \"aggregated_data\": $json.aggregated_data, \"current_result\": $json.current_result, \"completed_at\": $now } }}"
+              "value": "={{ { \"processing_id\": $('Initialize Advanced Processing').item.json.processing_id, \"pattern_type\": $('Initialize Advanced Processing').item.json.pattern_type, \"total_branches\": $('Aggregate Results').item.json.total_branches, \"aggregated_data\": $('Aggregate Results').item.json.aggregated_data, \"current_result\": $json.current_result, \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "final-processing-2",
               "name": "success_message",
-              "value": "✅ Advanced pattern processing completed"
+              "value": "✅ Advanced pattern processing completed",
+              "type": "string"
             }
           ]
         }
@@ -341,7 +392,7 @@
       "id": "final-processing",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         480
       ]
     }
@@ -416,7 +467,7 @@
       "main": [
         [
           {
-            "node": "Aggregate Results",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -427,9 +478,9 @@
       "main": [
         [
           {
-            "node": "Aggregate Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -438,9 +489,9 @@
       "main": [
         [
           {
-            "node": "Aggregate Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -479,6 +530,17 @@
         [
           {
             "node": "Loop Through Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Results",
             "type": "main",
             "index": 0
           }

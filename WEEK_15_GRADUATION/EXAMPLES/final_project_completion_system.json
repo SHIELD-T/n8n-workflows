@@ -123,19 +123,25 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-completion-status-1",
               "name": "completion_status",
-              "value": "project_complete"
+              "value": "project_complete",
+              "type": "string"
             },
             {
+              "id": "set-completion-status-2",
               "name": "completion_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-completion-status-3",
               "name": "completion_message",
-              "value": "Final project completed successfully"
+              "value": "Final project completed successfully",
+              "type": "string"
             }
           ]
         },
@@ -144,7 +150,7 @@
       "id": "set-completion-status",
       "name": "Set Completion Status",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -156,7 +162,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "getAll",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "options": {
           "filter": {
             "property": "Project Status",
@@ -181,8 +187,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🎉 Final Project Completed!\n\nProject: {{ $json.project_name }}\nStatus: {{ $json.completion_status }}\nCompleted: {{ $json.completion_timestamp }}\nMessage: {{ $json.completion_message }}",
+        "channel": "#your-channel",
+        "text": "=🎉 Final Project Completed!\n\nProject: {{ $('Final Project Completion Trigger').item.json.body.project_name }}\nStatus: {{ $('Set Completion Status').item.json.completion_status }}\nCompleted: {{ $('Set Completion Status').item.json.completion_timestamp }}\nMessage: {{ $('Set Completion Status').item.json.completion_message }}",
         "otherOptions": {}
       },
       "id": "send-completion-notification",
@@ -196,19 +202,25 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-error-status-1",
               "name": "error_status",
-              "value": "project_incomplete"
+              "value": "project_incomplete",
+              "type": "string"
             },
             {
+              "id": "set-error-status-2",
               "name": "error_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-error-status-3",
               "name": "error_message",
-              "value": "Final project not yet complete"
+              "value": "Final project not yet complete",
+              "type": "string"
             }
           ]
         },
@@ -217,7 +229,7 @@
       "id": "set-error-status",
       "name": "Set Error Status",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -229,8 +241,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "⚠️ Final Project Status Check\n\nProject: {{ $json.project_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
+        "channel": "#your-channel",
+        "text": "=⚠️ Final Project Status Check\n\nProject: {{ $('Final Project Completion Trigger').item.json.body.project_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },
       "id": "send-error-notification",

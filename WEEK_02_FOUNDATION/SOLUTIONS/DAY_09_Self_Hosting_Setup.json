@@ -47,12 +47,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "required_env_vars",
-              "value": "={{ ['WEBHOOK_URL', 'GENERIC_TIMEZONE=UTC', 'N8N_ENCRYPTION_KEY', 'DB_POSTGRESDB_SSL_ENABLED=true', 'DB_POSTGRESDB_CONNECTION_TIMEOUT=10000', 'DB_POSTGRESDB_POOL_SIZE=10'] }}"
+              "value": "={{ ['WEBHOOK_URL', 'GENERIC_TIMEZONE=UTC', 'N8N_ENCRYPTION_KEY', 'DB_POSTGRESDB_SSL_ENABLED=true', 'DB_POSTGRESDB_CONNECTION_TIMEOUT=10000', 'DB_POSTGRESDB_POOL_SIZE=10'] }}",
+              "type": "array"
             },
             {
+              "id": "set1-2",
               "name": "health_check_path",
-              "value": "/healthz"
+              "value": "/healthz",
+              "type": "string"
             }
           ]
         }
@@ -73,6 +77,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -90,13 +95,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.statusCode }}",
-              "operation": "equal",
-              "value2": 200
+              "id": "if1-1",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -113,8 +131,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "health_status",
-              "value": "healthy"
+              "value": "healthy",
+              "type": "string"
             }
           ]
         }
@@ -133,8 +153,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "health_status",
-              "value": "unhealthy - check env vars"
+              "value": "unhealthy - check env vars",
+              "type": "string"
             }
           ]
         }
@@ -173,7 +195,7 @@
         "method": "POST",
         "url": "https://api.backup-service.com/v1/export",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { source: 'n8n-postgres', requested_at: $now } }}"
       }
     },
@@ -205,12 +227,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "backup_completed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set4-2",
               "name": "backup_folder",
-              "value": "={{ 'n8n-backups/' + $now.format('yyyyMMdd') }}"
+              "value": "={{ 'n8n-backups/' + $now.format('yyyyMMdd') }}",
+              "type": "string"
             }
           ]
         }

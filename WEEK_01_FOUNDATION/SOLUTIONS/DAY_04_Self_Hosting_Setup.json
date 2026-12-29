@@ -47,12 +47,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "env_vars_required",
-              "value": "={{ ['WEBHOOK_URL=https://<your-app>.onrender.com', 'DB_TYPE=postgresdb', 'DB_POSTGRESDB_HOST', 'N8N_ENCRYPTION_KEY'] }}"
+              "value": "={{ ['WEBHOOK_URL=https://<your-app>.onrender.com', 'DB_TYPE=postgresdb', 'DB_POSTGRESDB_HOST', 'N8N_ENCRYPTION_KEY'] }}",
+              "type": "array"
             },
             {
+              "id": "set1-2",
               "name": "keep_alive_service",
-              "value": "cron-job.org or UptimeRobot, ping every 10 minutes"
+              "value": "cron-job.org or UptimeRobot, ping every 10 minutes",
+              "type": "string"
             }
           ]
         }
@@ -73,6 +77,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -90,13 +95,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.statusCode }}",
-              "operation": "equal",
-              "value2": 200
+              "id": "if1-1",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -113,12 +131,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "deployment_status",
-              "value": "reachable"
+              "value": "reachable",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "checked_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -137,12 +159,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "deployment_status",
-              "value": "unreachable - check WEBHOOK_URL and DB env vars"
+              "value": "unreachable - check WEBHOOK_URL and DB env vars",
+              "type": "string"
             },
             {
+              "id": "set3-2",
               "name": "checked_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

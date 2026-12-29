@@ -79,16 +79,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "capture-sub-workflow-output-1",
               "name": "execution_status",
-              "value": "={{ $json.status || 'unknown' }}"
+              "value": "={{ $json.status || 'unknown' }}",
+              "type": "string"
             },
             {
+              "id": "capture-sub-workflow-output-2",
               "name": "execution_result",
-              "value": "={{ $json }}"
+              "value": "={{ $json }}",
+              "type": "object"
             },
             {
+              "id": "capture-sub-workflow-output-3",
               "name": "captured_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -105,13 +111,26 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.execution_status }}",
-              "operation": "equal",
-              "value2": "success"
+              "id": "check-success-1",
+              "leftValue": "={{ $json.execution_status }}",
+              "rightValue": "success",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -128,16 +147,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "log-success-1",
               "name": "log_message",
-              "value": "✅ Orchestrator run succeeded"
+              "value": "✅ Orchestrator run succeeded",
+              "type": "string"
             },
             {
+              "id": "log-success-2",
               "name": "workflow_status",
-              "value": "success"
+              "value": "success",
+              "type": "string"
             },
             {
+              "id": "log-success-3",
               "name": "logged_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -156,20 +181,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "log-failure-1",
               "name": "log_message",
-              "value": "❌ Orchestrator run failed"
+              "value": "❌ Orchestrator run failed",
+              "type": "string"
             },
             {
+              "id": "log-failure-2",
               "name": "workflow_status",
-              "value": "failure"
+              "value": "failure",
+              "type": "string"
             },
             {
+              "id": "log-failure-3",
               "name": "error_detail",
-              "value": "={{ $json.execution_result.error || 'Unknown error - check sub-workflow output' }}"
+              "value": "={{ $json.execution_result.error || 'Unknown error - check sub-workflow output' }}",
+              "type": "string"
             },
             {
+              "id": "log-failure-4",
               "name": "logged_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

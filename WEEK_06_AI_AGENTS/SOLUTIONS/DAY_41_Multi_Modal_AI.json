@@ -54,16 +54,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "prepare-multi-modal-input-1",
               "name": "input_text",
-              "value": "={{ $json.body.text }}"
+              "value": "={{ $json.body.text }}",
+              "type": "string"
             },
             {
+              "id": "prepare-multi-modal-input-2",
               "name": "input_image_url",
-              "value": "={{ $json.body.image_url }}"
+              "value": "={{ $json.body.image_url }}",
+              "type": "string"
             },
             {
+              "id": "prepare-multi-modal-input-3",
               "name": "input_audio_url",
-              "value": "={{ $json.body.audio_url }}"
+              "value": "={{ $json.body.audio_url }}",
+              "type": "string"
             }
           ]
         }

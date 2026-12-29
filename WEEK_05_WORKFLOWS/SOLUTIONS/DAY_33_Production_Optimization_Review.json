@@ -70,12 +70,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "system_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "system_version",
-              "value": "5.0-production"
+              "value": "5.0-production",
+              "type": "string"
             }
           ]
         }
@@ -139,24 +143,41 @@
       }
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
+    },
+    {
       "id": "set2",
       "name": "Analyze Production Status",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        800,
+        1020,
         300
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "overall_production_health",
-              "value": "={{ ($('Execute: Production Deployment Pipeline').item && $('Execute: Scalable Load Handler').item && $('Execute: Automated Maintenance Sweep').item) ? 'excellent' : 'needs_attention' }}"
+              "value": "={{ ($('Execute: Production Deployment Pipeline').first() && $('Execute: Scalable Load Handler').first() && $('Execute: Automated Maintenance Sweep').first()) ? 'excellent' : 'needs_attention' }}",
+              "type": "string"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "http1",
@@ -164,14 +185,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1040,
+        1260,
         300
       ],
       "parameters": {
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { system_id: $('Initialize Production System').item.json.system_id, overall_production_health: $json.overall_production_health } }}"
       }
     }
@@ -224,7 +245,7 @@
       "main": [
         [
           {
-            "node": "Analyze Production Status",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -235,9 +256,9 @@
       "main": [
         [
           {
-            "node": "Analyze Production Status",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -246,9 +267,9 @@
       "main": [
         [
           {
-            "node": "Analyze Production Status",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -258,6 +279,17 @@
         [
           {
             "node": "Send Production Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Analyze Production Status",
             "type": "main",
             "index": 0
           }

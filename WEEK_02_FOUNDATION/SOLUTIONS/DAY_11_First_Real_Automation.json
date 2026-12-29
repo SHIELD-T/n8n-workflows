@@ -34,7 +34,9 @@
       ],
       "parameters": {
         "path": "form-submission",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {
@@ -48,16 +50,37 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.body.name }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json.body.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             },
             {
-              "value1": "={{ $json.body.email }}",
-              "operation": "isNotEmpty"
+              "id": "if1-2",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -74,24 +97,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "submission_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "processed_name",
-              "value": "={{ $json.body.name.trim() }}"
+              "value": "={{ $json.body.name.trim() }}",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "processed_email",
-              "value": "={{ $json.body.email.toLowerCase().trim() }}"
+              "value": "={{ $json.body.email.toLowerCase().trim() }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "processed_message",
-              "value": "={{ $json.body.message || 'No message provided' }}"
+              "value": "={{ $json.body.message || 'No message provided' }}",
+              "type": "string"
             },
             {
+              "id": "set1-5",
               "name": "submitted_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -110,8 +143,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "notification_message",
-              "value": "=*Name:* {{ $json.processed_name }}\\n*Email:* {{ $json.processed_email }}\\n*Message:* {{ $json.processed_message }}"
+              "value": "=*Name:* {{ $json.processed_name }}\\n*Email:* {{ $json.processed_email }}\\n*Message:* {{ $json.processed_message }}",
+              "type": "string"
             }
           ]
         }
@@ -160,11 +195,11 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "submission_id": "={{ $json.submission_id }}",
-            "processed_name": "={{ $json.processed_name }}",
-            "processed_email": "={{ $json.processed_email }}",
-            "processed_message": "={{ $json.processed_message }}",
-            "submitted_at": "={{ $json.submitted_at }}"
+            "submission_id": "={{ $('Process Form Data').item.json.submission_id }}",
+            "processed_name": "={{ $('Process Form Data').item.json.processed_name }}",
+            "processed_email": "={{ $('Process Form Data').item.json.processed_email }}",
+            "processed_message": "={{ $('Process Form Data').item.json.processed_message }}",
+            "submitted_at": "={{ $('Process Form Data').item.json.submitted_at }}"
           },
           "matchingColumns": [],
           "schema": []
@@ -182,7 +217,7 @@
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"success\", \"submission_id\": $json.submission_id } }}"
+        "responseBody": "={{ { \"status\": \"success\", \"submission_id\": $('Process Form Data').item.json.submission_id } }}"
       }
     },
     {
@@ -198,8 +233,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             }
           ]
         }

@@ -91,27 +91,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-automation-data-1",
               "name": "automation_type",
-              "value": "={{ $json.body.automation_type }}"
+              "value": "={{ $json.body.automation_type }}",
+              "type": "string"
             },
             {
+              "id": "set-automation-data-2",
               "name": "tool_count",
-              "value": "={{ $json.body.tool_count }}"
+              "value": "={{ $json.body.tool_count }}",
+              "type": "number"
             },
             {
+              "id": "set-automation-data-3",
               "name": "automation_complexity",
-              "value": "={{ $json.body.automation_complexity }}"
+              "value": "={{ $json.body.automation_complexity }}",
+              "type": "string"
             },
             {
+              "id": "set-automation-data-4",
               "name": "automation_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-automation-data-5",
               "name": "automation_notes",
-              "value": "={{ $json.body.automation_notes }}"
+              "value": "={{ $json.body.automation_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -120,7 +130,7 @@
       "id": "set-automation-data",
       "name": "Set Automation Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -132,7 +142,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Advanced Real Tools Automation Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -174,8 +184,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🚀 Advanced Real Tools Automation\n\nType: {{ $json.automation_type }}\nTools: {{ $json.tool_count }}\nComplexity: {{ $json.automation_complexity }}\nAutomated: {{ $json.automation_timestamp }}\nNotes: {{ $json.automation_notes }}",
+        "channel": "#your-channel",
+        "text": "=🚀 Advanced Real Tools Automation\n\nType: {{ $('Set Automation Data').item.json.automation_type }}\nTools: {{ $('Set Automation Data').item.json.tool_count }}\nComplexity: {{ $('Set Automation Data').item.json.automation_complexity }}\nAutomated: {{ $('Set Automation Data').item.json.automation_timestamp }}\nNotes: {{ $('Set Automation Data').item.json.automation_notes }}",
         "otherOptions": {}
       },
       "id": "send-automation-notification",

@@ -50,20 +50,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "deployment_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "deployment_type",
-              "value": "blue_green"
+              "value": "blue_green",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "workflow_version",
-              "value": "={{ $json.body.version }}"
+              "value": "={{ $json.body.version }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -80,17 +88,36 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.deployment_type }}",
-              "operation": "equal",
-              "value2": "blue_green"
+              "id": "if1-1",
+              "leftValue": "={{ $json.deployment_type }}",
+              "rightValue": "blue_green",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
             },
             {
-              "value1": "={{ $json.workflow_version }}",
-              "operation": "isNotEmpty"
+              "id": "if1-2",
+              "leftValue": "={{ $json.workflow_version }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -107,7 +134,7 @@
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { deployment_id: $json.deployment_id, backup_type: 'pre_deployment' } }}"
       }
     },
@@ -126,6 +153,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -143,13 +171,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.statusCode || 200 }}",
-              "operation": "equal",
-              "value2": 200
+              "id": "if2-1",
+              "leftValue": "={{ $json.statusCode || 200 }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -166,8 +207,8 @@
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
-        "jsonBody": "={{ { deployment_id: $json.deployment_id, action: 'switch_traffic' } }}"
+        "specifyBody": "json",
+        "jsonBody": "={{ { deployment_id: $('Validate Deployment Request').item.json.deployment_id, action: 'switch_traffic' } }}"
       }
     },
     {
@@ -183,8 +224,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "deployment_duration",
-              "value": "={{ $now.diff($('Initialize Deployment').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Deployment').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -203,8 +246,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "rollback_reason",
-              "value": "Green environment health check did not return 200"
+              "value": "Green environment health check did not return 200",
+              "type": "string"
             }
           ]
         }
@@ -223,8 +268,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "error",
-              "value": "deployment_type must be blue_green and workflow_version must be present"
+              "value": "deployment_type must be blue_green and workflow_version must be present",
+              "type": "string"
             }
           ]
         }

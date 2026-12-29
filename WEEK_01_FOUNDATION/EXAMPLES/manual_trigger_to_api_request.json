@@ -93,12 +93,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set-node-1-1",
               "name": "message",
-              "value": "Hello from n8n! This is my first workflow."
+              "value": "Hello from n8n! This is my first workflow.",
+              "type": "string"
             },
             {
+              "id": "set-node-1-2",
               "name": "timestamp",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -117,8 +121,8 @@
         "method": "POST",
         "url": "https://httpbin.org/post",
         "sendBody": true,
-        "bodyContentType": "json",
-        "jsonBody": "{\n  \"message\": \"{{ $json.message }}\",\n  \"timestamp\": \"{{ $json.timestamp }}\",\n  \"workflow\": \"First n8n Workflow\"\n}"
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": \"{{ $json.message }}\",\n  \"timestamp\": \"{{ $json.timestamp }}\",\n  \"workflow\": \"First n8n Workflow\"\n}"
       },
       "typeVersion": 4.2
     }

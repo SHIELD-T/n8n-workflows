@@ -34,7 +34,9 @@
       ],
       "parameters": {
         "path": "advanced-webhook",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {
@@ -48,16 +50,37 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.body.type }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             },
             {
-              "value1": "={{ $json.body.data }}",
-              "operation": "isNotEmpty"
+              "id": "if1-2",
+              "leftValue": "={{ $json.body.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -74,20 +97,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "processed_type",
-              "value": "={{ $json.body.type }}"
+              "value": "={{ $json.body.type }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "processed_data",
-              "value": "={{ $json.body.data }}"
+              "value": "={{ $json.body.data }}",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "status",
-              "value": "processed"
+              "value": "processed",
+              "type": "string"
             }
           ]
         }
@@ -120,8 +151,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             }
           ]
         }
@@ -175,18 +208,35 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $now.hour() }}",
-              "operation": "largerEqual",
-              "value2": 9
+              "id": "if2-1",
+              "leftValue": "={{ $now.hour }}",
+              "rightValue": 9,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
             },
             {
-              "value1": "={{ $now.hour() }}",
-              "operation": "smaller",
-              "value2": 17
+              "id": "if2-2",
+              "leftValue": "={{ $now.hour }}",
+              "rightValue": 17,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -203,16 +253,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "task_type",
-              "value": "business_hours_task"
+              "value": "business_hours_task",
+              "type": "string"
             },
             {
+              "id": "set3-2",
               "name": "executed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set3-3",
               "name": "is_business_hours",
-              "value": true
+              "value": true,
+              "type": "boolean"
             }
           ]
         }
@@ -231,16 +287,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "task_type",
-              "value": "off_hours_task"
+              "value": "off_hours_task",
+              "type": "string"
             },
             {
+              "id": "set4-2",
               "name": "executed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set4-3",
               "name": "is_business_hours",
-              "value": false
+              "value": false,
+              "type": "boolean"
             }
           ]
         }
@@ -282,16 +344,37 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.body.type }}",
-              "operation": "isNotEmpty"
+              "id": "if3-1",
+              "leftValue": "={{ $json.body?.type }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             },
             {
-              "value1": "={{ $json.body.data }}",
-              "operation": "isNotEmpty"
+              "id": "if3-2",
+              "leftValue": "={{ $json.body?.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -308,12 +391,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "processed_type",
-              "value": "={{ $json.body.type }}"
+              "value": "={{ $json.body?.type }}",
+              "type": "string"
             },
             {
+              "id": "set5-2",
               "name": "processed_data",
-              "value": "={{ $json.body.data }}"
+              "value": "={{ $json.body?.data }}",
+              "type": "string"
             }
           ]
         }
@@ -332,8 +419,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set6-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             }
           ]
         }

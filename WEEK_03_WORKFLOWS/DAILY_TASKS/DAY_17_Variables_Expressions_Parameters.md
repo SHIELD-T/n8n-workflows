@@ -8,12 +8,12 @@
 - How to build a multi-step Set-node chain where each step's output feeds the next expression
 
 ## 🎥 Watch First
-- [Using Expressions in n8n](https://www.youtube.com/watch?v=4cQWJViybAQ) — complete ~12 minute expression tutorial. Pay attention to how `$json` changes context between nodes, and how date functions like `.format()` and `.diff()` chain together.
+- [Using Expressions in n8n](https://www.youtube.com/watch?v=4cQWJViybAQ) — complete ~12 minute expression tutorial. Pay attention to how `$json` changes context between nodes, and how date functions like `.format()` and `.diffTo()` chain together.
 
 ## 🛠️ Build It: Step-by-Step
-1. Manual Trigger → Set node "Set Dynamic Data": `user_input` = `{{ $json.input || 'Sample User Data' }}`, `start_time` = `{{ $now }}`.
+1. Manual Trigger → Set node "Set Dynamic Data": `user_input` = `{{ $json.input || 'Sample User Data' }}`, `start_time` = `{{ $now.toISO() }}`.
 2. Add Set node "Expression 1: String Processing": `processed_text` = `{{ $json.user_input.trim().toUpperCase() }}`, `text_length` = `{{ $json.user_input.length }}`, `word_count` = `{{ $json.user_input.split(' ').length }}`.
-3. Add Set node "Expression 2: Date Calculations": `current_date` = `{{ $now.format('YYYY-MM-DD') }}`, `processing_duration` = `{{ $now.diff($json.start_time, 'milliseconds') }}`, `future_date` = `{{ $now.add(7, 'days').format('YYYY-MM-DD') }}`.
+3. Add Set node "Expression 2: Date Calculations": `current_date` = `{{ $now.format('yyyy-MM-dd') }}`, `processing_duration` = `{{ $now.diffTo($json.start_time, 'milliseconds') }}`, `future_date` = `{{ $now.plus(7, 'days').format('yyyy-MM-dd') }}`.
 4. Add Set node "Expression 3: Math Operations": `random_number` = `{{ Math.floor(Math.random() * 100) }}`, `percentage` = `{{ Math.round(($json.word_count / $json.text_length) * 100) }}`.
 5. Add Set node "Expression 4: Conditional Logic": `text_category` = `{{ $json.text_length > 50 ? 'long' : 'short' }}`, `complexity_level` = `{{ $json.word_count > 10 ? 'complex' : 'simple' }}`.
 6. Add a final Set node "Format Final Results" concatenating all five expressions into one readable multi-line report string, e.g. `Text Category: {{ $json.text_category }}\nComplexity: {{ $json.complexity_level }}`.
@@ -31,7 +31,7 @@ None — all expressions run inside n8n's own expression engine.
 - [ ] The final report string correctly interpolates at least 5 different expression outputs into one readable message
 
 ## 🐛 Common Pitfalls
-- **`$now` is a snapshot, not a live clock:** to measure elapsed time you must store an earlier `$now` value and `.diff()` against it later — recomputing `$now` twice and subtracting won't work reliably.
+- **`$now` is a snapshot, not a live clock:** to measure elapsed time you must store an earlier `$now` value and `.diffTo()` against it later — recomputing `$now` twice and subtracting won't work reliably.
 - **Ternary expressions need the full `{{ condition ? 'a' : 'b' }}` on one line** — line breaks inside the expression editor can break parsing.
 - **`.split(' ').length` on a string with no spaces returns 1, not 0** — don't assume it validates "has multiple words."
 

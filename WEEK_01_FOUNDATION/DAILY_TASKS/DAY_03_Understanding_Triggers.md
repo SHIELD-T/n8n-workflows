@@ -11,7 +11,7 @@
 - [n8n Quick Start Tutorial: Build Your First Workflow](https://www.youtube.com/watch?v=4cQWJViybAQ) — full 14m47s tutorial. Pay close attention to the section where the webhook Test URL is generated and how "Listen for Test Event" works.
 
 ## 🛠️ Build It: Step-by-Step
-1. Build **Workflow 1 (Manual):** Manual Trigger → Set node with fields `message` = `"Manual trigger executed!"` and `timestamp` = `{{ $now }}`. Execute and confirm both fields appear in the output.
+1. Build **Workflow 1 (Manual):** Manual Trigger → Set node with fields `message` = `"Manual trigger executed!"` and `timestamp` = `{{ $now.toISO() }}`. Execute and confirm both fields appear in the output.
 2. Build **Workflow 2 (Webhook):** Add a **Webhook** node, set HTTP Method to `POST` and Path to `test-webhook`. Click **Listen for Test Event** to activate the test URL.
 3. Open a terminal (or Postman) and send: `curl -X POST <your-test-url> -H "Content-Type: application/json" -d '{"name":"test"}'`.
 4. Confirm the payload `{"name":"test"}` appears in the Webhook node's output panel, then add a Set node after it that captures `received_data = {{ $json }}` and `processed_at = {{ $now }}`.

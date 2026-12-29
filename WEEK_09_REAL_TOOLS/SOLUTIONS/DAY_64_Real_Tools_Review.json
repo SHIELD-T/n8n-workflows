@@ -48,16 +48,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "clean-lead-fields-1",
               "name": "name",
-              "value": "Jordan Rivera"
+              "value": "Jordan Rivera",
+              "type": "string"
             },
             {
+              "id": "clean-lead-fields-2",
               "name": "company",
-              "value": "Rivera Consulting"
+              "value": "Rivera Consulting",
+              "type": "string"
             },
             {
+              "id": "clean-lead-fields-3",
               "name": "message",
-              "value": "We need help automating our client intake process across email and forms."
+              "value": "We need help automating our client intake process across email and forms.",
+              "type": "string"
             }
           ]
         }

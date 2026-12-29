@@ -125,35 +125,49 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "freelancer-job-posting-1",
               "name": "jobPostingTemplate",
-              "value": "n8n Workflow Developer Position"
+              "value": "n8n Workflow Developer Position",
+              "type": "string"
             },
             {
+              "id": "freelancer-job-posting-2",
               "name": "jobDescription",
-              "value": "We're looking for an experienced n8n developer to help build automation workflows for our clients."
+              "value": "We're looking for an experienced n8n developer to help build automation workflows for our clients.",
+              "type": "string"
             },
             {
+              "id": "freelancer-job-posting-3",
               "name": "requirements",
-              "value": "2+ years n8n experience, API integration skills, JavaScript knowledge, Problem-solving ability"
+              "value": "2+ years n8n experience, API integration skills, JavaScript knowledge, Problem-solving ability",
+              "type": "string"
             },
             {
+              "id": "freelancer-job-posting-4",
               "name": "responsibilities",
-              "value": "Build custom n8n workflows, Integrate third-party APIs, Debug and optimize workflows, Document technical solutions"
+              "value": "Build custom n8n workflows, Integrate third-party APIs, Debug and optimize workflows, Document technical solutions",
+              "type": "string"
             },
             {
+              "id": "freelancer-job-posting-5",
               "name": "compensation",
-              "value": "$25-50/hour based on experience"
+              "value": "$25-50/hour based on experience",
+              "type": "string"
             },
             {
+              "id": "freelancer-job-posting-6",
               "name": "timeline",
-              "value": "Project-based contracts"
+              "value": "Project-based contracts",
+              "type": "string"
             },
             {
+              "id": "freelancer-job-posting-7",
               "name": "applicationProcess",
-              "value": "Submit portfolio, Technical assessment, Interview, Reference check"
+              "value": "Submit portfolio, Technical assessment, Interview, Reference check",
+              "type": "string"
             }
           ]
         },
@@ -162,7 +176,7 @@
       "id": "freelancer-job-posting",
       "name": "Freelancer Job Posting",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -170,35 +184,49 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "full-time-job-posting-1",
               "name": "jobPostingTemplate",
-              "value": "Senior Automation Engineer Position"
+              "value": "Senior Automation Engineer Position",
+              "type": "string"
             },
             {
+              "id": "full-time-job-posting-2",
               "name": "jobDescription",
-              "value": "Lead automation projects and mentor junior developers"
+              "value": "Lead automation projects and mentor junior developers",
+              "type": "string"
             },
             {
+              "id": "full-time-job-posting-3",
               "name": "requirements",
-              "value": "5+ years automation experience, Leadership experience, Client management skills, Technical architecture knowledge"
+              "value": "5+ years automation experience, Leadership experience, Client management skills, Technical architecture knowledge",
+              "type": "string"
             },
             {
+              "id": "full-time-job-posting-4",
               "name": "responsibilities",
-              "value": "Lead automation projects, Mentor junior developers, Manage client relationships, Design technical architecture"
+              "value": "Lead automation projects, Mentor junior developers, Manage client relationships, Design technical architecture",
+              "type": "string"
             },
             {
+              "id": "full-time-job-posting-5",
               "name": "compensation",
-              "value": "Competitive salary + benefits"
+              "value": "Competitive salary + benefits",
+              "type": "string"
             },
             {
+              "id": "full-time-job-posting-6",
               "name": "benefits",
-              "value": "Health insurance, Remote work flexibility, Professional development"
+              "value": "Health insurance, Remote work flexibility, Professional development",
+              "type": "string"
             },
             {
+              "id": "full-time-job-posting-7",
               "name": "applicationProcess",
-              "value": "Submit resume, Technical interview, Leadership assessment, Team interview"
+              "value": "Submit resume, Technical interview, Leadership assessment, Team interview",
+              "type": "string"
             }
           ]
         },
@@ -207,7 +235,7 @@
       "id": "full-time-job-posting",
       "name": "Full-time Job Posting",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -222,7 +250,7 @@
           "propertyValues": [
             {
               "key": "Position Type",
-              "textValue": "={{ $json.positionType }}"
+              "textValue": "={{ $('Hiring Request Trigger').item.json.body.positionType }}"
             },
             {
               "key": "Description",
@@ -279,7 +307,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.hiringSlackChannel }}",
-        "text": "🎯 New Job Posting!\n\n**{{ $json.jobPostingTemplate }}**\n\n{{ $json.jobDescription }}\n\n**Requirements:**\n{{ $json.requirements }}\n\n**Responsibilities:**\n{{ $json.responsibilities }}\n\n**Compensation:** {{ $json.compensation }}\n\n**Application Process:**\n{{ $json.applicationProcess }}\n\nReady to hire! 🚀",
+        "text": "=🎯 New Job Posting!\n\n**{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate }}**\n\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobDescription }}\n\n**Requirements:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.requirements }}\n\n**Responsibilities:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.responsibilities }}\n\n**Compensation:** {{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.compensation }}\n\n**Application Process:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.applicationProcess }}\n\nReady to hire! 🚀",
         "options": {}
       },
       "id": "slack-hiring-notification",
@@ -297,7 +325,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.hiringTelegramChannel }}",
-        "text": "🎯 New Job Posting!\n\n**{{ $json.jobPostingTemplate }}**\n\n{{ $json.jobDescription }}\n\n**Requirements:**\n{{ $json.requirements }}\n\n**Responsibilities:**\n{{ $json.responsibilities }}\n\n**Compensation:** {{ $json.compensation }}\n\n**Application Process:**\n{{ $json.applicationProcess }}\n\nReady to hire! 🚀",
+        "text": "=🎯 New Job Posting!\n\n**{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate }}**\n\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobDescription }}\n\n**Requirements:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.requirements }}\n\n**Responsibilities:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.responsibilities }}\n\n**Compensation:** {{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.compensation }}\n\n**Application Process:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.applicationProcess }}\n\nReady to hire! 🚀",
         "options": {}
       },
       "id": "telegram-hiring-notification",
@@ -352,7 +380,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Hiring request processed successfully',\n  positionType: $json.positionType,\n  jobPosting: $json.jobPostingTemplate,\n  status: 'Posted and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Hiring request processed successfully',\n  positionType: $('Hiring Request Trigger').item.json.body.positionType,\n  jobPosting: ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate,\n  status: 'Posted and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "hiring-response",

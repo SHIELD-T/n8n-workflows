@@ -58,6 +58,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -79,6 +80,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -100,10 +102,25 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
         }
+      }
+    },
+    {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        560,
+        220
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
       }
     },
     {
@@ -112,12 +129,12 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        560,
+        780,
         220
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const n8nStatus = $('Check n8n Health').item.json.statusCode || 200;\nconst webhookStatus = $('Check Webhook Endpoint').item.json.statusCode || 200;\nconst depStatus = $('Check External Dependency').item.json.statusCode || 200;\nconst allOk = [n8nStatus, webhookStatus, depStatus].every(s => s >= 200 && s < 300);\nreturn [{ json: { n8n_status: n8nStatus, webhook_status: webhookStatus, dependency_status: depStatus, overall_health: allOk ? 'healthy' : 'degraded' } }];"
+        "jsCode": "const n8nStatus = $('Check n8n Health').first().json.statusCode || 200;\nconst webhookStatus = $('Check Webhook Endpoint').first().json.statusCode || 200;\nconst depStatus = $('Check External Dependency').first().json.statusCode || 200;\nconst allOk = [n8nStatus, webhookStatus, depStatus].every(s => s >= 200 && s < 300);\nreturn [{ json: { n8n_status: n8nStatus, webhook_status: webhookStatus, dependency_status: depStatus, overall_health: allOk ? 'healthy' : 'degraded' } }];"
       }
     },
     {
@@ -126,18 +143,32 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        800,
+        1020,
         220
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.overall_health !== 'healthy' }}",
-              "operation": "equal",
-              "value2": "true"
+              "id": "if1-1",
+              "leftValue": "={{ $json.overall_health !== 'healthy' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -147,14 +178,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1040,
+        1260,
         140
       ],
       "parameters": {
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ $json }}"
       }
     },
@@ -164,19 +195,23 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1280,
+        1500,
         140
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "incident_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "logged_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -209,7 +244,7 @@
       "main": [
         [
           {
-            "node": "Aggregate System Status",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -220,9 +255,9 @@
       "main": [
         [
           {
-            "node": "Aggregate System Status",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -231,9 +266,9 @@
       "main": [
         [
           {
-            "node": "Aggregate System Status",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -265,6 +300,17 @@
         [
           {
             "node": "Log Incident",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Aggregate System Status",
             "type": "main",
             "index": 0
           }

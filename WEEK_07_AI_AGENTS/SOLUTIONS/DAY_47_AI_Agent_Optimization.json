@@ -52,20 +52,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-optimization-system-1",
               "name": "optimization_session_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-system-2",
               "name": "optimization_type",
-              "value": "comprehensive"
+              "value": "comprehensive",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-system-4",
               "name": "optimization_targets",
-              "value": "={{ ['performance', 'resources', 'efficiency', 'accuracy'] }}"
+              "value": "={{ ['performance', 'resources', 'efficiency', 'accuracy'] }}",
+              "type": "array"
             }
           ]
         }
@@ -146,13 +154,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.performance_score }}",
-              "operation": "smaller",
-              "value2": 80
+              "id": "determine-optimization-needs-1",
+              "leftValue": "={{ $json.performance_score }}",
+              "rightValue": 80,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -169,12 +190,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "determine-optimization-actions-1",
               "name": "optimization_status",
-              "value": "needs_optimization"
+              "value": "needs_optimization",
+              "type": "string"
             },
             {
+              "id": "determine-optimization-actions-2",
               "name": "recommended_actions",
-              "value": "={{ [ $json.avg_duration_ms > 5000 ? 'Average execution time is ' + $json.avg_duration_ms + 'ms — reduce OpenAI maxTokens or add caching before slow HTTP Request nodes.' : null, $json.error_rate_percentage > 10 ? 'Error rate is ' + $json.error_rate_percentage + '% across ' + $json.total_executions + ' executions — add error handling around node \\'' + ($json.slowest_execution_id || 'unknown') + '\\'.' : null, 'Slowest execution took ' + $json.slowest_duration_ms + 'ms (id ' + $json.slowest_execution_id + ') — inspect that run in the Executions view for the specific bottleneck node.' ].filter(Boolean) }}"
+              "value": "={{ [ $json.avg_duration_ms > 5000 ? 'Average execution time is ' + $json.avg_duration_ms + 'ms — reduce OpenAI maxTokens or add caching before slow HTTP Request nodes.' : null, $json.error_rate_percentage > 10 ? 'Error rate is ' + $json.error_rate_percentage + '% across ' + $json.total_executions + ' executions — add error handling around node \\'' + ($json.slowest_execution_id || 'unknown') + '\\'.' : null, 'Slowest execution took ' + $json.slowest_duration_ms + 'ms (id ' + $json.slowest_execution_id + ') — inspect that run in the Executions view for the specific bottleneck node.' ].filter(Boolean) }}",
+              "type": "array"
             }
           ]
         }
@@ -193,12 +218,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "no-action-needed-1",
               "name": "optimization_status",
-              "value": "healthy"
+              "value": "healthy",
+              "type": "string"
             },
             {
+              "id": "no-action-needed-2",
               "name": "recommended_actions",
-              "value": "={{ ['No action needed — performance score ' + $json.performance_score + ' is at or above the 80 threshold.'] }}"
+              "value": "={{ ['No action needed — performance score ' + $json.performance_score + ' is at or above the 80 threshold.'] }}",
+              "type": "array"
             }
           ]
         }
@@ -217,12 +246,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-optimization-report-1",
               "name": "optimization_report",
-              "value": "={{ { \"optimization_session_id\": $('Initialize Optimization System').item.json.optimization_session_id, \"optimization_type\": $('Initialize Optimization System').item.json.optimization_type, \"start_time\": $('Initialize Optimization System').item.json.start_time, \"optimization_targets\": $('Initialize Optimization System').item.json.optimization_targets, \"total_executions\": $('Compute Aggregate Stats').item.json.total_executions, \"performance_score\": $('Compute Aggregate Stats').item.json.performance_score, \"success_rate\": $('Compute Aggregate Stats').item.json.success_rate, \"error_rate_percentage\": $('Compute Aggregate Stats').item.json.error_rate_percentage, \"avg_duration_ms\": $('Compute Aggregate Stats').item.json.avg_duration_ms, \"slowest_duration_ms\": $('Compute Aggregate Stats').item.json.slowest_duration_ms, \"slowest_execution_id\": $('Compute Aggregate Stats').item.json.slowest_execution_id, \"optimization_status\": $json.optimization_status, \"recommended_actions\": $json.recommended_actions, \"processing_time\": $now.diff($('Initialize Optimization System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"optimization_session_id\": $('Initialize Optimization System').item.json.optimization_session_id, \"optimization_type\": $('Initialize Optimization System').item.json.optimization_type, \"start_time\": $('Initialize Optimization System').item.json.start_time, \"optimization_targets\": $('Initialize Optimization System').item.json.optimization_targets, \"total_executions\": $('Compute Aggregate Stats').item.json.total_executions, \"performance_score\": $('Compute Aggregate Stats').item.json.performance_score, \"success_rate\": $('Compute Aggregate Stats').item.json.success_rate, \"error_rate_percentage\": $('Compute Aggregate Stats').item.json.error_rate_percentage, \"avg_duration_ms\": $('Compute Aggregate Stats').item.json.avg_duration_ms, \"slowest_duration_ms\": $('Compute Aggregate Stats').item.json.slowest_duration_ms, \"slowest_execution_id\": $('Compute Aggregate Stats').item.json.slowest_execution_id, \"optimization_status\": $json.optimization_status, \"recommended_actions\": $json.recommended_actions, \"processing_time\": $now.diffTo($('Initialize Optimization System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-optimization-report-2",
               "name": "success_message",
-              "value": "✅ AI agent optimization completed successfully"
+              "value": "✅ AI agent optimization completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -290,12 +323,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-optimization-error-1",
               "name": "optimization_error",
-              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_session_id\": $json.optimization_session_id, \"message\": \"AI agent optimization failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_session_id\": $json.optimization_session_id, \"message\": \"AI agent optimization failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-optimization-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"optimization_session_id\": $json.optimization_session_id, \"message\": \"AI agent optimization workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"optimization_session_id\": $json.optimization_session_id, \"message\": \"AI agent optimization workflow error\" } }}",
+              "type": "object"
             }
           ]
         }

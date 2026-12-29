@@ -125,20 +125,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-text-processing-1",
               "name": "processing_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-text-processing-2",
               "name": "ai_model",
-              "value": "gpt-3.5-turbo"
+              "value": "gpt-3.5-turbo",
+              "type": "string"
             },
             {
+              "id": "initialize-text-processing-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-text-processing-4",
               "name": "processing_type",
-              "value": "text_analysis"
+              "value": "text_analysis",
+              "type": "string"
             }
           ]
         }
@@ -157,16 +165,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-input-text-1",
               "name": "input_text",
-              "value": "={{ $json.text || 'This is a sample text for AI processing and analysis.' }}"
+              "value": "={{ $('AI Text Processing Workflow').item.json.body.text || 'This is a sample text for AI processing and analysis.' }}",
+              "type": "string"
             },
             {
+              "id": "process-input-text-2",
               "name": "text_length",
-              "value": "={{ ($json.text || 'This is a sample text for AI processing and analysis.').length }}"
+              "value": "={{ ($('AI Text Processing Workflow').item.json.body.text || 'This is a sample text for AI processing and analysis.').length }}",
+              "type": "number"
             },
             {
+              "id": "process-input-text-3",
               "name": "analysis_type",
-              "value": "={{ $json.analysis_type || 'comprehensive' }}"
+              "value": "={{ $('AI Text Processing Workflow').item.json.body.analysis_type || 'comprehensive' }}",
+              "type": "string"
             }
           ]
         }
@@ -184,7 +198,7 @@
       "parameters": {
         "resource": "chat",
         "operation": "create",
-        "model": "={{ $json.ai_model }}",
+        "model": "={{ $('Initialize Text Processing').item.json.ai_model }}",
         "messages": {
           "values": [
             {
@@ -216,16 +230,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-analysis-results-1",
               "name": "analysis_results",
-              "value": "={{ $json.choices[0].message.content }}"
+              "value": "={{ $json.choices[0].message.content }}",
+              "type": "string"
             },
             {
+              "id": "process-analysis-results-2",
               "name": "processing_time",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Text Processing').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             },
             {
+              "id": "process-analysis-results-3",
               "name": "analysis_quality",
-              "value": "={{ Math.floor(Math.random() * 20) + 80 }}"
+              "value": "={{ Math.floor(Math.random() * 20) + 80 }}",
+              "type": "number"
             }
           ]
         }
@@ -244,12 +264,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-text-report-1",
               "name": "text_report",
-              "value": "={{ { \"processing_id\": $json.processing_id, \"processing_type\": $json.processing_type, \"input_text\": $json.input_text, \"text_length\": $json.text_length, \"analysis_type\": $json.analysis_type, \"analysis_results\": $json.analysis_results, \"processing_time\": $json.processing_time, \"analysis_quality\": $json.analysis_quality, \"completed_at\": $now } }}"
+              "value": "={{ { \"processing_id\": $('Initialize Text Processing').item.json.processing_id, \"processing_type\": $('Initialize Text Processing').item.json.processing_type, \"input_text\": $('Process Input Text').item.json.input_text, \"text_length\": $('Process Input Text').item.json.text_length, \"analysis_type\": $('Process Input Text').item.json.analysis_type, \"analysis_results\": $json.analysis_results, \"processing_time\": $json.processing_time, \"analysis_quality\": $json.analysis_quality, \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-text-report-2",
               "name": "success_message",
-              "value": "✅ AI text processing completed successfully"
+              "value": "✅ AI text processing completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -267,7 +291,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.text-analysis.com/results",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"results\": $json.text_report, \"timestamp\": $now } }}"
       },
       "id": "send-text-analysis-results",
@@ -283,8 +308,9 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.text-log.com/log",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"type\": \"text_processing\", \"data\": $json.text_report, \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"type\": \"text_processing\", \"data\": $('Generate Text Report').item.json.text_report, \"timestamp\": $now } }}"
       },
       "id": "log-text-processing",
       "typeVersion": 4.2,
@@ -304,12 +330,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-text-processing-error-1",
               "name": "text_error",
-              "value": "={{ { \"error_type\": \"text_processing_failed\", \"processing_id\": $json.processing_id, \"message\": \"AI text processing failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"text_processing_failed\", \"processing_id\": $('Initialize Text Processing').item.json.processing_id, \"message\": \"AI text processing failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-text-processing-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"processing_id\": $json.processing_id, \"message\": \"Text processing workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"processing_id\": $('Initialize Text Processing').item.json.processing_id, \"message\": \"Text processing workflow error\" } }}",
+              "type": "object"
             }
           ]
         }

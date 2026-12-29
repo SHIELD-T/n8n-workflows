@@ -94,27 +94,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-integration-data-1",
               "name": "tool_name",
-              "value": "={{ $json.body.tool_name }}"
+              "value": "={{ $json.body.tool_name }}",
+              "type": "string"
             },
             {
+              "id": "set-integration-data-2",
               "name": "integration_status",
-              "value": "={{ $json.body.integration_status }}"
+              "value": "={{ $json.body.integration_status }}",
+              "type": "string"
             },
             {
+              "id": "set-integration-data-3",
               "name": "integration_metric",
-              "value": "={{ $json.body.integration_metric }}"
+              "value": "={{ $json.body.integration_metric }}",
+              "type": "string"
             },
             {
+              "id": "set-integration-data-4",
               "name": "integration_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-integration-data-5",
               "name": "integration_notes",
-              "value": "={{ $json.body.integration_notes }}"
+              "value": "={{ $json.body.integration_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -123,7 +133,7 @@
       "id": "set-integration-data",
       "name": "Set Integration Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -135,7 +145,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Real Tools Integration Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -177,8 +187,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🔧 Real Tools Integration Update\n\nTool: {{ $json.tool_name }}\nStatus: {{ $json.integration_status }}\nMetric: {{ $json.integration_metric }}\nIntegrated: {{ $json.integration_timestamp }}\nNotes: {{ $json.integration_notes }}",
+        "channel": "#your-channel",
+        "text": "=🔧 Real Tools Integration Update\n\nTool: {{ $('Set Integration Data').item.json.tool_name }}\nStatus: {{ $('Set Integration Data').item.json.integration_status }}\nMetric: {{ $('Set Integration Data').item.json.integration_metric }}\nIntegrated: {{ $('Set Integration Data').item.json.integration_timestamp }}\nNotes: {{ $('Set Integration Data').item.json.integration_notes }}",
         "otherOptions": {}
       },
       "id": "send-integration-notification",

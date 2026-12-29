@@ -93,27 +93,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-quality-data-1",
               "name": "agent_id",
-              "value": "={{ $json.body.agent_id }}"
+              "value": "={{ $json.body.agent_id }}",
+              "type": "string"
             },
             {
+              "id": "set-quality-data-2",
               "name": "quality_metric",
-              "value": "={{ $json.body.quality_metric }}"
+              "value": "={{ $json.body.quality_metric }}",
+              "type": "string"
             },
             {
+              "id": "set-quality-data-3",
               "name": "quality_score",
-              "value": "={{ $json.body.quality_score }}"
+              "value": "={{ $json.body.quality_score }}",
+              "type": "number"
             },
             {
+              "id": "set-quality-data-4",
               "name": "quality_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-quality-data-5",
               "name": "quality_notes",
-              "value": "={{ $json.body.quality_notes }}"
+              "value": "={{ $json.body.quality_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -122,7 +132,7 @@
       "id": "set-quality-data",
       "name": "Set Quality Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -134,7 +144,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "AI Agent Quality Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -176,8 +186,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "✅ AI Agent Quality Update\n\nAgent: {{ $json.agent_id }}\nMetric: {{ $json.quality_metric }}\nScore: {{ $json.quality_score }}\nAssessed: {{ $json.quality_timestamp }}\nNotes: {{ $json.quality_notes }}",
+        "channel": "#your-channel",
+        "text": "=✅ AI Agent Quality Update\n\nAgent: {{ $('Set Quality Data').item.json.agent_id }}\nMetric: {{ $('Set Quality Data').item.json.quality_metric }}\nScore: {{ $('Set Quality Data').item.json.quality_score }}\nAssessed: {{ $('Set Quality Data').item.json.quality_timestamp }}\nNotes: {{ $('Set Quality Data').item.json.quality_notes }}",
         "otherOptions": {}
       },
       "id": "send-quality-notification",

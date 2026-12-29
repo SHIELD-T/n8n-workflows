@@ -92,27 +92,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-optimization-data-1",
               "name": "workflow_id",
-              "value": "={{ $json.body.workflow_id }}"
+              "value": "={{ $json.body.workflow_id }}",
+              "type": "string"
             },
             {
+              "id": "set-optimization-data-2",
               "name": "optimization_type",
-              "value": "={{ $json.body.optimization_type }}"
+              "value": "={{ $json.body.optimization_type }}",
+              "type": "string"
             },
             {
+              "id": "set-optimization-data-3",
               "name": "improvement_percentage",
-              "value": "={{ $json.body.improvement_percentage }}"
+              "value": "={{ $json.body.improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "set-optimization-data-4",
               "name": "optimization_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-optimization-data-5",
               "name": "optimization_notes",
-              "value": "={{ $json.body.optimization_notes }}"
+              "value": "={{ $json.body.optimization_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -121,7 +131,7 @@
       "id": "set-optimization-data",
       "name": "Set Optimization Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -165,7 +175,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "High Impact Optimization",
         "propertiesUi": {
           "propertyValues": [
@@ -207,7 +217,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Workflow Optimization Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -249,8 +259,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "⚡ High Impact Optimization!\n\nWorkflow: {{ $json.workflow_id }}\nType: {{ $json.optimization_type }}\nImprovement: {{ $json.improvement_percentage }}%\nOptimized: {{ $json.optimization_timestamp }}\nNotes: {{ $json.optimization_notes }}",
+        "channel": "#your-channel",
+        "text": "=⚡ High Impact Optimization!\n\nWorkflow: {{ $('Optimization Impact Check').item.json.workflow_id }}\nType: {{ $('Optimization Impact Check').item.json.optimization_type }}\nImprovement: {{ $('Optimization Impact Check').item.json.improvement_percentage }}%\nOptimized: {{ $('Optimization Impact Check').item.json.optimization_timestamp }}\nNotes: {{ $('Optimization Impact Check').item.json.optimization_notes }}",
         "otherOptions": {}
       },
       "id": "send-high-impact-alert",
@@ -268,8 +278,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🔧 Workflow Optimization Update\n\nWorkflow: {{ $json.workflow_id }}\nType: {{ $json.optimization_type }}\nImprovement: {{ $json.improvement_percentage }}%\nOptimized: {{ $json.optimization_timestamp }}\nNotes: {{ $json.optimization_notes }}",
+        "channel": "#your-channel",
+        "text": "=🔧 Workflow Optimization Update\n\nWorkflow: {{ $('Optimization Impact Check').item.json.workflow_id }}\nType: {{ $('Optimization Impact Check').item.json.optimization_type }}\nImprovement: {{ $('Optimization Impact Check').item.json.improvement_percentage }}%\nOptimized: {{ $('Optimization Impact Check').item.json.optimization_timestamp }}\nNotes: {{ $('Optimization Impact Check').item.json.optimization_notes }}",
         "otherOptions": {}
       },
       "id": "send-optimization-update",

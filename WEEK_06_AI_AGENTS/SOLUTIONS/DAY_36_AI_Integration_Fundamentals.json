@@ -53,12 +53,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "prepare-input-1",
               "name": "input_text",
-              "value": "={{ $json.body.text }}"
+              "value": "={{ $json.body.text }}",
+              "type": "string"
             },
             {
+              "id": "prepare-input-2",
               "name": "processing_mode",
-              "value": "={{ $json.body.mode || 'summarize' }}"
+              "value": "={{ $json.body.mode || 'summarize' }}",
+              "type": "string"
             }
           ]
         }

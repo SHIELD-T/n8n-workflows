@@ -52,20 +52,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-monitoring-system-1",
               "name": "monitoring_session_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-monitoring-system-2",
               "name": "monitoring_type",
-              "value": "comprehensive"
+              "value": "comprehensive",
+              "type": "string"
             },
             {
+              "id": "initialize-monitoring-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-monitoring-system-4",
               "name": "monitoring_metrics",
-              "value": "={{ ['success_rate', 'avg_duration', 'error_types'] }}"
+              "value": "={{ ['success_rate', 'avg_duration', 'error_types'] }}",
+              "type": "array"
             }
           ]
         }
@@ -214,12 +222,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-monitoring-report-1",
               "name": "monitoring_report",
-              "value": "={{ { \"monitoring_session_id\": $('Initialize Monitoring System').item.json.monitoring_session_id, \"monitoring_type\": $('Initialize Monitoring System').item.json.monitoring_type, \"start_time\": $('Initialize Monitoring System').item.json.start_time, \"total_executions\": $('Compute Health Stats').item.json.total_executions, \"success_rate\": $('Compute Health Stats').item.json.success_rate, \"avg_duration_ms\": $('Compute Health Stats').item.json.avg_duration_ms, \"error_count\": $('Compute Health Stats').item.json.error_count, \"error_types\": $('Compute Health Stats').item.json.error_types, \"overall_health_score\": $('Compute Health Stats').item.json.overall_health_score, \"alert_fired\": $('Compute Health Stats').item.json.overall_health_score < 80, \"processing_time\": $now.diff($('Initialize Monitoring System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"monitoring_session_id\": $('Initialize Monitoring System').item.json.monitoring_session_id, \"monitoring_type\": $('Initialize Monitoring System').item.json.monitoring_type, \"start_time\": $('Initialize Monitoring System').item.json.start_time, \"total_executions\": $('Compute Health Stats').item.json.total_executions, \"success_rate\": $('Compute Health Stats').item.json.success_rate, \"avg_duration_ms\": $('Compute Health Stats').item.json.avg_duration_ms, \"error_count\": $('Compute Health Stats').item.json.error_count, \"error_types\": $('Compute Health Stats').item.json.error_types, \"overall_health_score\": $('Compute Health Stats').item.json.overall_health_score, \"alert_fired\": $('Compute Health Stats').item.json.overall_health_score < 80, \"processing_time\": $now.diffTo($('Initialize Monitoring System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-monitoring-report-2",
               "name": "success_message",
-              "value": "✅ AI agent monitoring completed successfully"
+              "value": "✅ AI agent monitoring completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -287,12 +299,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-monitoring-error-1",
               "name": "monitoring_error",
-              "value": "={{ { \"error_type\": \"monitoring_failed\", \"monitoring_session_id\": $json.monitoring_session_id, \"message\": \"AI agent monitoring failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"monitoring_failed\", \"monitoring_session_id\": $json.monitoring_session_id, \"message\": \"AI agent monitoring failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-monitoring-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"monitoring_session_id\": $json.monitoring_session_id, \"message\": \"AI agent monitoring workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"monitoring_session_id\": $json.monitoring_session_id, \"message\": \"AI agent monitoring workflow error\" } }}",
+              "type": "object"
             }
           ]
         }

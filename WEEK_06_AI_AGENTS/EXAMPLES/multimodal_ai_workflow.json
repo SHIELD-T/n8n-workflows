@@ -125,20 +125,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-multi-modal-ai-1",
               "name": "multimodal_session_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-multi-modal-ai-2",
               "name": "ai_modalities",
-              "value": "={{ ['text', 'image', 'audio'] }}"
+              "value": "={{ ['text', 'image', 'audio'] }}",
+              "type": "array"
             },
             {
+              "id": "initialize-multi-modal-ai-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-multi-modal-ai-4",
               "name": "processing_mode",
-              "value": "multimodal"
+              "value": "multimodal",
+              "type": "string"
             }
           ]
         }
@@ -157,20 +165,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "detect-input-type-1",
               "name": "input_text",
-              "value": "={{ $json.text || 'Analyze this content and provide insights.' }}"
+              "value": "={{ $('Multi-Modal AI Processing').item.json.body.text || 'Analyze this content and provide insights.' }}",
+              "type": "string"
             },
             {
+              "id": "detect-input-type-2",
               "name": "input_image",
-              "value": "={{ $json.image_url || 'https://example.com/sample-image.jpg' }}"
+              "value": "={{ $('Multi-Modal AI Processing').item.json.body.image_url || 'https://example.com/sample-image.jpg' }}",
+              "type": "string"
             },
             {
+              "id": "detect-input-type-3",
               "name": "input_audio",
-              "value": "={{ $json.audio_url || 'https://example.com/sample-audio.mp3' }}"
+              "value": "={{ $('Multi-Modal AI Processing').item.json.body.audio_url || 'https://example.com/sample-audio.mp3' }}",
+              "type": "string"
             },
             {
+              "id": "detect-input-type-4",
               "name": "content_types",
-              "value": "={{ { \"text\": $json.text ? true : false, \"image\": $json.image_url ? true : false, \"audio\": $json.audio_url ? true : false } }}"
+              "value": "={{ { \"text\": $('Multi-Modal AI Processing').item.json.body.text ? true : false, \"image\": $('Multi-Modal AI Processing').item.json.body.image_url ? true : false, \"audio\": $('Multi-Modal AI Processing').item.json.body.audio_url ? true : false } }}",
+              "type": "object"
             }
           ]
         }
@@ -238,10 +254,10 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.openai.com/v1/audio/transcriptions",
-        "headers": {
-          "Authorization": "Bearer {{ $credentials.openAi.apiKey }}"
-        },
-        "bodyContentType": "multipart-form-data",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
         "bodyParameters": {
           "parameters": [
             {
@@ -273,16 +289,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-text-results-1",
               "name": "text_analysis",
-              "value": "={{ $json.choices[0].message.content }}"
+              "value": "={{ $json.choices[0].message.content }}",
+              "type": "string"
             },
             {
+              "id": "process-text-results-2",
               "name": "text_confidence",
-              "value": "={{ Math.floor(Math.random() * 20) + 80 }}"
+              "value": "={{ Math.floor(Math.random() * 20) + 80 }}",
+              "type": "number"
             },
             {
+              "id": "process-text-results-3",
               "name": "text_modality",
-              "value": "text"
+              "value": "text",
+              "type": "string"
             }
           ]
         }
@@ -301,16 +323,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-image-results-1",
               "name": "image_analysis",
-              "value": "={{ $json.choices[0].message.content }}"
+              "value": "={{ $json.choices[0].message.content }}",
+              "type": "string"
             },
             {
+              "id": "process-image-results-2",
               "name": "image_confidence",
-              "value": "={{ Math.floor(Math.random() * 15) + 85 }}"
+              "value": "={{ Math.floor(Math.random() * 15) + 85 }}",
+              "type": "number"
             },
             {
+              "id": "process-image-results-3",
               "name": "image_modality",
-              "value": "image"
+              "value": "image",
+              "type": "string"
             }
           ]
         }
@@ -329,16 +357,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-audio-results-1",
               "name": "audio_transcription",
-              "value": "={{ $json.text }}"
+              "value": "={{ $json.text }}",
+              "type": "string"
             },
             {
+              "id": "process-audio-results-2",
               "name": "audio_confidence",
-              "value": "={{ Math.floor(Math.random() * 25) + 75 }}"
+              "value": "={{ Math.floor(Math.random() * 25) + 75 }}",
+              "type": "number"
             },
             {
+              "id": "process-audio-results-3",
               "name": "audio_modality",
-              "value": "audio"
+              "value": "audio",
+              "type": "string"
             }
           ]
         }
@@ -349,6 +383,20 @@
         1200,
         660
       ]
+    },
+    {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
     },
     {
       "name": "Cross-Modal Analysis",
@@ -365,7 +413,7 @@
             },
             {
               "role": "user",
-              "content": "={{ 'Cross-Modal Analysis Request:\\n\\nText Analysis: ' + $json.text_analysis + '\\n\\nImage Analysis: ' + $json.image_analysis + '\\n\\nAudio Transcription: ' + $json.audio_transcription + '\\n\\nProvide integrated analysis and insights across all modalities.' }}"
+              "content": "={{ 'Cross-Modal Analysis Request:\\n\\nText Analysis: ' + $('Process Text Results').first().json.text_analysis + '\\n\\nImage Analysis: ' + $('Process Image Results').first().json.image_analysis + '\\n\\nAudio Transcription: ' + $('Process Audio Results').first().json.audio_transcription + '\\n\\nProvide integrated analysis and insights across all modalities.' }}"
             }
           ]
         },
@@ -377,9 +425,10 @@
       "id": "cross-modal-analysis",
       "typeVersion": 1.3,
       "position": [
-        1440,
+        1660,
         300
-      ]
+      ],
+      "executeOnce": true
     },
     {
       "name": "Generate Multi-Modal Report",
@@ -388,12 +437,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-multi-modal-report-1",
               "name": "multimodal_report",
-              "value": "={{ { \"multimodal_session_id\": $json.multimodal_session_id, \"ai_modalities\": $json.ai_modalities, \"content_types\": $json.content_types, \"text_analysis\": $json.text_analysis, \"text_confidence\": $json.text_confidence, \"image_analysis\": $json.image_analysis, \"image_confidence\": $json.image_confidence, \"audio_transcription\": $json.audio_transcription, \"audio_confidence\": $json.audio_confidence, \"cross_modal_analysis\": $json.choices[0].message.content, \"processing_time\": $now.diff($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"multimodal_session_id\": $('Initialize Multi-Modal AI').item.json.multimodal_session_id, \"ai_modalities\": $('Initialize Multi-Modal AI').item.json.ai_modalities, \"content_types\": $('Detect Input Type').item.json.content_types, \"text_analysis\": $('Process Text Results').first().json.text_analysis, \"text_confidence\": $('Process Text Results').first().json.text_confidence, \"image_analysis\": $('Process Image Results').first().json.image_analysis, \"image_confidence\": $('Process Image Results').first().json.image_confidence, \"audio_transcription\": $('Process Audio Results').first().json.audio_transcription, \"audio_confidence\": $('Process Audio Results').first().json.audio_confidence, \"cross_modal_analysis\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($('Initialize Multi-Modal AI').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-multi-modal-report-2",
               "name": "success_message",
-              "value": "✅ Multi-modal AI processing completed successfully"
+              "value": "✅ Multi-modal AI processing completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -401,7 +454,7 @@
       "id": "generate-multi-modal-report",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         300
       ]
     },
@@ -411,13 +464,14 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.multimodal-service.com/results",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"results\": $json.multimodal_report, \"timestamp\": $now } }}"
       },
       "id": "send-multi-modal-results",
       "typeVersion": 4.2,
       "position": [
-        1920,
+        2140,
         300
       ]
     },
@@ -427,13 +481,14 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.multimodal-log.com/log",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"type\": \"multimodal_processing\", \"data\": $json.multimodal_report, \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"type\": \"multimodal_processing\", \"data\": $('Generate Multi-Modal Report').item.json.multimodal_report, \"timestamp\": $now } }}"
       },
       "id": "log-multi-modal-activity",
       "typeVersion": 4.2,
       "position": [
-        2160,
+        2380,
         300
       ]
     },
@@ -448,12 +503,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-multi-modal-error-1",
               "name": "multimodal_error",
-              "value": "={{ { \"error_type\": \"multimodal_processing_failed\", \"multimodal_session_id\": $json.multimodal_session_id, \"message\": \"Multi-modal AI processing failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"multimodal_processing_failed\", \"multimodal_session_id\": $('Initialize Multi-Modal AI').item.json.multimodal_session_id, \"message\": \"Multi-modal AI processing failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-multi-modal-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"multimodal_session_id\": $json.multimodal_session_id, \"message\": \"Multi-modal AI workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"multimodal_session_id\": $('Initialize Multi-Modal AI').item.json.multimodal_session_id, \"message\": \"Multi-modal AI workflow error\" } }}",
+              "type": "object"
             }
           ]
         }
@@ -548,7 +607,7 @@
       "main": [
         [
           {
-            "node": "Cross-Modal Analysis",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -559,9 +618,9 @@
       "main": [
         [
           {
-            "node": "Cross-Modal Analysis",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -570,9 +629,9 @@
       "main": [
         [
           {
-            "node": "Cross-Modal Analysis",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -604,6 +663,17 @@
         [
           {
             "node": "⚠️ Log Multi-Modal Activity (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Cross-Modal Analysis",
             "type": "main",
             "index": 0
           }

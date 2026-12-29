@@ -18,7 +18,7 @@
         -320
       ],
       "parameters": {
-        "content": "## Day 27 Solution: Advanced Workflow Patterns Review\n\nA smaller demonstration combining exactly 2 patterns per the lesson's scope cap: Webhook -> fan out into 2 parallel branches (Day 22) -> merge/filter/transform with .filter()/.map() (Day 23) -> final Set measuring total_time with $now.diff() (Day 25). Credentials needed: None — jsonplaceholder.typicode.com covers the API branch.\n\nSee DAILY_TASKS/DAY_27_Advanced_Workflow_Patterns_Review.md.",
+        "content": "## Day 27 Solution: Advanced Workflow Patterns Review\n\nA smaller demonstration combining exactly 2 patterns per the lesson's scope cap: Webhook -> fan out into 2 parallel branches (Day 22) -> merge/filter/transform with .filter()/.map() (Day 23) -> final Set measuring total_time with $now.diffTo() (Day 25). Credentials needed: None — jsonplaceholder.typicode.com covers the API branch.\n\nSee DAILY_TASKS/DAY_27_Advanced_Workflow_Patterns_Review.md.",
         "height": 300,
         "width": 520
       }
@@ -50,12 +50,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "records",
-              "value": "={{ $json.body.records || [{id:1,name:'Valid A',email:'a@test.com'},{id:2,name:'',email:''},{id:3,name:'Valid B',email:'b@test.com'}] }}"
+              "value": "={{ $json.body.records || [{id:1,name:'Valid A',email:'a@test.com'},{id:2,name:'',email:''},{id:3,name:'Valid B',email:'b@test.com'}] }}",
+              "type": "array"
             }
           ]
         }
@@ -88,11 +92,27 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "local_data",
-              "value": "={{ { id: 99, source: 'local' } }}"
+              "value": "={{ { id: 99, source: 'local' } }}",
+              "type": "object"
             }
           ]
         }
+      }
+    },
+    {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        160
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
       }
     },
     {
@@ -101,19 +121,22 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        800,
+        1020,
         160
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "combined",
-              "value": "={{ { api: $('Branch 1: API Data').item.json, local: $('Branch 2: Local Data').item.json, records: $('Initialize Demo').item.json.records } }}"
+              "value": "={{ { api: $('Branch 1: API Data').first().json, local: $('Branch 2: Local Data').first().json, records: $('Initialize Demo').item.json.records } }}",
+              "type": "object"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "set4",
@@ -121,19 +144,23 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1040,
+        1260,
         160
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "valid_records",
-              "value": "={{ $json.combined.records.filter(r => r.name && r.email).map(r => ({ id: r.id, label: r.name.toUpperCase() })) }}"
+              "value": "={{ $json.combined.records.filter(r => r.name && r.email).map(r => ({ id: r.id, label: r.name.toUpperCase() })) }}",
+              "type": "array"
             },
             {
+              "id": "set4-2",
               "name": "dropped_count",
-              "value": "={{ $json.combined.records.length - $json.combined.records.filter(r => r.name && r.email).length }}"
+              "value": "={{ $json.combined.records.length - $json.combined.records.filter(r => r.name && r.email).length }}",
+              "type": "number"
             }
           ]
         }
@@ -145,15 +172,17 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1280,
+        1500,
         160
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "total_time",
-              "value": "={{ $now.diff($('Initialize Demo').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Demo').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -192,7 +221,7 @@
       "main": [
         [
           {
-            "node": "Combine Branches",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -203,9 +232,9 @@
       "main": [
         [
           {
-            "node": "Combine Branches",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -226,6 +255,17 @@
         [
           {
             "node": "Measure Total Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Combine Branches",
             "type": "main",
             "index": 0
           }

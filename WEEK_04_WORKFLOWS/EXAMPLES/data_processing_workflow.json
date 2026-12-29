@@ -91,20 +91,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-data-processing-1",
               "name": "processing_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-data-processing-2",
               "name": "data_type",
-              "value": "json_to_csv"
+              "value": "json_to_csv",
+              "type": "string"
             },
             {
+              "id": "initialize-data-processing-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-data-processing-4",
               "name": "sample_data",
-              "value": "={{ [{\"id\": 1, \"name\": \"John Doe\", \"email\": \"john@example.com\", \"age\": 30}, {\"id\": 2, \"name\": \"Jane Smith\", \"email\": \"jane@example.com\", \"age\": 25}, {\"id\": 3, \"name\": \"Bob Johnson\", \"email\": \"bob@example.com\", \"age\": 35}] }}"
+              "value": "={{ [{\"id\": 1, \"name\": \"John Doe\", \"email\": \"john@example.com\", \"age\": 30}, {\"id\": 2, \"name\": \"Jane Smith\", \"email\": \"jane@example.com\", \"age\": 25}, {\"id\": 3, \"name\": \"Bob Johnson\", \"email\": \"bob@example.com\", \"age\": 35}] }}",
+              "type": "array"
             }
           ]
         }
@@ -121,12 +129,27 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "array": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.sample_data }}",
-              "operation": "isNotEmpty"
+              "id": "validate-input-data-1",
+              "leftValue": "={{ $json.sample_data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "validate-input-data",
@@ -143,16 +166,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "clean-and-validate-data-1",
               "name": "cleaned_data",
-              "value": "={{ $json.sample_data.filter(item => item.name && item.email && item.age) }}"
+              "value": "={{ $json.sample_data.filter(item => item.name && item.email && item.age) }}",
+              "type": "array"
             },
             {
+              "id": "clean-and-validate-data-2",
               "name": "validation_status",
-              "value": "passed"
+              "value": "passed",
+              "type": "string"
             },
             {
+              "id": "clean-and-validate-data-3",
               "name": "cleaned_count",
-              "value": "={{ $json.sample_data.filter(item => item.name && item.email && item.age).length }}"
+              "value": "={{ $json.sample_data.filter(item => item.name && item.email && item.age).length }}",
+              "type": "number"
             }
           ]
         }
@@ -171,16 +200,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "transform-to-csv-format-1",
               "name": "csv_headers",
-              "value": "id,name,email,age"
+              "value": "id,name,email,age",
+              "type": "string"
             },
             {
+              "id": "transform-to-csv-format-2",
               "name": "csv_rows",
-              "value": "={{ $json.cleaned_data.map(item => `${item.id},${item.name},${item.email},${item.age}`).join('\\n') }}"
+              "value": "={{ $json.cleaned_data.map(item => `${item.id},${item.name},${item.email},${item.age}`).join('\\n') }}",
+              "type": "string"
             },
             {
+              "id": "transform-to-csv-format-3",
               "name": "csv_content",
-              "value": "={{ $json.csv_headers + '\\n' + $json.csv_rows }}"
+              "value": "={{ 'id,name,email,age\\n' + $json.cleaned_data.map(item => `${item.id},${item.name},${item.email},${item.age}`).join('\\n') }}",
+              "type": "string"
             }
           ]
         }
@@ -193,6 +228,20 @@
       ]
     },
     {
+      "id": "split-items",
+      "name": "Split Cleaned to Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $('Clean and Validate Data').first().json.cleaned_data.map(r => ({ json: r }));"
+      }
+    },
+    {
       "name": "Process Individual Records",
       "type": "n8n-nodes-base.splitInBatches",
       "parameters": {
@@ -202,7 +251,7 @@
       "id": "process-individual-records",
       "typeVersion": 3,
       "position": [
-        1920,
+        2140,
         300
       ]
     },
@@ -213,12 +262,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "enhance-record-data-1",
               "name": "enhanced_record",
-              "value": "={{ { \"id\": $json.id, \"name\": $json.name.trim().toUpperCase(), \"email\": $json.email.toLowerCase().trim(), \"age\": $json.age, \"age_group\": $json.age > 30 ? \"adult\" : \"young_adult\", \"processed_at\": $now } }}"
+              "value": "={{ { \"id\": $json.id, \"name\": $json.name.trim().toUpperCase(), \"email\": $json.email.toLowerCase().trim(), \"age\": $json.age, \"age_group\": $json.age > 30 ? \"adult\" : \"young_adult\", \"processed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "enhance-record-data-2",
               "name": "record_status",
-              "value": "enhanced"
+              "value": "enhanced",
+              "type": "string"
             }
           ]
         }
@@ -226,7 +279,7 @@
       "id": "enhance-record-data",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         300
       ]
     },
@@ -237,16 +290,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-final-csv-1",
               "name": "final_csv",
-              "value": "id,name,email,age,age_group,processed_at\\n{{ $json.enhanced_record.id }},{{ $json.enhanced_record.name }},{{ $json.enhanced_record.email }},{{ $json.enhanced_record.age }},{{ $json.enhanced_record.age_group }},{{ $json.enhanced_record.processed_at }}"
+              "value": "={{ 'id,name,email,age,age_group,processed_at\\n' + $input.all().map(i => i.json.enhanced_record).map(r => [r.id, r.name, r.email, r.age, r.age_group, r.processed_at].join(',')).join('\\n') }}",
+              "type": "string"
             },
             {
+              "id": "generate-final-csv-2",
               "name": "csv_filename",
-              "value": "processed_data_{{ $now.format('YYYYMMDDHHmmss') }}.csv"
+              "value": "=processed_data_{{ $now.format('yyyyMMddHHmmss') }}.csv",
+              "type": "string"
             },
             {
+              "id": "generate-final-csv-3",
               "name": "generation_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -254,9 +313,10 @@
       "id": "generate-final-csv",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         480
-      ]
+      ],
+      "executeOnce": true
     },
     {
       "name": "Handle Validation Error",
@@ -269,12 +329,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-validation-error-1",
               "name": "validation_error",
-              "value": "={{ { \"error_type\": \"data_validation\", \"message\": \"Invalid input data provided\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"data_validation\", \"message\": \"Invalid input data provided\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-validation-error-2",
               "name": "error_status",
-              "value": "failed"
+              "value": "failed",
+              "type": "string"
             }
           ]
         }
@@ -339,7 +403,7 @@
       "main": [
         [
           {
-            "node": "Process Individual Records",
+            "node": "Split Cleaned to Items",
             "type": "main",
             "index": 0
           }
@@ -365,6 +429,17 @@
       ]
     },
     "Enhance Record Data": {
+      "main": [
+        [
+          {
+            "node": "Process Individual Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Cleaned to Items": {
       "main": [
         [
           {

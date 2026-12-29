@@ -54,12 +54,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "prepare-input-1",
               "name": "input_text",
-              "value": "={{ $json.body.text }}"
+              "value": "={{ $json.body.text }}",
+              "type": "string"
             },
             {
+              "id": "prepare-input-2",
               "name": "text_complexity",
-              "value": "={{ $json.body.complexity || 'high' }}"
+              "value": "={{ $json.body.complexity || 'high' }}",
+              "type": "string"
             }
           ]
         }
@@ -142,8 +146,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "extract-openai-response-1",
               "name": "openai_response",
-              "value": "={{ $json.message.content }}"
+              "value": "={{ $json.message.content }}",
+              "type": "string"
             }
           ]
         }
@@ -175,7 +181,7 @@
           ]
         },
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { \"model\": \"claude-3-5-sonnet-20241022\", \"max_tokens\": 1000, \"messages\": [ { \"role\": \"user\", \"content\": $json.input_text } ] } }}",
         "options": {
           "response": {
@@ -199,8 +205,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "extract-claude-response-1",
               "name": "claude_response",
-              "value": "={{ $json.content[0].text }}"
+              "value": "={{ $json.content[0].text }}",
+              "type": "string"
             }
           ]
         }
@@ -235,12 +243,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "build-best-response-1",
               "name": "all_responses",
-              "value": "={{ { \"openai\": $json.openai_response, \"claude\": $json.claude_response } }}"
+              "value": "={{ { \"openai\": $json.openai_response, \"claude\": $json.claude_response } }}",
+              "type": "object"
             },
             {
+              "id": "build-best-response-2",
               "name": "best_response",
-              "value": "={{ $json.openai_response.length > $json.claude_response.length ? $json.openai_response : $json.claude_response }}"
+              "value": "={{ $json.openai_response.length > $json.claude_response.length ? $json.openai_response : $json.claude_response }}",
+              "type": "string"
             }
           ]
         }

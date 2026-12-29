@@ -91,27 +91,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-scaling-data-1",
               "name": "operation_type",
-              "value": "={{ $json.body.operation_type }}"
+              "value": "={{ $json.body.operation_type }}",
+              "type": "string"
             },
             {
+              "id": "set-scaling-data-2",
               "name": "scaling_factor",
-              "value": "={{ $json.body.scaling_factor }}"
+              "value": "={{ $json.body.scaling_factor }}",
+              "type": "string"
             },
             {
+              "id": "set-scaling-data-3",
               "name": "scaling_status",
-              "value": "={{ $json.body.scaling_status }}"
+              "value": "={{ $json.body.scaling_status }}",
+              "type": "string"
             },
             {
+              "id": "set-scaling-data-4",
               "name": "scaling_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-scaling-data-5",
               "name": "scaling_notes",
-              "value": "={{ $json.body.scaling_notes }}"
+              "value": "={{ $json.body.scaling_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -120,7 +130,7 @@
       "id": "set-scaling-data",
       "name": "Set Scaling Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -132,7 +142,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Scaling Operations Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -174,8 +184,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "📈 Scaling Operations Update\n\nOperation: {{ $json.operation_type }}\nFactor: {{ $json.scaling_factor }}\nStatus: {{ $json.scaling_status }}\nScaled: {{ $json.scaling_timestamp }}\nNotes: {{ $json.scaling_notes }}",
+        "channel": "#your-channel",
+        "text": "=📈 Scaling Operations Update\n\nOperation: {{ $('Set Scaling Data').item.json.operation_type }}\nFactor: {{ $('Set Scaling Data').item.json.scaling_factor }}\nStatus: {{ $('Set Scaling Data').item.json.scaling_status }}\nScaled: {{ $('Set Scaling Data').item.json.scaling_timestamp }}\nNotes: {{ $('Set Scaling Data').item.json.scaling_notes }}",
         "otherOptions": {}
       },
       "id": "send-scaling-notification",

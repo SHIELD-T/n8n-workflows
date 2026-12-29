@@ -91,27 +91,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-assessment-data-1",
               "name": "student_id",
-              "value": "={{ $json.body.student_id }}"
+              "value": "={{ $json.body.student_id }}",
+              "type": "string"
             },
             {
+              "id": "set-assessment-data-2",
               "name": "skill_category",
-              "value": "={{ $json.body.skill_category }}"
+              "value": "={{ $json.body.skill_category }}",
+              "type": "string"
             },
             {
+              "id": "set-assessment-data-3",
               "name": "skill_level",
-              "value": "={{ $json.body.skill_level }}"
+              "value": "={{ $json.body.skill_level }}",
+              "type": "string"
             },
             {
+              "id": "set-assessment-data-4",
               "name": "assessment_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-assessment-data-5",
               "name": "assessment_notes",
-              "value": "={{ $json.body.assessment_notes }}"
+              "value": "={{ $json.body.assessment_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -120,7 +130,7 @@
       "id": "set-assessment-data",
       "name": "Set Assessment Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -164,7 +174,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Advanced Skills Assessment",
         "propertiesUi": {
           "propertyValues": [
@@ -206,7 +216,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Skills Assessment Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -248,8 +258,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🏆 Advanced Skills Achieved!\n\nStudent: {{ $json.student_id }}\nSkill: {{ $json.skill_category }}\nLevel: {{ $json.skill_level }}\nAssessed: {{ $json.assessment_timestamp }}\nNotes: {{ $json.assessment_notes }}",
+        "channel": "#your-channel",
+        "text": "=🏆 Advanced Skills Achieved!\n\nStudent: {{ $('Skill Level Check').item.json.student_id }}\nSkill: {{ $('Skill Level Check').item.json.skill_category }}\nLevel: {{ $('Skill Level Check').item.json.skill_level }}\nAssessed: {{ $('Skill Level Check').item.json.assessment_timestamp }}\nNotes: {{ $('Skill Level Check').item.json.assessment_notes }}",
         "otherOptions": {}
       },
       "id": "send-advanced-celebration",
@@ -267,8 +277,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "📊 Skills Assessment Update\n\nStudent: {{ $json.student_id }}\nSkill: {{ $json.skill_category }}\nLevel: {{ $json.skill_level }}\nAssessed: {{ $json.assessment_timestamp }}\nNotes: {{ $json.assessment_notes }}",
+        "channel": "#your-channel",
+        "text": "=📊 Skills Assessment Update\n\nStudent: {{ $('Skill Level Check').item.json.student_id }}\nSkill: {{ $('Skill Level Check').item.json.skill_category }}\nLevel: {{ $('Skill Level Check').item.json.skill_level }}\nAssessed: {{ $('Skill Level Check').item.json.assessment_timestamp }}\nNotes: {{ $('Skill Level Check').item.json.assessment_notes }}",
         "otherOptions": {}
       },
       "id": "send-assessment-update",

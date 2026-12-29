@@ -123,19 +123,25 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-achievement-status-1",
               "name": "achievement_status",
-              "value": "graduation_achieved"
+              "value": "graduation_achieved",
+              "type": "string"
             },
             {
+              "id": "set-achievement-status-2",
               "name": "achievement_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-achievement-status-3",
               "name": "achievement_message",
-              "value": "Graduation achieved successfully"
+              "value": "Graduation achieved successfully",
+              "type": "string"
             }
           ]
         },
@@ -144,7 +150,7 @@
       "id": "set-achievement-status",
       "name": "Set Achievement Status",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -156,7 +162,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "getAll",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "options": {
           "filter": {
             "property": "Graduation Status",
@@ -181,8 +187,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🎓 Graduation Achieved!\n\nStudent: {{ $json.student_name }}\nStatus: {{ $json.achievement_status }}\nAchieved: {{ $json.achievement_timestamp }}\nMessage: {{ $json.achievement_message }}",
+        "channel": "#your-channel",
+        "text": "=🎓 Graduation Achieved!\n\nStudent: {{ $('Graduation Achievement Trigger').item.json.body.student_name }}\nStatus: {{ $('Set Achievement Status').item.json.achievement_status }}\nAchieved: {{ $('Set Achievement Status').item.json.achievement_timestamp }}\nMessage: {{ $('Set Achievement Status').item.json.achievement_message }}",
         "otherOptions": {}
       },
       "id": "send-achievement-notification",
@@ -196,19 +202,25 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-error-status-1",
               "name": "error_status",
-              "value": "graduation_not_achieved"
+              "value": "graduation_not_achieved",
+              "type": "string"
             },
             {
+              "id": "set-error-status-2",
               "name": "error_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-error-status-3",
               "name": "error_message",
-              "value": "Graduation not yet achieved"
+              "value": "Graduation not yet achieved",
+              "type": "string"
             }
           ]
         },
@@ -217,7 +229,7 @@
       "id": "set-error-status",
       "name": "Set Error Status",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -229,8 +241,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "⚠️ Graduation Status Check\n\nStudent: {{ $json.student_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
+        "channel": "#your-channel",
+        "text": "=⚠️ Graduation Status Check\n\nStudent: {{ $('Graduation Achievement Trigger').item.json.body.student_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },
       "id": "send-error-notification",

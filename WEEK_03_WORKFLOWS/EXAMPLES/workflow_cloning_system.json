@@ -121,24 +121,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-cloning-process-1",
               "name": "clone_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-cloning-process-2",
               "name": "source_workflow",
-              "value": "={{ $json.body.source_workflow || 'template_workflow' }}"
+              "value": "={{ $json.body.source_workflow || 'template_workflow' }}",
+              "type": "string"
             },
             {
+              "id": "initialize-cloning-process-3",
               "name": "target_workflow",
-              "value": "={{ $json.body.target_workflow || 'cloned_workflow_' + $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $json.body.target_workflow || 'cloned_workflow_' + $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-cloning-process-4",
               "name": "clone_type",
-              "value": "full_clone"
+              "value": "full_clone",
+              "type": "string"
             },
             {
+              "id": "initialize-cloning-process-5",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -155,12 +165,27 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.source_workflow }}",
-              "operation": "isNotEmpty"
+              "id": "validate-source-workflow-1",
+              "leftValue": "={{ $json.source_workflow }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "validate-source-workflow",
@@ -176,8 +201,14 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.workflow-manager.com/workflows",
-        "qs": {
-          "name": "={{ $json.source_workflow }}"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.source_workflow }}"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -201,20 +232,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-source-workflow-1",
               "name": "source_data",
-              "value": "={{ $json }}"
+              "value": "={{ $json }}",
+              "type": "object"
             },
             {
+              "id": "process-source-workflow-2",
               "name": "source_nodes",
-              "value": "={{ $json.nodes.length }}"
+              "value": "={{ $json.nodes.length }}",
+              "type": "number"
             },
             {
+              "id": "process-source-workflow-3",
               "name": "source_connections",
-              "value": "={{ $json.connections.length }}"
+              "value": "={{ $json.connections.length }}",
+              "type": "number"
             },
             {
+              "id": "process-source-workflow-4",
               "name": "source_version",
-              "value": "={{ $json.version || '1.0.0' }}"
+              "value": "={{ $json.version || '1.0.0' }}",
+              "type": "string"
             }
           ]
         }
@@ -233,12 +272,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "create-cloned-workflow-1",
               "name": "cloned_workflow",
-              "value": "={{ { \"name\": $json.target_workflow, \"nodes\": $json.source_data.nodes.map(node => ({ ...node, \"id\": node.id + '_cloned_' + $json.clone_id })), \"connections\": $json.source_data.connections, \"version\": '1.0.0', \"cloned_from\": $json.source_workflow, \"clone_id\": $json.clone_id, \"created_at\": $now } }}"
+              "value": "={{ { \"name\": $('Validate Source Workflow').item.json.target_workflow, \"nodes\": $json.source_data.nodes.map(node => ({ ...node, \"id\": node.id + '_cloned_' + $('Validate Source Workflow').item.json.clone_id })), \"connections\": $json.source_data.connections, \"version\": '1.0.0', \"cloned_from\": $('Validate Source Workflow').item.json.source_workflow, \"clone_id\": $('Validate Source Workflow').item.json.clone_id, \"created_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "create-cloned-workflow-2",
               "name": "clone_status",
-              "value": "created"
+              "value": "created",
+              "type": "string"
             }
           ]
         }
@@ -257,12 +300,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "modify-cloned-workflow-1",
               "name": "modified_workflow",
-              "value": "={{ { \"name\": $json.target_workflow, \"nodes\": $json.cloned_workflow.nodes.map(node => ({ ...node, \"name\": node.name + ' (Cloned)', \"parameters\": { ...node.parameters, \"workflow_id\": $json.clone_id } })), \"connections\": $json.cloned_workflow.connections, \"version\": '1.0.0', \"cloned_from\": $json.source_workflow, \"clone_id\": $json.clone_id, \"modified_at\": $now } }}"
+              "value": "={{ { \"name\": $('Validate Source Workflow').item.json.target_workflow, \"nodes\": $json.cloned_workflow.nodes.map(node => ({ ...node, \"name\": node.name + ' (Cloned)', \"parameters\": { ...node.parameters, \"workflow_id\": $('Validate Source Workflow').item.json.clone_id } })), \"connections\": $json.cloned_workflow.connections, \"version\": '1.0.0', \"cloned_from\": $('Validate Source Workflow').item.json.source_workflow, \"clone_id\": $('Validate Source Workflow').item.json.clone_id, \"modified_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "modify-cloned-workflow-2",
               "name": "modification_status",
-              "value": "completed"
+              "value": "completed",
+              "type": "string"
             }
           ]
         }
@@ -279,12 +326,27 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "array": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.modified_workflow.nodes }}",
-              "operation": "isNotEmpty"
+              "id": "validate-cloned-workflow-1",
+              "leftValue": "={{ $json.modified_workflow.nodes }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "validate-cloned-workflow",
@@ -300,8 +362,9 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.workflow-manager.com/workflows",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"workflow\": $json.modified_workflow, \"clone_id\": $json.clone_id, \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"workflow\": $json.modified_workflow, \"clone_id\": $('Validate Source Workflow').item.json.clone_id, \"timestamp\": $now } }}"
       },
       "id": "save-cloned-workflow",
       "typeVersion": 4.2,
@@ -317,12 +380,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "create-clone-documentation-1",
               "name": "clone_documentation",
-              "value": "={{ { \"clone_id\": $json.clone_id, \"source_workflow\": $json.source_workflow, \"target_workflow\": $json.target_workflow, \"clone_type\": $json.clone_type, \"source_nodes\": $json.source_nodes, \"source_connections\": $json.source_connections, \"source_version\": $json.source_version, \"clone_status\": $json.clone_status, \"modification_status\": $json.modification_status, \"created_at\": $json.start_time, \"documented_at\": $now } }}"
+              "value": "={{ { \"clone_id\": $('Validate Source Workflow').item.json.clone_id, \"source_workflow\": $('Validate Source Workflow').item.json.source_workflow, \"target_workflow\": $('Validate Source Workflow').item.json.target_workflow, \"clone_type\": $('Validate Source Workflow').item.json.clone_type, \"source_nodes\": $('Process Source Workflow').item.json.source_nodes, \"source_connections\": $('Process Source Workflow').item.json.source_connections, \"source_version\": $('Process Source Workflow').item.json.source_version, \"clone_status\": $('Create Cloned Workflow').item.json.clone_status, \"modification_status\": $('Validate Cloned Workflow').item.json.modification_status, \"created_at\": $('Validate Source Workflow').item.json.start_time, \"documented_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "create-clone-documentation-2",
               "name": "documentation_status",
-              "value": "completed"
+              "value": "completed",
+              "type": "string"
             }
           ]
         }
@@ -341,12 +408,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-clone-report-1",
               "name": "clone_report",
-              "value": "={{ { \"clone_id\": $json.clone_id, \"source_workflow\": $json.source_workflow, \"target_workflow\": $json.target_workflow, \"clone_type\": $json.clone_type, \"source_nodes\": $json.source_nodes, \"source_connections\": $json.source_connections, \"clone_status\": $json.clone_status, \"modification_status\": $json.modification_status, \"clone_documentation\": $json.clone_documentation, \"documentation_status\": $json.documentation_status, \"completed_at\": $now } }}"
+              "value": "={{ { \"clone_id\": $('Validate Source Workflow').item.json.clone_id, \"source_workflow\": $('Validate Source Workflow').item.json.source_workflow, \"target_workflow\": $('Validate Source Workflow').item.json.target_workflow, \"clone_type\": $('Validate Source Workflow').item.json.clone_type, \"source_nodes\": $('Process Source Workflow').item.json.source_nodes, \"source_connections\": $('Process Source Workflow').item.json.source_connections, \"clone_status\": $('Create Cloned Workflow').item.json.clone_status, \"modification_status\": $('Validate Cloned Workflow').item.json.modification_status, \"clone_documentation\": $json.clone_documentation, \"documentation_status\": $json.documentation_status, \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-clone-report-2",
               "name": "success_message",
-              "value": "✅ Workflow cloning completed successfully"
+              "value": "✅ Workflow cloning completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -369,12 +440,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-validation-error-1",
               "name": "validation_error",
-              "value": "={{ { \"error_type\": \"source_validation\", \"clone_id\": $json.clone_id, \"message\": \"Invalid source workflow\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"source_validation\", \"clone_id\": $json.clone_id, \"message\": \"Invalid source workflow\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-validation-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"clone_id\": $json.clone_id, \"message\": \"Workflow cloning validation failed\" } }}"
+              "value": "={{ { \"status\": \"error\", \"clone_id\": $json.clone_id, \"message\": \"Workflow cloning validation failed\" } }}",
+              "type": "object"
             }
           ]
         }
@@ -393,12 +468,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-clone-validation-error-1",
               "name": "clone_validation_error",
-              "value": "={{ { \"error_type\": \"clone_validation\", \"clone_id\": $json.clone_id, \"message\": \"Cloned workflow validation failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"clone_validation\", \"clone_id\": $('Validate Source Workflow').item.json.clone_id, \"message\": \"Cloned workflow validation failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-clone-validation-error-2",
               "name": "clone_error_response",
-              "value": "={{ { \"status\": \"error\", \"clone_id\": $json.clone_id, \"message\": \"Cloned workflow validation failed\" } }}"
+              "value": "={{ { \"status\": \"error\", \"clone_id\": $('Validate Source Workflow').item.json.clone_id, \"message\": \"Cloned workflow validation failed\" } }}",
+              "type": "object"
             }
           ]
         }

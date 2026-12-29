@@ -15,13 +15,13 @@
 2. Add **Set** node "Analyze Error": `error_type` = `{{ $json.body.error_type || 'UNKNOWN' }}`, `error_message` = `{{ $json.body.error_message || 'No error message provided' }}`, `error_code` = `{{ $json.body.error_code || 'N/A' }}`, `severity` = `{{ $json.body.severity || 'MEDIUM' }}`.
 3. Add **IF** node "Check Severity": String `{{ $json.severity }}` equals `HIGH`.
 4. On true, add **Set** node "High Severity Alert" with `alert_message` = `🚨 HIGH SEVERITY ERROR: {{ $json.error_message }}`. On false, add **Set** node "Medium Severity Alert" with `alert_message` = `⚠️ MEDIUM SEVERITY: {{ $json.error_message }}`.
-5. Connect both branches into a single **Set** node "Log Error" recording `logged_at` = `{{ $now }}`.
+5. Connect both branches into a single **Set** node "Log Error" recording `logged_at` = `{{ $now.toISO() }}`.
 6. Publish the workflow and test both severities:
    `curl -X POST <production-url> -H "Content-Type: application/json" -d '{"error_type":"API_TIMEOUT","error_message":"Connection timed out","severity":"HIGH"}'`
    `curl -X POST <production-url> -H "Content-Type: application/json" -d '{"error_type":"VALIDATION","error_message":"Missing field","severity":"LOW"}'`
    Confirm in Execution History that the HIGH call ran through "High Severity Alert" and the other through "Medium Severity Alert".
-7. Build a second, deliberately broken workflow: **Manual Trigger** → **HTTP Request** node pointed at `https://httpbin.org/status/500`, with Timeout = 5000ms and Retry On Fail = 3 tries. Execute it, let it fail, then open the failed execution and read the exact error message n8n shows.
-8. Add an **IF** node after the HTTP Request checking `{{ $json.statusCode }}` ≥ 400, routing the true branch to a **Set** node "Handle API Error" logging `error_type`, `error_code`, `error_time`. Re-execute and confirm this branch fires and captures the 500.
+7. Build a second, deliberately broken workflow: **Manual Trigger** → **HTTP Request** node pointed at `https://httpbin.org/status/500`, with Options → Timeout = 5000ms and, in the Settings tab, Retry On Fail = 3 tries. Execute it, let it fail, then open the failed execution and read the exact error message n8n shows.
+8. In the HTTP Request node's Options → Response, turn on "Include Response Headers and Status" and "Never Error", so the 500 comes back as data the next node can read. Add an **IF** node after it checking `{{ $json.statusCode }}` ≥ 400, routing the true branch to a **Set** node "Handle API Error" logging `error_type`, `error_code`, `error_time`. Re-execute and confirm this branch fires and captures the 500.
 
 **Stuck?** Import `WEEK_02_FOUNDATION/EXAMPLES/error_handling_workflow.json` (Menu → Import from File in n8n) to see a working version of the severity-branching pattern from steps 1-6, then compare it to what you built.
 

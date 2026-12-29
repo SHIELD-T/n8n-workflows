@@ -93,12 +93,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set-node-2-1",
               "name": "text",
-              "value": "This is my first n8n workflow!"
+              "value": "This is my first n8n workflow!",
+              "type": "string"
             },
             {
+              "id": "set-node-2-2",
               "name": "filename",
-              "value": "output.txt"
+              "value": "output.txt",
+              "type": "string"
             }
           ]
         }

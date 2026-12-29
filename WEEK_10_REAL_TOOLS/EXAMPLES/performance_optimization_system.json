@@ -201,31 +201,41 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-optimization-1",
               "name": "optimization_id",
-              "value": "={{ $now.format('YYYYMMDDHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-2",
               "name": "optimization_type",
-              "value": "={{ $json.body.optimization_type || 'comprehensive' }}"
+              "value": "={{ $json.body.optimization_type || 'comprehensive' }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-3",
               "name": "target_integrations",
-              "value": "={{ $json.body.target_integrations || ['integration_a', 'integration_b', 'integration_c', 'integration_d', 'integration_e'] }}"
+              "value": "={{ $json.body.target_integrations || ['integration_a', 'integration_b', 'integration_c', 'integration_d', 'integration_e'] }}",
+              "type": "array"
             },
             {
+              "id": "initialize-optimization-4",
               "name": "optimization_goals",
-              "value": "={{ $json.body.optimization_goals || ['speed', 'efficiency', 'resource_usage', 'cost'] }}"
+              "value": "={{ $json.body.optimization_goals || ['speed', 'efficiency', 'resource_usage', 'cost'] }}",
+              "type": "array"
             },
             {
+              "id": "initialize-optimization-5",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Initialize Optimization",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -236,10 +246,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_a",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_a"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -251,7 +273,7 @@
       },
       "name": "⚠️ Analyze Integration A Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         680,
         300
@@ -262,10 +284,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_b",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_b"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -277,7 +311,7 @@
       },
       "name": "⚠️ Analyze Integration B Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         900,
         300
@@ -288,10 +322,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_c",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_c"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -303,7 +349,7 @@
       },
       "name": "⚠️ Analyze Integration C Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1120,
         300
@@ -314,10 +360,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_d",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_d"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -329,7 +387,7 @@
       },
       "name": "⚠️ Analyze Integration D Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1340,
         300
@@ -340,10 +398,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_e",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_e"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -355,7 +425,7 @@
       },
       "name": "⚠️ Analyze Integration E Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1560,
         300
@@ -393,12 +463,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/apply",
-        "bodyContentType": "json",
-        "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"target_integrations\": $json.target_integrations, \"optimization_goals\": $json.optimization_goals, \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"target_integrations\": $('Initialize Optimization').item.json.target_integrations, \"optimization_goals\": $('Initialize Optimization').item.json.optimization_goals, \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Apply Optimizations (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         2000,
         300
@@ -409,9 +480,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.optimization-monitor.com/results",
-        "qs": {
-          "optimization_id": "={{ $json.optimization_id }}",
-          "timeframe": "10m"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "optimization_id",
+              "value": "={{ $('Initialize Optimization').item.json.optimization_id }}"
+            },
+            {
+              "name": "timeframe",
+              "value": "10m"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -423,7 +503,7 @@
       },
       "name": "⚠️ Monitor Optimization Results (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         2220,
         300
@@ -436,14 +516,14 @@
         "base": "your_base_id",
         "table": "Performance Optimization",
         "fields": {
-          "Optimization ID": "={{ $json.optimization_id }}",
-          "Optimization Type": "={{ $json.optimization_type }}",
-          "Target Integrations": "={{ $json.target_integrations.join(', ') }}",
-          "Optimization Goals": "={{ $json.optimization_goals.join(', ') }}",
+          "Optimization ID": "={{ $('Initialize Optimization').item.json.optimization_id }}",
+          "Optimization Type": "={{ $('Initialize Optimization').item.json.optimization_type }}",
+          "Target Integrations": "={{ $('Initialize Optimization').item.json.target_integrations.join(', ') }}",
+          "Optimization Goals": "={{ $('Initialize Optimization').item.json.optimization_goals.join(', ') }}",
           "AI Recommendations": "={{ $json.choices[0].message.content }}",
           "Optimization Results": "={{ JSON.stringify($json) }}",
           "Status": "Completed",
-          "Start Time": "={{ $json.start_time }}",
+          "Start Time": "={{ $('Initialize Optimization').item.json.start_time }}",
           "Completed At": "={{ $now }}"
         }
       },
@@ -460,7 +540,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#optimization-reports",
-        "text": "={{ '⚡ Performance Optimization Completed\\nID: ' + $json.optimization_id + '\\nIntegrations: ' + $json.target_integrations.join(', ') + '\\nGoals: ' + $json.optimization_goals.join(', ') + '\\nProcessing Time: ' + $now.diff($json.start_time, 'milliseconds') + 'ms' }}"
+        "text": "={{ '⚡ Performance Optimization Completed\\nID: ' + $('Initialize Optimization').item.json.optimization_id + '\\nIntegrations: ' + $('Initialize Optimization').item.json.target_integrations.join(', ') + '\\nGoals: ' + $('Initialize Optimization').item.json.optimization_goals.join(', ') + '\\nProcessing Time: ' + $now.diffTo($('Initialize Optimization').item.json.start_time, 'milliseconds') + 'ms' }}"
       },
       "name": "Send Optimization Report",
       "type": "n8n-nodes-base.slack",

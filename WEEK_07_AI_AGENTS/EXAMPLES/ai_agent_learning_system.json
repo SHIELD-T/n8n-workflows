@@ -93,27 +93,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-learning-data-1",
               "name": "agent_id",
-              "value": "={{ $json.body.agent_id }}"
+              "value": "={{ $json.body.agent_id }}",
+              "type": "string"
             },
             {
+              "id": "set-learning-data-2",
               "name": "learning_task",
-              "value": "={{ $json.body.learning_task }}"
+              "value": "={{ $json.body.learning_task }}",
+              "type": "string"
             },
             {
+              "id": "set-learning-data-3",
               "name": "learning_progress",
-              "value": "={{ $json.body.learning_progress }}"
+              "value": "={{ $json.body.learning_progress }}",
+              "type": "string"
             },
             {
+              "id": "set-learning-data-4",
               "name": "learning_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-learning-data-5",
               "name": "learning_notes",
-              "value": "={{ $json.body.learning_notes }}"
+              "value": "={{ $json.body.learning_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -122,7 +132,7 @@
       "id": "set-learning-data",
       "name": "Set Learning Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -134,7 +144,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "AI Agent Learning Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -176,8 +186,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🧠 AI Agent Learning Update\n\nAgent: {{ $json.agent_id }}\nTask: {{ $json.learning_task }}\nProgress: {{ $json.learning_progress }}\nLearned: {{ $json.learning_timestamp }}\nNotes: {{ $json.learning_notes }}",
+        "channel": "#your-channel",
+        "text": "=🧠 AI Agent Learning Update\n\nAgent: {{ $('Set Learning Data').item.json.agent_id }}\nTask: {{ $('Set Learning Data').item.json.learning_task }}\nProgress: {{ $('Set Learning Data').item.json.learning_progress }}\nLearned: {{ $('Set Learning Data').item.json.learning_timestamp }}\nNotes: {{ $('Set Learning Data').item.json.learning_notes }}",
         "otherOptions": {}
       },
       "id": "send-learning-notification",

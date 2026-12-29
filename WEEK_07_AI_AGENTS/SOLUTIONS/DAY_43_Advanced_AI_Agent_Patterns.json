@@ -52,20 +52,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-advanced-agent-system-1",
               "name": "agent_system_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-agent-system-2",
               "name": "system_type",
-              "value": "advanced_multi_agent"
+              "value": "advanced_multi_agent",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-agent-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-agent-system-4",
               "name": "agent_hierarchy",
-              "value": "={{ { \"master\": \"orchestrator\", \"workers\": [\"research_agent\", \"analysis_agent\", \"communication_agent\", \"decision_agent\"] } }}"
+              "value": "={{ { \"master\": \"orchestrator\", \"workers\": [\"research_agent\", \"analysis_agent\", \"communication_agent\", \"decision_agent\"] } }}",
+              "type": "object"
             }
           ]
         }
@@ -84,20 +92,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-complex-request-1",
               "name": "complex_request",
-              "value": "={{ $json.request || 'Analyze market trends, research competitors, and provide strategic recommendations for AI automation business.' }}"
+              "value": "={{ $('Advanced AI Agent Orchestrator').item.json.body.request || 'Analyze market trends, research competitors, and provide strategic recommendations for AI automation business.' }}",
+              "type": "string"
             },
             {
+              "id": "process-complex-request-2",
               "name": "request_complexity",
-              "value": "high"
+              "value": "high",
+              "type": "string"
             },
             {
+              "id": "process-complex-request-3",
               "name": "required_agents",
-              "value": "={{ ['research_agent', 'analysis_agent', 'communication_agent', 'decision_agent'] }}"
+              "value": "={{ ['research_agent', 'analysis_agent', 'communication_agent', 'decision_agent'] }}",
+              "type": "array"
             },
             {
+              "id": "process-complex-request-4",
               "name": "priority_level",
-              "value": "critical"
+              "value": "critical",
+              "type": "string"
             }
           ]
         }
@@ -233,24 +249,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "collect-agent-results-1",
               "name": "agent_system_id",
-              "value": "={{ $('Initialize Advanced Agent System').item.json.agent_system_id }}"
+              "value": "={{ $('Initialize Advanced Agent System').item.json.agent_system_id }}",
+              "type": "string"
             },
             {
+              "id": "collect-agent-results-2",
               "name": "complex_request",
-              "value": "={{ $('Process Complex Request').item.json.complex_request }}"
+              "value": "={{ $('Process Complex Request').item.json.complex_request }}",
+              "type": "string"
             },
             {
+              "id": "collect-agent-results-3",
               "name": "master_agent_plan",
-              "value": "={{ $('Master Agent Analysis').item.json.message.content }}"
+              "value": "={{ $('Master Agent Analysis').item.json.message.content }}",
+              "type": "string"
             },
             {
+              "id": "collect-agent-results-4",
               "name": "airtable_record_id",
-              "value": "={{ $('Log Plan to Airtable').item.json.id }}"
+              "value": "={{ $('Log Plan to Airtable').item.json.id }}",
+              "type": "string"
             },
             {
+              "id": "collect-agent-results-5",
               "name": "slack_message_ts",
-              "value": "={{ $('Post Plan to Slack').item.json.ts }}"
+              "value": "={{ $('Post Plan to Slack').item.json.ts }}",
+              "type": "string"
             }
           ]
         }
@@ -300,12 +326,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-advanced-agent-report-1",
               "name": "advanced_agent_report",
-              "value": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"system_type\": $('Initialize Advanced Agent System').item.json.system_type, \"start_time\": $('Initialize Advanced Agent System').item.json.start_time, \"complex_request\": $('Process Complex Request').item.json.complex_request, \"request_complexity\": $('Process Complex Request').item.json.request_complexity, \"required_agents\": $('Process Complex Request').item.json.required_agents, \"agent_hierarchy\": $('Initialize Advanced Agent System').item.json.agent_hierarchy, \"master_agent_plan\": $('Collect Agent Results').item.json.master_agent_plan, \"airtable_record_id\": $('Collect Agent Results').item.json.airtable_record_id, \"slack_message_ts\": $('Collect Agent Results').item.json.slack_message_ts, \"master_synthesis\": $json.message.content, \"processing_time\": $now.diff($('Initialize Advanced Agent System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"system_type\": $('Initialize Advanced Agent System').item.json.system_type, \"start_time\": $('Initialize Advanced Agent System').item.json.start_time, \"complex_request\": $('Process Complex Request').item.json.complex_request, \"request_complexity\": $('Process Complex Request').item.json.request_complexity, \"required_agents\": $('Process Complex Request').item.json.required_agents, \"agent_hierarchy\": $('Initialize Advanced Agent System').item.json.agent_hierarchy, \"master_agent_plan\": $('Collect Agent Results').item.json.master_agent_plan, \"airtable_record_id\": $('Collect Agent Results').item.json.airtable_record_id, \"slack_message_ts\": $('Collect Agent Results').item.json.slack_message_ts, \"master_synthesis\": $json.message.content, \"processing_time\": $now.diffTo($('Initialize Advanced Agent System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-advanced-agent-report-2",
               "name": "success_message",
-              "value": "✅ Advanced AI agent system processing completed successfully"
+              "value": "✅ Advanced AI agent system processing completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -393,12 +423,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-advanced-agent-error-1",
               "name": "advanced_agent_error",
-              "value": "={{ { \"error_type\": \"advanced_agent_failed\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent system failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"advanced_agent_failed\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent system failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-advanced-agent-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent workflow error\" } }}",
+              "type": "object"
             }
           ]
         }

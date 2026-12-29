@@ -91,27 +91,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-acquisition-data-1",
               "name": "client_id",
-              "value": "={{ $json.body.client_id }}"
+              "value": "={{ $json.body.client_id }}",
+              "type": "string"
             },
             {
+              "id": "set-acquisition-data-2",
               "name": "acquisition_source",
-              "value": "={{ $json.body.acquisition_source }}"
+              "value": "={{ $json.body.acquisition_source }}",
+              "type": "string"
             },
             {
+              "id": "set-acquisition-data-3",
               "name": "acquisition_status",
-              "value": "={{ $json.body.acquisition_status }}"
+              "value": "={{ $json.body.acquisition_status }}",
+              "type": "string"
             },
             {
+              "id": "set-acquisition-data-4",
               "name": "acquisition_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-acquisition-data-5",
               "name": "acquisition_notes",
-              "value": "={{ $json.body.acquisition_notes }}"
+              "value": "={{ $json.body.acquisition_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -120,7 +130,7 @@
       "id": "set-acquisition-data",
       "name": "Set Acquisition Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -132,7 +142,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Client Acquisition Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -174,8 +184,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🎯 Client Acquisition Update\n\nClient: {{ $json.client_id }}\nSource: {{ $json.acquisition_source }}\nStatus: {{ $json.acquisition_status }}\nAcquired: {{ $json.acquisition_timestamp }}\nNotes: {{ $json.acquisition_notes }}",
+        "channel": "#your-channel",
+        "text": "=🎯 Client Acquisition Update\n\nClient: {{ $('Set Acquisition Data').item.json.client_id }}\nSource: {{ $('Set Acquisition Data').item.json.acquisition_source }}\nStatus: {{ $('Set Acquisition Data').item.json.acquisition_status }}\nAcquired: {{ $('Set Acquisition Data').item.json.acquisition_timestamp }}\nNotes: {{ $('Set Acquisition Data').item.json.acquisition_notes }}",
         "otherOptions": {}
       },
       "id": "send-acquisition-notification",

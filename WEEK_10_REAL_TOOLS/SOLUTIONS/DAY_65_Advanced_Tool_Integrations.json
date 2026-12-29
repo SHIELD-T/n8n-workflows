@@ -1,7 +1,11 @@
 {
   "name": "Day 65 Solution: 3-Service Dependency Chain",
   "description": "Webhook triggers a real 3-deep API chain (weather -> exchange rate -> quote), computes an integration health score, and branches to Slack success/alert.",
-  "tags": ["day-65", "solution", "week-10"],
+  "tags": [
+    "day-65",
+    "solution",
+    "week-10"
+  ],
   "version": "1.0.0",
   "nodes": [
     {
@@ -9,7 +13,10 @@
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [-40, -260],
+      "position": [
+        -40,
+        -260
+      ],
       "parameters": {
         "content": "## Day 65 Solution: Advanced Tool Integrations\n\nChains 3 real, free, keyless public APIs so each call depends on the previous one's output, then scores overall integration health and branches on it.\n\n**Credentials needed:** Slack (from Week 9). No API keys needed for the 3 chained services below.\n\nSee `DAILY_TASKS/DAY_65_Advanced_Tool_Integrations.md` for the full lesson.",
         "height": 200,
@@ -21,27 +28,51 @@
       "name": "Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
-      "position": [250, 100],
-      "parameters": { "path": "integration-chain", "httpMethod": "POST" }
+      "position": [
+        250,
+        100
+      ],
+      "parameters": {
+        "path": "integration-chain",
+        "httpMethod": "POST"
+      }
     },
     {
       "id": "svcA",
       "name": "Service A - Weather",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [500, 100],
+      "position": [
+        500,
+        100
+      ],
       "parameters": {
         "method": "GET",
         "url": "https://api.open-meteo.com/v1/forecast",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "latitude", "value": "51.5072" },
-            { "name": "longitude", "value": "-0.1276" },
-            { "name": "current_weather", "value": "true" }
+            {
+              "name": "latitude",
+              "value": "51.5072"
+            },
+            {
+              "name": "longitude",
+              "value": "-0.1276"
+            },
+            {
+              "name": "current_weather",
+              "value": "true"
+            }
           ]
         },
-        "options": { "response": { "response": { "responseFormat": "json" } } }
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
       }
     },
     {
@@ -49,18 +80,33 @@
       "name": "Service B - Exchange Rate",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [750, 100],
+      "position": [
+        750,
+        100
+      ],
       "parameters": {
         "method": "GET",
         "url": "https://api.exchangerate.host/latest",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "base", "value": "USD" },
-            { "name": "temp_check", "value": "={{ $('Service A - Weather').item.json.current_weather.temperature }}" }
+            {
+              "name": "base",
+              "value": "USD"
+            },
+            {
+              "name": "temp_check",
+              "value": "={{ $('Service A - Weather').item.json.current_weather.temperature }}"
+            }
           ]
         },
-        "options": { "response": { "response": { "responseFormat": "json" } } }
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
       }
     },
     {
@@ -68,17 +114,29 @@
       "name": "Service C - Quote",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [1000, 100],
+      "position": [
+        1000,
+        100
+      ],
       "parameters": {
         "method": "GET",
         "url": "https://api.quotable.io/random",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
-            { "name": "rate_check", "value": "={{ $('Service B - Exchange Rate').item.json.rates ? 'ok' : 'missing' }}" }
+            {
+              "name": "rate_check",
+              "value": "={{ $('Service B - Exchange Rate').item.json.rates ? 'ok' : 'missing' }}"
+            }
           ]
         },
-        "options": { "response": { "response": { "responseFormat": "json" } } }
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
       }
     },
     {
@@ -86,17 +144,37 @@
       "name": "Compute Health Score",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [1250, 100],
+      "position": [
+        1250,
+        100
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "score1-1",
               "name": "health_score",
-              "value": "={{ 100 - ($('Service A - Weather').item.json.current_weather ? 0 : 20) - ($('Service B - Exchange Rate').item.json.rates ? 0 : 20) - ($('Service C - Quote').item.json.content ? 0 : 20) }}"
+              "value": "={{ 100 - ($('Service A - Weather').item.json.current_weather ? 0 : 20) - ($('Service B - Exchange Rate').item.json.rates ? 0 : 20) - ($('Service C - Quote').item.json.content ? 0 : 20) }}",
+              "type": "number"
             },
-            { "name": "weather_temp", "value": "={{ $('Service A - Weather').item.json.current_weather?.temperature }}" },
-            { "name": "usd_to_eur", "value": "={{ $('Service B - Exchange Rate').item.json.rates?.EUR }}" },
-            { "name": "quote", "value": "={{ $('Service C - Quote').item.json.content }}" }
+            {
+              "id": "score1-2",
+              "name": "weather_temp",
+              "value": "={{ $('Service A - Weather').item.json.current_weather?.temperature }}",
+              "type": "number"
+            },
+            {
+              "id": "score1-3",
+              "name": "usd_to_eur",
+              "value": "={{ $('Service B - Exchange Rate').item.json.rates?.EUR }}",
+              "type": "number"
+            },
+            {
+              "id": "score1-4",
+              "name": "quote",
+              "value": "={{ $('Service C - Quote').item.json.content }}",
+              "type": "string"
+            }
           ]
         }
       }
@@ -106,10 +184,32 @@
       "name": "Health Above Threshold?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [1500, 100],
+      "position": [
+        1500,
+        100
+      ],
       "parameters": {
         "conditions": {
-          "number": [ { "value1": "={{ $json.health_score }}", "operation": "largerEqual", "value2": 70 } ]
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "if1-1",
+              "leftValue": "={{ $json.health_score }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -118,7 +218,10 @@
       "name": "Slack Success Summary",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.1,
-      "position": [1750, 20],
+      "position": [
+        1750,
+        20
+      ],
       "parameters": {
         "resource": "message",
         "operation": "post",
@@ -131,7 +234,10 @@
       "name": "Slack Alert",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.1,
-      "position": [1750, 200],
+      "position": [
+        1750,
+        200
+      ],
       "parameters": {
         "resource": "message",
         "operation": "post",
@@ -141,15 +247,77 @@
     }
   ],
   "connections": {
-    "Webhook": { "main": [[ { "node": "Service A - Weather", "type": "main", "index": 0 } ]] },
-    "Service A - Weather": { "main": [[ { "node": "Service B - Exchange Rate", "type": "main", "index": 0 } ]] },
-    "Service B - Exchange Rate": { "main": [[ { "node": "Service C - Quote", "type": "main", "index": 0 } ]] },
-    "Service C - Quote": { "main": [[ { "node": "Compute Health Score", "type": "main", "index": 0 } ]] },
-    "Compute Health Score": { "main": [[ { "node": "Health Above Threshold?", "type": "main", "index": 0 } ]] },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Service A - Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service A - Weather": {
+      "main": [
+        [
+          {
+            "node": "Service B - Exchange Rate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service B - Exchange Rate": {
+      "main": [
+        [
+          {
+            "node": "Service C - Quote",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service C - Quote": {
+      "main": [
+        [
+          {
+            "node": "Compute Health Score",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute Health Score": {
+      "main": [
+        [
+          {
+            "node": "Health Above Threshold?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Health Above Threshold?": {
       "main": [
-        [ { "node": "Slack Success Summary", "type": "main", "index": 0 } ],
-        [ { "node": "Slack Alert", "type": "main", "index": 0 } ]
+        [
+          {
+            "node": "Slack Success Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Slack Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },

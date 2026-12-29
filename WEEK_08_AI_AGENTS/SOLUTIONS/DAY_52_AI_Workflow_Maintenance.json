@@ -1,7 +1,11 @@
 {
   "name": "Day 52 Solution: AI Workflow Maintenance",
   "description": "A daily scheduled health check that pings the Day 51 production webhook and logs a healthy or unhealthy maintenance entry.",
-  "tags": ["week8", "ai-agents", "maintenance"],
+  "tags": [
+    "week8",
+    "ai-agents",
+    "maintenance"
+  ],
   "version": "1.0.0",
   "nodes": [
     {
@@ -9,7 +13,10 @@
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [160, 20],
+      "position": [
+        160,
+        20
+      ],
       "parameters": {
         "content": "## Day 52 Solution: AI Workflow Maintenance\n\nA separate Schedule Trigger workflow that pings your Day 51 production webhook once a day, checks the response shape (not just the HTTP status), and writes a maintenance log entry to either the Healthy or Unhealthy branch.\n\n**Credentials needed to run for real:** None — this only calls your own deployed webhook over HTTP.\n\nSee DAILY_TASKS/DAY_52_AI_Workflow_Maintenance.md for the full task.",
         "height": 260,
@@ -21,7 +28,10 @@
       "name": "Daily Maintenance Check",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
-      "position": [240, 380],
+      "position": [
+        240,
+        380
+      ],
       "parameters": {
         "rule": {
           "interval": [
@@ -38,7 +48,10 @@
       "name": "Ping Production Webhook",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [490, 380],
+      "position": [
+        490,
+        380
+      ],
       "parameters": {
         "method": "POST",
         "url": "https://your-n8n-instance.example.com/webhook/ai-agent-deploy",
@@ -66,7 +79,10 @@
       "name": "Placeholder Endpoint Note",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
-      "position": [460, 620],
+      "position": [
+        460,
+        620
+      ],
       "parameters": {
         "content": "## ⚠️ Placeholder endpoint\n\nReplace `https://your-n8n-instance.example.com/webhook/ai-agent-deploy` with your actual Day 51 production webhook URL before running this for real.",
         "height": 160,
@@ -78,7 +94,10 @@
       "name": "Check Health Status",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
-      "position": [740, 380],
+      "position": [
+        740,
+        380
+      ],
       "parameters": {
         "conditions": {
           "options": {
@@ -106,21 +125,30 @@
       "name": "Log Healthy Entry",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [990, 260],
+      "position": [
+        990,
+        260
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "log-healthy-entry-1",
               "name": "timestamp",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "log-healthy-entry-2",
               "name": "workflow_checked",
-              "value": "AI Agent Deploy Demo (Day 51)"
+              "value": "AI Agent Deploy Demo (Day 51)",
+              "type": "string"
             },
             {
+              "id": "log-healthy-entry-3",
               "name": "result",
-              "value": "healthy"
+              "value": "healthy",
+              "type": "string"
             }
           ]
         }
@@ -131,21 +159,30 @@
       "name": "Build Alert Message",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [990, 500],
+      "position": [
+        990,
+        500
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "build-alert-message-1",
               "name": "alert_workflow_name",
-              "value": "AI Agent Deploy Demo (Day 51)"
+              "value": "AI Agent Deploy Demo (Day 51)",
+              "type": "string"
             },
             {
+              "id": "build-alert-message-2",
               "name": "alert_timestamp",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "build-alert-message-3",
               "name": "alert_what_failed",
-              "value": "={{ 'Ping response status was \\'' + ($json.status || 'unknown') + '\\' instead of \\'deployed\\' — the production webhook may be unpublished or returning an unexpected payload.' }}"
+              "value": "={{ 'Ping response status was \\'' + ($json.status || 'unknown') + '\\' instead of \\'deployed\\' — the production webhook may be unpublished or returning an unexpected payload.' }}",
+              "type": "string"
             }
           ]
         }
@@ -156,25 +193,36 @@
       "name": "Log Failed Entry",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
-      "position": [1240, 500],
+      "position": [
+        1240,
+        500
+      ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
+              "id": "log-failed-entry-1",
               "name": "timestamp",
-              "value": "={{ $json.alert_timestamp }}"
+              "value": "={{ $json.alert_timestamp }}",
+              "type": "string"
             },
             {
+              "id": "log-failed-entry-2",
               "name": "workflow_checked",
-              "value": "={{ $json.alert_workflow_name }}"
+              "value": "={{ $json.alert_workflow_name }}",
+              "type": "string"
             },
             {
+              "id": "log-failed-entry-3",
               "name": "result",
-              "value": "unhealthy"
+              "value": "unhealthy",
+              "type": "string"
             },
             {
+              "id": "log-failed-entry-4",
               "name": "failure_reason",
-              "value": "={{ $json.alert_what_failed }}"
+              "value": "={{ $json.alert_what_failed }}",
+              "type": "string"
             }
           ]
         }
@@ -185,31 +233,51 @@
     "Daily Maintenance Check": {
       "main": [
         [
-          { "node": "Ping Production Webhook", "type": "main", "index": 0 }
+          {
+            "node": "Ping Production Webhook",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
     "Ping Production Webhook": {
       "main": [
         [
-          { "node": "Check Health Status", "type": "main", "index": 0 }
+          {
+            "node": "Check Health Status",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
     "Check Health Status": {
       "main": [
         [
-          { "node": "Log Healthy Entry", "type": "main", "index": 0 }
+          {
+            "node": "Log Healthy Entry",
+            "type": "main",
+            "index": 0
+          }
         ],
         [
-          { "node": "Build Alert Message", "type": "main", "index": 0 }
+          {
+            "node": "Build Alert Message",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
     "Build Alert Message": {
       "main": [
         [
-          { "node": "Log Failed Entry", "type": "main", "index": 0 }
+          {
+            "node": "Log Failed Entry",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     }

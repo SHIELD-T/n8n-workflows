@@ -11,7 +11,7 @@
 Watch for how memory/context gets passed into the agent between runs — that's the mechanism you're recreating.
 
 ## 🛠️ Build It: Step-by-Step
-1. Create a workflow with a **Webhook** trigger (path `learning-agent`) accepting `training_data` (text) and `metrics` (an object like `{"accuracy":75,"efficiency":80}`).
+1. Create a workflow with a **Webhook** trigger (path `learning-agent`) accepting `training_data` (text) and `metrics` (an object like `{"accuracy":75,"efficiency":80}`). A Webhook puts what you send under `body`, so read them as `{{ $json.body.metrics }}` and so on.
 2. Add an **Airtable** (or Google Sheets) node that reads the last 5 logged runs for this agent — this is your "learning history." If you don't have a base set up yet, use a **Set** node with a hardcoded array to simulate it, and note that as a TODO.
 3. Add an **OpenAI** node ("Analyze Performance Trend") whose prompt includes both the current `metrics` and the historical rows, asking it to identify whether performance is improving, flat, or declining, and why.
 4. Add a **Set** node ("Compute Improvement") that calculates a simple delta between this run's metrics and the average of the historical rows (real arithmetic, not a random number).

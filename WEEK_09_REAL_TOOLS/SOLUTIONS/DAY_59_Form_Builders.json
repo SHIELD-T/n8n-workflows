@@ -98,16 +98,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "tally-extract-1",
               "name": "name",
-              "value": "={{ $json.body.name }}"
+              "value": "={{ $json.body.name }}",
+              "type": "string"
             },
             {
+              "id": "tally-extract-2",
               "name": "email",
-              "value": "={{ $json.body.email }}"
+              "value": "={{ $json.body.email }}",
+              "type": "string"
             },
             {
+              "id": "tally-extract-3",
               "name": "message",
-              "value": "={{ $json.body.message }}"
+              "value": "={{ $json.body.message }}",
+              "type": "string"
             }
           ]
         }
@@ -219,12 +225,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "tally-validation-failed-1",
               "name": "error",
-              "value": "Missing required field: name or email"
+              "value": "Missing required field: name or email",
+              "type": "string"
             },
             {
+              "id": "tally-validation-failed-2",
               "name": "raw_payload",
-              "value": "={{ $json }}"
+              "value": "={{ $json }}",
+              "type": "object"
             }
           ]
         }
@@ -257,16 +267,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "typeform-extract-1",
               "name": "name",
-              "value": "={{ $json.body.form_response.answers.find(a => a.field.id === 'name_field_id')?.text }}"
+              "value": "={{ $json.body.form_response.answers.find(a => a.field.id === 'name_field_id')?.text }}",
+              "type": "string"
             },
             {
+              "id": "typeform-extract-2",
               "name": "email",
-              "value": "={{ $json.body.form_response.answers.find(a => a.field.id === 'email_field_id')?.email }}"
+              "value": "={{ $json.body.form_response.answers.find(a => a.field.id === 'email_field_id')?.email }}",
+              "type": "string"
             },
             {
+              "id": "typeform-extract-3",
               "name": "message",
-              "value": "={{ $json.body.form_response.answers.find(a => a.field.id === 'message_field_id')?.text }}"
+              "value": "={{ $json.body.form_response.answers.find(a => a.field.id === 'message_field_id')?.text }}",
+              "type": "string"
             }
           ]
         }
@@ -378,12 +394,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "typeform-validation-failed-1",
               "name": "error",
-              "value": "Missing required field: name or email"
+              "value": "Missing required field: name or email",
+              "type": "string"
             },
             {
+              "id": "typeform-validation-failed-2",
               "name": "raw_payload",
-              "value": "={{ $json }}"
+              "value": "={{ $json }}",
+              "type": "object"
             }
           ]
         }

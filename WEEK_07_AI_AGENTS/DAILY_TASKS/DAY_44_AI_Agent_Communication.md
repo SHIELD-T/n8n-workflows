@@ -11,7 +11,7 @@
 Watch for how the workflow separates "receiving a message" from "deciding what to do with it" — that separation is exactly what you're building today.
 
 ## 🛠️ Build It: Step-by-Step
-1. Create a new workflow with a **Webhook** trigger (path `agent-communication`) that accepts `sender`, `receiver`, `message_type` (`request`/`response`/`broadcast`), and `content`.
+1. Create a new workflow with a **Webhook** trigger (path `agent-communication`) that accepts `sender`, `receiver`, `message_type` (`request`/`response`/`broadcast`), and `content`. A Webhook puts what you send under `body`, so read them as `{{ $json.body.sender }}` and so on.
 2. Add an **IF** node ("Validate Message") that checks `sender`, `receiver`, and `content` are all non-empty. Route the false branch to a **Set** node producing a clear `{"status":"error","reason":"..."}` payload.
 3. On the valid branch, add a **Switch** node keyed on `message_type` with three outputs: `request`, `response`, `broadcast`.
 4. For the `request` output, add an **OpenAI** node that treats `content` as a task and produces a reply, then a **Set** node that packages it as a "response" message back to `sender`.

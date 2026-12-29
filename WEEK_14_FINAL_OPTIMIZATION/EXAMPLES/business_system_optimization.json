@@ -96,31 +96,65 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "optimization-type-condition",
-              "leftValue": "={{ $json.body.optimizationType }}",
-              "rightValue": "workflow",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "optimization-type-condition-1",
+                    "leftValue": "={{ $json.body.optimizationType }}",
+                    "rightValue": "workflow",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "workflow"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "optimization-type-condition-2",
+                    "leftValue": "={{ $json.body.optimizationType }}",
+                    "rightValue": "client",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "client"
             }
-          ],
-          "combinator": "and"
+          ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "id": "optimization-type-router",
       "name": "Optimization Type Router",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         460,
         300
@@ -128,39 +162,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "workflow-optimization-data-1",
               "name": "optimizationName",
-              "value": "Workflow Management Optimization"
+              "value": "Workflow Management Optimization",
+              "type": "string"
             },
             {
+              "id": "workflow-optimization-data-2",
               "name": "optimizationDescription",
-              "value": "Optimize workflow creation, execution, and maintenance processes"
+              "value": "Optimize workflow creation, execution, and maintenance processes",
+              "type": "string"
             },
             {
+              "id": "workflow-optimization-data-3",
               "name": "currentPerformance",
-              "value": "Workflow creation: 2-3 hours, Execution: 5-10 minutes, Error rate: 15%"
+              "value": "Workflow creation: 2-3 hours, Execution: 5-10 minutes, Error rate: 15%",
+              "type": "string"
             },
             {
+              "id": "workflow-optimization-data-4",
               "name": "optimizationGoals",
-              "value": "Creation: 1 hour, Execution: 2-3 minutes, Error rate: 5%"
+              "value": "Creation: 1 hour, Execution: 2-3 minutes, Error rate: 5%",
+              "type": "string"
             },
             {
+              "id": "workflow-optimization-data-5",
               "name": "optimizationStrategies",
-              "value": "Template library, Automated testing, Error handling, Performance monitoring"
+              "value": "Template library, Automated testing, Error handling, Performance monitoring",
+              "type": "string"
             },
             {
+              "id": "workflow-optimization-data-6",
               "name": "expectedImprovements",
-              "value": "50% time reduction, 60% speed improvement, 70% error reduction"
+              "value": "50% time reduction, 60% speed improvement, 70% error reduction",
+              "type": "string"
             },
             {
+              "id": "workflow-optimization-data-7",
               "name": "implementationTimeline",
-              "value": "4 weeks"
+              "value": "4 weeks",
+              "type": "string"
             },
             {
+              "id": "workflow-optimization-data-8",
               "name": "successMetrics",
-              "value": "Time savings, Efficiency gains, Reliability, Maintenance reduction"
+              "value": "Time savings, Efficiency gains, Reliability, Maintenance reduction",
+              "type": "string"
             }
           ]
         },
@@ -169,7 +219,7 @@
       "id": "workflow-optimization-data",
       "name": "Workflow Optimization Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -177,39 +227,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "client-optimization-data-1",
               "name": "optimizationName",
-              "value": "Client Management Optimization"
+              "value": "Client Management Optimization",
+              "type": "string"
             },
             {
+              "id": "client-optimization-data-2",
               "name": "optimizationDescription",
-              "value": "Optimize client onboarding, communication, and satisfaction processes"
+              "value": "Optimize client onboarding, communication, and satisfaction processes",
+              "type": "string"
             },
             {
+              "id": "client-optimization-data-3",
               "name": "currentPerformance",
-              "value": "Onboarding: 2-3 days, Communication: Daily, Satisfaction: 7.5/10"
+              "value": "Onboarding: 2-3 days, Communication: Daily, Satisfaction: 7.5/10",
+              "type": "string"
             },
             {
+              "id": "client-optimization-data-4",
               "name": "optimizationGoals",
-              "value": "Onboarding: 1 day, Communication: As needed, Satisfaction: 9/10"
+              "value": "Onboarding: 1 day, Communication: As needed, Satisfaction: 9/10",
+              "type": "string"
             },
             {
+              "id": "client-optimization-data-5",
               "name": "optimizationStrategies",
-              "value": "Automated onboarding, Proactive communication, Success monitoring, Feedback collection"
+              "value": "Automated onboarding, Proactive communication, Success monitoring, Feedback collection",
+              "type": "string"
             },
             {
+              "id": "client-optimization-data-6",
               "name": "expectedImprovements",
-              "value": "60% onboarding reduction, 40% communication reduction, 20% satisfaction improvement"
+              "value": "60% onboarding reduction, 40% communication reduction, 20% satisfaction improvement",
+              "type": "string"
             },
             {
+              "id": "client-optimization-data-7",
               "name": "implementationTimeline",
-              "value": "3 weeks"
+              "value": "3 weeks",
+              "type": "string"
             },
             {
+              "id": "client-optimization-data-8",
               "name": "successMetrics",
-              "value": "Onboarding time, Communication efficiency, Satisfaction scores, Retention rate"
+              "value": "Onboarding time, Communication efficiency, Satisfaction scores, Retention rate",
+              "type": "string"
             }
           ]
         },
@@ -218,7 +284,7 @@
       "id": "client-optimization-data",
       "name": "Client Optimization Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -226,39 +292,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "financial-optimization-data-1",
               "name": "optimizationName",
-              "value": "Financial Management Optimization"
+              "value": "Financial Management Optimization",
+              "type": "string"
             },
             {
+              "id": "financial-optimization-data-2",
               "name": "optimizationDescription",
-              "value": "Optimize billing, payment, and financial reporting processes"
+              "value": "Optimize billing, payment, and financial reporting processes",
+              "type": "string"
             },
             {
+              "id": "financial-optimization-data-3",
               "name": "currentPerformance",
-              "value": "Billing: 2-3 hours/month, Payment: 5-7 days, Reporting: 4-6 hours/month"
+              "value": "Billing: 2-3 hours/month, Payment: 5-7 days, Reporting: 4-6 hours/month",
+              "type": "string"
             },
             {
+              "id": "financial-optimization-data-4",
               "name": "optimizationGoals",
-              "value": "Billing: 30 minutes/month, Payment: 1-2 days, Reporting: 1 hour/month"
+              "value": "Billing: 30 minutes/month, Payment: 1-2 days, Reporting: 1 hour/month",
+              "type": "string"
             },
             {
+              "id": "financial-optimization-data-5",
               "name": "optimizationStrategies",
-              "value": "Automated billing, Payment processing, Real-time dashboards, Automated reporting"
+              "value": "Automated billing, Payment processing, Real-time dashboards, Automated reporting",
+              "type": "string"
             },
             {
+              "id": "financial-optimization-data-6",
               "name": "expectedImprovements",
-              "value": "90% billing reduction, 70% payment reduction, 85% reporting reduction"
+              "value": "90% billing reduction, 70% payment reduction, 85% reporting reduction",
+              "type": "string"
             },
             {
+              "id": "financial-optimization-data-7",
               "name": "implementationTimeline",
-              "value": "2 weeks"
+              "value": "2 weeks",
+              "type": "string"
             },
             {
+              "id": "financial-optimization-data-8",
               "name": "successMetrics",
-              "value": "Billing efficiency, Payment speed, Reporting accuracy, Financial visibility"
+              "value": "Billing efficiency, Payment speed, Reporting accuracy, Financial visibility",
+              "type": "string"
             }
           ]
         },
@@ -267,7 +349,7 @@
       "id": "financial-optimization-data",
       "name": "Financial Optimization Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         600
@@ -282,7 +364,7 @@
           "propertyValues": [
             {
               "key": "Optimization Type",
-              "textValue": "={{ $json.optimizationType }}"
+              "textValue": "={{ $('Optimization Trigger').item.json.body.optimizationType }}"
             },
             {
               "key": "Description",
@@ -339,7 +421,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.optimizationSlackChannel }}",
-        "text": "🚀 New Optimization Plan!\n\n**{{ $json.optimizationName }}**\n\n{{ $json.optimizationDescription }}\n\n**Current Performance:**\n{{ $json.currentPerformance }}\n\n**Optimization Goals:**\n{{ $json.optimizationGoals }}\n\n**Strategies:**\n{{ $json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ $json.expectedImprovements }}\n\n**Timeline:** {{ $json.implementationTimeline }}\n\nReady to optimize! 🚀",
+        "text": "=🚀 New Optimization Plan!\n\n**{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationName }}**\n\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationDescription }}\n\n**Current Performance:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.currentPerformance }}\n\n**Optimization Goals:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationGoals }}\n\n**Strategies:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.expectedImprovements }}\n\n**Timeline:** {{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.implementationTimeline }}\n\nReady to optimize! 🚀",
         "options": {}
       },
       "id": "slack-optimization-plan",
@@ -357,7 +439,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.optimizationTelegramChannel }}",
-        "text": "🚀 New Optimization Plan!\n\n**{{ $json.optimizationName }}**\n\n{{ $json.optimizationDescription }}\n\n**Current Performance:**\n{{ $json.currentPerformance }}\n\n**Optimization Goals:**\n{{ $json.optimizationGoals }}\n\n**Strategies:**\n{{ $json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ $json.expectedImprovements }}\n\n**Timeline:** {{ $json.implementationTimeline }}\n\nReady to optimize! 🚀",
+        "text": "=🚀 New Optimization Plan!\n\n**{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationName }}**\n\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationDescription }}\n\n**Current Performance:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.currentPerformance }}\n\n**Optimization Goals:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationGoals }}\n\n**Strategies:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.expectedImprovements }}\n\n**Timeline:** {{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.implementationTimeline }}\n\nReady to optimize! 🚀",
         "options": {}
       },
       "id": "telegram-optimization-plan",
@@ -412,7 +494,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Optimization plan processed successfully',\n  optimizationType: $json.optimizationType,\n  optimizationName: $json.optimizationName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Optimization plan processed successfully',\n  optimizationType: $('Optimization Trigger').item.json.body.optimizationType,\n  optimizationName: ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "optimization-response",

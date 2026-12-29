@@ -47,16 +47,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "user_name",
-              "value": "John Doe"
+              "value": "John Doe",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "user_email",
-              "value": "john@example.com"
+              "value": "john@example.com",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "action_type",
-              "value": "manual_trigger"
+              "value": "manual_trigger",
+              "type": "string"
             }
           ]
         }
@@ -75,16 +81,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "processed_name",
-              "value": "={{ $json.user_name.toUpperCase() }}"
+              "value": "={{ $json.user_name.toUpperCase() }}",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "processed_email",
-              "value": "={{ $json.user_email.toLowerCase() }}"
+              "value": "={{ $json.user_email.toLowerCase() }}",
+              "type": "string"
             },
             {
+              "id": "set2-3",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -101,7 +113,9 @@
       ],
       "parameters": {
         "path": "trigger-actions",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {
@@ -115,12 +129,27 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.body.data }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json.body.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -137,12 +166,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "processed_data",
-              "value": "={{ $json.body.data.trim() }}"
+              "value": "={{ $json.body.data.trim() }}",
+              "type": "string"
             },
             {
+              "id": "set3-2",
               "name": "action_type",
-              "value": "webhook_trigger"
+              "value": "webhook_trigger",
+              "type": "string"
             }
           ]
         }
@@ -175,8 +208,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             }
           ]
         }
@@ -232,16 +267,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "report_type",
-              "value": "scheduled_collection"
+              "value": "scheduled_collection",
+              "type": "string"
             },
             {
+              "id": "set5-2",
               "name": "generated_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set5-3",
               "name": "status",
-              "value": "Completed"
+              "value": "Completed",
+              "type": "string"
             }
           ]
         }

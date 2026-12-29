@@ -123,19 +123,25 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-finalization-status-1",
               "name": "finalization_status",
-              "value": "portfolio_finalized"
+              "value": "portfolio_finalized",
+              "type": "string"
             },
             {
+              "id": "set-finalization-status-2",
               "name": "finalization_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-finalization-status-3",
               "name": "finalization_message",
-              "value": "Portfolio finalized successfully"
+              "value": "Portfolio finalized successfully",
+              "type": "string"
             }
           ]
         },
@@ -144,7 +150,7 @@
       "id": "set-finalization-status",
       "name": "Set Finalization Status",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -156,7 +162,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "getAll",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "options": {
           "filter": {
             "property": "Portfolio Status",
@@ -181,8 +187,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🎨 Portfolio Finalized!\n\nPortfolio: {{ $json.portfolio_name }}\nStatus: {{ $json.finalization_status }}\nFinalized: {{ $json.finalization_timestamp }}\nMessage: {{ $json.finalization_message }}",
+        "channel": "#your-channel",
+        "text": "=🎨 Portfolio Finalized!\n\nPortfolio: {{ $('Portfolio Finalization Trigger').item.json.body.portfolio_name }}\nStatus: {{ $('Set Finalization Status').item.json.finalization_status }}\nFinalized: {{ $('Set Finalization Status').item.json.finalization_timestamp }}\nMessage: {{ $('Set Finalization Status').item.json.finalization_message }}",
         "otherOptions": {}
       },
       "id": "send-finalization-notification",
@@ -196,19 +202,25 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-error-status-1",
               "name": "error_status",
-              "value": "portfolio_not_finalized"
+              "value": "portfolio_not_finalized",
+              "type": "string"
             },
             {
+              "id": "set-error-status-2",
               "name": "error_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-error-status-3",
               "name": "error_message",
-              "value": "Portfolio not yet finalized"
+              "value": "Portfolio not yet finalized",
+              "type": "string"
             }
           ]
         },
@@ -217,7 +229,7 @@
       "id": "set-error-status",
       "name": "Set Error Status",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -229,8 +241,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "⚠️ Portfolio Status Check\n\nPortfolio: {{ $json.portfolio_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
+        "channel": "#your-channel",
+        "text": "=⚠️ Portfolio Status Check\n\nPortfolio: {{ $('Portfolio Finalization Trigger').item.json.body.portfolio_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },
       "id": "send-error-notification",

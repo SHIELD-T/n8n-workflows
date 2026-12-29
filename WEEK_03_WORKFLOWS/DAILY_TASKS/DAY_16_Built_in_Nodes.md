@@ -15,7 +15,7 @@
 2. Add HTTP Request node "Fetch Data via HTTP": Method GET, URL = `{{ $json.api_url }}`, Response Format JSON. Execute and confirm the output panel shows an array of ~100 post objects.
 3. Add IF node "Check Data Validity": condition — array `{{ $json }}` is not empty. Leave the false branch for now; you'll wire an error handler there in step 6.
 4. Add SplitInBatches node "Split Data into Batches": batchSize = `{{ $('Set API Configuration').item.json.batch_size }}`. This turns the ~100-item array into batches of 5.
-5. After the batch loop, add a Set node "Process Each Batch" capturing `batch_size` = `{{ $json.length }}` and `batch_id` = `{{ $now.format('YYYYMMDDHHmmss') }}`.
+5. After the batch loop, add a Set node "Process Each Batch" capturing `batch_size` = `{{ $json.length }}` and `batch_id` = `{{ $now.format('yyyyMMddHHmmss') }}`.
 6. Add a second IF node "Check Batch Content": number condition `{{ $json.batch_size }}` larger than 0. Wire its false branch to a Set node "Handle Empty Batch" with `warning_message` = "Batch contains no data".
 7. Execute the whole workflow and confirm in Execution History that SplitInBatches ran multiple times (once per batch of 5) — check its output count across iterations.
 8. Test the first IF node's false path deliberately: temporarily change the HTTP Request URL to `https://jsonplaceholder.typicode.com/invalid-endpoint` and confirm the empty response routes to your error-handling branch instead of the success path.

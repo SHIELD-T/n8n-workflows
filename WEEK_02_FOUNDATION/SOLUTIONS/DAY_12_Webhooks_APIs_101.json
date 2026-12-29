@@ -61,18 +61,13 @@
         "method": "GET",
         "url": "https://httpbin.org/status/500",
         "options": {
-          "timeout": 10000,
-          "response": {
-            "response": {
-              "neverError": true
-            }
-          },
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
-          }
+          "timeout": 10000
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "id": "http3",
@@ -98,6 +93,14 @@
               "value": "your_openweathermap_api_key"
             }
           ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
         }
       }
     },
@@ -112,13 +115,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.statusCode }}",
-              "operation": "equal",
-              "value2": 429
+              "id": "if1-1",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 429,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -135,8 +151,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "note",
-              "value": "rate limited, would retry"
+              "value": "rate limited, would retry",
+              "type": "string"
             }
           ]
         }
@@ -155,8 +173,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "items",
-              "value": "={{ [{id:1},{id:2},{id:3},{id:4},{id:5}] }}"
+              "value": "={{ [{id:1},{id:2},{id:3},{id:4},{id:5}] }}",
+              "type": "array"
             }
           ]
         }
@@ -201,7 +221,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://jsonplaceholder.typicode.com/posts/{{ $json.id }}"
+        "url": "=https://jsonplaceholder.typicode.com/posts/{{ $json.id }}"
       }
     },
     {

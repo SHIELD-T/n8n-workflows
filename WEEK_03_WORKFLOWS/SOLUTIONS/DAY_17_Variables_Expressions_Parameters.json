@@ -47,12 +47,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "user_input",
-              "value": "={{ $json.input || 'Sample User Data' }}"
+              "value": "={{ $json.input || 'Sample User Data' }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -71,16 +75,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "processed_text",
-              "value": "={{ $json.user_input.trim().toUpperCase() }}"
+              "value": "={{ $json.user_input.trim().toUpperCase() }}",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "text_length",
-              "value": "={{ $json.user_input.length }}"
+              "value": "={{ $json.user_input.length }}",
+              "type": "number"
             },
             {
+              "id": "set2-3",
               "name": "word_count",
-              "value": "={{ $json.user_input.split(' ').length }}"
+              "value": "={{ $json.user_input.split(' ').length }}",
+              "type": "number"
             }
           ]
         }
@@ -99,16 +109,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "current_date",
-              "value": "={{ $now.format('yyyy-MM-dd') }}"
+              "value": "={{ $now.format('yyyy-MM-dd') }}",
+              "type": "string"
             },
             {
+              "id": "set3-2",
               "name": "processing_duration",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Set Dynamic Data').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             },
             {
+              "id": "set3-3",
               "name": "future_date",
-              "value": "={{ $now.plus({ days: 7 }).format('yyyy-MM-dd') }}"
+              "value": "={{ $now.plus({ days: 7 }).format('yyyy-MM-dd') }}",
+              "type": "string"
             }
           ]
         }
@@ -127,12 +143,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "random_number",
-              "value": "={{ Math.floor(Math.random() * 100) }}"
+              "value": "={{ Math.floor(Math.random() * 100) }}",
+              "type": "number"
             },
             {
+              "id": "set4-2",
               "name": "percentage",
-              "value": "={{ Math.round(($json.word_count / $json.text_length) * 100) }}"
+              "value": "={{ Math.round(($('Expression 1: String Processing').item.json.word_count / $('Expression 1: String Processing').item.json.text_length) * 100) }}",
+              "type": "number"
             }
           ]
         }
@@ -151,12 +171,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "text_category",
-              "value": "={{ $json.text_length > 50 ? 'long' : 'short' }}"
+              "value": "={{ $('Expression 1: String Processing').item.json.text_length > 50 ? 'long' : 'short' }}",
+              "type": "string"
             },
             {
+              "id": "set5-2",
               "name": "complexity_level",
-              "value": "={{ $json.word_count > 10 ? 'complex' : 'simple' }}"
+              "value": "={{ $('Expression 1: String Processing').item.json.word_count > 10 ? 'complex' : 'simple' }}",
+              "type": "string"
             }
           ]
         }
@@ -175,8 +199,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set6-1",
               "name": "final_report",
-              "value": "=Text Category: {{ $json.text_category }}\\nComplexity: {{ $json.complexity_level }}\\nWord Count: {{ $json.word_count }}\\nText Length: {{ $json.text_length }}\\nRandom Number: {{ $json.random_number }}"
+              "value": "=Text Category: {{ $json.text_category }}\\nComplexity: {{ $json.complexity_level }}\\nWord Count: {{ $('Expression 1: String Processing').item.json.word_count }}\\nText Length: {{ $('Expression 1: String Processing').item.json.text_length }}\\nRandom Number: {{ $('Expression 3: Math Operations').item.json.random_number }}",
+              "type": "string"
             }
           ]
         }

@@ -47,8 +47,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "json_data",
-              "value": "={{ [{\"id\":1,\"name\":\"John Doe\",\"email\":\"john@example.com\",\"age\":30,\"city\":\"New York\"},{\"id\":2,\"name\":\"Jane Smith\",\"email\":\"jane@example.com\",\"age\":25,\"city\":\"Los Angeles\"},{\"id\":3,\"name\":\"Bob Johnson\",\"email\":\"bob@example.com\",\"age\":35,\"city\":\"Chicago\"},{\"id\":4,\"name\":\"Incomplete Record\",\"age\":40,\"city\":\"Miami\"}] }}"
+              "value": "={{ [{\"id\":1,\"name\":\"John Doe\",\"email\":\"john@example.com\",\"age\":30,\"city\":\"New York\"},{\"id\":2,\"name\":\"Jane Smith\",\"email\":\"jane@example.com\",\"age\":25,\"city\":\"Los Angeles\"},{\"id\":3,\"name\":\"Bob Johnson\",\"email\":\"bob@example.com\",\"age\":35,\"city\":\"Chicago\"},{\"id\":4,\"name\":\"Incomplete Record\",\"age\":40,\"city\":\"Miami\"}] }}",
+              "type": "array"
             }
           ]
         }
@@ -65,12 +67,27 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.json_data }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json.json_data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -87,12 +104,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "cleaned_data",
-              "value": "={{ $json.json_data.filter(item => item.name && item.email && item.age) }}"
+              "value": "={{ $json.json_data.filter(item => item.name && item.email && item.age) }}",
+              "type": "array"
             },
             {
+              "id": "set2-2",
               "name": "cleaned_count",
-              "value": "={{ $json.json_data.filter(item => item.name && item.email && item.age).length }}"
+              "value": "={{ $json.json_data.filter(item => item.name && item.email && item.age).length }}",
+              "type": "number"
             }
           ]
         }
@@ -111,12 +132,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "csv_headers",
-              "value": "id,name,email,age,city"
+              "value": "id,name,email,age,city",
+              "type": "string"
             },
             {
+              "id": "set3-2",
               "name": "csv_rows",
-              "value": "={{ $json.cleaned_data.map(item => `${item.id},${item.name},${item.email},${item.age},${item.city}`).join('\\n') }}"
+              "value": "={{ $json.cleaned_data.map(item => `${item.id},${item.name},${item.email},${item.age},${item.city}`).join('\\n') }}",
+              "type": "string"
             }
           ]
         }
@@ -133,7 +158,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "return items[0].json.cleaned_data.map(r => ({ json: r }));"
+        "jsCode": "return $('Clean and Validate Data').first().json.cleaned_data.map(r => ({ json: r }));"
       }
     },
     {
@@ -163,12 +188,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "enhanced_age_group",
-              "value": "={{ $json.age > 30 ? 'adult' : 'young_adult' }}"
+              "value": "={{ $json.age > 30 ? 'adult' : 'young_adult' }}",
+              "type": "string"
             },
             {
+              "id": "set4-2",
               "name": "enhanced_email",
-              "value": "={{ $json.email.toLowerCase().trim() }}"
+              "value": "={{ $json.email.toLowerCase().trim() }}",
+              "type": "string"
             }
           ]
         }
@@ -187,12 +216,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "csv_content",
-              "value": "={{ 'id,name,email,age,city\\n' + $('Transform to CSV Format').item.json.csv_rows }}"
+              "value": "={{ 'id,name,email,age,city\\n' + $('Transform to CSV Format').item.json.csv_rows }}",
+              "type": "string"
             },
             {
+              "id": "set5-2",
               "name": "csv_filename",
-              "value": "={{ 'processed_data_' + $now.format('yyyyMMddHHmmss') + '.csv' }}"
+              "value": "={{ 'processed_data_' + $now.format('yyyyMMddHHmmss') + '.csv' }}",
+              "type": "string"
             }
           ]
         }
@@ -211,8 +244,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set6-1",
               "name": "error",
-              "value": "json_data array was empty"
+              "value": "json_data array was empty",
+              "type": "string"
             }
           ]
         }

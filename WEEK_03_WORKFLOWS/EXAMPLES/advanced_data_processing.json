@@ -93,16 +93,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "data-input-3-1",
               "name": "raw_data",
-              "value": "={{ $json.data || 'Sample data for processing' }}"
+              "value": "={{ $json.data || 'Sample data for processing' }}",
+              "type": "string"
             },
             {
+              "id": "data-input-3-2",
               "name": "processing_type",
-              "value": "advanced"
+              "value": "advanced",
+              "type": "string"
             },
             {
+              "id": "data-input-3-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -121,16 +127,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "data-cleaning-3-1",
               "name": "cleaned_data",
-              "value": "={{ $json.raw_data.trim().toLowerCase() }}"
+              "value": "={{ $json.raw_data.trim().toLowerCase() }}",
+              "type": "string"
             },
             {
+              "id": "data-cleaning-3-2",
               "name": "cleaning_completed",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "data-cleaning-3-3",
               "name": "cleaning_duration",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -149,20 +161,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "data-transformation-3-1",
               "name": "word_count",
-              "value": "={{ $json.cleaned_data.split(' ').length }}"
+              "value": "={{ $json.cleaned_data.split(' ').length }}",
+              "type": "number"
             },
             {
+              "id": "data-transformation-3-2",
               "name": "character_count",
-              "value": "={{ $json.cleaned_data.length }}"
+              "value": "={{ $json.cleaned_data.length }}",
+              "type": "number"
             },
             {
+              "id": "data-transformation-3-3",
               "name": "transformation_completed",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "data-transformation-3-4",
               "name": "transformation_duration",
-              "value": "={{ $now.diff($json.cleaning_completed, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.cleaning_completed, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -181,16 +201,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "data-analysis-3-1",
               "name": "analysis_results",
-              "value": "={{ { \"word_count\": $json.word_count, \"character_count\": $json.character_count, \"average_word_length\": Math.round($json.character_count / $json.word_count * 100) / 100 } }}"
+              "value": "={{ { \"word_count\": $json.word_count, \"character_count\": $json.character_count, \"average_word_length\": Math.round($json.character_count / $json.word_count * 100) / 100 } }}",
+              "type": "object"
             },
             {
+              "id": "data-analysis-3-2",
               "name": "analysis_completed",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "data-analysis-3-3",
               "name": "total_duration",
-              "value": "={{ $now.diff($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Input Data').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -209,16 +235,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "result-formatting-3-1",
               "name": "final_report",
-              "value": "📊 Data Processing Report\n\n*Original Data:* {{ $json.raw_data }}\n*Cleaned Data:* {{ $json.cleaned_data }}\n*Word Count:* {{ $json.analysis_results.word_count }}\n*Character Count:* {{ $json.analysis_results.character_count }}\n*Average Word Length:* {{ $json.analysis_results.average_word_length }}\n*Total Processing Time:* {{ $json.total_duration }}ms"
+              "value": "📊 Data Processing Report\n\n*Original Data:* {{ $json.raw_data }}\n*Cleaned Data:* {{ $json.cleaned_data }}\n*Word Count:* {{ $json.analysis_results.word_count }}\n*Character Count:* {{ $json.analysis_results.character_count }}\n*Average Word Length:* {{ $json.analysis_results.average_word_length }}\n*Total Processing Time:* {{ $json.total_duration }}ms",
+              "type": "string"
             },
             {
+              "id": "result-formatting-3-2",
               "name": "report_generated",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "result-formatting-3-3",
               "name": "status",
-              "value": "completed"
+              "value": "completed",
+              "type": "string"
             }
           ]
         }

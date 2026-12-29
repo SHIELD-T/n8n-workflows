@@ -92,27 +92,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-strategy-data-1",
               "name": "strategy_type",
-              "value": "={{ $json.body.strategy_type }}"
+              "value": "={{ $json.body.strategy_type }}",
+              "type": "string"
             },
             {
+              "id": "set-strategy-data-2",
               "name": "strategy_priority",
-              "value": "={{ $json.body.strategy_priority }}"
+              "value": "={{ $json.body.strategy_priority }}",
+              "type": "string"
             },
             {
+              "id": "set-strategy-data-3",
               "name": "strategy_status",
-              "value": "={{ $json.body.strategy_status }}"
+              "value": "={{ $json.body.strategy_status }}",
+              "type": "string"
             },
             {
+              "id": "set-strategy-data-4",
               "name": "strategy_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-strategy-data-5",
               "name": "strategy_notes",
-              "value": "={{ $json.body.strategy_notes }}"
+              "value": "={{ $json.body.strategy_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -121,7 +131,7 @@
       "id": "set-strategy-data",
       "name": "Set Strategy Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -133,7 +143,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Advanced Business Strategy Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -175,8 +185,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "🎯 Advanced Business Strategy Update\n\nType: {{ $json.strategy_type }}\nPriority: {{ $json.strategy_priority }}\nStatus: {{ $json.strategy_status }}\nUpdated: {{ $json.strategy_timestamp }}\nNotes: {{ $json.strategy_notes }}",
+        "channel": "#your-channel",
+        "text": "=🎯 Advanced Business Strategy Update\n\nType: {{ $('Set Strategy Data').item.json.strategy_type }}\nPriority: {{ $('Set Strategy Data').item.json.strategy_priority }}\nStatus: {{ $('Set Strategy Data').item.json.strategy_status }}\nUpdated: {{ $('Set Strategy Data').item.json.strategy_timestamp }}\nNotes: {{ $('Set Strategy Data').item.json.strategy_notes }}",
         "otherOptions": {}
       },
       "id": "send-strategy-notification",

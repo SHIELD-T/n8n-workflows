@@ -50,20 +50,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "error_type",
-              "value": "={{ $json.body.error_type || 'UNKNOWN' }}"
+              "value": "={{ $json.body.error_type || 'UNKNOWN' }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "error_message",
-              "value": "={{ $json.body.error_message || 'No error message provided' }}"
+              "value": "={{ $json.body.error_message || 'No error message provided' }}",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "error_code",
-              "value": "={{ $json.body.error_code || 'N/A' }}"
+              "value": "={{ $json.body.error_code || 'N/A' }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "severity",
-              "value": "={{ $json.body.severity || 'MEDIUM' }}"
+              "value": "={{ $json.body.severity || 'MEDIUM' }}",
+              "type": "string"
             }
           ]
         }
@@ -80,13 +88,26 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.severity }}",
-              "operation": "equal",
-              "value2": "HIGH"
+              "id": "if1-1",
+              "leftValue": "={{ $json.severity }}",
+              "rightValue": "HIGH",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -103,8 +124,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "alert_message",
-              "value": "=🚨 HIGH SEVERITY ERROR: {{ $json.error_message }}"
+              "value": "=🚨 HIGH SEVERITY ERROR: {{ $json.error_message }}",
+              "type": "string"
             }
           ]
         }
@@ -123,8 +146,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "alert_message",
-              "value": "=⚠️ MEDIUM SEVERITY: {{ $json.error_message }}"
+              "value": "=⚠️ MEDIUM SEVERITY: {{ $json.error_message }}",
+              "type": "string"
             }
           ]
         }
@@ -143,8 +168,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "logged_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -177,15 +204,15 @@
           "timeout": 5000,
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
-          },
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
           }
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "id": "if2",
@@ -198,13 +225,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.statusCode }}",
-              "operation": "largerEqual",
-              "value2": 400
+              "id": "if2-1",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 400,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },
@@ -221,16 +261,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "error_type",
-              "value": "API_ERROR"
+              "value": "API_ERROR",
+              "type": "string"
             },
             {
+              "id": "set5-2",
               "name": "error_code",
-              "value": "={{ $json.statusCode }}"
+              "value": "={{ $json.statusCode }}",
+              "type": "number"
             },
             {
+              "id": "set5-3",
               "name": "error_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

@@ -13,13 +13,13 @@
 ## 🛠️ Build It: Step-by-Step
 1. New workflow. Add a **Webhook** node named "Conditional Webhook" — HTTP Method `POST`, Path `advanced-webhook`. Copy its Test URL.
 2. Add an **IF** node "Validate Data" connected to it. Conditions (String, combinator AND): `{{ $json.body.type }}` "is not empty", and `{{ $json.body.data }}` "is not empty".
-3. On the true branch, add a **Set/Edit Fields** node "Process Valid Data" with fields: `processed_type` = `{{ $json.body.type }}`, `processed_data` = `{{ $json.body.data }}`, `processed_at` = `{{ $now }}`, `status` = `processed`.
-4. Add a **Respond to Webhook** node after it: Respond With = JSON, Response Body = `{{ { "status": "success", "processed_at": $json.processed_at } } }}`.
+3. On the true branch, add a **Set/Edit Fields** node "Process Valid Data" with fields: `processed_type` = `{{ $json.body.type }}`, `processed_data` = `{{ $json.body.data }}`, `processed_at` = `{{ $now.toISO() }}`, `status` = `processed`.
+4. Add a **Respond to Webhook** node after it: Respond With = JSON, Response Body = `{{ { "status": "success", "processed_at": $json.processed_at } }}`. In the Webhook node, set Respond to "Using 'Respond to Webhook' Node", or n8n won't let the workflow start.
 5. Click **Execute Workflow** (so it listens for a test call), then from a terminal run:
    `curl -X POST <your-webhook-test-url> -H "Content-Type: application/json" -d '{"type":"order","data":"test-payload"}'`
    Confirm you get back `{"status":"success","processed_at":"..."}`.
-6. Re-run the curl with `-d '{"type":"order"}'` (missing `data`) and confirm in Execution History that the IF node's false branch fired instead of the success path.
-7. Build a second, separate workflow: **Schedule Trigger** (Interval: every 2 hours) → **IF** node "Check Business Hours" (Number: `{{ $now.hour() }}` ≥ 9 AND `{{ $now.hour() }}` < 17) → **Set** node with `task_type`, `executed_at`, `is_business_hours`. Trigger it manually and confirm the branch taken matches the current hour.
+6. Re-run the same curl, header included, with `-d '{"type":"order"}'` (missing `data`) and confirm in Execution History that the IF node's false branch fired instead of the success path.
+7. Build a second, separate workflow: **Schedule Trigger** (Interval: every 2 hours) → **IF** node "Check Business Hours" (Number: `{{ $now.hour }}` ≥ 9 AND `{{ $now.hour }}` < 17) → **Set** node with `task_type`, `executed_at`, `is_business_hours`. Trigger it manually and confirm the branch taken matches the current hour.
 8. Build a third workflow where **both** a Manual Trigger and the Webhook node from step 1 feed into the same "Validate Data" IF node. Execute once manually and once via curl, and confirm both runs appear in Execution History with the same downstream logic applied.
 
 **Stuck?** Import `WEEK_02_FOUNDATION/EXAMPLES/advanced_triggers_debugging.json` (Menu → Import from File in n8n) to see a working version with all three trigger types wired to shared validation and processing logic, then compare it to what you built.
