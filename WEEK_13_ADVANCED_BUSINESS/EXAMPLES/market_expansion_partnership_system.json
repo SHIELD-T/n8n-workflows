@@ -406,7 +406,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.businessSlackChannel }}",
-        "text": "🎯 New Market Expansion Plan!\n\n**{{ $json.marketName }}**\n\n**Market Details:**\nSize: {{ $json.marketSize }}\nGrowth: {{ $json.growthRate }}\n\n**Strategy:**\nEntry: {{ $json.entryStrategy }}\nPricing: {{ $json.pricingModel }}\nBrand: {{ $json.brandPositioning }}\n\n**Partnership:**\n{{ $json.partnershipApproach }}\n\n**Timeline:** {{ $json.timeline }}\n**Investment:** {{ $json.investment }}\n\nReady to expand! 🚀",
+        "text": "=🎯 New Market Expansion Plan!\n\n**{{ $json.marketName }}**\n\n**Market Details:**\nSize: {{ $json.marketSize }}\nGrowth: {{ $json.growthRate }}\n\n**Strategy:**\nEntry: {{ $json.entryStrategy }}\nPricing: {{ $json.pricingModel }}\nBrand: {{ $json.brandPositioning }}\n\n**Partnership:**\n{{ $json.partnershipApproach }}\n\n**Timeline:** {{ $json.timeline }}\n**Investment:** {{ $json.investment }}\n\nReady to expand! 🚀",
         "options": {}
       },
       "id": "slack-market-expansion",
@@ -424,7 +424,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.businessTelegramChannel }}",
-        "text": "🎯 New Market Expansion Plan!\n\n**{{ $json.marketName }}**\n\n**Market Details:**\nSize: {{ $json.marketSize }}\nGrowth: {{ $json.growthRate }}\n\n**Strategy:**\nEntry: {{ $json.entryStrategy }}\nPricing: {{ $json.pricingModel }}\nBrand: {{ $json.brandPositioning }}\n\n**Partnership:**\n{{ $json.partnershipApproach }}\n\n**Timeline:** {{ $json.timeline }}\n**Investment:** {{ $json.investment }}\n\nReady to expand! 🚀",
+        "text": "=🎯 New Market Expansion Plan!\n\n**{{ $json.marketName }}**\n\n**Market Details:**\nSize: {{ $json.marketSize }}\nGrowth: {{ $json.growthRate }}\n\n**Strategy:**\nEntry: {{ $json.entryStrategy }}\nPricing: {{ $json.pricingModel }}\nBrand: {{ $json.brandPositioning }}\n\n**Partnership:**\n{{ $json.partnershipApproach }}\n\n**Timeline:** {{ $json.timeline }}\n**Investment:** {{ $json.investment }}\n\nReady to expand! 🚀",
         "options": {}
       },
       "id": "telegram-market-expansion",

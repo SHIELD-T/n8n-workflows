@@ -384,7 +384,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.legacySlackChannel }}",
-        "text": "🏆 New Legacy Building Plan!\n\n**{{ $json.legacyName }}**\n\n{{ $json.legacyDescription }}\n\n**Documentation:**\n{{ $json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
+        "text": "=🏆 New Legacy Building Plan!\n\n**{{ $json.legacyName }}**\n\n{{ $json.legacyDescription }}\n\n**Documentation:**\n{{ $json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
         "options": {}
       },
       "id": "slack-legacy-plan",
@@ -402,7 +402,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.legacyTelegramChannel }}",
-        "text": "🏆 New Legacy Building Plan!\n\n**{{ $json.legacyName }}**\n\n{{ $json.legacyDescription }}\n\n**Documentation:**\n{{ $json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
+        "text": "=🏆 New Legacy Building Plan!\n\n**{{ $json.legacyName }}**\n\n{{ $json.legacyDescription }}\n\n**Documentation:**\n{{ $json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
         "options": {}
       },
       "id": "telegram-legacy-plan",

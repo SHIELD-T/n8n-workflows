@@ -428,7 +428,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.clientSlackChannel }}",
-        "text": "🎉 New AaaS Service Available!\n\n**{{ $json.serviceName }}**\n\n{{ $json.serviceDescription }}\n\n**Features:**\n{{ $json.serviceFeatures }}\n\n**Pricing:**\nMonthly: ${{ $json.monthlyPrice }}\nAnnual: ${{ $json.annualPrice }} (2 months free)\nSetup: ${{ $json.setupFee }}\n\n**SLA:**\nUptime: {{ $json.slaUptime }}\nResponse: {{ $json.responseTime }}\nResolution: {{ $json.resolutionTime }}\n\n**Target:** {{ $json.targetMarket }}\n\nReady to scale! 🚀",
+        "text": "=🎉 New AaaS Service Available!\n\n**{{ $json.serviceName }}**\n\n{{ $json.serviceDescription }}\n\n**Features:**\n{{ $json.serviceFeatures }}\n\n**Pricing:**\nMonthly: ${{ $json.monthlyPrice }}\nAnnual: ${{ $json.annualPrice }} (2 months free)\nSetup: ${{ $json.setupFee }}\n\n**SLA:**\nUptime: {{ $json.slaUptime }}\nResponse: {{ $json.responseTime }}\nResolution: {{ $json.resolutionTime }}\n\n**Target:** {{ $json.targetMarket }}\n\nReady to scale! 🚀",
         "options": {}
       },
       "id": "slack-service-notification",
@@ -446,7 +446,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.clientTelegramChannel }}",
-        "text": "🎉 New AaaS Service Available!\n\n**{{ $json.serviceName }}**\n\n{{ $json.serviceDescription }}\n\n**Features:**\n{{ $json.serviceFeatures }}\n\n**Pricing:**\nMonthly: ${{ $json.monthlyPrice }}\nAnnual: ${{ $json.annualPrice }} (2 months free)\nSetup: ${{ $json.setupFee }}\n\n**SLA:**\nUptime: {{ $json.slaUptime }}\nResponse: {{ $json.responseTime }}\nResolution: {{ $json.resolutionTime }}\n\n**Target:** {{ $json.targetMarket }}\n\nReady to scale! 🚀",
+        "text": "=🎉 New AaaS Service Available!\n\n**{{ $json.serviceName }}**\n\n{{ $json.serviceDescription }}\n\n**Features:**\n{{ $json.serviceFeatures }}\n\n**Pricing:**\nMonthly: ${{ $json.monthlyPrice }}\nAnnual: ${{ $json.annualPrice }} (2 months free)\nSetup: ${{ $json.setupFee }}\n\n**SLA:**\nUptime: {{ $json.slaUptime }}\nResponse: {{ $json.responseTime }}\nResolution: {{ $json.resolutionTime }}\n\n**Target:** {{ $json.targetMarket }}\n\nReady to scale! 🚀",
         "options": {}
       },
       "id": "telegram-service-notification",

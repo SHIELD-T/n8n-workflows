@@ -260,7 +260,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "⚡ High Impact Optimization!\n\nWorkflow: {{ $json.workflow_id }}\nType: {{ $json.optimization_type }}\nImprovement: {{ $json.improvement_percentage }}%\nOptimized: {{ $json.optimization_timestamp }}\nNotes: {{ $json.optimization_notes }}",
+        "text": "=⚡ High Impact Optimization!\n\nWorkflow: {{ $json.workflow_id }}\nType: {{ $json.optimization_type }}\nImprovement: {{ $json.improvement_percentage }}%\nOptimized: {{ $json.optimization_timestamp }}\nNotes: {{ $json.optimization_notes }}",
         "otherOptions": {}
       },
       "id": "send-high-impact-alert",
@@ -279,7 +279,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🔧 Workflow Optimization Update\n\nWorkflow: {{ $json.workflow_id }}\nType: {{ $json.optimization_type }}\nImprovement: {{ $json.improvement_percentage }}%\nOptimized: {{ $json.optimization_timestamp }}\nNotes: {{ $json.optimization_notes }}",
+        "text": "=🔧 Workflow Optimization Update\n\nWorkflow: {{ $json.workflow_id }}\nType: {{ $json.optimization_type }}\nImprovement: {{ $json.improvement_percentage }}%\nOptimized: {{ $json.optimization_timestamp }}\nNotes: {{ $json.optimization_notes }}",
         "otherOptions": {}
       },
       "id": "send-optimization-update",

@@ -188,7 +188,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🎨 Portfolio Finalized!\n\nPortfolio: {{ $json.portfolio_name }}\nStatus: {{ $json.finalization_status }}\nFinalized: {{ $json.finalization_timestamp }}\nMessage: {{ $json.finalization_message }}",
+        "text": "=🎨 Portfolio Finalized!\n\nPortfolio: {{ $json.portfolio_name }}\nStatus: {{ $json.finalization_status }}\nFinalized: {{ $json.finalization_timestamp }}\nMessage: {{ $json.finalization_message }}",
         "otherOptions": {}
       },
       "id": "send-finalization-notification",
@@ -242,7 +242,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "⚠️ Portfolio Status Check\n\nPortfolio: {{ $json.portfolio_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
+        "text": "=⚠️ Portfolio Status Check\n\nPortfolio: {{ $json.portfolio_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },
       "id": "send-error-notification",

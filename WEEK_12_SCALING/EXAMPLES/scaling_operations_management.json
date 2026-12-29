@@ -185,7 +185,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "📈 Scaling Operations Update\n\nOperation: {{ $json.operation_type }}\nFactor: {{ $json.scaling_factor }}\nStatus: {{ $json.scaling_status }}\nScaled: {{ $json.scaling_timestamp }}\nNotes: {{ $json.scaling_notes }}",
+        "text": "=📈 Scaling Operations Update\n\nOperation: {{ $json.operation_type }}\nFactor: {{ $json.scaling_factor }}\nStatus: {{ $json.scaling_status }}\nScaled: {{ $json.scaling_timestamp }}\nNotes: {{ $json.scaling_notes }}",
         "otherOptions": {}
       },
       "id": "send-scaling-notification",

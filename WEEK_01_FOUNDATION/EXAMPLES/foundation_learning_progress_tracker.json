@@ -217,7 +217,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🎉 Foundation Week Complete!\n\nStudent: {{ $json.student_id }}\nLesson: {{ $json.lesson_completed }}\nProgress: {{ $json.progress_percentage }}%\nCompleted: {{ $json.completion_timestamp }}\nNotes: {{ $json.learning_notes }}",
+        "text": "=🎉 Foundation Week Complete!\n\nStudent: {{ $json.student_id }}\nLesson: {{ $json.lesson_completed }}\nProgress: {{ $json.progress_percentage }}%\nCompleted: {{ $json.completion_timestamp }}\nNotes: {{ $json.learning_notes }}",
         "otherOptions": {}
       },
       "id": "send-completion-celebration",
@@ -236,7 +236,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "📚 Learning Progress Update\n\nStudent: {{ $json.student_id }}\nLesson: {{ $json.lesson_completed }}\nProgress: {{ $json.progress_percentage }}%\nUpdated: {{ $json.completion_timestamp }}\nNotes: {{ $json.learning_notes }}",
+        "text": "=📚 Learning Progress Update\n\nStudent: {{ $json.student_id }}\nLesson: {{ $json.lesson_completed }}\nProgress: {{ $json.progress_percentage }}%\nUpdated: {{ $json.completion_timestamp }}\nNotes: {{ $json.learning_notes }}",
         "otherOptions": {}
       },
       "id": "send-progress-update",

@@ -359,7 +359,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.clientSlackChannel }}",
-        "text": "🎉 New Template Available!\n\n**{{ $json.templateName }}**\n\n{{ $json.templateDescription }}\n\n**Features:**\n{{ $json.templateFeatures }}\n\n**Price:** ${{ $json.templatePrice }}\n**Setup Time:** {{ $json.setupTime }}\n\n**Customization Options:**\n{{ $json.customizationOptions }}\n\nReady to deploy! 🚀",
+        "text": "=🎉 New Template Available!\n\n**{{ $json.templateName }}**\n\n{{ $json.templateDescription }}\n\n**Features:**\n{{ $json.templateFeatures }}\n\n**Price:** ${{ $json.templatePrice }}\n**Setup Time:** {{ $json.setupTime }}\n\n**Customization Options:**\n{{ $json.customizationOptions }}\n\nReady to deploy! 🚀",
         "options": {}
       },
       "id": "slack-template-notification",
@@ -377,7 +377,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.clientTelegramChannel }}",
-        "text": "🎉 New Template Available!\n\n**{{ $json.templateName }}**\n\n{{ $json.templateDescription }}\n\n**Features:**\n{{ $json.templateFeatures }}\n\n**Price:** ${{ $json.templatePrice }}\n**Setup Time:** {{ $json.setupTime }}\n\n**Customization Options:**\n{{ $json.customizationOptions }}\n\nReady to deploy! 🚀",
+        "text": "=🎉 New Template Available!\n\n**{{ $json.templateName }}**\n\n{{ $json.templateDescription }}\n\n**Features:**\n{{ $json.templateFeatures }}\n\n**Price:** ${{ $json.templatePrice }}\n**Setup Time:** {{ $json.setupTime }}\n\n**Customization Options:**\n{{ $json.customizationOptions }}\n\nReady to deploy! 🚀",
         "options": {}
       },
       "id": "telegram-template-notification",
@@ -395,7 +395,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.clientDiscordChannel }}",
-        "text": "🎉 New Template Available!\n\n**{{ $json.templateName }}**\n\n{{ $json.templateDescription }}\n\n**Features:**\n{{ $json.templateFeatures }}\n\n**Price:** ${{ $json.templatePrice }}\n**Setup Time:** {{ $json.setupTime }}\n\n**Customization Options:**\n{{ $json.customizationOptions }}\n\nReady to deploy! 🚀",
+        "text": "=🎉 New Template Available!\n\n**{{ $json.templateName }}**\n\n{{ $json.templateDescription }}\n\n**Features:**\n{{ $json.templateFeatures }}\n\n**Price:** ${{ $json.templatePrice }}\n**Setup Time:** {{ $json.setupTime }}\n\n**Customization Options:**\n{{ $json.customizationOptions }}\n\nReady to deploy! 🚀",
         "options": {}
       },
       "id": "discord-template-notification",

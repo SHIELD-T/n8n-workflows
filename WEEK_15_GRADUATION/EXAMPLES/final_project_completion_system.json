@@ -188,7 +188,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🎉 Final Project Completed!\n\nProject: {{ $json.project_name }}\nStatus: {{ $json.completion_status }}\nCompleted: {{ $json.completion_timestamp }}\nMessage: {{ $json.completion_message }}",
+        "text": "=🎉 Final Project Completed!\n\nProject: {{ $json.project_name }}\nStatus: {{ $json.completion_status }}\nCompleted: {{ $json.completion_timestamp }}\nMessage: {{ $json.completion_message }}",
         "otherOptions": {}
       },
       "id": "send-completion-notification",
@@ -242,7 +242,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "⚠️ Final Project Status Check\n\nProject: {{ $json.project_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
+        "text": "=⚠️ Final Project Status Check\n\nProject: {{ $json.project_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },
       "id": "send-error-notification",

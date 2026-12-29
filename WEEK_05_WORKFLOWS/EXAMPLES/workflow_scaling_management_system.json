@@ -185,7 +185,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "📈 Workflow Scaling Update\n\nWorkflow: {{ $json.workflow_id }}\nAction: {{ $json.scaling_action }}\nFactor: {{ $json.scaling_factor }}\nScaled: {{ $json.scaling_timestamp }}\nNotes: {{ $json.scaling_notes }}",
+        "text": "=📈 Workflow Scaling Update\n\nWorkflow: {{ $json.workflow_id }}\nAction: {{ $json.scaling_action }}\nFactor: {{ $json.scaling_factor }}\nScaled: {{ $json.scaling_timestamp }}\nNotes: {{ $json.scaling_notes }}",
         "otherOptions": {}
       },
       "id": "send-scaling-notification",

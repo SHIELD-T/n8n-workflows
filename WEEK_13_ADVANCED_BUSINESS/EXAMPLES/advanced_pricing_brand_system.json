@@ -384,7 +384,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.businessSlackChannel }}",
-        "text": "💰 New Pricing Strategy!\n\n**{{ $json.pricingModel }}**\n\n{{ $json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Target Market:**\n{{ $json.targetMarket }}\n\nReady to optimize! 🚀",
+        "text": "=💰 New Pricing Strategy!\n\n**{{ $json.pricingModel }}**\n\n{{ $json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Target Market:**\n{{ $json.targetMarket }}\n\nReady to optimize! 🚀",
         "options": {}
       },
       "id": "slack-pricing-strategy",
@@ -402,7 +402,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.businessTelegramChannel }}",
-        "text": "💰 New Pricing Strategy!\n\n**{{ $json.pricingModel }}**\n\n{{ $json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Target Market:**\n{{ $json.targetMarket }}\n\nReady to optimize! 🚀",
+        "text": "=💰 New Pricing Strategy!\n\n**{{ $json.pricingModel }}**\n\n{{ $json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Target Market:**\n{{ $json.targetMarket }}\n\nReady to optimize! 🚀",
         "options": {}
       },
       "id": "telegram-pricing-strategy",

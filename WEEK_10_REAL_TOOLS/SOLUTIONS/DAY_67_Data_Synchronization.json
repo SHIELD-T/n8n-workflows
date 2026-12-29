@@ -60,7 +60,7 @@
         "table": {
           "value": "Contacts"
         },
-        "filterByFormula": "IS_AFTER({Last Updated}, '{{ $now.minus(15, \"minutes\") }}')"
+        "filterByFormula": "=IS_AFTER({Last Updated}, '{{ $now.minus(15, \"minutes\") }}')"
       }
     },
     {

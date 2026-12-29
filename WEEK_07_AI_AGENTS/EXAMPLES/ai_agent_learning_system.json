@@ -187,7 +187,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🧠 AI Agent Learning Update\n\nAgent: {{ $json.agent_id }}\nTask: {{ $json.learning_task }}\nProgress: {{ $json.learning_progress }}\nLearned: {{ $json.learning_timestamp }}\nNotes: {{ $json.learning_notes }}",
+        "text": "=🧠 AI Agent Learning Update\n\nAgent: {{ $json.agent_id }}\nTask: {{ $json.learning_task }}\nProgress: {{ $json.learning_progress }}\nLearned: {{ $json.learning_timestamp }}\nNotes: {{ $json.learning_notes }}",
         "otherOptions": {}
       },
       "id": "send-learning-notification",

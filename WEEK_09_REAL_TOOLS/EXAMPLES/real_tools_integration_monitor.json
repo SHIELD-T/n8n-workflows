@@ -188,7 +188,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🔧 Real Tools Integration Update\n\nTool: {{ $json.tool_name }}\nStatus: {{ $json.integration_status }}\nMetric: {{ $json.integration_metric }}\nIntegrated: {{ $json.integration_timestamp }}\nNotes: {{ $json.integration_notes }}",
+        "text": "=🔧 Real Tools Integration Update\n\nTool: {{ $json.tool_name }}\nStatus: {{ $json.integration_status }}\nMetric: {{ $json.integration_metric }}\nIntegrated: {{ $json.integration_timestamp }}\nNotes: {{ $json.integration_notes }}",
         "otherOptions": {}
       },
       "id": "send-integration-notification",

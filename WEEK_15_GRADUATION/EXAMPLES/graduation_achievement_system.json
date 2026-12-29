@@ -188,7 +188,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🎓 Graduation Achieved!\n\nStudent: {{ $json.student_name }}\nStatus: {{ $json.achievement_status }}\nAchieved: {{ $json.achievement_timestamp }}\nMessage: {{ $json.achievement_message }}",
+        "text": "=🎓 Graduation Achieved!\n\nStudent: {{ $json.student_name }}\nStatus: {{ $json.achievement_status }}\nAchieved: {{ $json.achievement_timestamp }}\nMessage: {{ $json.achievement_message }}",
         "otherOptions": {}
       },
       "id": "send-achievement-notification",
@@ -242,7 +242,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "⚠️ Graduation Status Check\n\nStudent: {{ $json.student_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
+        "text": "=⚠️ Graduation Status Check\n\nStudent: {{ $json.student_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },
       "id": "send-error-notification",

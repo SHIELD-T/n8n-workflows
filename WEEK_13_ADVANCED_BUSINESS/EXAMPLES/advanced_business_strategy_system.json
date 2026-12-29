@@ -186,7 +186,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🎯 Advanced Business Strategy Update\n\nType: {{ $json.strategy_type }}\nPriority: {{ $json.strategy_priority }}\nStatus: {{ $json.strategy_status }}\nUpdated: {{ $json.strategy_timestamp }}\nNotes: {{ $json.strategy_notes }}",
+        "text": "=🎯 Advanced Business Strategy Update\n\nType: {{ $json.strategy_type }}\nPriority: {{ $json.strategy_priority }}\nStatus: {{ $json.strategy_status }}\nUpdated: {{ $json.strategy_timestamp }}\nNotes: {{ $json.strategy_notes }}",
         "otherOptions": {}
       },
       "id": "send-strategy-notification",

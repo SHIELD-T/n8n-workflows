@@ -387,7 +387,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.optimizationSlackChannel }}",
-        "text": "🚀 New Optimization Plan!\n\n**{{ $json.optimizationName }}**\n\n{{ $json.optimizationDescription }}\n\n**Current Performance:**\n{{ $json.currentPerformance }}\n\n**Optimization Goals:**\n{{ $json.optimizationGoals }}\n\n**Strategies:**\n{{ $json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ $json.expectedImprovements }}\n\n**Timeline:** {{ $json.implementationTimeline }}\n\nReady to optimize! 🚀",
+        "text": "=🚀 New Optimization Plan!\n\n**{{ $json.optimizationName }}**\n\n{{ $json.optimizationDescription }}\n\n**Current Performance:**\n{{ $json.currentPerformance }}\n\n**Optimization Goals:**\n{{ $json.optimizationGoals }}\n\n**Strategies:**\n{{ $json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ $json.expectedImprovements }}\n\n**Timeline:** {{ $json.implementationTimeline }}\n\nReady to optimize! 🚀",
         "options": {}
       },
       "id": "slack-optimization-plan",
@@ -405,7 +405,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.optimizationTelegramChannel }}",
-        "text": "🚀 New Optimization Plan!\n\n**{{ $json.optimizationName }}**\n\n{{ $json.optimizationDescription }}\n\n**Current Performance:**\n{{ $json.currentPerformance }}\n\n**Optimization Goals:**\n{{ $json.optimizationGoals }}\n\n**Strategies:**\n{{ $json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ $json.expectedImprovements }}\n\n**Timeline:** {{ $json.implementationTimeline }}\n\nReady to optimize! 🚀",
+        "text": "=🚀 New Optimization Plan!\n\n**{{ $json.optimizationName }}**\n\n{{ $json.optimizationDescription }}\n\n**Current Performance:**\n{{ $json.currentPerformance }}\n\n**Optimization Goals:**\n{{ $json.optimizationGoals }}\n\n**Strategies:**\n{{ $json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ $json.expectedImprovements }}\n\n**Timeline:** {{ $json.implementationTimeline }}\n\nReady to optimize! 🚀",
         "options": {}
       },
       "id": "telegram-optimization-plan",

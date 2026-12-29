@@ -259,7 +259,7 @@
           "parameters": [
             {
               "name": "Authorization",
-              "value": "Bearer {{ $credentials.openAi.apiKey }}"
+              "value": "=Bearer {{ $credentials.openAi.apiKey }}"
             }
           ]
         },

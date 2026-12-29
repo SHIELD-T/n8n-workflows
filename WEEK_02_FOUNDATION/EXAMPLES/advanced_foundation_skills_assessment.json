@@ -259,7 +259,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "🏆 Advanced Skills Achieved!\n\nStudent: {{ $json.student_id }}\nSkill: {{ $json.skill_category }}\nLevel: {{ $json.skill_level }}\nAssessed: {{ $json.assessment_timestamp }}\nNotes: {{ $json.assessment_notes }}",
+        "text": "=🏆 Advanced Skills Achieved!\n\nStudent: {{ $json.student_id }}\nSkill: {{ $json.skill_category }}\nLevel: {{ $json.skill_level }}\nAssessed: {{ $json.assessment_timestamp }}\nNotes: {{ $json.assessment_notes }}",
         "otherOptions": {}
       },
       "id": "send-advanced-celebration",
@@ -278,7 +278,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "📊 Skills Assessment Update\n\nStudent: {{ $json.student_id }}\nSkill: {{ $json.skill_category }}\nLevel: {{ $json.skill_level }}\nAssessed: {{ $json.assessment_timestamp }}\nNotes: {{ $json.assessment_notes }}",
+        "text": "=📊 Skills Assessment Update\n\nStudent: {{ $json.student_id }}\nSkill: {{ $json.skill_category }}\nLevel: {{ $json.skill_level }}\nAssessed: {{ $json.assessment_timestamp }}\nNotes: {{ $json.assessment_notes }}",
         "otherOptions": {}
       },
       "id": "send-assessment-update",

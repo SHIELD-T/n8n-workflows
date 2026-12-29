@@ -380,7 +380,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.contentSlackChannel }}",
-        "text": "📝 New Content Strategy!\n\n**{{ $json.contentTitle }}**\n\n**Type:** {{ $json.contentType }}\n**Length:** {{ $json.contentLength }}\n\n**Description:**\n{{ $json.contentDescription }}\n\n**Topics:**\n{{ $json.contentTopics }}\n\n**Keywords:** {{ $json.targetKeywords }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Distribution:**\n{{ $json.distributionChannels }}\n\nReady to create! 🚀",
+        "text": "=📝 New Content Strategy!\n\n**{{ $json.contentTitle }}**\n\n**Type:** {{ $json.contentType }}\n**Length:** {{ $json.contentLength }}\n\n**Description:**\n{{ $json.contentDescription }}\n\n**Topics:**\n{{ $json.contentTopics }}\n\n**Keywords:** {{ $json.targetKeywords }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Distribution:**\n{{ $json.distributionChannels }}\n\nReady to create! 🚀",
         "options": {}
       },
       "id": "slack-content-strategy",
@@ -398,7 +398,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.contentTelegramChannel }}",
-        "text": "📝 New Content Strategy!\n\n**{{ $json.contentTitle }}**\n\n**Type:** {{ $json.contentType }}\n**Length:** {{ $json.contentLength }}\n\n**Description:**\n{{ $json.contentDescription }}\n\n**Topics:**\n{{ $json.contentTopics }}\n\n**Keywords:** {{ $json.targetKeywords }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Distribution:**\n{{ $json.distributionChannels }}\n\nReady to create! 🚀",
+        "text": "=📝 New Content Strategy!\n\n**{{ $json.contentTitle }}**\n\n**Type:** {{ $json.contentType }}\n**Length:** {{ $json.contentLength }}\n\n**Description:**\n{{ $json.contentDescription }}\n\n**Topics:**\n{{ $json.contentTopics }}\n\n**Keywords:** {{ $json.targetKeywords }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Distribution:**\n{{ $json.distributionChannels }}\n\nReady to create! 🚀",
         "options": {}
       },
       "id": "telegram-content-strategy",

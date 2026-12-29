@@ -221,7 +221,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://jsonplaceholder.typicode.com/posts/{{ $json.id }}"
+        "url": "=https://jsonplaceholder.typicode.com/posts/{{ $json.id }}"
       }
     },
     {

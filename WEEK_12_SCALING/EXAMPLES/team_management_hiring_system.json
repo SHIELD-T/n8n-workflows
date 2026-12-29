@@ -307,7 +307,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.hiringSlackChannel }}",
-        "text": "🎯 New Job Posting!\n\n**{{ $json.jobPostingTemplate }}**\n\n{{ $json.jobDescription }}\n\n**Requirements:**\n{{ $json.requirements }}\n\n**Responsibilities:**\n{{ $json.responsibilities }}\n\n**Compensation:** {{ $json.compensation }}\n\n**Application Process:**\n{{ $json.applicationProcess }}\n\nReady to hire! 🚀",
+        "text": "=🎯 New Job Posting!\n\n**{{ $json.jobPostingTemplate }}**\n\n{{ $json.jobDescription }}\n\n**Requirements:**\n{{ $json.requirements }}\n\n**Responsibilities:**\n{{ $json.responsibilities }}\n\n**Compensation:** {{ $json.compensation }}\n\n**Application Process:**\n{{ $json.applicationProcess }}\n\nReady to hire! 🚀",
         "options": {}
       },
       "id": "slack-hiring-notification",
@@ -325,7 +325,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.hiringTelegramChannel }}",
-        "text": "🎯 New Job Posting!\n\n**{{ $json.jobPostingTemplate }}**\n\n{{ $json.jobDescription }}\n\n**Requirements:**\n{{ $json.requirements }}\n\n**Responsibilities:**\n{{ $json.responsibilities }}\n\n**Compensation:** {{ $json.compensation }}\n\n**Application Process:**\n{{ $json.applicationProcess }}\n\nReady to hire! 🚀",
+        "text": "=🎯 New Job Posting!\n\n**{{ $json.jobPostingTemplate }}**\n\n{{ $json.jobDescription }}\n\n**Requirements:**\n{{ $json.requirements }}\n\n**Responsibilities:**\n{{ $json.responsibilities }}\n\n**Compensation:** {{ $json.compensation }}\n\n**Application Process:**\n{{ $json.applicationProcess }}\n\nReady to hire! 🚀",
         "options": {}
       },
       "id": "telegram-hiring-notification",
