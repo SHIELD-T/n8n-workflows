@@ -260,30 +260,37 @@
     },
     {
       "name": "Master Agent Analysis",
-      "type": "n8n-nodes-base.openAi",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a master AI agent orchestrator that analyzes complex requests and coordinates multiple specialized agents. You determine task distribution, agent coordination, and result synthesis."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Complex Request: ' + $json.complex_request + '\\n\\nRequired Agents: ' + $json.required_agents.join(', ') + '\\n\\nCreate a detailed execution plan and task distribution strategy.' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.2,
           "maxTokens": 600
         }
       },
       "id": "master-agent-analysis",
-      "typeVersion": 1.3,
+      "typeVersion": 2,
       "position": [
         960,
         300
@@ -420,30 +427,37 @@
     },
     {
       "name": "Master Agent Synthesis",
-      "type": "n8n-nodes-base.openAi",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a master AI agent that synthesizes results from multiple specialized agents to provide comprehensive, integrated solutions."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Original Request: ' + $('Process Complex Request').item.json.complex_request + '\\n\\nAgent Results:\\n' + JSON.stringify($json.all_agent_results, null, 2) + '\\n\\nProvide a comprehensive synthesis and final recommendations.' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 1000
         }
       },
       "id": "master-agent-synthesis",
-      "typeVersion": 1.3,
+      "typeVersion": 2,
       "position": [
         1900,
         300
@@ -458,7 +472,7 @@
             {
               "id": "generate-advanced-agent-report-1",
               "name": "advanced_agent_report",
-              "value": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"system_type\": $('Initialize Advanced Agent System').item.json.system_type, \"start_time\": $('Initialize Advanced Agent System').item.json.start_time, \"complex_request\": $('Process Complex Request').item.json.complex_request, \"request_complexity\": $('Process Complex Request').item.json.request_complexity, \"required_agents\": $('Process Complex Request').item.json.required_agents, \"agent_hierarchy\": $('Initialize Advanced Agent System').item.json.agent_hierarchy, \"master_agent_plan\": $json.choices[0].message.content, \"all_agent_results\": $('Collect Agent Results').item.json.all_agent_results, \"master_synthesis\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($('Initialize Advanced Agent System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"system_type\": $('Initialize Advanced Agent System').item.json.system_type, \"start_time\": $('Initialize Advanced Agent System').item.json.start_time, \"complex_request\": $('Process Complex Request').item.json.complex_request, \"request_complexity\": $('Process Complex Request').item.json.request_complexity, \"required_agents\": $('Process Complex Request').item.json.required_agents, \"agent_hierarchy\": $('Initialize Advanced Agent System').item.json.agent_hierarchy, \"master_agent_plan\": $json.output[0].content[0].text, \"all_agent_results\": $('Collect Agent Results').item.json.all_agent_results, \"master_synthesis\": $json.output[0].content[0].text, \"processing_time\": $now.diffTo($('Initialize Advanced Agent System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {

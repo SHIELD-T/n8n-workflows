@@ -72,28 +72,35 @@
     {
       "id": "generate-record-content",
       "name": "Generate Record Content",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         680,
         380
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You turn raw notes into a structured content record. Respond ONLY with strict JSON: {\"title\": string, \"description\": string, \"tags\": string[], \"summary\": string}. No other text."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ $json.body.raw_text }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.4,
           "maxTokens": 400
@@ -115,25 +122,25 @@
             {
               "id": "parse-record-content-1",
               "name": "title",
-              "value": "={{ JSON.parse($json.choices[0].message.content).title }}",
+              "value": "={{ JSON.parse($json.output[0].content[0].text).title }}",
               "type": "string"
             },
             {
               "id": "parse-record-content-2",
               "name": "description",
-              "value": "={{ JSON.parse($json.choices[0].message.content).description }}",
+              "value": "={{ JSON.parse($json.output[0].content[0].text).description }}",
               "type": "string"
             },
             {
               "id": "parse-record-content-3",
               "name": "tags",
-              "value": "={{ JSON.parse($json.choices[0].message.content).tags }}",
+              "value": "={{ JSON.parse($json.output[0].content[0].text).tags }}",
               "type": "string"
             },
             {
               "id": "parse-record-content-4",
               "name": "summary",
-              "value": "={{ JSON.parse($json.choices[0].message.content).summary }}",
+              "value": "={{ JSON.parse($json.output[0].content[0].text).summary }}",
               "type": "string"
             }
           ]
@@ -268,28 +275,35 @@
     {
       "id": "generate-page-content",
       "name": "Generate Page Content",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         680,
         960
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You write a full page of well-structured content (heading + several paragraphs) from a short brief. Respond ONLY with strict JSON: {\"page_title\": string, \"page_body\": string}."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ $json.body.brief }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.5,
           "maxTokens": 800
@@ -313,7 +327,7 @@
           "value": "your_parent_page_id",
           "mode": "id"
         },
-        "title": "={{ JSON.parse($json.choices[0].message.content).page_title }}",
+        "title": "={{ JSON.parse($json.output[0].content[0].text).page_title }}",
         "propertiesUi": {
           "propertyValues": []
         },
@@ -321,7 +335,7 @@
           "blockValues": [
             {
               "type": "paragraph",
-              "text": "={{ JSON.parse($json.choices[0].message.content).page_body }}"
+              "text": "={{ JSON.parse($json.output[0].content[0].text).page_body }}"
             }
           ]
         }

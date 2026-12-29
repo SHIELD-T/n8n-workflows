@@ -194,30 +194,37 @@
     },
     {
       "name": "AI Text Analysis",
-      "type": "n8n-nodes-base.openAi",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "={{ $('Initialize Text Processing').item.json.ai_model }}",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "={{ $('Initialize Text Processing').item.json.ai_model }}",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are an AI text analyst that provides comprehensive analysis including sentiment, key topics, summary, and insights."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Analyze this text: ' + $json.input_text + '\\n\\nProvide:\\n1. Sentiment analysis\\n2. Key topics\\n3. Summary\\n4. Insights\\n5. Recommendations' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 800
         }
       },
       "id": "ai-text-analysis",
-      "typeVersion": 1.3,
+      "typeVersion": 2,
       "position": [
         960,
         300
@@ -232,7 +239,7 @@
             {
               "id": "process-analysis-results-1",
               "name": "analysis_results",
-              "value": "={{ $json.choices[0].message.content }}",
+              "value": "={{ $json.output[0].content[0].text }}",
               "type": "string"
             },
             {

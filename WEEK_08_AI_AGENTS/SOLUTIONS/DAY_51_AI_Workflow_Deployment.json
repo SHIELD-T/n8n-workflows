@@ -122,28 +122,35 @@
     {
       "id": "ai-deployment-analysis",
       "name": "AI Deployment Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         990,
         360
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a deployed production AI agent. Respond concisely to the given deployment scenario as if you were live and being tested by a caller."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Deployment scenario: ' + $json.scenario }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 300
@@ -161,7 +168,7 @@
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"deployed\", \"workflow\": \"AI Agent Deploy Demo\", \"scenario\": $('Build Processed Result').item.json.scenario, \"ai_response\": $json.choices[0].message.content } }}",
+        "responseBody": "={{ { \"status\": \"deployed\", \"workflow\": \"AI Agent Deploy Demo\", \"scenario\": $('Build Processed Result').item.json.scenario, \"ai_response\": $json.output[0].content[0].text } }}",
         "options": {
           "responseCode": 200
         }

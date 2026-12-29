@@ -350,29 +350,36 @@
     },
     {
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are an intelligent automation specialist that analyzes automation performance and generates improvement recommendations."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Automation Status:\\nDecision Making: ' + $json.decision_making_status + '\\nLearning: ' + $json.learning_status + '\\nAdaptation: ' + $json.adaptation_status + '\\nOptimization: ' + $json.optimization_status + '\\nOverall Performance: ' + $json.overall_performance + '\\n\\nGenerate automation improvement recommendations and optimization strategies.' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 600
         }
       },
       "name": "AI Automation Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         1780,
         300
@@ -385,7 +392,7 @@
         "url": "https://api.automation-optimizer.com/optimize",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"optimization_type\": \"intelligent\", \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"optimization_type\": \"intelligent\", \"ai_recommendations\": $json.output[0].content[0].text, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Optimize Automation (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -403,7 +410,7 @@
             {
               "id": "generate-automation-report-1",
               "name": "automation_report",
-              "value": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"automation_type\": $('Initialize Automation System').item.json.automation_type, \"start_time\": $('Initialize Automation System').item.json.start_time, \"automation_targets\": $('Initialize Automation System').item.json.automation_targets, \"automation_status\": { \"decision_making_status\": $json.decision_making_status, \"learning_status\": $json.learning_status, \"adaptation_status\": $json.adaptation_status, \"optimization_status\": $json.optimization_status, \"overall_performance\": $json.overall_performance }, \"ai_automation_analysis\": $json.choices[0].message.content, \"automation_results\": $json, \"optimization_status\": $('⚠️ Optimize Automation (placeholder)').item.json.status, \"processing_time\": $now.diffTo($('Initialize Automation System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"automation_type\": $('Initialize Automation System').item.json.automation_type, \"start_time\": $('Initialize Automation System').item.json.start_time, \"automation_targets\": $('Initialize Automation System').item.json.automation_targets, \"automation_status\": { \"decision_making_status\": $json.decision_making_status, \"learning_status\": $json.learning_status, \"adaptation_status\": $json.adaptation_status, \"optimization_status\": $json.optimization_status, \"overall_performance\": $json.overall_performance }, \"ai_automation_analysis\": $('AI Automation Analysis').item.json.output[0].content[0].text, \"automation_results\": $json, \"optimization_status\": $('⚠️ Optimize Automation (placeholder)').item.json.status, \"processing_time\": $now.diffTo($('Initialize Automation System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {

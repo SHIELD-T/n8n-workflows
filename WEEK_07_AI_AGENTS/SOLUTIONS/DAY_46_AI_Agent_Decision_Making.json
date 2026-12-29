@@ -122,28 +122,35 @@
     {
       "id": "risk-assessment",
       "name": "Risk Assessment",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         960,
         300
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a risk assessment AI that evaluates risks for business decisions. You MUST respond with ONLY valid JSON, no prose, no markdown fences. The JSON must be an object keyed by each option's exact name, where each value is an object with a numeric 'risk' field from 0-100 (higher = riskier) and a short string 'justification' field. Example: {\"Strategy A\": {\"risk\": 35, \"justification\": \"...\"}}"
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Decision Scenario: ' + $json.decision_scenario + '\\n\\nAvailable Options:\\n' + $json.available_options.join('\\n') + '\\n\\nContext: ' + $json.decision_context + '\\n\\nReturn the risk JSON for each option.' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 500
@@ -153,28 +160,35 @@
     {
       "id": "strategic-analysis",
       "name": "Strategic Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         1200,
         300
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a strategic planning AI that analyzes long-term implications and strategic value of business decisions. You MUST respond with ONLY valid JSON, no prose, no markdown fences. The JSON must be an object keyed by each option's exact name, where each value is an object with numeric 'reward' (0-100), 'feasibility' (0-100), and 'timeline' (0-100, higher = faster) fields, plus a short string 'justification' field. Example: {\"Strategy A\": {\"reward\": 70, \"feasibility\": 80, \"timeline\": 60, \"justification\": \"...\"}}"
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Decision Scenario: ' + $('Process Decision Request').item.json.decision_scenario + '\\n\\nAvailable Options:\\n' + $('Process Decision Request').item.json.available_options.join('\\n') + '\\n\\nContext: ' + $('Process Decision Request').item.json.decision_context + '\\n\\nReturn the reward/feasibility/timeline JSON for each option.' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 500
@@ -191,7 +205,7 @@
         300
       ],
       "parameters": {
-        "jsCode": "function parseJson(text) {\n  const cleaned = text.replace(/```json/g, '').replace(/```/g, '').trim();\n  return JSON.parse(cleaned);\n}\n\nconst riskRaw = $('Risk Assessment').item.json.message.content;\nconst strategicRaw = $('Strategic Analysis').item.json.message.content;\n\nconst riskParsed = parseJson(riskRaw);\nconst strategicParsed = parseJson(strategicRaw);\n\nconst risk_scores = {};\nconst reward_scores = {};\nconst feasibility_scores = {};\nconst timeline_scores = {};\n\nfor (const option of Object.keys(riskParsed)) {\n  risk_scores[option] = riskParsed[option].risk;\n}\nfor (const option of Object.keys(strategicParsed)) {\n  reward_scores[option] = strategicParsed[option].reward;\n  feasibility_scores[option] = strategicParsed[option].feasibility;\n  timeline_scores[option] = strategicParsed[option].timeline;\n}\n\nreturn [{ json: { risk_scores, reward_scores, feasibility_scores, timeline_scores } }];"
+        "jsCode": "function parseJson(text) {\n  const cleaned = text.replace(/```json/g, '').replace(/```/g, '').trim();\n  return JSON.parse(cleaned);\n}\n\nconst riskRaw = $('Risk Assessment').item.json.output[0].content[0].text;\nconst strategicRaw = $('Strategic Analysis').item.json.output[0].content[0].text;\n\nconst riskParsed = parseJson(riskRaw);\nconst strategicParsed = parseJson(strategicRaw);\n\nconst risk_scores = {};\nconst reward_scores = {};\nconst feasibility_scores = {};\nconst timeline_scores = {};\n\nfor (const option of Object.keys(riskParsed)) {\n  risk_scores[option] = riskParsed[option].risk;\n}\nfor (const option of Object.keys(strategicParsed)) {\n  reward_scores[option] = strategicParsed[option].reward;\n  feasibility_scores[option] = strategicParsed[option].feasibility;\n  timeline_scores[option] = strategicParsed[option].timeline;\n}\n\nreturn [{ json: { risk_scores, reward_scores, feasibility_scores, timeline_scores } }];"
       }
     },
     {
@@ -254,28 +268,35 @@
     {
       "id": "generate-decision-recommendation",
       "name": "Generate Decision Recommendation",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         2140,
         300
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a decision-making AI that provides comprehensive recommendations based on analysis and scoring. Justify the given optimal_strategy using the real scores provided; do not silently pick a different option."
             },
             {
+              "type": "text",
               "role": "user",
-              "content": "={{ 'Decision Scenario: ' + $('Process Decision Request').item.json.decision_scenario + '\\n\\nRisk Assessment: ' + $('Risk Assessment').item.json.message.content + '\\n\\nStrategic Analysis: ' + $('Strategic Analysis').item.json.message.content + '\\n\\nScores: Strategy A: ' + $json.strategy_a_score + ', Strategy B: ' + $json.strategy_b_score + ', Strategy C: ' + $json.strategy_c_score + '\\n\\nOptimal Strategy: ' + $json.optimal_strategy + '\\n\\nProvide final recommendation with justification.' }}"
+              "content": "={{ 'Decision Scenario: ' + $('Process Decision Request').item.json.decision_scenario + '\\n\\nRisk Assessment: ' + $('Risk Assessment').item.json.output[0].content[0].text + '\\n\\nStrategic Analysis: ' + $('Strategic Analysis').item.json.output[0].content[0].text + '\\n\\nScores: Strategy A: ' + $json.strategy_a_score + ', Strategy B: ' + $json.strategy_b_score + ', Strategy C: ' + $json.strategy_c_score + '\\n\\nOptimal Strategy: ' + $json.optimal_strategy + '\\n\\nProvide final recommendation with justification.' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.4,
           "maxTokens": 600
@@ -297,7 +318,7 @@
             {
               "id": "generate-decision-report-1",
               "name": "decision_report",
-              "value": "={{ { \"decision_session_id\": $('Initialize Decision System').item.json.decision_session_id, \"decision_type\": $('Initialize Decision System').item.json.decision_type, \"start_time\": $('Initialize Decision System').item.json.start_time, \"decision_scenario\": $('Process Decision Request').item.json.decision_scenario, \"available_options\": $('Process Decision Request').item.json.available_options, \"decision_context\": $('Process Decision Request').item.json.decision_context, \"decision_urgency\": $('Process Decision Request').item.json.decision_urgency, \"decision_criteria\": $('Initialize Decision System').item.json.decision_criteria, \"risk_assessment\": $('Risk Assessment').item.json.message.content, \"strategic_analysis\": $('Strategic Analysis').item.json.message.content, \"risk_scores\": $('Parse Structured Scores').item.json.risk_scores, \"reward_scores\": $('Parse Structured Scores').item.json.reward_scores, \"feasibility_scores\": $('Parse Structured Scores').item.json.feasibility_scores, \"timeline_scores\": $('Parse Structured Scores').item.json.timeline_scores, \"strategy_a_score\": $('Calculate Decision Scores').item.json.strategy_a_score, \"strategy_b_score\": $('Calculate Decision Scores').item.json.strategy_b_score, \"strategy_c_score\": $('Calculate Decision Scores').item.json.strategy_c_score, \"optimal_strategy\": $('Pick Best Strategy').item.json.optimal_strategy, \"final_recommendation\": $json.message.content, \"processing_time\": $now.diffTo($('Initialize Decision System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"decision_session_id\": $('Initialize Decision System').item.json.decision_session_id, \"decision_type\": $('Initialize Decision System').item.json.decision_type, \"start_time\": $('Initialize Decision System').item.json.start_time, \"decision_scenario\": $('Process Decision Request').item.json.decision_scenario, \"available_options\": $('Process Decision Request').item.json.available_options, \"decision_context\": $('Process Decision Request').item.json.decision_context, \"decision_urgency\": $('Process Decision Request').item.json.decision_urgency, \"decision_criteria\": $('Initialize Decision System').item.json.decision_criteria, \"risk_assessment\": $('Risk Assessment').item.json.output[0].content[0].text, \"strategic_analysis\": $('Strategic Analysis').item.json.output[0].content[0].text, \"risk_scores\": $('Parse Structured Scores').item.json.risk_scores, \"reward_scores\": $('Parse Structured Scores').item.json.reward_scores, \"feasibility_scores\": $('Parse Structured Scores').item.json.feasibility_scores, \"timeline_scores\": $('Parse Structured Scores').item.json.timeline_scores, \"strategy_a_score\": $('Calculate Decision Scores').item.json.strategy_a_score, \"strategy_b_score\": $('Calculate Decision Scores').item.json.strategy_b_score, \"strategy_c_score\": $('Calculate Decision Scores').item.json.strategy_c_score, \"optimal_strategy\": $('Pick Best Strategy').item.json.optimal_strategy, \"final_recommendation\": $json.output[0].content[0].text, \"processing_time\": $now.diffTo($('Initialize Decision System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {

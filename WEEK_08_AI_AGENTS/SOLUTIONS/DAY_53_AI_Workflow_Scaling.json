@@ -117,28 +117,35 @@
     {
       "id": "ai-batch-processing",
       "name": "AI Batch Item Processing",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         1240,
         520
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You process one batch item at a time as part of a larger batch job. Respond with a brief classification or summary of the given text."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Item text: ' + ($json.text || JSON.stringify($json)) }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.2,
           "maxTokens": 200

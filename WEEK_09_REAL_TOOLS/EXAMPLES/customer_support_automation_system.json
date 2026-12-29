@@ -151,25 +151,33 @@
     },
     {
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a customer support specialist that analyzes support tickets and generates appropriate responses."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Analyze this support ticket:\\nCustomer: ' + $json.customer_name + '\\nSubject: ' + $json.subject + '\\nDescription: ' + $json.description + '\\nPriority: ' + $json.priority + '\\nCategory: ' + $json.category + '\\n\\nGenerate: ticket classification, suggested response, and escalation level.' }}"
             }
           ]
-        }
+        },
+        "builtInTools": {},
+        "options": {}
       },
       "name": "Analyze Support Ticket",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         680,
         300
@@ -190,8 +198,8 @@
           "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
           "Category": "={{ $('Process Support Ticket').item.json.category }}",
           "Status": "Open",
-          "Classification": "={{ $json.choices[0].message.content.split('Classification: ')[1]?.split('\\n')[0] }}",
-          "Escalation Level": "={{ $json.choices[0].message.content.split('Escalation Level: ')[1]?.split('\\n')[0] }}",
+          "Classification": "={{ $json.output[0].content[0].text.split('Classification: ')[1]?.split('\\n')[0] }}",
+          "Escalation Level": "={{ $json.output[0].content[0].text.split('Escalation Level: ')[1]?.split('\\n')[0] }}",
           "Created At": "={{ $now }}"
         }
       },
@@ -224,7 +232,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#support-tickets",
-        "text": "={{ '🎫 New Support Ticket\\nID: ' + $('Process Support Ticket').item.json.ticket_id + '\\nCustomer: ' + $('Process Support Ticket').item.json.customer_name + '\\nSubject: ' + $('Process Support Ticket').item.json.subject + '\\nPriority: ' + $('Process Support Ticket').item.json.priority + '\\nCategory: ' + $('Process Support Ticket').item.json.category + '\\nClassification: ' + $json.choices[0].message.content.split('Classification: ')[1]?.split('\\n')[0] }}"
+        "text": "={{ '🎫 New Support Ticket\\nID: ' + $('Process Support Ticket').item.json.ticket_id + '\\nCustomer: ' + $('Process Support Ticket').item.json.customer_name + '\\nSubject: ' + $('Process Support Ticket').item.json.subject + '\\nPriority: ' + $('Process Support Ticket').item.json.priority + '\\nCategory: ' + $('Process Support Ticket').item.json.category + '\\nClassification: ' + $('Analyze Support Ticket').item.json.output[0].content[0].text.split('Classification: ')[1]?.split('\\n')[0] }}"
       },
       "name": "Notify Support Team",
       "type": "n8n-nodes-base.slack",

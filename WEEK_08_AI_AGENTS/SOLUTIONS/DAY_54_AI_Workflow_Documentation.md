@@ -29,7 +29,7 @@
 **Runbook — if this workflow fails, check in order:**
 1. Webhook payload — confirm `request_text` is present and a string (most common failure).
 2. AI credential — a 401/403 in the AI node's error output means the OpenAI credential expired or was rotated.
-3. Response shape — if `choices[0].message.content` is empty/truncated, max_tokens may be too low or the model returned a refusal.
+3. Response shape — if `output[0].content[0].text` is empty/truncated, max_tokens may be too low or the model returned a refusal.
 
 ## Your Version
 

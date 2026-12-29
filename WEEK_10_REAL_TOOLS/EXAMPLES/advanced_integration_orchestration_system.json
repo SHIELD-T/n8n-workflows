@@ -318,25 +318,33 @@
     },
     {
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are an advanced integration specialist that analyzes multi-service data and generates insights."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Analyze this multi-service integration data:\\nOrchestration ID: ' + $('Initialize Orchestration System').item.json.orchestration_id + '\\nServices: ' + $('Initialize Orchestration System').item.json.services.join(', ') + '\\nData Quality Score: ' + $json.data_quality_score + '\\n\\nGenerate: integration insights, performance analysis, and optimization recommendations.' }}"
             }
           ]
-        }
+        },
+        "builtInTools": {},
+        "options": {}
       },
       "name": "AI Integration Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         2000,
         300
@@ -353,7 +361,7 @@
           "Orchestration Type": "={{ $('Initialize Orchestration System').item.json.orchestration_type }}",
           "Services": "={{ $('Initialize Orchestration System').item.json.services.join(', ') }}",
           "Data Quality Score": "={{ $('Data Transformation Pipeline').item.json.data_quality_score }}",
-          "AI Analysis": "={{ $json.choices[0].message.content }}",
+          "AI Analysis": "={{ $json.output[0].content[0].text }}",
           "Status": "Completed",
           "Created At": "={{ $('Initialize Orchestration System').item.json.start_time }}",
           "Completed At": "={{ $now }}"

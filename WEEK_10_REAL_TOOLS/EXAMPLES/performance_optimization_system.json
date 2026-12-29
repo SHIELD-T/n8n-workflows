@@ -434,25 +434,33 @@
     },
     {
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a performance optimization specialist that analyzes integration performance and generates optimization recommendations."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Analyze performance for these integrations:\\nIntegration A: Response Time ' + $('⚠️ Analyze Integration A Performance (placeholder)').item.json.avg_response_time + 'ms, Throughput ' + $('⚠️ Analyze Integration A Performance (placeholder)').item.json.throughput + ' req/s\\nIntegration B: Response Time ' + $('⚠️ Analyze Integration B Performance (placeholder)').item.json.avg_response_time + 'ms, Throughput ' + $('⚠️ Analyze Integration B Performance (placeholder)').item.json.throughput + ' req/s\\nIntegration C: Response Time ' + $('⚠️ Analyze Integration C Performance (placeholder)').item.json.avg_response_time + 'ms, Throughput ' + $('⚠️ Analyze Integration C Performance (placeholder)').item.json.throughput + ' req/s\\nIntegration D: Response Time ' + $('⚠️ Analyze Integration D Performance (placeholder)').item.json.avg_response_time + 'ms, Throughput ' + $('⚠️ Analyze Integration D Performance (placeholder)').item.json.throughput + ' req/s\\nIntegration E: Response Time ' + $('⚠️ Analyze Integration E Performance (placeholder)').item.json.avg_response_time + 'ms, Throughput ' + $('⚠️ Analyze Integration E Performance (placeholder)').item.json.throughput + ' req/s\\n\\nGenerate: optimization recommendations, performance improvements, and optimization strategies.' }}"
             }
           ]
-        }
+        },
+        "builtInTools": {},
+        "options": {}
       },
       "name": "AI Performance Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         1780,
         300
@@ -465,7 +473,7 @@
         "url": "https://api.optimization-engine.com/apply",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"target_integrations\": $('Initialize Optimization').item.json.target_integrations, \"optimization_goals\": $('Initialize Optimization').item.json.optimization_goals, \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"target_integrations\": $('Initialize Optimization').item.json.target_integrations, \"optimization_goals\": $('Initialize Optimization').item.json.optimization_goals, \"ai_recommendations\": $json.output[0].content[0].text, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Apply Optimizations (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -520,7 +528,7 @@
           "Optimization Type": "={{ $('Initialize Optimization').item.json.optimization_type }}",
           "Target Integrations": "={{ $('Initialize Optimization').item.json.target_integrations.join(', ') }}",
           "Optimization Goals": "={{ $('Initialize Optimization').item.json.optimization_goals.join(', ') }}",
-          "AI Recommendations": "={{ $json.choices[0].message.content }}",
+          "AI Recommendations": "={{ $('AI Performance Analysis').item.json.output[0].content[0].text }}",
           "Optimization Results": "={{ JSON.stringify($json) }}",
           "Status": "Completed",
           "Start Time": "={{ $('Initialize Optimization').item.json.start_time }}",

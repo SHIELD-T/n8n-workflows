@@ -13,8 +13,8 @@
 ## 🛠️ Build It: Step-by-Step
 1. Build: **Webhook** trigger (Path `multi-modal-ai`) → **Set** node with `input_text`, `input_image_url`, and `input_audio_url` fields pulled from `$json`.
 2. Add an **OpenAI** node (Resource: Text, model `gpt-4o` — vision-capable) for text analysis: system prompt "Analyze this text for sentiment, key topics, and insights," user message = `{{ $json.input_text }}`.
-3. Add a second **OpenAI** node (Resource: Image / or Text with an image input attached via the message content array) pointing at `input_image_url`, prompt: "Describe this image in detail: objects, colors, composition, and any visible text."
-4. Add an **OpenAI** node (Resource: Audio, Operation: Transcribe) with the audio file/URL as input, model `whisper-1`.
+3. Add a second **OpenAI** node (Resource: Text, Operation: Message a Model) with two user messages: a Text message with the prompt "Describe this image in detail: objects, colors, composition, and any visible text." and an Image message (Image Type: Image URL) set to `{{ $json.input_image_url }}`.
+4. Add an **HTTP Request** node that downloads `{{ $json.input_audio_url }}` (Options → Response → Response Format: File), then an **OpenAI** node (Resource: Audio, Operation: Transcribe a Recording) reading the file from the `data` field. Transcription needs the audio file itself, not a link; it uses `whisper-1`.
 5. Add a **Merge** node (Combine by Position) to bring all three results together, then a final **OpenAI** node "Cross-Modal Analysis": system prompt "You analyze content across multiple modalities and provide integrated insights," user message concatenating the text analysis, image description, and audio transcript.
 6. Test with a real small image URL (any publicly reachable .jpg) and a real short audio clip URL (a few seconds of speech). Confirm all three individual results are non-empty AND the final cross-modal node's output references content from at least two of the three modalities.
 

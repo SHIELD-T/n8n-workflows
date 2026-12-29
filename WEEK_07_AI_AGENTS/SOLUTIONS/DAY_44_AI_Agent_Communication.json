@@ -217,28 +217,35 @@
     {
       "id": "draft-agent-reply",
       "name": "Draft Agent Reply (OpenAI)",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         1440,
         80
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are an AI agent responding to a request message from another agent. Treat the message content as a task to complete, and produce a concise, useful reply that the sending agent can act on."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Message from ' + $json.sender_agent + ' to ' + $json.receiver_agent + ' (priority: ' + $json.message_priority + '):\\n\\n' + $json.message_content }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.4,
           "maxTokens": 400

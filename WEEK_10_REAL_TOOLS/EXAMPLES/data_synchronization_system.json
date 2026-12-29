@@ -315,25 +315,33 @@
     },
     {
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a data synchronization specialist that analyzes sync results and generates insights."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Analyze this data sync process:\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nResolution: ' + $('Resolve Data Conflicts').item.json.conflict_resolution_strategy + '\\nValidation: ' + $json.validation_status + '\\n\\nGenerate: sync insights, performance analysis, and optimization recommendations.' }}"
             }
           ]
-        }
+        },
+        "builtInTools": {},
+        "options": {}
       },
       "name": "AI Sync Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         1780,
         300
@@ -353,7 +361,7 @@
           "Conflicts": "={{ $('Resolve Data Conflicts').item.json.conflicts.length }}",
           "Resolution Strategy": "={{ $('Resolve Data Conflicts').item.json.conflict_resolution_strategy }}",
           "Validation Status": "={{ $json.validation_status }}",
-          "AI Analysis": "={{ $json.choices[0].message.content }}",
+          "AI Analysis": "={{ $json.output[0].content[0].text }}",
           "Status": "Completed",
           "Timestamp": "={{ $now }}"
         }

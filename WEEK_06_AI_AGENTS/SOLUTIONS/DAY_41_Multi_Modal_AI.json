@@ -21,7 +21,7 @@
         40
       ],
       "parameters": {
-        "content": "## Day 41 Solution: Multi-Modal AI\n\nSends the same request's text, image URL, and audio URL to three parallel OpenAI calls (text analysis with gpt-4o, image analysis with a gpt-4o vision message content array, and Whisper transcription), merges the three results by position, and synthesizes them in a final Cross-Modal Analysis call.\n\n**Credentials needed to run for real:** OpenAI API key with access to a vision-capable model and Whisper.\n\n**Note:** In a real n8n instance the Audio Transcription node needs binary audio data, not a bare URL — insert an HTTP Request node (Response Format: File) before it to download input_audio_url first. Simplified here for teaching clarity.\n\n**Reference:** WEEK_06_AI_AGENTS/DAILY_TASKS/DAY_41_Multi_Modal_AI.md",
+        "content": "## Day 41 Solution: Multi-Modal AI\n\nSends the same request's text, image URL, and audio URL to three parallel OpenAI calls (text analysis with gpt-4o, image analysis with an image message, and Whisper transcription), merges the three results by position, and synthesizes them in a final Cross-Modal Analysis call.\n\n**Credentials needed to run for real:** OpenAI API key with access to a vision-capable model and Whisper.\n\nThe Download Audio node fetches input_audio_url as a file first, because transcription needs the audio itself, not a link.\n\n**Reference:** WEEK_06_AI_AGENTS/DAILY_TASKS/DAY_41_Multi_Modal_AI.md",
         "height": 360,
         "width": 460
       }
@@ -78,28 +78,35 @@
     {
       "id": "text-analysis",
       "name": "Text Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         800,
         160
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "Analyze this text for sentiment, key topics, and insights."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ $json.input_text }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 500
@@ -109,28 +116,42 @@
     {
       "id": "image-analysis",
       "name": "Image Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         800,
         420
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4o"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are an image analysis assistant."
             },
             {
+              "type": "text",
               "role": "user",
-              "content": "={{ [ { \"type\": \"text\", \"text\": \"Describe this image in detail: objects, colors, composition, and any visible text.\" }, { \"type\": \"image_url\", \"image_url\": { \"url\": $json.input_image_url, \"detail\": \"low\" } } ] }}"
+              "content": "Describe this image in detail: objects, colors, composition, and any visible text."
+            },
+            {
+              "type": "image",
+              "role": "user",
+              "imageType": "url",
+              "imageUrl": "={{ $json.input_image_url }}",
+              "imageDetail": "low"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.4,
           "maxTokens": 500
@@ -138,19 +159,38 @@
       }
     },
     {
-      "id": "audio-transcription",
-      "name": "Audio Transcription",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "parameters": {
+        "url": "={{ $json.input_audio_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file"
+            }
+          }
+        }
+      },
+      "name": "Download Audio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
       "position": [
         800,
+        680
+      ],
+      "id": "download-audio"
+    },
+    {
+      "id": "audio-transcription",
+      "name": "Audio Transcription",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
+      "position": [
+        1020,
         680
       ],
       "parameters": {
         "resource": "audio",
         "operation": "transcribe",
-        "model": "whisper-1",
-        "audioUrl": "={{ $json.input_audio_url }}",
+        "binaryPropertyName": "data",
         "options": {}
       }
     },
@@ -160,7 +200,7 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3,
       "position": [
-        1080,
+        1240,
         420
       ],
       "parameters": {
@@ -173,28 +213,35 @@
     {
       "id": "cross-modal-analysis",
       "name": "Cross-Modal Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
-        1360,
+        1500,
         420
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You analyze content across multiple modalities and provide integrated insights."
             },
             {
+              "type": "text",
               "role": "user",
-              "content": "={{ 'Text Analysis: ' + $('Text Analysis').item.json.message.content + '\\n\\nImage Analysis: ' + $('Image Analysis').item.json.message.content + '\\n\\nAudio Transcript: ' + $('Audio Transcription').item.json.text }}"
+              "content": "={{ 'Text Analysis: ' + $('Text Analysis').item.json.output[0].content[0].text + '\\n\\nImage Analysis: ' + $('Image Analysis').item.json.output[0].content[0].text + '\\n\\nAudio Transcript: ' + $('Audio Transcription').item.json.text }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.4,
           "maxTokens": 800
@@ -228,7 +275,7 @@
             "index": 0
           },
           {
-            "node": "Audio Transcription",
+            "node": "Download Audio",
             "type": "main",
             "index": 0
           }
@@ -273,6 +320,17 @@
         [
           {
             "node": "Cross-Modal Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Audio": {
+      "main": [
+        [
+          {
+            "node": "Audio Transcription",
             "type": "main",
             "index": 0
           }
