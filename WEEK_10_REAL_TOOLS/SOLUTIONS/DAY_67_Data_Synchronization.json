@@ -78,7 +78,8 @@
         "databaseId": {
           "value": "YOUR_NOTION_DB_ID"
         }
-      }
+      },
+      "alwaysOutputData": true
     },
     {
       "id": "ifExists1",
@@ -222,7 +223,8 @@
         "table": {
           "value": "Contacts"
         }
-      }
+      },
+      "alwaysOutputData": true
     },
     {
       "id": "conflictCheck",
@@ -243,7 +245,8 @@
               "type": "string"
             }
           ]
-        }
+        },
+        "includeOtherFields": true
       }
     },
     {
