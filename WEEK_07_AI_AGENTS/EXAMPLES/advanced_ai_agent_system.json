@@ -227,7 +227,7 @@
             {
               "id": "process-complex-request-1",
               "name": "complex_request",
-              "value": "={{ $json.request || 'Analyze market trends, research competitors, and provide strategic recommendations for AI automation business.' }}",
+              "value": "={{ $('Advanced AI Agent System').item.json.body.request || 'Analyze market trends, research competitors, and provide strategic recommendations for AI automation business.' }}",
               "type": "string"
             },
             {
@@ -358,6 +358,20 @@
       ]
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1440,
+        300
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      }
+    },
+    {
       "name": "Collect Agent Results",
       "type": "n8n-nodes-base.set",
       "parameters": {
@@ -366,31 +380,31 @@
             {
               "id": "collect-agent-results-1",
               "name": "research_results",
-              "value": "={{ $('⚠️ Deploy Research Agent (placeholder)').item.json.results }}",
+              "value": "={{ $('⚠️ Deploy Research Agent (placeholder)').first().json.results }}",
               "type": "string"
             },
             {
               "id": "collect-agent-results-2",
               "name": "analysis_results",
-              "value": "={{ $('⚠️ Deploy Analysis Agent (placeholder)').item.json.results }}",
+              "value": "={{ $('⚠️ Deploy Analysis Agent (placeholder)').first().json.results }}",
               "type": "string"
             },
             {
               "id": "collect-agent-results-3",
               "name": "communication_results",
-              "value": "={{ $('⚠️ Deploy Communication Agent (placeholder)').item.json.results }}",
+              "value": "={{ $('⚠️ Deploy Communication Agent (placeholder)').first().json.results }}",
               "type": "string"
             },
             {
               "id": "collect-agent-results-4",
               "name": "decision_results",
-              "value": "={{ $('⚠️ Deploy Decision Agent (placeholder)').item.json.results }}",
+              "value": "={{ $('⚠️ Deploy Decision Agent (placeholder)').first().json.results }}",
               "type": "string"
             },
             {
               "id": "collect-agent-results-5",
               "name": "all_agent_results",
-              "value": "={{ { \"research\": $('⚠️ Deploy Research Agent (placeholder)').item.json.results, \"analysis\": $('⚠️ Deploy Analysis Agent (placeholder)').item.json.results, \"communication\": $('⚠️ Deploy Communication Agent (placeholder)').item.json.results, \"decision\": $('⚠️ Deploy Decision Agent (placeholder)').item.json.results } }}",
+              "value": "={{ { \"research\": $('⚠️ Deploy Research Agent (placeholder)').first().json.results, \"analysis\": $('⚠️ Deploy Analysis Agent (placeholder)').first().json.results, \"communication\": $('⚠️ Deploy Communication Agent (placeholder)').first().json.results, \"decision\": $('⚠️ Deploy Decision Agent (placeholder)').first().json.results } }}",
               "type": "object"
             }
           ]
@@ -399,9 +413,10 @@
       "id": "collect-agent-results",
       "typeVersion": 3.4,
       "position": [
-        1440,
+        1660,
         300
-      ]
+      ],
+      "executeOnce": true
     },
     {
       "name": "Master Agent Synthesis",
@@ -430,7 +445,7 @@
       "id": "master-agent-synthesis",
       "typeVersion": 1.3,
       "position": [
-        1680,
+        1900,
         300
       ]
     },
@@ -458,7 +473,7 @@
       "id": "generate-advanced-agent-report",
       "typeVersion": 3.4,
       "position": [
-        1920,
+        2140,
         300
       ]
     },
@@ -475,7 +490,7 @@
       "id": "send-advanced-agent-results",
       "typeVersion": 4.2,
       "position": [
-        2160,
+        2380,
         300
       ]
     },
@@ -492,7 +507,7 @@
       "id": "log-advanced-agent-activity",
       "typeVersion": 4.2,
       "position": [
-        2400,
+        2620,
         300
       ]
     },
@@ -594,7 +609,7 @@
       "main": [
         [
           {
-            "node": "Collect Agent Results",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -605,9 +620,9 @@
       "main": [
         [
           {
-            "node": "Collect Agent Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -616,9 +631,9 @@
       "main": [
         [
           {
-            "node": "Collect Agent Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -627,9 +642,9 @@
       "main": [
         [
           {
-            "node": "Collect Agent Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 3
           }
         ]
       ]
@@ -672,6 +687,17 @@
         [
           {
             "node": "⚠️ Log Advanced Agent Activity (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Collect Agent Results",
             "type": "main",
             "index": 0
           }

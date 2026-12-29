@@ -102,12 +102,26 @@
       }
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        160
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      }
+    },
+    {
       "id": "set3",
       "name": "Combine Branches",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        800,
+        1020,
         160
       ],
       "parameters": {
@@ -116,12 +130,13 @@
             {
               "id": "set3-1",
               "name": "combined",
-              "value": "={{ { api: $('Branch 1: API Data').item.json, local: $('Branch 2: Local Data').item.json, records: $('Initialize Demo').item.json.records } }}",
+              "value": "={{ { api: $('Branch 1: API Data').first().json, local: $('Branch 2: Local Data').first().json, records: $('Initialize Demo').item.json.records } }}",
               "type": "object"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "set4",
@@ -129,7 +144,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1040,
+        1260,
         160
       ],
       "parameters": {
@@ -157,7 +172,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1280,
+        1500,
         160
       ],
       "parameters": {
@@ -206,7 +221,7 @@
       "main": [
         [
           {
-            "node": "Combine Branches",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -217,9 +232,9 @@
       "main": [
         [
           {
-            "node": "Combine Branches",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -240,6 +255,17 @@
         [
           {
             "node": "Measure Total Time",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Combine Branches",
             "type": "main",
             "index": 0
           }

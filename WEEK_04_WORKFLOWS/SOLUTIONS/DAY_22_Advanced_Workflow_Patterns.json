@@ -247,12 +247,26 @@
       }
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1040,
+        260
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
+    },
+    {
       "id": "set7",
       "name": "Aggregate Parallel Results",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1040,
+        1260,
         260
       ],
       "parameters": {
@@ -261,12 +275,13 @@
             {
               "id": "set7-1",
               "name": "aggregated_data",
-              "value": "={{ { api: $('Process API Data').item.json, database: $('Process Database Data').item.json, files: $('Process File Data').item.json } }}",
+              "value": "={{ { api: $('Process API Data').first().json, database: $('Process Database Data').first().json, files: $('Process File Data').first().json } }}",
               "type": "object"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "if1",
@@ -274,7 +289,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1280,
+        1500,
         260
       ],
       "parameters": {
@@ -309,7 +324,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1520,
+        1740,
         200
       ],
       "parameters": {
@@ -323,7 +338,7 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        1760,
+        1980,
         200
       ],
       "parameters": {
@@ -337,7 +352,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2000,
+        2220,
         200
       ],
       "parameters": {
@@ -365,7 +380,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1520,
+        1740,
         360
       ],
       "parameters": {
@@ -452,7 +467,7 @@
       "main": [
         [
           {
-            "node": "Aggregate Parallel Results",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -463,9 +478,9 @@
       "main": [
         [
           {
-            "node": "Aggregate Parallel Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -474,9 +489,9 @@
       "main": [
         [
           {
-            "node": "Aggregate Parallel Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -538,6 +553,17 @@
         [
           {
             "node": "Loop Through Sources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Parallel Results",
             "type": "main",
             "index": 0
           }

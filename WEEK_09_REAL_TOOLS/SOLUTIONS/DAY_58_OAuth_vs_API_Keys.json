@@ -152,12 +152,26 @@
       }
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        820,
+        460
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 5
+      }
+    },
+    {
       "id": "credential-test-summary",
       "name": "Credential Test Summary",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        820,
+        1040,
         460
       ],
       "parameters": {
@@ -201,7 +215,8 @@
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     }
   ],
   "connections": {
@@ -240,7 +255,7 @@
       "main": [
         [
           {
-            "node": "Credential Test Summary",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -251,9 +266,9 @@
       "main": [
         [
           {
-            "node": "Credential Test Summary",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -262,9 +277,9 @@
       "main": [
         [
           {
-            "node": "Credential Test Summary",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -273,14 +288,25 @@
       "main": [
         [
           {
-            "node": "Credential Test Summary",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 3
           }
         ]
       ]
     },
     "Test OpenAI - Simple Completion": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
       "main": [
         [
           {

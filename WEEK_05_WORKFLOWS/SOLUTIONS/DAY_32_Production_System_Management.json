@@ -110,17 +110,31 @@
       }
     },
     {
-      "id": "code1",
-      "name": "Aggregate System Status",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
       "position": [
         560,
         220
       ],
       "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
+    },
+    {
+      "id": "code1",
+      "name": "Aggregate System Status",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        220
+      ],
+      "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "const n8nStatus = $('Check n8n Health').item.json.statusCode || 200;\nconst webhookStatus = $('Check Webhook Endpoint').item.json.statusCode || 200;\nconst depStatus = $('Check External Dependency').item.json.statusCode || 200;\nconst allOk = [n8nStatus, webhookStatus, depStatus].every(s => s >= 200 && s < 300);\nreturn [{ json: { n8n_status: n8nStatus, webhook_status: webhookStatus, dependency_status: depStatus, overall_health: allOk ? 'healthy' : 'degraded' } }];"
+        "jsCode": "const n8nStatus = $('Check n8n Health').first().json.statusCode || 200;\nconst webhookStatus = $('Check Webhook Endpoint').first().json.statusCode || 200;\nconst depStatus = $('Check External Dependency').first().json.statusCode || 200;\nconst allOk = [n8nStatus, webhookStatus, depStatus].every(s => s >= 200 && s < 300);\nreturn [{ json: { n8n_status: n8nStatus, webhook_status: webhookStatus, dependency_status: depStatus, overall_health: allOk ? 'healthy' : 'degraded' } }];"
       }
     },
     {
@@ -129,7 +143,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        800,
+        1020,
         220
       ],
       "parameters": {
@@ -164,7 +178,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1040,
+        1260,
         140
       ],
       "parameters": {
@@ -181,7 +195,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1280,
+        1500,
         140
       ],
       "parameters": {
@@ -230,7 +244,7 @@
       "main": [
         [
           {
-            "node": "Aggregate System Status",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -241,9 +255,9 @@
       "main": [
         [
           {
-            "node": "Aggregate System Status",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -252,9 +266,9 @@
       "main": [
         [
           {
-            "node": "Aggregate System Status",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -286,6 +300,17 @@
         [
           {
             "node": "Log Incident",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Aggregate System Status",
             "type": "main",
             "index": 0
           }

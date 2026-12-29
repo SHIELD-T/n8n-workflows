@@ -423,12 +423,26 @@
       }
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        780,
+        980
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
+    },
+    {
       "id": "aggregate-health-report",
       "name": "Aggregate Health Report",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        780,
+        1000,
         980
       ],
       "parameters": {
@@ -437,7 +451,7 @@
             {
               "id": "aggregate-health-report-1",
               "name": "combined_health_report",
-              "value": "={{ { \"intake\": $('Health Check: Intake').item.json, \"process\": $('Health Check: Process').item.json, \"report\": $('Health Check: Report').item.json } }}",
+              "value": "={{ { \"intake\": $('Health Check: Intake').first().json, \"process\": $('Health Check: Process').first().json, \"report\": $('Health Check: Report').first().json } }}",
               "type": "object"
             },
             {
@@ -448,7 +462,8 @@
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "system-status-sticky",
@@ -594,7 +609,7 @@
       "main": [
         [
           {
-            "node": "Aggregate Health Report",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -605,14 +620,25 @@
       "main": [
         [
           {
-            "node": "Aggregate Health Report",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
     },
     "Health Check: Report": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
       "main": [
         [
           {

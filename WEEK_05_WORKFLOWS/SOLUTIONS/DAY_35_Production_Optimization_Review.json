@@ -142,12 +142,26 @@
       }
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        260
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      }
+    },
+    {
       "id": "set2",
       "name": "Generate Platform Report",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        800,
+        1020,
         260
       ],
       "parameters": {
@@ -156,7 +170,7 @@
             {
               "id": "set2-1",
               "name": "overall_platform_health",
-              "value": "={{ ($('Execute: Production Deployment Pipeline').item && $('Execute: Scalable Load Handler').item && $('Execute: Automated Maintenance Sweep').item && $('Execute: Advanced Optimization Engine').item) ? 'excellent' : 'needs_attention' }}",
+              "value": "={{ ($('Execute: Production Deployment Pipeline').first() && $('Execute: Scalable Load Handler').first() && $('Execute: Automated Maintenance Sweep').first() && $('Execute: Advanced Optimization Engine').first()) ? 'excellent' : 'needs_attention' }}",
               "type": "string"
             },
             {
@@ -173,7 +187,8 @@
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     }
   ],
   "connections": {
@@ -218,7 +233,7 @@
       "main": [
         [
           {
-            "node": "Generate Platform Report",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -229,9 +244,9 @@
       "main": [
         [
           {
-            "node": "Generate Platform Report",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -240,14 +255,25 @@
       "main": [
         [
           {
-            "node": "Generate Platform Report",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
     },
     "Execute: Advanced Optimization Engine": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
       "main": [
         [
           {

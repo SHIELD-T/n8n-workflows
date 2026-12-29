@@ -272,6 +272,20 @@
       ]
     },
     {
+      "id": "merge-all",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1200,
+        300
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
+    },
+    {
       "name": "Aggregate Results",
       "type": "n8n-nodes-base.set",
       "parameters": {
@@ -280,7 +294,7 @@
             {
               "id": "aggregate-results-1",
               "name": "aggregated_data",
-              "value": "={{ { \"branch1\": $('Process Branch 1').item.json.branch_1_data, \"branch2\": $('Process Branch 2').item.json.branch_2_data, \"branch3\": $('Process Branch 3').item.json.branch_3_data } }}",
+              "value": "={{ { \"branch1\": $('Process Branch 1').first().json.branch_1_data, \"branch2\": $('Process Branch 2').first().json.branch_2_data, \"branch3\": $('Process Branch 3').first().json.branch_3_data } }}",
               "type": "object"
             },
             {
@@ -301,9 +315,10 @@
       "id": "aggregate-results",
       "typeVersion": 3.4,
       "position": [
-        1200,
+        1420,
         300
-      ]
+      ],
+      "executeOnce": true
     },
     {
       "name": "Loop Through Results",
@@ -315,7 +330,7 @@
       "id": "loop-through-results",
       "typeVersion": 3,
       "position": [
-        1920,
+        2140,
         300
       ]
     },
@@ -349,7 +364,7 @@
       "id": "process-each-result",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         300
       ]
     },
@@ -362,7 +377,7 @@
             {
               "id": "final-processing-1",
               "name": "final_result",
-              "value": "={{ { \"processing_id\": $('Initialize Advanced Processing').item.json.processing_id, \"pattern_type\": $('Initialize Advanced Processing').item.json.pattern_type, \"total_branches\": $json.total_branches, \"aggregated_data\": $json.aggregated_data, \"current_result\": $json.current_result, \"completed_at\": $now } }}",
+              "value": "={{ { \"processing_id\": $('Initialize Advanced Processing').item.json.processing_id, \"pattern_type\": $('Initialize Advanced Processing').item.json.pattern_type, \"total_branches\": $('Aggregate Results').item.json.total_branches, \"aggregated_data\": $('Aggregate Results').item.json.aggregated_data, \"current_result\": $json.current_result, \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -377,7 +392,7 @@
       "id": "final-processing",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         480
       ]
     }
@@ -452,7 +467,7 @@
       "main": [
         [
           {
-            "node": "Aggregate Results",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -463,9 +478,9 @@
       "main": [
         [
           {
-            "node": "Aggregate Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -474,9 +489,9 @@
       "main": [
         [
           {
-            "node": "Aggregate Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -515,6 +530,17 @@
         [
           {
             "node": "Loop Through Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Aggregate Results",
             "type": "main",
             "index": 0
           }
