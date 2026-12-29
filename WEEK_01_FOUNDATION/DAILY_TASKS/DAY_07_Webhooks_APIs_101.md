@@ -11,8 +11,8 @@
 - [Using webhooks in n8n (parameters, responses and triggers)](https://www.youtube.com/watch?v=IvUYJQkf6sA) — full 15-minute tutorial. Note specifically how query parameters vs. path parameters vs. headers are each configured differently in the HTTP Request node.
 
 ## 🛠️ Build It: Step-by-Step
-1. Build **Call 1 (no auth):** Manual Trigger → HTTP Request node, Method GET, URL `https://jsonplaceholder.typicode.com/posts`. Execute and confirm you get a JSON array back.
-2. Add a Set node after it: `total_posts = {{ $json.length }}`, `first_post_title = {{ $json[0].title }}`. Confirm both values populate correctly.
+1. Build **Call 1 (no auth):** Manual Trigger → HTTP Request node, Method GET, URL `https://jsonplaceholder.typicode.com/posts`. Execute and look at the output: the API sends a list of 100 posts, and n8n turns a list into 100 separate **items**.
+2. Rename the HTTP Request node "Get Public Data" and add a Set node after it: `total_posts = {{ $('Get Public Data').all().length }}`, `first_post_title = {{ $json.title }}`. Open the Set node's **Settings** and turn on **Execute Once**, so you get one answer instead of 100 copies. `$json` is always one item, which is why you count with `.all()`.
 3. Sign up for a free OpenWeatherMap API key. Build **Call 2 (query-param auth):** HTTP Request node, GET, URL `https://api.openweathermap.org/data/2.5/weather`, Query Parameters: `q=London`, `appid=<your key>`, `units=metric`. Execute and confirm you get real weather data.
 4. Add a Set node to format the result: `city = {{ $json.name }}`, `temperature = {{ $json.main.temp }}°C`, `description = {{ $json.weather[0].description }}`.
 5. Sign up for a free NewsAPI key. Build **Call 3:** HTTP Request node, GET, URL `https://newsapi.org/v2/top-headlines`, Query Parameters: `country=us`, `apiKey=<your key>`. Execute and confirm articles return.

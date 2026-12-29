@@ -16,8 +16,8 @@ Pay attention to: how the instructor references output from an earlier node furt
 1. Pick 3 real HTTP APIs you can actually call for free (e.g., a public REST API like open-meteo.com for weather, a currency exchange API, and a public quotes API) — avoid fictional placeholder URLs.
 2. Build a workflow: Webhook trigger → HTTP Request to Service A → HTTP Request to Service B, where Service B's request body includes a value pulled from Service A's response via `={{ $('Service A').item.json.someField }}`.
 3. Add a third HTTP Request to Service C that depends on Service B's output the same way, so you have a true 3-deep dependency chain.
-4. Add a Set node that computes a simple "integration health score" from the three responses (e.g., 100 minus 20 for each service that returned an error or empty result).
-5. Add an IF node that branches on that score — above a threshold sends a success summary to Slack, below it sends an alert.
+4. Add a Set node that computes a simple "integration health score" from the three responses (e.g., 100 minus 20 for each service that returned an error or empty result). Set **On Error** to **Continue** on all three HTTP Request nodes first; otherwise one failure stops the workflow and no score is worked out.
+5. Add an IF node that branches on that score — at or above a threshold sends a success summary to Slack, below it sends an alert. With 20 points per service, use a threshold of 90, so that a single failure (score 80) raises the alert.
 6. Run the workflow with all 3 services healthy, then deliberately point one URL at something invalid and re-run — confirm the health score drops and the alert branch fires.
 7. Import `advanced_integration_orchestration_system.json` and `advanced_real_tools_automation.json` from this week's `EXAMPLES/` folder and compare their chaining pattern to yours.
 

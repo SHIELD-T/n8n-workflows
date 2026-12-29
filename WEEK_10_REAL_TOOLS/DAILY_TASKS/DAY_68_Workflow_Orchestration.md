@@ -16,9 +16,9 @@ Pay attention to: how breaking work into named sub-workflows makes debugging eas
 1. Build three small, independent "worker" workflows, each doing one clear thing (e.g., "Validate Lead," "Enrich Lead via AI," "Notify Sales Team"), each triggered by an Execute Workflow Trigger node so they can be called from elsewhere.
 2. Build a parent "Orchestrator" workflow that calls Worker 1 using the **Execute Workflow** node, passing input data and receiving its output.
 3. Chain Worker 2 after Worker 1 in the orchestrator, passing Worker 1's output as Worker 2's input (sequential orchestration).
-4. Add a branch where two more worker calls run in parallel (e.g., simultaneously logging to Airtable and posting to Slack) rather than sequentially — use n8n's ability to fan out to multiple nodes from one point and let them run concurrently.
+4. Add a branch where two more worker calls sit side by side (e.g., logging to Airtable and posting to Slack): connect both to the same step, then join them with a **Merge** node (Append, 2 inputs). n8n runs the two one after the other, and without the Merge everything after them runs twice.
 5. Add an IF node in the orchestrator that conditionally calls a 4th worker only if a certain condition is met (e.g., only notify sales if the lead score is above a threshold) — this is your conditional orchestration pattern.
-6. Aggregate all worker outputs into one final Set node summarizing what ran, what succeeded, and total execution time.
+6. Aggregate all worker outputs into one final Set node summarizing what ran, what succeeded, and total execution time. Set **On Error** to **Continue** on the Execute Workflow nodes, so this step can report a failed worker as `{{ $('Call Log to Airtable').first().json.error }}`.
 7. Deliberately make one worker workflow fail (e.g., point it at a bad Airtable base ID) and confirm the orchestrator still reports which piece failed rather than crashing without explanation.
 
 ## 🔑 Credentials Needed

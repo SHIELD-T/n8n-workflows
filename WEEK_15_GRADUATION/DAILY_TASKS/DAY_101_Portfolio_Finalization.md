@@ -14,7 +14,7 @@ Watch with an eye toward which demonstrated capabilities look most impressive to
 1. From everything you've built this course, shortlist 3-5 projects that together cover different skills (e.g. one AI agent system, one business-automation workflow, one integration-heavy pipeline) — variety beats volume.
 2. Pick a real, public home for the portfolio: a GitHub repo with a README, a Notion public page, or a simple personal site — choose one and actually set it up today.
 3. For each of the 3-5 projects, write: a one-line hook (what it does and why it matters), the tools/nodes used, one real screenshot, and a link to the exported JSON (sanitized of any real credentials or client data).
-4. Write a short portfolio intro (3-4 sentences) stating your specialization — tie it to your industry track from Week 6 rather than "I do automation" generically.
+4. Write a short portfolio intro (3-4 sentences) stating your specialization — tie it to the industry track you chose in Week 1 rather than "I do automation" generically.
 5. Add a real contact method (email, Calendly link, or contact form) so someone impressed by the portfolio can actually reach you.
 6. Publish it and open the live link in an incognito/private browser window to confirm it's actually accessible to someone who isn't you.
 7. Import `WEEK_15_GRADUATION/EXAMPLES/portfolio_finalization_system.json` and compare its project-organization structure to your own — check you're not missing an obvious section (skills summary, testimonials placeholder).

@@ -11,11 +11,11 @@
 
 ## 🛠️ Build It: Step-by-Step
 1. Take a Day 51/52 AI workflow (or your Week 7 candidate) and feed it a batch input: a webhook body containing an array of 20+ items, e.g. `{"items":[{"text":"..."},...]}`.
-2. Add a **Split In Batches** node right after your Set/Init node, with Batch Size set to 5, so the AI node processes 5 items per loop iteration instead of all 20 at once.
+2. The webhook delivers one item that holds the whole list, so first add a **Code** node that splits it: `return $input.first().json.items.map(i => ({ json: i }));`. Then add a **Split In Batches** node with Batch Size set to 5, so the AI node handles 5 items per loop iteration (one request each) instead of all 20 at once.
 3. Wire the AI node's output back into Split In Batches' loop input so it keeps looping until every batch is processed (the standard n8n loop pattern).
 4. Add a **Wait** node (1-2 seconds) inside the loop before the AI call. Check your AI provider's dashboard for its requests-per-minute limit, and calculate whether 5 items per 2 seconds stays under it.
 5. Run the workflow with the 20-item payload. In Executions, check total execution time and confirm no items failed due to rate-limiting (look for 429 errors in any HTTP Request/AI node output).
-6. Add a final aggregation step (Merge or Set node) collecting all loop outputs into one array, and a "Generate Report" Set node summarizing: total items, success count, failure count, total processing time.
+6. Add a final aggregation step (Merge or Set node) collecting all loop outputs into one array, and a "Generate Report" Set node summarizing: total items, success count, failure count, total processing time. To have failures to count, set the AI node's **On Error** to **Continue** and turn on **Retry On Fail**; turn on **Execute Once** for the report.
 7. Temporarily push the batch size to 20 (no batching) and re-run to observe what breaks or slows down — then revert to the batched, throttled version and note the difference in your maintenance log.
 
 **Stuck?** Import `WEEK_08_AI_AGENTS/EXAMPLES/intelligent_automation_system.json` for a working multi-step AI processing chain (decision → learning → adaptation) you can adapt by inserting a Split In Batches node before the AI call.

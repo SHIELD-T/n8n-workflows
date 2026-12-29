@@ -11,7 +11,7 @@
 
 ## 🛠️ Build It: Step-by-Step
 1. Create a new workflow with a **Schedule Trigger** node set to run daily (Interval: Days, every 1 day) — this is your maintenance-check workflow, separate from your Day 51 production agent.
-2. Add an **HTTP Request** node that calls your Day 51 workflow's production webhook with a lightweight "ping" test payload to confirm it's still responding.
+2. Add an **HTTP Request** node that calls your Day 51 workflow's production webhook with a lightweight "ping" test payload to confirm it's still responding. In its **Settings**, set **On Error** to **Continue**; otherwise a workflow that is down stops this check before it can report anything.
 3. Add an **IF** node checking the response status/`{{ $json.status }}` — route to a "Healthy" branch and an "Unhealthy" branch.
 4. On the Unhealthy branch, add a **Set** node building an alert message (workflow name, timestamp, what failed). If you have Slack or Email credentials from earlier weeks, wire up a real notification node; otherwise simulate the alert payload with Set.
 5. On both branches, add a Set node that appends a maintenance log entry — `{{ $now.toISO() }}`, workflow checked, and result — written to a Google Sheet, Airtable, or at minimum captured in the node's output so you build the habit of logging.

@@ -13,7 +13,7 @@
 Pay attention to: which error types the instructor treats as retryable vs. not — that distinction is the core skill for today.
 
 ## 🛠️ Build It: Step-by-Step
-1. Take one of your existing integrations from earlier this week (e.g., the weather or news API from Day 66) and enable n8n's built-in retry option on the HTTP Request node (set max retries and a retry delay in the node's Settings tab).
+1. Take one of your existing integrations from earlier this week (e.g., the weather or news API from Day 66) and enable n8n's built-in retry option on the HTTP Request node (set max retries and a retry delay in the node's Settings tab). In the same tab set **On Error** to **Continue**, or the workflow stops when the last retry fails and your fallback never runs.
 2. Add an IF node after the call that checks the HTTP status: 2xx = success, 5xx or timeout = retryable, 4xx = not retryable (bad request/auth — retrying won't help).
 3. Build a fallback path: if the primary API fails after retries are exhausted, call a second, different API that can serve a similar (even if lower-quality) result — or fall back to a cached/default value.
 4. Add a dedicated "Error Log" Airtable table and log every failure with: which service failed, the error type, the retry count, and whether a fallback was used.

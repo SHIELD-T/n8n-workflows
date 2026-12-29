@@ -11,8 +11,8 @@
 No dedicated video link is provided for this lesson in the course materials — treat this as a hands-on build day, and cross-reference the [n8n Beginner Course (1/9)](https://www.youtube.com/watch?v=4BVTkqbn_tY) if you need a refresher on webhook trigger basics before starting.
 
 ## 🛠️ Build It: Step-by-Step
-1. Create a Slack app at api.slack.com, add bot permissions (`chat:write`, `channels:read`), install it to a workspace, and connect it in n8n (reuse your Day 58 credential if already set up).
-2. Build a workflow with a Webhook trigger that receives Slack events, extracts `user_id`, `channel_id`, and `message_text`, and sends the text to an OpenAI node to determine intent.
+1. Create a Slack app at api.slack.com, add bot permissions (`chat:write`, `channels:read`, `channels:history`), install it to a workspace, and connect it in n8n (reuse your Day 58 credential if already set up).
+2. Build a workflow with a Webhook trigger (Respond: "Using Respond to Webhook Node") that receives Slack events. Add an IF node: when `{{ $json.body.type }}` is `url_verification`, answer with a **Respond to Webhook** node returning the text `{{ $json.body.challenge }}`; otherwise answer straight away with an empty response, because Slack sends the event again if it waits more than 3 seconds. Publish it, then in your Slack app open **Event Subscriptions**, paste the production URL, and subscribe to the `message.channels` bot event. After the empty response, add an IF that continues only when `{{ $json.body.event?.bot_id }}` is empty, so the bot never answers itself. Then the workflow extracts `user_id`, `channel_id`, and `message_text`, and sends the text to an OpenAI node to determine intent.
 3. Add a second OpenAI node (or extend the first) to generate a friendly, on-brand response, then send it back via the **Slack** node's "Post Message" operation, threaded to the original message.
 4. Create a Telegram bot via BotFather, get its token, and connect it in n8n as a Telegram credential.
 5. Build a Telegram workflow that checks whether an incoming message starts with `/` (a command) using an IF node, and routes `/start`, `/help`, and `/report` to different response branches with a Switch node.
@@ -33,7 +33,8 @@ No dedicated video link is provided for this lesson in the course materials — 
 - [ ] You tested both bots live, not just by executing the workflow manually with sample JSON
 
 ## 🐛 Common Pitfalls
-- Slack requires you to respond to the initial event challenge/verification during webhook setup, or the app install will fail silently
+- Slack won't save your webhook address until the workflow returns the `challenge` it sends (step 2), so publish the workflow before you paste the URL
+- A bot that doesn't skip its own messages replies to its own replies without end, and each one costs an AI call
 - Telegram commands are case-sensitive and must match exactly (`/Start` ≠ `/start`) — normalize input text before routing
 - Sending AI responses with no length limit can exceed Slack/Telegram message size limits or feel overwhelming to the user — cap response length in your prompt
 
