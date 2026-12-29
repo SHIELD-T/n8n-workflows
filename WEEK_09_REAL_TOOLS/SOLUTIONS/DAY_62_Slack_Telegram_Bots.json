@@ -35,7 +35,7 @@
         320
       ],
       "parameters": {
-        "content": "### Slack bot\nWebhook receives the Slack event payload, AI drafts a reply, Slack posts it threaded to the original message.",
+        "content": "### Slack bot\nWhen you save the address in your Slack app, Slack sends a `challenge` and expects it straight back. After that it wants an answer within 3 seconds or it sends the event again, so this flow replies first and does the AI work afterwards. Messages from bots are skipped; without that check the bot would answer itself forever.\n\nThe Slack app needs the `chat:write` and `channels:history` permissions and the `message.channels` event.\n\nWebhook receives the Slack event payload, AI drafts a reply, Slack posts it threaded to the original message.",
         "height": 130,
         "width": 280
       }
@@ -66,7 +66,8 @@
       ],
       "parameters": {
         "path": "slack-events",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode"
       }
     },
     {
@@ -75,7 +76,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        720,
+        1470,
         380
       ],
       "parameters": {
@@ -102,7 +103,7 @@
             {
               "id": "extract-slack-fields-4",
               "name": "thread_ts",
-              "value": "={{ $json.body.event?.ts }}",
+              "value": "={{ $json.body.event?.thread_ts || $json.body.event?.ts }}",
               "type": "string"
             }
           ]
@@ -115,7 +116,7 @@
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 2,
       "position": [
-        980,
+        1730,
         380
       ],
       "parameters": {
@@ -153,7 +154,7 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.1,
       "position": [
-        1240,
+        1990,
         380
       ],
       "parameters": {
@@ -181,7 +182,7 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        1500,
+        2250,
         380
       ],
       "parameters": {
@@ -242,10 +243,11 @@
             {
               "id": "is-command-c1",
               "leftValue": "={{ ($json.message?.text || '').startsWith('/') }}",
-              "rightValue": "true",
+              "rightValue": "",
               "operator": {
-                "type": "string",
-                "operation": "equals"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
@@ -535,6 +537,121 @@
           }
         }
       }
+    },
+    {
+      "id": "slack-checking-this-address",
+      "name": "Slack Checking This Address?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        710,
+        380
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "slack-checking-this-address-1",
+              "leftValue": "={{ $json.body.type }}",
+              "rightValue": "url_verification",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
+        }
+      }
+    },
+    {
+      "id": "send-challenge-back",
+      "name": "Send Challenge Back",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        240
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.body.challenge }}"
+      }
+    },
+    {
+      "id": "tell-slack-we-got-it",
+      "name": "Tell Slack We Got It",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        380
+      ],
+      "parameters": {
+        "respondWith": "noData"
+      }
+    },
+    {
+      "id": "message-from-a-person",
+      "name": "Message From a Person?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1210,
+        380
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "message-from-a-person-1",
+              "leftValue": "={{ $json.body.event?.type }}",
+              "rightValue": "message",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "message-from-a-person-2",
+              "leftValue": "={{ $json.body.event?.bot_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "message-from-a-person-3",
+              "leftValue": "={{ $json.body.event?.subtype }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
+        }
+      }
     }
   ],
   "connections": {
@@ -542,7 +659,7 @@
       "main": [
         [
           {
-            "node": "Extract Slack Message Fields",
+            "node": "Slack Checking This Address?",
             "type": "main",
             "index": 0
           }
@@ -736,6 +853,46 @@
         [
           {
             "node": "Log Telegram Interaction",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Slack Checking This Address?": {
+      "main": [
+        [
+          {
+            "node": "Send Challenge Back",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tell Slack We Got It",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tell Slack We Got It": {
+      "main": [
+        [
+          {
+            "node": "Message From a Person?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message From a Person?": {
+      "main": [
+        [
+          {
+            "node": "Extract Slack Message Fields",
             "type": "main",
             "index": 0
           }

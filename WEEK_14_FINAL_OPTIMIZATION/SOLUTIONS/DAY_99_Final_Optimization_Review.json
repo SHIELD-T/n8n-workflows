@@ -18,8 +18,8 @@
         -280
       ],
       "parameters": {
-        "content": "## Day 99 Solution: Final Optimization Review\n\nRuns Days 93-98's solutions, then compiles the Week 14 capstone deliverable: a Business Snapshot + Handoff Note.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_99_Final_Optimization_Review.md`.",
-        "height": 170,
+        "content": "## Day 99 Solution: Final Optimization Review\n\nRuns the Day 93, 94 and 97 solutions, then compiles the Week 14 capstone deliverable: a Business Snapshot + Handoff Note.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_99_Final_Optimization_Review.md`.\n\n**After importing:** open each Execute Workflow step and choose the workflow from the dropdown. The IDs in this file are placeholders. Every workflow you call needs a 'When Executed by Another Workflow' trigger, and if you run this from a published trigger, publish the called ones too.",
+        "height": 250,
         "width": 360
       }
     },
@@ -41,15 +41,17 @@
       "typeVersion": 1.2,
       "position": [
         550,
-        100
+        40
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_93_ID",
           "mode": "list",
           "cachedResultName": "Day 93 Solution: System Optimization Audit"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "call94",
@@ -62,11 +64,13 @@
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_94_ID",
           "mode": "list",
           "cachedResultName": "Day 94 Solution: Financial Optimization Snapshot"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "call97",
@@ -75,15 +79,17 @@
       "typeVersion": 1.2,
       "position": [
         550,
-        300
+        360
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_97_ID",
           "mode": "list",
           "cachedResultName": "Day 97 Solution: Knowledge Base Entry"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "snapshot",
@@ -91,7 +97,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        800,
+        1050,
         200
       ],
       "parameters": {
@@ -114,10 +120,17 @@
               "name": "tracked_operational_metric",
               "value": "REPLACE: e.g. 99.2% workflow success rate over last 30 days",
               "type": "string"
+            },
+            {
+              "id": "snapshot-4",
+              "name": "review_runs",
+              "value": "={{ { 'Day 93': !$('Call Day 93 - System Optimization').first().json.error ? 'ok' : 'failed', 'Day 94': !$('Call Day 94 - Financial').first().json.error ? 'ok' : 'failed', 'Day 97': !$('Call Day 97 - Legacy Docs').first().json.error ? 'ok' : 'failed' } }}",
+              "type": "object"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "handoff",
@@ -125,7 +138,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1050,
+        1300,
         200
       ],
       "parameters": {
@@ -156,7 +169,35 @@
               "type": "array"
             }
           ]
-        }
+        },
+        "includeOtherFields": true
+      }
+    },
+    {
+      "id": "wait-for-all-branches",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        200
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        300,
+        380
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -186,7 +227,7 @@
       "main": [
         [
           {
-            "node": "Compile Business Snapshot",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -197,9 +238,9 @@
       "main": [
         [
           {
-            "node": "Compile Business Snapshot",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -208,9 +249,9 @@
       "main": [
         [
           {
-            "node": "Compile Business Snapshot",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -220,6 +261,38 @@
         [
           {
             "node": "Compile Handoff Note",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "Compile Business Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Call Day 93 - System Optimization",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call Day 94 - Financial",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call Day 97 - Legacy Docs",
             "type": "main",
             "index": 0
           }

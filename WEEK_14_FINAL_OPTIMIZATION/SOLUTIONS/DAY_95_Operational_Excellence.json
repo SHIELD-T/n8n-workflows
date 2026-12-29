@@ -18,8 +18,8 @@
         -260
       ],
       "parameters": {
-        "content": "## Day 95 Solution: Operational Excellence\n\nImplements a real pre-delivery quality gate: a workflow can't be marked 'ready to ship' until it passes 3 checks.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_95_Operational_Excellence.md`.",
-        "height": 180,
+        "content": "## Day 95 Solution: Operational Excellence\n\nImplements a real pre-delivery quality gate: a workflow can't be marked 'ready to ship' until it passes 3 checks.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_95_Operational_Excellence.md`.\n\nAll three checks start as `false`, so the first run says `blocked_needs_work`. Open the workflow you want to ship, look for each thing, and change a check to `true` only when you have seen it.",
+        "height": 260,
         "width": 360
       }
     },
@@ -49,19 +49,19 @@
             {
               "id": "checks-1",
               "name": "has_error_handling",
-              "value": true,
+              "value": false,
               "type": "boolean"
             },
             {
               "id": "checks-2",
               "name": "has_sticky_note_docs",
-              "value": true,
+              "value": false,
               "type": "boolean"
             },
             {
               "id": "checks-3",
               "name": "has_been_tested_with_bad_input",
-              "value": true,
+              "value": false,
               "type": "boolean"
             }
           ]

@@ -213,8 +213,7 @@
           ]
         },
         "options": {
-          "fallbackOutput": "extra",
-          "looseTypeValidation": true
+          "fallbackOutput": "extra"
         }
       }
     },

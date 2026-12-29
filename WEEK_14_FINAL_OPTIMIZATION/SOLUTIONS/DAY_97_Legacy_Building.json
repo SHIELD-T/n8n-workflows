@@ -18,8 +18,8 @@
         -260
       ],
       "parameters": {
-        "content": "## Day 97 Solution: Legacy Building\n\nCompare to `WEEK_14_FINAL_OPTIMIZATION/EXAMPLES/legacy_building_future_planning.json`. Produces one real, complete documentation entry.\n\n**Credentials needed:** Notion (optional, if storing entries there).\n\nSee `DAILY_TASKS/DAY_97_Legacy_Building.md`.",
-        "height": 190,
+        "content": "## Day 97 Solution: Legacy Building\n\nCompare to `WEEK_14_FINAL_OPTIMIZATION/EXAMPLES/legacy_building_future_planning.json`. Produces one real, complete documentation entry.\n\n**Credentials needed:** Notion (optional, if storing entries there).\n\nSee `DAILY_TASKS/DAY_97_Legacy_Building.md`.\n\nThe Notion database needs four text columns: `Purpose`, `Credentials Required`, `Known Failure Modes` and `Owner`.\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one.",
+        "height": 270,
         "width": 360
       }
     },
@@ -93,8 +93,45 @@
         "resource": "databasePage",
         "operation": "create",
         "databaseId": {
-          "value": "YOUR_KB_DB_ID"
-        }
+          "__rl": true,
+          "value": "YOUR_KB_DB_ID",
+          "mode": "id"
+        },
+        "title": "={{ $json.workflow_name }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Purpose|rich_text",
+              "textContent": "={{ $json.purpose }}"
+            },
+            {
+              "key": "Credentials Required|rich_text",
+              "textContent": "={{ $json.credentials_required.join(', ') }}"
+            },
+            {
+              "key": "Known Failure Modes|rich_text",
+              "textContent": "={{ $json.known_failure_modes }}"
+            },
+            {
+              "key": "Owner|rich_text",
+              "textContent": "={{ $json.who_owns_this }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        300,
+        280
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -115,6 +152,17 @@
         [
           {
             "node": "Save to Knowledge Base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Compile Documentation Entry",
             "type": "main",
             "index": 0
           }

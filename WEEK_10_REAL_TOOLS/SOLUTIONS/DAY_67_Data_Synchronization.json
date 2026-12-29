@@ -18,13 +18,13 @@
         -300
       ],
       "parameters": {
-        "content": "## Day 67 Solution: Data Synchronization\n\nTwo scheduled workflows in one file: Airtable->Notion sync and Notion->Airtable sync, both using a 'last updated wins' rule and logging to a Sync Log table.\n\n**Credentials needed:** Airtable, Notion (both from Week 9).\n\nSee `DAILY_TASKS/DAY_67_Data_Synchronization.md`.",
-        "height": 190,
+        "content": "## Day 67 Solution: Data Synchronization\n\nTwo scheduled workflows in one file: Airtable->Notion sync and Notion->Airtable sync, both using a 'last updated wins' rule and logging to a Sync Log table.\n\n**Credentials needed:** Airtable, Notion (both from Week 9).\n\nSee `DAILY_TASKS/DAY_67_Data_Synchronization.md`.\n\n**What you need in both places:** `Name`, `Email` (matching is done by email, so it must be filled in) and `Last Updated`. In Airtable make `Last Updated` a normal date field with time, because the sync has to write to it. Change it whenever you edit a record, in either tool.\n\n**How a clash is settled:** records go through one at a time. If the other side has a later `Last Updated`, it is left alone and counted as a conflict in `Sync Log`; the other direction then copies that newer version across.\n\n**Simplification:** each run looks back 15 minutes. If n8n was off for longer, those changes are missed; storing the last successful run time (lesson step 3) fixes that.\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one. It starts the Airtable to Notion half.",
+        "height": 270,
         "width": 340
       }
     },
     {
-      "id": "sched1",
+      "id": "schedule-every-15-min",
       "name": "Schedule - Every 15 Min",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
@@ -44,7 +44,7 @@
       }
     },
     {
-      "id": "readAirtable",
+      "id": "read-changed-airtable-rows",
       "name": "Read Changed Airtable Rows",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
@@ -64,35 +64,141 @@
           "value": "Contacts",
           "mode": "id"
         },
-        "filterByFormula": "=IS_AFTER({Last Updated}, '{{ $now.minus(15, \"minutes\") }}')"
+        "filterByFormula": "=IS_AFTER({Last Updated}, DATETIME_PARSE('{{ $now.minus(15, \"minutes\").toUTC().toISO() }}'))",
+        "returnAll": true,
+        "options": {}
       }
     },
     {
-      "id": "lookupNotion",
+      "id": "count-airtable-to-notion-results",
+      "name": "Count Airtable to Notion Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2300,
+        100
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One line per record: created, updated, or left alone because the other side was newer\nconst rows = $input.all().map(i => i.json);\nreturn [{ json: {\n  records_checked: rows.length,\n  records_synced: rows.filter(r => r.result === 'created' || r.result === 'updated').length,\n  conflicts: rows.filter(r => r.result === 'other side was newer').length,\n  details: rows.map(r => r.email + ': ' + r.result).join('; ')\n} }];"
+      }
+    },
+    {
+      "id": "log-airtable-to-notion-run",
+      "name": "Log Airtable to Notion Run",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2540,
+        100
+      ],
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Sync Log",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Direction": "Airtable to Notion",
+            "Records Checked": "={{ $json.records_checked }}",
+            "Records Synced": "={{ $json.records_synced }}",
+            "Conflicts": "={{ $json.conflicts }}",
+            "Details": "={{ $json.details }}",
+            "Run At": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "loop-over-airtable-rows",
+      "name": "Loop Over Airtable Rows",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        900,
+        100
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "current-airtable-row",
+      "name": "Current Airtable Row",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        200
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "current-airtable-row-1",
+              "name": "name",
+              "value": "={{ $json.Name }}",
+              "type": "string"
+            },
+            {
+              "id": "current-airtable-row-2",
+              "name": "email",
+              "value": "={{ $json.Email }}",
+              "type": "string"
+            },
+            {
+              "id": "current-airtable-row-3",
+              "name": "last_updated",
+              "value": "={{ $json['Last Updated'] }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "lookup-existing-notion-page",
       "name": "Lookup Existing Notion Page",
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2,
       "position": [
-        750,
-        100
+        1380,
+        200
       ],
       "parameters": {
         "resource": "databasePage",
         "operation": "getAll",
         "databaseId": {
-          "value": "YOUR_NOTION_DB_ID"
-        }
+          "__rl": true,
+          "value": "YOUR_NOTION_DB_ID",
+          "mode": "id"
+        },
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "json",
+        "filterJson": "={{ JSON.stringify({ property: 'Email', email: { equals: $json.email } }) }}",
+        "options": {}
       },
       "alwaysOutputData": true
     },
     {
-      "id": "ifExists1",
+      "id": "page-already-exists",
       "name": "Page Already Exists?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1000,
-        100
+        1620,
+        200
       ],
       "parameters": {
         "conditions": {
@@ -103,8 +209,8 @@
           },
           "conditions": [
             {
-              "id": "ifExists1-1",
-              "leftValue": "={{ $json.id ? true : false }}",
+              "id": "page-already-exists-1",
+              "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -121,70 +227,201 @@
       }
     },
     {
-      "id": "updateNotion",
+      "id": "airtable-row-newer",
+      "name": "Airtable Row Newer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        140
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "airtable-row-newer-1",
+              "leftValue": "={{ new Date($('Current Airtable Row').first().json.last_updated) > new Date($json.property_last_updated?.start || 0) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
+        }
+      }
+    },
+    {
+      "id": "update-notion-page",
       "name": "Update Notion Page",
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2,
       "position": [
-        1250,
-        40
+        2100,
+        240
       ],
       "parameters": {
         "resource": "databasePage",
         "operation": "update",
         "pageId": {
-          "value": "={{ $json.id }}"
-        }
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Name|title",
+              "title": "={{ $('Current Airtable Row').first().json.name }}"
+            },
+            {
+              "key": "Email|email",
+              "emailValue": "={{ $('Current Airtable Row').first().json.email }}"
+            },
+            {
+              "key": "Last Updated|date",
+              "date": "={{ $('Current Airtable Row').first().json.last_updated }}"
+            }
+          ]
+        },
+        "options": {}
       }
     },
     {
-      "id": "createNotion",
+      "id": "create-notion-page",
       "name": "Create Notion Page",
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2,
       "position": [
-        1250,
-        180
+        1860,
+        400
       ],
       "parameters": {
         "resource": "databasePage",
         "operation": "create",
         "databaseId": {
-          "value": "YOUR_NOTION_DB_ID"
-        }
-      }
-    },
-    {
-      "id": "logSync1",
-      "name": "Log Airtable to Notion Run",
-      "type": "n8n-nodes-base.airtable",
-      "typeVersion": 2.1,
-      "position": [
-        1500,
-        100
-      ],
-      "parameters": {
-        "operation": "create",
-        "base": {
           "__rl": true,
-          "value": "YOUR_BASE_ID",
+          "value": "YOUR_NOTION_DB_ID",
           "mode": "id"
         },
-        "table": {
-          "__rl": true,
-          "value": "Sync Log",
-          "mode": "id"
+        "title": "={{ $('Current Airtable Row').first().json.name }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Email|email",
+              "emailValue": "={{ $('Current Airtable Row').first().json.email }}"
+            },
+            {
+              "key": "Last Updated|date",
+              "date": "={{ $('Current Airtable Row').first().json.last_updated }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "mark-page-updated",
+      "name": "Mark Page Updated",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        240
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "mark-page-updated-1",
+              "name": "email",
+              "value": "={{ $('Current Airtable Row').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "mark-page-updated-2",
+              "name": "result",
+              "value": "updated",
+              "type": "string"
+            }
+          ]
         }
       }
     },
     {
-      "id": "sched2",
+      "id": "mark-page-created",
+      "name": "Mark Page Created",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2100,
+        400
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "mark-page-created-1",
+              "name": "email",
+              "value": "={{ $('Current Airtable Row').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "mark-page-created-2",
+              "name": "result",
+              "value": "created",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "keep-notion-version",
+      "name": "Keep Notion Version",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2100,
+        320
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "keep-notion-version-1",
+              "name": "email",
+              "value": "={{ $('Current Airtable Row').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "keep-notion-version-2",
+              "name": "result",
+              "value": "={{ +new Date($('Current Airtable Row').first().json.last_updated) === +new Date($json.property_last_updated?.start || 0) ? 'already the same' : 'other side was newer' }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "schedule-notion-to-airtable",
       "name": "Schedule - Notion to Airtable",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
         250,
-        420
+        700
       ],
       "parameters": {
         "rule": {
@@ -198,30 +435,133 @@
       }
     },
     {
-      "id": "readNotion",
+      "id": "read-changed-notion-pages",
       "name": "Read Changed Notion Pages",
       "type": "n8n-nodes-base.notion",
       "typeVersion": 2,
       "position": [
         500,
-        420
+        700
       ],
       "parameters": {
         "resource": "databasePage",
         "operation": "getAll",
         "databaseId": {
-          "value": "YOUR_NOTION_DB_ID"
+          "__rl": true,
+          "value": "YOUR_NOTION_DB_ID",
+          "mode": "id"
+        },
+        "returnAll": true,
+        "filterType": "json",
+        "filterJson": "={{ JSON.stringify({ property: 'Last Updated', date: { after: $now.minus(15, 'minutes').toISO() } }) }}",
+        "options": {}
+      }
+    },
+    {
+      "id": "count-notion-to-airtable-results",
+      "name": "Count Notion to Airtable Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2300,
+        700
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One line per record: created, updated, or left alone because the other side was newer\nconst rows = $input.all().map(i => i.json);\nreturn [{ json: {\n  records_checked: rows.length,\n  records_synced: rows.filter(r => r.result === 'created' || r.result === 'updated').length,\n  conflicts: rows.filter(r => r.result === 'other side was newer').length,\n  details: rows.map(r => r.email + ': ' + r.result).join('; ')\n} }];"
+      }
+    },
+    {
+      "id": "log-notion-to-airtable-run",
+      "name": "Log Notion to Airtable Run",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        2540,
+        700
+      ],
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Sync Log",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Direction": "Notion to Airtable",
+            "Records Checked": "={{ $json.records_checked }}",
+            "Records Synced": "={{ $json.records_synced }}",
+            "Conflicts": "={{ $json.conflicts }}",
+            "Details": "={{ $json.details }}",
+            "Run At": "={{ $now.toISO() }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "loop-over-notion-pages",
+      "name": "Loop Over Notion Pages",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        900,
+        700
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "current-notion-page",
+      "name": "Current Notion Page",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1140,
+        800
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "current-notion-page-1",
+              "name": "name",
+              "value": "={{ $json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "current-notion-page-2",
+              "name": "email",
+              "value": "={{ $json.property_email }}",
+              "type": "string"
+            },
+            {
+              "id": "current-notion-page-3",
+              "name": "last_updated",
+              "value": "={{ $json.property_last_updated?.start }}",
+              "type": "string"
+            }
+          ]
         }
       }
     },
     {
-      "id": "lookupAirtable",
+      "id": "lookup-existing-airtable-row",
       "name": "Lookup Existing Airtable Row",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        750,
-        420
+        1380,
+        800
       ],
       "parameters": {
         "operation": "search",
@@ -234,41 +574,22 @@
           "__rl": true,
           "value": "Contacts",
           "mode": "id"
-        }
+        },
+        "filterByFormula": "={Email} = '{{ $json.email }}'",
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
       },
       "alwaysOutputData": true
     },
     {
-      "id": "conflictCheck",
-      "name": "Conflict Check - Last Updated Wins",
-      "type": "n8n-nodes-base.set",
-      "typeVersion": 3.4,
-      "position": [
-        1000,
-        420
-      ],
-      "parameters": {
-        "assignments": {
-          "assignments": [
-            {
-              "id": "conflictCheck-1",
-              "name": "winner",
-              "value": "={{ $json.notion_last_updated > $json.airtable_last_updated ? 'notion' : 'airtable' }}",
-              "type": "string"
-            }
-          ]
-        },
-        "includeOtherFields": true
-      }
-    },
-    {
-      "id": "ifExists2",
+      "id": "row-already-exists",
       "name": "Row Already Exists?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1250,
-        420
+        1620,
+        800
       ],
       "parameters": {
         "conditions": {
@@ -279,8 +600,8 @@
           },
           "conditions": [
             {
-              "id": "ifExists2-1",
-              "leftValue": "={{ $json.id ? true : false }}",
+              "id": "row-already-exists-1",
+              "leftValue": "={{ !!$json.id }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -297,13 +618,48 @@
       }
     },
     {
-      "id": "updateAirtable",
+      "id": "notion-page-newer",
+      "name": "Notion Page Newer?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        740
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "notion-page-newer-1",
+              "leftValue": "={{ new Date($('Current Notion Page').first().json.last_updated) > new Date($json['Last Updated'] || 0) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
+        }
+      }
+    },
+    {
+      "id": "update-airtable-row",
       "name": "Update Airtable Row",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        1500,
-        360
+        2100,
+        840
       ],
       "parameters": {
         "operation": "update",
@@ -316,17 +672,30 @@
           "__rl": true,
           "value": "Contacts",
           "mode": "id"
-        }
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "id"
+          ],
+          "value": {
+            "id": "={{ $json.id }}",
+            "Name": "={{ $('Current Notion Page').first().json.name }}",
+            "Email": "={{ $('Current Notion Page').first().json.email }}",
+            "Last Updated": "={{ $('Current Notion Page').first().json.last_updated }}"
+          }
+        },
+        "options": {}
       }
     },
     {
-      "id": "createAirtable",
+      "id": "create-airtable-row",
       "name": "Create Airtable Row",
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        1500,
-        500
+        1860,
+        1000
       ],
       "parameters": {
         "operation": "create",
@@ -339,34 +708,146 @@
           "__rl": true,
           "value": "Contacts",
           "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Current Notion Page').first().json.name }}",
+            "Email": "={{ $('Current Notion Page').first().json.email }}",
+            "Last Updated": "={{ $('Current Notion Page').first().json.last_updated }}"
+          }
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "mark-row-updated",
+      "name": "Mark Row Updated",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2340,
+        840
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "mark-row-updated-1",
+              "name": "email",
+              "value": "={{ $('Current Notion Page').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "mark-row-updated-2",
+              "name": "result",
+              "value": "updated",
+              "type": "string"
+            }
+          ]
         }
       }
     },
     {
-      "id": "logSync2",
-      "name": "Log Notion to Airtable Run",
-      "type": "n8n-nodes-base.airtable",
-      "typeVersion": 2.1,
+      "id": "mark-row-created",
+      "name": "Mark Row Created",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
       "position": [
-        1750,
-        420
+        2100,
+        1000
       ],
       "parameters": {
-        "operation": "create",
-        "base": {
-          "__rl": true,
-          "value": "YOUR_BASE_ID",
-          "mode": "id"
-        },
-        "table": {
-          "__rl": true,
-          "value": "Sync Log",
-          "mode": "id"
+        "assignments": {
+          "assignments": [
+            {
+              "id": "mark-row-created-1",
+              "name": "email",
+              "value": "={{ $('Current Notion Page').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "mark-row-created-2",
+              "name": "result",
+              "value": "created",
+              "type": "string"
+            }
+          ]
         }
+      }
+    },
+    {
+      "id": "keep-airtable-version",
+      "name": "Keep Airtable Version",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2100,
+        920
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "keep-airtable-version-1",
+              "name": "email",
+              "value": "={{ $('Current Notion Page').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "keep-airtable-version-2",
+              "name": "result",
+              "value": "={{ +new Date($('Current Notion Page').first().json.last_updated) === +new Date($json['Last Updated'] || 0) ? 'already the same' : 'other side was newer' }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        280
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
   "connections": {
+    "Count Airtable to Notion Results": {
+      "main": [
+        [
+          {
+            "node": "Log Airtable to Notion Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Airtable Rows": {
+      "main": [
+        [
+          {
+            "node": "Count Airtable to Notion Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Current Airtable Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Schedule - Every 15 Min": {
       "main": [
         [
@@ -379,6 +860,17 @@
       ]
     },
     "Read Changed Airtable Rows": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Airtable Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Current Airtable Row": {
       "main": [
         [
           {
@@ -404,7 +896,7 @@
       "main": [
         [
           {
-            "node": "Update Notion Page",
+            "node": "Airtable Row Newer?",
             "type": "main",
             "index": 0
           }
@@ -418,11 +910,29 @@
         ]
       ]
     },
+    "Airtable Row Newer?": {
+      "main": [
+        [
+          {
+            "node": "Update Notion Page",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Keep Notion Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Update Notion Page": {
       "main": [
         [
           {
-            "node": "Log Airtable to Notion Run",
+            "node": "Mark Page Updated",
             "type": "main",
             "index": 0
           }
@@ -433,7 +943,69 @@
       "main": [
         [
           {
-            "node": "Log Airtable to Notion Run",
+            "node": "Mark Page Created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Page Updated": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Airtable Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Page Created": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Airtable Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Notion Version": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Airtable Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Count Notion to Airtable Results": {
+      "main": [
+        [
+          {
+            "node": "Log Notion to Airtable Run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Notion Pages": {
+      "main": [
+        [
+          {
+            "node": "Count Notion to Airtable Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Current Notion Page",
             "type": "main",
             "index": 0
           }
@@ -455,6 +1027,17 @@
       "main": [
         [
           {
+            "node": "Loop Over Notion Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Current Notion Page": {
+      "main": [
+        [
+          {
             "node": "Lookup Existing Airtable Row",
             "type": "main",
             "index": 0
@@ -463,17 +1046,6 @@
       ]
     },
     "Lookup Existing Airtable Row": {
-      "main": [
-        [
-          {
-            "node": "Conflict Check - Last Updated Wins",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Conflict Check - Last Updated Wins": {
       "main": [
         [
           {
@@ -488,7 +1060,7 @@
       "main": [
         [
           {
-            "node": "Update Airtable Row",
+            "node": "Notion Page Newer?",
             "type": "main",
             "index": 0
           }
@@ -502,11 +1074,29 @@
         ]
       ]
     },
+    "Notion Page Newer?": {
+      "main": [
+        [
+          {
+            "node": "Update Airtable Row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Keep Airtable Version",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Update Airtable Row": {
       "main": [
         [
           {
-            "node": "Log Notion to Airtable Run",
+            "node": "Mark Row Updated",
             "type": "main",
             "index": 0
           }
@@ -517,7 +1107,51 @@
       "main": [
         [
           {
-            "node": "Log Notion to Airtable Run",
+            "node": "Mark Row Created",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Row Updated": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Notion Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Row Created": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Notion Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Airtable Version": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Notion Pages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Read Changed Airtable Rows",
             "type": "main",
             "index": 0
           }

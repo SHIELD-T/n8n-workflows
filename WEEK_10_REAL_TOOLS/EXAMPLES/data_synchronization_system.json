@@ -370,7 +370,7 @@
             "Target Systems": "={{ $('Initialize Sync Process').item.json.target_systems.join(', ') }}",
             "Conflicts": "={{ $('Resolve Data Conflicts').item.json.conflicts.length }}",
             "Resolution Strategy": "={{ $('Resolve Data Conflicts').item.json.conflict_resolution_strategy }}",
-            "Validation Status": "={{ $json.validation_status }}",
+            "Validation Status": "={{ $('⚠️ Validate Sync Results (placeholder)').item.json.validation_status }}",
             "AI Analysis": "={{ $json.output[0].content[0].text }}",
             "Status": "Completed",
             "Timestamp": "={{ $now }}"
@@ -397,7 +397,7 @@
           "value": "#data-sync-reports",
           "mode": "name"
         },
-        "text": "={{ '🔄 Data Sync Completed\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nStatus: ' + $json.validation_status }}",
+        "text": "={{ '🔄 Data Sync Completed\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nStatus: ' + $('⚠️ Validate Sync Results (placeholder)').item.json.validation_status }}",
         "otherOptions": {}
       },
       "name": "Send Sync Report",

@@ -149,7 +149,7 @@
           "conditions": [
             {
               "id": "5ff85e44-175a-4550-a3cd-2e1128fa3d19-1",
-              "leftValue": "={{ $json.breached }}",
+              "leftValue": "={{ $('Compute Success Rate').item.json.breached }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -183,7 +183,7 @@
           "value": "#sla-alerts",
           "mode": "name"
         },
-        "text": "={{ 'SLA BREACH: success rate ' + $json.success_rate_pct + '% over last ' + $json.window_minutes + ' min (threshold ' + $json.sla_threshold_pct + '%). ' + $json.successful_runs + '/' + $json.total_runs + ' runs succeeded.' }}",
+        "text": "={{ 'SLA BREACH: success rate ' + $('Compute Success Rate').item.json.success_rate_pct + '% over last ' + $('Compute Success Rate').item.json.window_minutes + ' min (threshold ' + $('Compute Success Rate').item.json.sla_threshold_pct + '%). ' + $('Compute Success Rate').item.json.successful_runs + '/' + $('Compute Success Rate').item.json.total_runs + ' runs succeeded.' }}",
         "otherOptions": {}
       }
     },

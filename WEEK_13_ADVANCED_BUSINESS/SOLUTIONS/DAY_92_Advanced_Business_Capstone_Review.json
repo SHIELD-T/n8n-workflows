@@ -18,8 +18,8 @@
         -280
       ],
       "parameters": {
-        "content": "## Day 92 Solution: Advanced Business Capstone Review\n\nOne workflow producing the Week 13 capstone deliverable: a real one-page Next Quarter Plan.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_92_Advanced_Business_Capstone_Review.md`.",
-        "height": 170,
+        "content": "## Day 92 Solution: Advanced Business Capstone Review\n\nOne workflow producing the Week 13 capstone deliverable: a real one-page Next Quarter Plan.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_92_Advanced_Business_Capstone_Review.md`.\n\nThe three true/false fields start as `false`. Change each one yourself once you have really done it.\n\n**After importing:** open each Execute Workflow step and choose the workflow from the dropdown. The IDs in this file are placeholders. Every workflow you call needs a 'When Executed by Another Workflow' trigger, and if you run this from a published trigger, publish the called ones too.",
+        "height": 250,
         "width": 340
       }
     },
@@ -60,11 +60,13 @@
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_91_ID",
           "mode": "list",
           "cachedResultName": "Day 91 Solution: Strategy Consistency Check"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "set1",
@@ -78,6 +80,12 @@
       "parameters": {
         "assignments": {
           "assignments": [
+            {
+              "id": "set1-0",
+              "name": "strategy_is_consistent",
+              "value": "={{ $json.strategy_is_consistent === true }}",
+              "type": "boolean"
+            },
             {
               "id": "set1-1",
               "name": "market",
@@ -93,19 +101,19 @@
             {
               "id": "set1-3",
               "name": "pricing_reconciled_with_week_12",
-              "value": true,
+              "value": false,
               "type": "boolean"
             },
             {
               "id": "set1-4",
               "name": "outreach_message_drafted",
-              "value": true,
+              "value": false,
               "type": "boolean"
             },
             {
               "id": "set1-5",
               "name": "content_piece_written",
-              "value": true,
+              "value": false,
               "type": "boolean"
             },
             {
@@ -116,6 +124,19 @@
             }
           ]
         }
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        350,
+        280
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -136,6 +157,17 @@
         [
           {
             "node": "Compile Next Quarter Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Call Day 91 - Consistency Check",
             "type": "main",
             "index": 0
           }

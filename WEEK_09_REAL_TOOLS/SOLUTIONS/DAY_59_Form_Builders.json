@@ -21,7 +21,7 @@
         20
       ],
       "parameters": {
-        "content": "## Day 59 Solution: Form Builders\n\nTwo independent webhook-triggered flows in this canvas: a Tally-style flat-payload form (top) and a Typeform-style nested-payload form (bottom). Both validate required fields, then send a confirmation email and log the submission to Airtable in parallel.\n\n**Credentials needed to run for real:** Gmail OAuth2, Airtable Personal Access Token.\n\nSee DAILY_TASKS/DAY_59_Form_Builders.md for the full task.",
+        "content": "## Day 59 Solution: Form Builders\n\nTwo independent webhook-triggered flows in this canvas: a Tally form (top) and a Typeform form (bottom). Both validate required fields, then send a confirmation email and log the submission to Airtable in parallel.\n\n**Credentials needed to run for real:** Gmail OAuth2, Airtable Personal Access Token.\n\nSee DAILY_TASKS/DAY_59_Form_Builders.md for the full task.",
         "height": 240,
         "width": 460
       }
@@ -36,7 +36,7 @@
         300
       ],
       "parameters": {
-        "content": "### Tally flow\nTally delivers a flat payload (fields already at the top level of `$json`). Webhook path: `tally-form-submit`.",
+        "content": "### Tally flow\nTally sends a list at `body.data.fields[]`, where each entry has a `label` and a `value`. The labels here (`Name`, `Email`, `Message`) must match the question titles in your form exactly. Webhook path: `tally-form-submit`.",
         "height": 140,
         "width": 260
       }
@@ -100,19 +100,19 @@
             {
               "id": "tally-extract-1",
               "name": "name",
-              "value": "={{ $json.body.name }}",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'Name')?.value }}",
               "type": "string"
             },
             {
               "id": "tally-extract-2",
               "name": "email",
-              "value": "={{ $json.body.email }}",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'Email')?.value }}",
               "type": "string"
             },
             {
               "id": "tally-extract-3",
               "name": "message",
-              "value": "={{ $json.body.message }}",
+              "value": "={{ $json.body.data.fields.find(f => f.label === 'Message')?.value }}",
               "type": "string"
             }
           ]

@@ -18,8 +18,8 @@
         -280
       ],
       "parameters": {
-        "content": "## Day 66 Solution: Custom API Services\n\nCalls a real keyless weather API and a real news API, extracts clean fields, handles bad-request errors by alerting Slack instead of crashing, and stores results in Airtable.\n\n**Credentials needed:** NewsAPI.org key (free tier), Slack (Week 9), Airtable (Week 9). Weather API (open-meteo.com) needs no key.\n\nSee `DAILY_TASKS/DAY_66_Custom_API_Services.md`.",
-        "height": 210,
+        "content": "## Day 66 Solution: Custom API Services\n\nCalls a real keyless weather API and a real news API, extracts clean fields, handles bad-request errors by alerting Slack instead of crashing, and stores results in Airtable.\n\n**Credentials needed:** NewsAPI.org key (free tier), Slack (Week 9), Airtable (Week 9). Weather API (open-meteo.com) needs no key.\n\nSee `DAILY_TASKS/DAY_66_Custom_API_Services.md`.\n\n**The gotcha:** the weather API only understands latitude and longitude, so the city name is looked up first. A city it can't find leaves both blank, the weather API answers 400, and that reaches the Slack alert.\n\nWeather and news go through Status OK? separately, so one can be stored while the other raises an alert.\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one.",
+        "height": 290,
         "width": 340
       }
     },
@@ -38,8 +38,8 @@
       }
     },
     {
-      "id": "weather",
-      "name": "Get Weather",
+      "id": "find-city",
+      "name": "Find City",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -54,18 +54,24 @@
           "parameters": [
             {
               "name": "name",
-              "value": "={{ $json.body.city || 'London' }}"
+              "value": "={{ $json.body?.city || 'London' }}"
+            },
+            {
+              "name": "count",
+              "value": "1"
             }
           ]
         },
         "options": {
           "response": {
             "response": {
+              "neverError": true,
               "responseFormat": "json"
             }
           }
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "weatherSet",
@@ -73,22 +79,46 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        750,
+        1000,
         100
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "weatherSet-1",
-              "name": "city",
-              "value": "={{ $json.results ? $json.results[0].name : 'unknown' }}",
+              "id": "extract-weather-fields-1",
+              "name": "type",
+              "value": "weather",
               "type": "string"
             },
             {
-              "id": "weatherSet-2",
+              "id": "extract-weather-fields-2",
+              "name": "city",
+              "value": "={{ $('Find City').item.json.results?.[0]?.name || 'not found' }}",
+              "type": "string"
+            },
+            {
+              "id": "extract-weather-fields-3",
+              "name": "temperature",
+              "value": "={{ $json.body?.current?.temperature_2m }}",
+              "type": "number"
+            },
+            {
+              "id": "extract-weather-fields-4",
+              "name": "humidity",
+              "value": "={{ $json.body?.current?.relative_humidity_2m }}",
+              "type": "number"
+            },
+            {
+              "id": "extract-weather-fields-5",
+              "name": "description",
+              "value": "={{ ({0: 'clear', 1: 'mostly clear', 2: 'partly cloudy', 3: 'overcast', 45: 'fog', 61: 'light rain', 63: 'rain', 80: 'showers', 95: 'thunderstorm'})[$json.body?.current?.weather_code] || 'code ' + $json.body?.current?.weather_code }}",
+              "type": "string"
+            },
+            {
+              "id": "extract-weather-fields-6",
               "name": "http_status",
-              "value": "={{ $json.results ? 200 : 404 }}",
+              "value": "={{ $json.statusCode || 0 }}",
               "type": "number"
             }
           ]
@@ -123,11 +153,14 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
+              "neverError": true,
               "responseFormat": "json"
             }
           }
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "newsSet",
@@ -135,28 +168,34 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        750,
+        1000,
         320
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "newsSet-1",
+              "id": "extract-article-titles-1",
+              "name": "type",
+              "value": "news",
+              "type": "string"
+            },
+            {
+              "id": "extract-article-titles-2",
               "name": "article_title",
-              "value": "={{ $json.articles ? $json.articles[0].title : 'no articles' }}",
+              "value": "={{ $json.body?.articles?.[0]?.title || 'no articles' }}",
               "type": "string"
             },
             {
-              "id": "newsSet-2",
+              "id": "extract-article-titles-3",
               "name": "article_url",
-              "value": "={{ $json.articles ? $json.articles[0].url : '' }}",
+              "value": "={{ $json.body?.articles?.[0]?.url || '' }}",
               "type": "string"
             },
             {
-              "id": "newsSet-3",
+              "id": "extract-article-titles-4",
               "name": "http_status",
-              "value": "={{ $json.status === 'ok' ? 200 : 401 }}",
+              "value": "={{ $json.statusCode || 0 }}",
               "type": "number"
             }
           ]
@@ -169,7 +208,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1000,
+        1250,
         200
       ],
       "parameters": {
@@ -203,7 +242,7 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        1250,
+        1500,
         120
       ],
       "parameters": {
@@ -217,6 +256,15 @@
           "__rl": true,
           "value": "API Results",
           "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Type": "={{ $json.type }}",
+            "Title": "={{ $json.type === 'weather' ? $json.city : $json.article_title }}",
+            "Details": "={{ $json.type === 'weather' ? $json.temperature + '°C, humidity ' + $json.humidity + '%, ' + $json.description : $json.article_url }}",
+            "Fetched At": "={{ $now.toISO() }}"
+          }
         }
       }
     },
@@ -226,7 +274,7 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.1,
       "position": [
-        1250,
+        1500,
         300
       ],
       "parameters": {
@@ -238,8 +286,62 @@
           "value": "#api-errors",
           "mode": "name"
         },
-        "text": "={{ '🚨 API call failed with status ' + $json.http_status + '. Check credentials/params before retrying.' }}",
+        "text": "={{ '🚨 The ' + $json.type + ' API call failed with status ' + $json.http_status + (($json.http_status === 0) ? ' (no answer)' : '') + '. Check credentials/params before retrying.' }}",
         "otherOptions": {}
+      }
+    },
+    {
+      "id": "get-weather",
+      "name": "Get Weather",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        750,
+        100
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.open-meteo.com/v1/forecast",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "latitude",
+              "value": "={{ $json.results?.[0]?.latitude }}"
+            },
+            {
+              "name": "longitude",
+              "value": "={{ $json.results?.[0]?.longitude }}"
+            },
+            {
+              "name": "current",
+              "value": "temperature_2m,relative_humidity_2m,weather_code"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        380
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -248,23 +350,12 @@
       "main": [
         [
           {
-            "node": "Get Weather",
+            "node": "Find City",
             "type": "main",
             "index": 0
           },
           {
             "node": "Get News",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Get Weather": {
-      "main": [
-        [
-          {
-            "node": "Extract Weather Fields",
             "type": "main",
             "index": 0
           }
@@ -316,6 +407,44 @@
         [
           {
             "node": "Slack Error Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find City": {
+      "main": [
+        [
+          {
+            "node": "Get Weather",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Weather": {
+      "main": [
+        [
+          {
+            "node": "Extract Weather Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Find City",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Get News",
             "type": "main",
             "index": 0
           }
