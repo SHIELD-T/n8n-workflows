@@ -18,7 +18,7 @@
         -340
       ],
       "parameters": {
-        "content": "## Day 24 Solution: End-to-End Automation Systems\n\nWebhook (lead capture) -> IF validate name+email -> Set (enrich with score/priority) -> Set (deterministic duplicate simulation) -> IF is_duplicate -> mocked CRM write (jsonplaceholder) vs Handle Duplicate -> Set assign to sales rep. Credentials needed: None if using the mocked-CRM approach shown here; a Slack Bot Token would be needed only for a real Slack notification.\n\nSee DAILY_TASKS/DAY_24_End_to_End_Automation_Systems.md.",
+        "content": "## Day 24 Solution: End-to-End Automation Systems\n\nWebhook (lead capture) -> IF validate name+email -> Set (enrich with score) -> Set (priority from the score) -> Set (deterministic duplicate simulation) -> IF is_duplicate -> mocked CRM write (jsonplaceholder) vs Handle Duplicate -> Set assign to sales rep. Credentials needed: None if using the mocked-CRM approach shown here; a Slack Bot Token would be needed only for a real Slack notification.\n\nSee DAILY_TASKS/DAY_24_End_to_End_Automation_Systems.md.",
         "height": 320,
         "width": 520
       }
@@ -48,17 +48,36 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.body.email }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             },
             {
-              "value1": "={{ $json.body.name }}",
-              "operation": "isNotEmpty"
+              "id": "if1-2",
+              "leftValue": "={{ $json.body.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
-        }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     },
     {
@@ -74,24 +93,28 @@
         "assignments": {
           "assignments": [
             {
+              "name": "name",
+              "value": "={{ $json.body.name }}"
+            },
+            {
+              "name": "email",
+              "value": "={{ $json.body.email }}"
+            },
+            {
               "name": "lead_id",
               "value": "={{ $now.format('yyyyMMddHHmmss') + Math.floor(Math.random() * 1000) }}"
             },
             {
               "name": "lead_score",
               "value": "={{ Math.floor(Math.random() * 100) }}"
-            },
-            {
-              "name": "priority",
-              "value": "={{ $json.body.lead_score > 70 ? 'high' : ($json.body.lead_score > 40 ? 'medium' : 'low') }}"
             }
           ]
         }
       }
     },
     {
-      "id": "set2",
-      "name": "Simulate Duplicate Check",
+      "id": "set6",
+      "name": "Set Lead Priority",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
@@ -102,11 +125,33 @@
         "assignments": {
           "assignments": [
             {
+              "name": "priority",
+              "value": "={{ $json.lead_score > 70 ? 'high' : ($json.lead_score > 40 ? 'medium' : 'low') }}"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      }
+    },
+    {
+      "id": "set2",
+      "name": "Simulate Duplicate Check",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1040,
+        120
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
               "name": "is_duplicate",
               "value": "={{ $json.email === 'duplicate@test.com' }}"
             }
           ]
-        }
+        },
+        "includeOtherFields": true
       }
     },
     {
@@ -115,19 +160,31 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1040,
+        1280,
         120
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.is_duplicate }}",
-              "operation": "equal",
-              "value2": "true"
+              "id": "if2-1",
+              "leftValue": "={{ $json.is_duplicate }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             }
-          ]
-        }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     },
     {
@@ -136,7 +193,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1280,
+        1520,
         40
       ],
       "parameters": {
@@ -156,14 +213,14 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1280,
+        1520,
         200
       ],
       "parameters": {
         "method": "POST",
         "url": "https://jsonplaceholder.typicode.com/posts",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { name: $json.name, email: $json.email, lead_id: $json.lead_id, priority: $json.priority } }}"
       }
     },
@@ -173,7 +230,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1520,
+        1760,
         200
       ],
       "parameters": {
@@ -243,6 +300,17 @@
       ]
     },
     "Enrich Lead Data": {
+      "main": [
+        [
+          {
+            "node": "Set Lead Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Lead Priority": {
       "main": [
         [
           {
