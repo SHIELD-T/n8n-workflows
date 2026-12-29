@@ -357,50 +357,55 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.optimizationName }} - Optimization Plan",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Optimization Type",
-              "textValue": "={{ $('Optimization Trigger').item.json.body.optimizationType }}"
+              "key": "Optimization Type|rich_text",
+              "textContent": "={{ $('Optimization Trigger').item.json.body.optimizationType }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.optimizationDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.optimizationDescription }}"
             },
             {
-              "key": "Current Performance",
-              "textValue": "={{ $json.currentPerformance }}"
+              "key": "Current Performance|rich_text",
+              "textContent": "={{ $json.currentPerformance }}"
             },
             {
-              "key": "Optimization Goals",
-              "textValue": "={{ $json.optimizationGoals }}"
+              "key": "Optimization Goals|rich_text",
+              "textContent": "={{ $json.optimizationGoals }}"
             },
             {
-              "key": "Strategies",
-              "textValue": "={{ $json.optimizationStrategies }}"
+              "key": "Strategies|rich_text",
+              "textContent": "={{ $json.optimizationStrategies }}"
             },
             {
-              "key": "Expected Improvements",
-              "textValue": "={{ $json.expectedImprovements }}"
+              "key": "Expected Improvements|rich_text",
+              "textContent": "={{ $json.expectedImprovements }}"
             },
             {
-              "key": "Implementation Timeline",
-              "textValue": "={{ $json.implementationTimeline }}"
+              "key": "Implementation Timeline|rich_text",
+              "textContent": "={{ $json.implementationTimeline }}"
             },
             {
-              "key": "Success Metrics",
-              "textValue": "={{ $json.successMetrics }}"
+              "key": "Success Metrics|rich_text",
+              "textContent": "={{ $json.successMetrics }}"
             },
             {
-              "key": "Status",
-              "textValue": "Planning"
+              "key": "Status|rich_text",
+              "textContent": "Planning"
             },
             {
-              "key": "Created Date",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Created Date|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -457,30 +462,35 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Optimization Performance Dashboard",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Active Optimizations",
-              "textValue": "={{ $('Optimization Trigger').item.json.body.activeOptimizations }}"
+              "key": "Active Optimizations|rich_text",
+              "textContent": "={{ $('Optimization Trigger').item.json.body.activeOptimizations }}"
             },
             {
-              "key": "Performance Improvements",
-              "textValue": "={{ $('Optimization Trigger').item.json.body.performanceImprovements }}"
+              "key": "Performance Improvements|rich_text",
+              "textContent": "={{ $('Optimization Trigger').item.json.body.performanceImprovements }}"
             },
             {
-              "key": "Efficiency Gains",
-              "textValue": "={{ $('Optimization Trigger').item.json.body.efficiencyGains }}"
+              "key": "Efficiency Gains|rich_text",
+              "textContent": "={{ $('Optimization Trigger').item.json.body.efficiencyGains }}"
             },
             {
-              "key": "Cost Reductions",
-              "textValue": "={{ $('Optimization Trigger').item.json.body.costReductions }}"
+              "key": "Cost Reductions|rich_text",
+              "textContent": "={{ $('Optimization Trigger').item.json.body.costReductions }}"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

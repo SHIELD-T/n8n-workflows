@@ -158,19 +158,18 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "getAll",
-        "databaseId": "your_database_id",
-        "options": {
-          "filter": {
-            "property": "Portfolio Status",
-            "select": {
-              "equals": "Finalized"
-            }
-          }
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "returnAll": false,
+        "limit": 10,
+        "filterType": "json",
+        "filterJson": "{\"property\": \"Portfolio Status\", \"select\": {\"equals\": \"Finalized\"}}",
+        "options": {}
       },
       "id": "update-portfolio-database",
       "name": "Update Portfolio Database",

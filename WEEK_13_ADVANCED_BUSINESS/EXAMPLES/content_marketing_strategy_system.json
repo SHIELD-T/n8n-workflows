@@ -354,46 +354,51 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.contentTitle }} - Content Strategy",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Content Type",
-              "textValue": "={{ $json.contentType }}"
+              "key": "Content Type|rich_text",
+              "textContent": "={{ $json.contentType }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.contentDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.contentDescription }}"
             },
             {
-              "key": "Length",
-              "textValue": "={{ $json.contentLength }}"
+              "key": "Length|rich_text",
+              "textContent": "={{ $json.contentLength }}"
             },
             {
-              "key": "Target Keywords",
-              "textValue": "={{ $json.targetKeywords }}"
+              "key": "Target Keywords|rich_text",
+              "textContent": "={{ $json.targetKeywords }}"
             },
             {
-              "key": "Content Topics",
-              "textValue": "={{ $json.contentTopics }}"
+              "key": "Content Topics|rich_text",
+              "textContent": "={{ $json.contentTopics }}"
             },
             {
-              "key": "Brand Alignment",
-              "textValue": "={{ $json.brandAlignment }}"
+              "key": "Brand Alignment|rich_text",
+              "textContent": "={{ $json.brandAlignment }}"
             },
             {
-              "key": "Distribution Channels",
-              "textValue": "={{ $json.distributionChannels }}"
+              "key": "Distribution Channels|rich_text",
+              "textContent": "={{ $json.distributionChannels }}"
             },
             {
-              "key": "Status",
-              "textValue": "Planned"
+              "key": "Status|rich_text",
+              "textContent": "Planned"
             },
             {
-              "key": "Created Date",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Created Date|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -450,30 +455,35 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Content Performance Dashboard",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Content Published",
-              "textValue": "={{ $('Content Strategy Trigger').item.json.body.contentPublished }}"
+              "key": "Content Published|rich_text",
+              "textContent": "={{ $('Content Strategy Trigger').item.json.body.contentPublished }}"
             },
             {
-              "key": "Content Engagement",
-              "textValue": "={{ $('Content Strategy Trigger').item.json.body.contentEngagement }}"
+              "key": "Content Engagement|rich_text",
+              "textContent": "={{ $('Content Strategy Trigger').item.json.body.contentEngagement }}"
             },
             {
-              "key": "Lead Generation",
-              "textValue": "={{ $('Content Strategy Trigger').item.json.body.leadGeneration }}"
+              "key": "Lead Generation|rich_text",
+              "textContent": "={{ $('Content Strategy Trigger').item.json.body.leadGeneration }}"
             },
             {
-              "key": "Brand Awareness",
-              "textValue": "={{ $('Content Strategy Trigger').item.json.body.brandAwareness }}"
+              "key": "Brand Awareness|rich_text",
+              "textContent": "={{ $('Content Strategy Trigger').item.json.body.brandAwareness }}"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

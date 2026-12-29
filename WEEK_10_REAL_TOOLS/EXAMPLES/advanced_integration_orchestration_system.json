@@ -354,22 +354,34 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Advanced Integrations",
-        "fields": {
-          "Orchestration ID": "={{ $('Initialize Orchestration System').item.json.orchestration_id }}",
-          "Orchestration Type": "={{ $('Initialize Orchestration System').item.json.orchestration_type }}",
-          "Services": "={{ $('Initialize Orchestration System').item.json.services.join(', ') }}",
-          "Data Quality Score": "={{ $('Data Transformation Pipeline').item.json.data_quality_score }}",
-          "AI Analysis": "={{ $json.output[0].content[0].text }}",
-          "Status": "Completed",
-          "Created At": "={{ $('Initialize Orchestration System').item.json.start_time }}",
-          "Completed At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Advanced Integrations",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Orchestration ID": "={{ $('Initialize Orchestration System').item.json.orchestration_id }}",
+            "Orchestration Type": "={{ $('Initialize Orchestration System').item.json.orchestration_type }}",
+            "Services": "={{ $('Initialize Orchestration System').item.json.services.join(', ') }}",
+            "Data Quality Score": "={{ $('Data Transformation Pipeline').item.json.data_quality_score }}",
+            "AI Analysis": "={{ $json.output[0].content[0].text }}",
+            "Status": "Completed",
+            "Created At": "={{ $('Initialize Orchestration System').item.json.start_time }}",
+            "Completed At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Integration Results",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2220,
         300

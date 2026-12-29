@@ -372,54 +372,59 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.marketName }} - Market Expansion Plan",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Market Type",
-              "textValue": "={{ $('Market Expansion Trigger').item.json.body.marketType }}"
+              "key": "Market Type|rich_text",
+              "textContent": "={{ $('Market Expansion Trigger').item.json.body.marketType }}"
             },
             {
-              "key": "Market Size",
-              "textValue": "={{ $json.marketSize }}"
+              "key": "Market Size|rich_text",
+              "textContent": "={{ $json.marketSize }}"
             },
             {
-              "key": "Growth Rate",
-              "textValue": "={{ $json.growthRate }}"
+              "key": "Growth Rate|rich_text",
+              "textContent": "={{ $json.growthRate }}"
             },
             {
-              "key": "Entry Strategy",
-              "textValue": "={{ $json.entryStrategy }}"
+              "key": "Entry Strategy|rich_text",
+              "textContent": "={{ $json.entryStrategy }}"
             },
             {
-              "key": "Pricing Model",
-              "textValue": "={{ $json.pricingModel }}"
+              "key": "Pricing Model|rich_text",
+              "textContent": "={{ $json.pricingModel }}"
             },
             {
-              "key": "Brand Positioning",
-              "textValue": "={{ $json.brandPositioning }}"
+              "key": "Brand Positioning|rich_text",
+              "textContent": "={{ $json.brandPositioning }}"
             },
             {
-              "key": "Partnership Approach",
-              "textValue": "={{ $json.partnershipApproach }}"
+              "key": "Partnership Approach|rich_text",
+              "textContent": "={{ $json.partnershipApproach }}"
             },
             {
-              "key": "Timeline",
-              "textValue": "={{ $json.timeline }}"
+              "key": "Timeline|rich_text",
+              "textContent": "={{ $json.timeline }}"
             },
             {
-              "key": "Investment",
-              "textValue": "={{ $json.investment }}"
+              "key": "Investment|rich_text",
+              "textContent": "={{ $json.investment }}"
             },
             {
-              "key": "Status",
-              "textValue": "Planning"
+              "key": "Status|rich_text",
+              "textContent": "Planning"
             },
             {
-              "key": "Created Date",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Created Date|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -476,30 +481,35 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Partnership Development Dashboard",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Active Partnerships",
-              "textValue": "={{ $('Market Expansion Trigger').item.json.body.activePartnerships }}"
+              "key": "Active Partnerships|rich_text",
+              "textContent": "={{ $('Market Expansion Trigger').item.json.body.activePartnerships }}"
             },
             {
-              "key": "Partnership Revenue",
-              "textValue": "={{ $('Market Expansion Trigger').item.json.body.partnershipRevenue }}"
+              "key": "Partnership Revenue|rich_text",
+              "textContent": "={{ $('Market Expansion Trigger').item.json.body.partnershipRevenue }}"
             },
             {
-              "key": "Partnership Satisfaction",
-              "textValue": "={{ $('Market Expansion Trigger').item.json.body.partnershipSatisfaction }}"
+              "key": "Partnership Satisfaction|rich_text",
+              "textContent": "={{ $('Market Expansion Trigger').item.json.body.partnershipSatisfaction }}"
             },
             {
-              "key": "New Partnership Opportunities",
-              "textValue": "={{ $('Market Expansion Trigger').item.json.body.newPartnershipOpportunities }}"
+              "key": "New Partnership Opportunities|rich_text",
+              "textContent": "={{ $('Market Expansion Trigger').item.json.body.newPartnershipOpportunities }}"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

@@ -354,50 +354,55 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.pricingModel }} - Pricing Strategy",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Pricing Type",
-              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.pricingType }}"
+              "key": "Pricing Type|rich_text",
+              "textContent": "={{ $('Pricing Brand Trigger').item.json.body.pricingType }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.pricingDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.pricingDescription }}"
             },
             {
-              "key": "Basic Tier",
-              "textValue": "={{ $json.basicROI || $json.starterTier || $json.marketPricing }}"
+              "key": "Basic Tier|rich_text",
+              "textContent": "={{ $json.basicROI || $json.starterTier || $json.marketPricing }}"
             },
             {
-              "key": "Professional Tier",
-              "textValue": "={{ $json.professionalROI || $json.professionalTier || $json.demandPricing }}"
+              "key": "Professional Tier|rich_text",
+              "textContent": "={{ $json.professionalROI || $json.professionalTier || $json.demandPricing }}"
             },
             {
-              "key": "Enterprise Tier",
-              "textValue": "={{ $json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}"
+              "key": "Enterprise Tier|rich_text",
+              "textContent": "={{ $json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}"
             },
             {
-              "key": "Value Metrics",
-              "textValue": "={{ $json.valueMetrics || $json.tierFeatures || $json.pricingFactors }}"
+              "key": "Value Metrics|rich_text",
+              "textContent": "={{ $json.valueMetrics || $json.tierFeatures || $json.pricingFactors }}"
             },
             {
-              "key": "Brand Alignment",
-              "textValue": "={{ $json.brandAlignment }}"
+              "key": "Brand Alignment|rich_text",
+              "textContent": "={{ $json.brandAlignment }}"
             },
             {
-              "key": "Target Market",
-              "textValue": "={{ $json.targetMarket }}"
+              "key": "Target Market|rich_text",
+              "textContent": "={{ $json.targetMarket }}"
             },
             {
-              "key": "Status",
-              "textValue": "Active"
+              "key": "Status|rich_text",
+              "textContent": "Active"
             },
             {
-              "key": "Created Date",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Created Date|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -454,30 +459,35 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Brand Management Dashboard",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Brand Awareness",
-              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.brandAwareness }}"
+              "key": "Brand Awareness|rich_text",
+              "textContent": "={{ $('Pricing Brand Trigger').item.json.body.brandAwareness }}"
             },
             {
-              "key": "Brand Consistency",
-              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.brandConsistency }}"
+              "key": "Brand Consistency|rich_text",
+              "textContent": "={{ $('Pricing Brand Trigger').item.json.body.brandConsistency }}"
             },
             {
-              "key": "Brand Positioning",
-              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.brandPositioning }}"
+              "key": "Brand Positioning|rich_text",
+              "textContent": "={{ $('Pricing Brand Trigger').item.json.body.brandPositioning }}"
             },
             {
-              "key": "Brand Performance",
-              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.brandPerformance }}"
+              "key": "Brand Performance|rich_text",
+              "textContent": "={{ $('Pricing Brand Trigger').item.json.body.brandPerformance }}"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

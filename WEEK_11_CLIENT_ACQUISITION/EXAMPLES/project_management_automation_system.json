@@ -193,25 +193,37 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Projects",
-        "fields": {
-          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
-          "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
-          "Client Name": "={{ $('Process Project Data').item.json.client_name }}",
-          "Project Type": "={{ $('Process Project Data').item.json.project_type }}",
-          "Project Scope": "={{ $('Process Project Data').item.json.project_scope }}",
-          "Budget": "={{ $('Process Project Data').item.json.budget }}",
-          "Timeline": "={{ $('Process Project Data').item.json.timeline }}",
-          "Team Members": "={{ $('Process Project Data').item.json.team_members }}",
-          "AI Analysis": "={{ $json.output[0].content[0].text }}",
-          "Status": "Active",
-          "Created At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Projects",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
+            "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
+            "Client Name": "={{ $('Process Project Data').item.json.client_name }}",
+            "Project Type": "={{ $('Process Project Data').item.json.project_type }}",
+            "Project Scope": "={{ $('Process Project Data').item.json.project_scope }}",
+            "Budget": "={{ $('Process Project Data').item.json.budget }}",
+            "Timeline": "={{ $('Process Project Data').item.json.timeline }}",
+            "Team Members": "={{ $('Process Project Data').item.json.team_members }}",
+            "AI Analysis": "={{ $json.output[0].content[0].text }}",
+            "Status": "Active",
+            "Created At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Project Data",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         900,
         300
@@ -220,24 +232,59 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
-        "fields": {
-          "Title": "={{ 'Project: ' + $('Process Project Data').item.json.project_name }}",
-          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
-          "Client": "={{ $('Process Project Data').item.json.client_name }}",
-          "Type": "={{ $('Process Project Data').item.json.project_type }}",
-          "Budget": "={{ $('Process Project Data').item.json.budget }}",
-          "Timeline": "={{ $('Process Project Data').item.json.timeline }}",
-          "Team": "={{ $('Process Project Data').item.json.team_members }}",
-          "Priority": "High",
-          "Status": "Active",
-          "Created At": "={{ $now }}"
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "title": "={{ 'Project: ' + $('Process Project Data').item.json.project_name }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Project ID|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.project_id }}"
+            },
+            {
+              "key": "Client|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.client_name }}"
+            },
+            {
+              "key": "Type|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.project_type }}"
+            },
+            {
+              "key": "Budget|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.budget }}"
+            },
+            {
+              "key": "Timeline|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.timeline }}"
+            },
+            {
+              "key": "Team|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.team_members }}"
+            },
+            {
+              "key": "Priority|rich_text",
+              "textContent": "High"
+            },
+            {
+              "key": "Status|rich_text",
+              "textContent": "Active"
+            },
+            {
+              "key": "Created At|date",
+              "date": "={{ $now }}"
+            }
+          ]
+        },
+        "options": {}
       },
       "name": "Create Project Task",
       "type": "n8n-nodes-base.notion",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         1120,
         300
@@ -303,20 +350,32 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Project Milestones",
-        "fields": {
-          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
-          "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
-          "Milestone": "Project Initiation",
-          "Status": "Completed",
-          "Completion Date": "={{ $now }}",
-          "Notes": "Project successfully initiated and team notified"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Project Milestones",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
+            "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
+            "Milestone": "Project Initiation",
+            "Status": "Completed",
+            "Completion Date": "={{ $now }}",
+            "Notes": "Project successfully initiated and team notified"
+          }
+        },
+        "options": {}
       },
       "name": "Log Project Milestone",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2000,
         300

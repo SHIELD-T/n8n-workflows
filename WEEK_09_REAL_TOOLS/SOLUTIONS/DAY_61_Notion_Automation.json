@@ -169,7 +169,7 @@
           "propertyValues": [
             {
               "key": "Description|rich_text",
-              "textValue": "={{ $json.description }}"
+              "textContent": "={{ $json.description }}"
             },
             {
               "key": "Tags|multi_select",
@@ -180,7 +180,8 @@
               "selectValue": "New"
             }
           ]
-        }
+        },
+        "options": {}
       }
     },
     {
@@ -237,7 +238,7 @@
             },
             {
               "key": "Description|rich_text",
-              "textValue": "={{ $json.body.description }}"
+              "textContent": "={{ $json.body.description }}"
             }
           ]
         }
@@ -328,14 +329,11 @@
           "mode": "id"
         },
         "title": "={{ JSON.parse($json.output[0].content[0].text).page_title }}",
-        "propertiesUi": {
-          "propertyValues": []
-        },
         "blockUi": {
           "blockValues": [
             {
               "type": "paragraph",
-              "text": "={{ JSON.parse($json.output[0].content[0].text).page_body }}"
+              "textContent": "={{ JSON.parse($json.output[0].content[0].text).page_body }}"
             }
           ]
         }

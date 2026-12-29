@@ -209,10 +209,14 @@
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "API Results"
+          "__rl": true,
+          "value": "API Results",
+          "mode": "id"
         }
       }
     },

@@ -521,23 +521,35 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Performance Optimization",
-        "fields": {
-          "Optimization ID": "={{ $('Initialize Optimization').item.json.optimization_id }}",
-          "Optimization Type": "={{ $('Initialize Optimization').item.json.optimization_type }}",
-          "Target Integrations": "={{ $('Initialize Optimization').item.json.target_integrations.join(', ') }}",
-          "Optimization Goals": "={{ $('Initialize Optimization').item.json.optimization_goals.join(', ') }}",
-          "AI Recommendations": "={{ $('AI Performance Analysis').item.json.output[0].content[0].text }}",
-          "Optimization Results": "={{ JSON.stringify($json) }}",
-          "Status": "Completed",
-          "Start Time": "={{ $('Initialize Optimization').item.json.start_time }}",
-          "Completed At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Performance Optimization",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Optimization ID": "={{ $('Initialize Optimization').item.json.optimization_id }}",
+            "Optimization Type": "={{ $('Initialize Optimization').item.json.optimization_type }}",
+            "Target Integrations": "={{ $('Initialize Optimization').item.json.target_integrations.join(', ') }}",
+            "Optimization Goals": "={{ $('Initialize Optimization').item.json.optimization_goals.join(', ') }}",
+            "AI Recommendations": "={{ $('AI Performance Analysis').item.json.output[0].content[0].text }}",
+            "Optimization Results": "={{ JSON.stringify($json) }}",
+            "Status": "Completed",
+            "Start Time": "={{ $('Initialize Optimization').item.json.start_time }}",
+            "Completed At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Optimization Results",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2440,
         300

@@ -138,36 +138,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Graduation Achievement Celebration",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Student ID",
-              "textValue": "={{ $json.student_id }}"
+              "key": "Student ID|rich_text",
+              "textContent": "={{ $json.student_id }}"
             },
             {
-              "key": "Achievement Type",
-              "textValue": "={{ $json.achievement_type }}"
+              "key": "Achievement Type|rich_text",
+              "textContent": "={{ $json.achievement_type }}"
             },
             {
-              "key": "Achievement Level",
-              "textValue": "={{ $json.achievement_level }}"
+              "key": "Achievement Level|rich_text",
+              "textContent": "={{ $json.achievement_level }}"
             },
             {
-              "key": "Celebration Date",
-              "dateValue": "={{ $json.celebration_timestamp }}"
+              "key": "Celebration Date|date",
+              "date": "={{ $json.celebration_timestamp }}"
             },
             {
-              "key": "Celebration Notes",
-              "textValue": "={{ $json.celebration_notes }}"
+              "key": "Celebration Notes|rich_text",
+              "textContent": "={{ $json.celebration_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-celebration-entry",
       "name": "Create Celebration Entry",

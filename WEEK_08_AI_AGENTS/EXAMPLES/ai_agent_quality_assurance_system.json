@@ -140,36 +140,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "AI Agent Quality Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Agent ID",
-              "textValue": "={{ $json.agent_id }}"
+              "key": "Agent ID|rich_text",
+              "textContent": "={{ $json.agent_id }}"
             },
             {
-              "key": "Quality Metric",
-              "textValue": "={{ $json.quality_metric }}"
+              "key": "Quality Metric|rich_text",
+              "textContent": "={{ $json.quality_metric }}"
             },
             {
-              "key": "Quality Score",
-              "textValue": "={{ $json.quality_score }}"
+              "key": "Quality Score|rich_text",
+              "textContent": "={{ $json.quality_score }}"
             },
             {
-              "key": "Quality Date",
-              "dateValue": "={{ $json.quality_timestamp }}"
+              "key": "Quality Date|date",
+              "date": "={{ $json.quality_timestamp }}"
             },
             {
-              "key": "Quality Notes",
-              "textValue": "={{ $json.quality_notes }}"
+              "key": "Quality Notes|rich_text",
+              "textContent": "={{ $json.quality_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-quality-entry",
       "name": "Create Quality Entry",

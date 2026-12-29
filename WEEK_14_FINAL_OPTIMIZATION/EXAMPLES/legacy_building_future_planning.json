@@ -354,50 +354,55 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.legacyName }} - Legacy Plan",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Legacy Type",
-              "textValue": "={{ $('Legacy Future Trigger').item.json.body.legacyType }}"
+              "key": "Legacy Type|rich_text",
+              "textContent": "={{ $('Legacy Future Trigger').item.json.body.legacyType }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.legacyDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.legacyDescription }}"
             },
             {
-              "key": "Documentation",
-              "textValue": "={{ $json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}"
+              "key": "Documentation|rich_text",
+              "textContent": "={{ $json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}"
             },
             {
-              "key": "Systems",
-              "textValue": "={{ $json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}"
+              "key": "Systems|rich_text",
+              "textContent": "={{ $json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}"
             },
             {
-              "key": "Transfer/Continuity",
-              "textValue": "={{ $json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}"
+              "key": "Transfer/Continuity|rich_text",
+              "textContent": "={{ $json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}"
             },
             {
-              "key": "Sustainability",
-              "textValue": "={{ $json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}"
+              "key": "Sustainability|rich_text",
+              "textContent": "={{ $json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}"
             },
             {
-              "key": "Impact",
-              "textValue": "={{ $json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}"
+              "key": "Impact|rich_text",
+              "textContent": "={{ $json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}"
             },
             {
-              "key": "Timeline",
-              "textValue": "={{ $json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}"
+              "key": "Timeline|rich_text",
+              "textContent": "={{ $json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}"
             },
             {
-              "key": "Status",
-              "textValue": "Planning"
+              "key": "Status|rich_text",
+              "textContent": "Planning"
             },
             {
-              "key": "Created Date",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Created Date|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -454,30 +459,35 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Legacy and Future Dashboard",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Knowledge Legacy",
-              "textValue": "={{ $('Legacy Future Trigger').item.json.body.knowledgeLegacy }}"
+              "key": "Knowledge Legacy|rich_text",
+              "textContent": "={{ $('Legacy Future Trigger').item.json.body.knowledgeLegacy }}"
             },
             {
-              "key": "Process Legacy",
-              "textValue": "={{ $('Legacy Future Trigger').item.json.body.processLegacy }}"
+              "key": "Process Legacy|rich_text",
+              "textContent": "={{ $('Legacy Future Trigger').item.json.body.processLegacy }}"
             },
             {
-              "key": "Impact Legacy",
-              "textValue": "={{ $('Legacy Future Trigger').item.json.body.impactLegacy }}"
+              "key": "Impact Legacy|rich_text",
+              "textContent": "={{ $('Legacy Future Trigger').item.json.body.impactLegacy }}"
             },
             {
-              "key": "Future Planning",
-              "textValue": "={{ $('Legacy Future Trigger').item.json.body.futurePlanning }}"
+              "key": "Future Planning|rich_text",
+              "textContent": "={{ $('Legacy Future Trigger').item.json.body.futurePlanning }}"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

@@ -187,25 +187,37 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Support Tickets",
-        "fields": {
-          "Ticket ID": "={{ $('Process Support Ticket').item.json.ticket_id }}",
-          "Customer Name": "={{ $('Process Support Ticket').item.json.customer_name }}",
-          "Customer Email": "={{ $('Process Support Ticket').item.json.customer_email }}",
-          "Subject": "={{ $('Process Support Ticket').item.json.subject }}",
-          "Description": "={{ $('Process Support Ticket').item.json.description }}",
-          "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
-          "Category": "={{ $('Process Support Ticket').item.json.category }}",
-          "Status": "Open",
-          "Classification": "={{ $json.output[0].content[0].text.split('Classification: ')[1]?.split('\\n')[0] }}",
-          "Escalation Level": "={{ $json.output[0].content[0].text.split('Escalation Level: ')[1]?.split('\\n')[0] }}",
-          "Created At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Support Tickets",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Ticket ID": "={{ $('Process Support Ticket').item.json.ticket_id }}",
+            "Customer Name": "={{ $('Process Support Ticket').item.json.customer_name }}",
+            "Customer Email": "={{ $('Process Support Ticket').item.json.customer_email }}",
+            "Subject": "={{ $('Process Support Ticket').item.json.subject }}",
+            "Description": "={{ $('Process Support Ticket').item.json.description }}",
+            "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
+            "Category": "={{ $('Process Support Ticket').item.json.category }}",
+            "Status": "Open",
+            "Classification": "={{ $json.output[0].content[0].text.split('Classification: ')[1]?.split('\\n')[0] }}",
+            "Escalation Level": "={{ $json.output[0].content[0].text.split('Escalation Level: ')[1]?.split('\\n')[0] }}",
+            "Created At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Support Ticket",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         900,
         300
@@ -255,22 +267,51 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
-        "fields": {
-          "Title": "={{ 'Resolve ticket #' + $('Process Support Ticket').item.json.ticket_id + ' - ' + $('Process Support Ticket').item.json.subject }}",
-          "Ticket ID": "={{ $('Process Support Ticket').item.json.ticket_id }}",
-          "Customer": "={{ $('Process Support Ticket').item.json.customer_name }}",
-          "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
-          "Category": "={{ $('Process Support Ticket').item.json.category }}",
-          "Due Date": "={{ $('Process Support Ticket').item.json.priority === 'high' ? $now.plus({ hours: 4 }) : $now.plus({ hours: 24 }) }}",
-          "Status": "To Do",
-          "Assigned To": "Support Team"
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "title": "={{ 'Resolve ticket #' + $('Process Support Ticket').item.json.ticket_id + ' - ' + $('Process Support Ticket').item.json.subject }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Ticket ID|rich_text",
+              "textContent": "={{ $('Process Support Ticket').item.json.ticket_id }}"
+            },
+            {
+              "key": "Customer|rich_text",
+              "textContent": "={{ $('Process Support Ticket').item.json.customer_name }}"
+            },
+            {
+              "key": "Priority|rich_text",
+              "textContent": "={{ $('Process Support Ticket').item.json.priority }}"
+            },
+            {
+              "key": "Category|rich_text",
+              "textContent": "={{ $('Process Support Ticket').item.json.category }}"
+            },
+            {
+              "key": "Due Date|date",
+              "date": "={{ $('Process Support Ticket').item.json.priority === 'high' ? $now.plus({ hours: 4 }) : $now.plus({ hours: 24 }) }}"
+            },
+            {
+              "key": "Status|rich_text",
+              "textContent": "To Do"
+            },
+            {
+              "key": "Assigned To|rich_text",
+              "textContent": "Support Team"
+            }
+          ]
+        },
+        "options": {}
       },
       "name": "Create Support Task",
       "type": "n8n-nodes-base.notion",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         1560,
         300
@@ -295,22 +336,34 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Customer Interactions",
-        "fields": {
-          "Customer Name": "={{ $('Process Support Ticket').item.json.customer_name }}",
-          "Customer Email": "={{ $('Process Support Ticket').item.json.customer_email }}",
-          "Interaction Type": "Support Ticket",
-          "Ticket ID": "={{ $('Process Support Ticket').item.json.ticket_id }}",
-          "Subject": "={{ $('Process Support Ticket').item.json.subject }}",
-          "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
-          "Status": "Open",
-          "Created At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Customer Interactions",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Customer Name": "={{ $('Process Support Ticket').item.json.customer_name }}",
+            "Customer Email": "={{ $('Process Support Ticket').item.json.customer_email }}",
+            "Interaction Type": "Support Ticket",
+            "Ticket ID": "={{ $('Process Support Ticket').item.json.ticket_id }}",
+            "Subject": "={{ $('Process Support Ticket').item.json.subject }}",
+            "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
+            "Status": "Open",
+            "Created At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Log Customer Interaction",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2000,
         300

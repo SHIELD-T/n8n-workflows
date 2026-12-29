@@ -46,10 +46,14 @@
       "parameters": {
         "operation": "search",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Cache"
+          "__rl": true,
+          "value": "Cache",
+          "mode": "id"
         }
       }
     },
@@ -142,10 +146,14 @@
       "parameters": {
         "operation": "update",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Cache"
+          "__rl": true,
+          "value": "Cache",
+          "mode": "id"
         }
       }
     },
@@ -242,10 +250,14 @@
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Performance Log"
+          "__rl": true,
+          "value": "Performance Log",
+          "mode": "id"
         }
       }
     }

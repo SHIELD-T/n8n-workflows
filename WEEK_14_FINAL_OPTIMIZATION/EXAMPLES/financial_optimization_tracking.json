@@ -354,50 +354,55 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.financialOptimizationName }} - Financial Plan",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Financial Type",
-              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.financialType }}"
+              "key": "Financial Type|rich_text",
+              "textContent": "={{ $('Financial Optimization Trigger').item.json.body.financialType }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.financialOptimizationDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.financialOptimizationDescription }}"
             },
             {
-              "key": "Current Metrics",
-              "textValue": "={{ $json.currentRevenueMetrics || $json.currentCostMetrics || $json.currentCashFlowMetrics }}"
+              "key": "Current Metrics|rich_text",
+              "textContent": "={{ $json.currentRevenueMetrics || $json.currentCostMetrics || $json.currentCashFlowMetrics }}"
             },
             {
-              "key": "Optimization Goals",
-              "textValue": "={{ $json.revenueOptimizationGoals || $json.costOptimizationGoals || $json.cashFlowOptimizationGoals }}"
+              "key": "Optimization Goals|rich_text",
+              "textContent": "={{ $json.revenueOptimizationGoals || $json.costOptimizationGoals || $json.cashFlowOptimizationGoals }}"
             },
             {
-              "key": "Strategies",
-              "textValue": "={{ $json.revenueOptimizationStrategies || $json.costOptimizationStrategies || $json.cashFlowOptimizationStrategies }}"
+              "key": "Strategies|rich_text",
+              "textContent": "={{ $json.revenueOptimizationStrategies || $json.costOptimizationStrategies || $json.cashFlowOptimizationStrategies }}"
             },
             {
-              "key": "Expected Improvements",
-              "textValue": "={{ $json.expectedRevenueImprovements || $json.expectedCostImprovements || $json.expectedCashFlowImprovements }}"
+              "key": "Expected Improvements|rich_text",
+              "textContent": "={{ $json.expectedRevenueImprovements || $json.expectedCostImprovements || $json.expectedCashFlowImprovements }}"
             },
             {
-              "key": "Implementation Timeline",
-              "textValue": "={{ $json.revenueImplementationTimeline || $json.costImplementationTimeline || $json.cashFlowImplementationTimeline }}"
+              "key": "Implementation Timeline|rich_text",
+              "textContent": "={{ $json.revenueImplementationTimeline || $json.costImplementationTimeline || $json.cashFlowImplementationTimeline }}"
             },
             {
-              "key": "Success Metrics",
-              "textValue": "={{ $json.revenueSuccessMetrics || $json.costSuccessMetrics || $json.cashFlowSuccessMetrics }}"
+              "key": "Success Metrics|rich_text",
+              "textContent": "={{ $json.revenueSuccessMetrics || $json.costSuccessMetrics || $json.cashFlowSuccessMetrics }}"
             },
             {
-              "key": "Status",
-              "textValue": "Planning"
+              "key": "Status|rich_text",
+              "textContent": "Planning"
             },
             {
-              "key": "Created Date",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Created Date|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -454,30 +459,35 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Financial Performance Dashboard",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Revenue Growth",
-              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.revenueGrowth }}"
+              "key": "Revenue Growth|rich_text",
+              "textContent": "={{ $('Financial Optimization Trigger').item.json.body.revenueGrowth }}"
             },
             {
-              "key": "Cost Reduction",
-              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.costReduction }}"
+              "key": "Cost Reduction|rich_text",
+              "textContent": "={{ $('Financial Optimization Trigger').item.json.body.costReduction }}"
             },
             {
-              "key": "Cash Flow Improvement",
-              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.cashFlowImprovement }}"
+              "key": "Cash Flow Improvement|rich_text",
+              "textContent": "={{ $('Financial Optimization Trigger').item.json.body.cashFlowImprovement }}"
             },
             {
-              "key": "Profitability Increase",
-              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.profitabilityIncrease }}"
+              "key": "Profitability Increase|rich_text",
+              "textContent": "={{ $('Financial Optimization Trigger').item.json.body.profitabilityIncrease }}"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

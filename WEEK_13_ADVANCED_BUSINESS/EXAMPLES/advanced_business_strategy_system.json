@@ -139,36 +139,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Advanced Business Strategy Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Strategy Type",
-              "textValue": "={{ $json.strategy_type }}"
+              "key": "Strategy Type|rich_text",
+              "textContent": "={{ $json.strategy_type }}"
             },
             {
-              "key": "Strategy Priority",
-              "textValue": "={{ $json.strategy_priority }}"
+              "key": "Strategy Priority|rich_text",
+              "textContent": "={{ $json.strategy_priority }}"
             },
             {
-              "key": "Strategy Status",
-              "textValue": "={{ $json.strategy_status }}"
+              "key": "Strategy Status|rich_text",
+              "textContent": "={{ $json.strategy_status }}"
             },
             {
-              "key": "Strategy Date",
-              "dateValue": "={{ $json.strategy_timestamp }}"
+              "key": "Strategy Date|date",
+              "date": "={{ $json.strategy_timestamp }}"
             },
             {
-              "key": "Strategy Notes",
-              "textValue": "={{ $json.strategy_notes }}"
+              "key": "Strategy Notes|rich_text",
+              "textContent": "={{ $json.strategy_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-strategy-entry",
       "name": "Create Strategy Entry",

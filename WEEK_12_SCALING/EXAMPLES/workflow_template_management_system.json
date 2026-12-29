@@ -337,42 +337,47 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.templateName }} - Template Details",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Template ID",
-              "textValue": "={{ $json.templateId }}"
+              "key": "Template ID|rich_text",
+              "textContent": "={{ $json.templateId }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.templateDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.templateDescription }}"
             },
             {
-              "key": "Features",
-              "textValue": "={{ $json.templateFeatures }}"
+              "key": "Features|rich_text",
+              "textContent": "={{ $json.templateFeatures }}"
             },
             {
-              "key": "Price",
-              "textValue": "=${{ $json.templatePrice }}"
+              "key": "Price|rich_text",
+              "textContent": "=${{ $json.templatePrice }}"
             },
             {
-              "key": "Setup Time",
-              "textValue": "={{ $json.setupTime }}"
+              "key": "Setup Time|rich_text",
+              "textContent": "={{ $json.setupTime }}"
             },
             {
-              "key": "Customization Options",
-              "textValue": "={{ $json.customizationOptions }}"
+              "key": "Customization Options|rich_text",
+              "textContent": "={{ $json.customizationOptions }}"
             },
             {
-              "key": "Status",
-              "textValue": "Available"
+              "key": "Status|rich_text",
+              "textContent": "Available"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

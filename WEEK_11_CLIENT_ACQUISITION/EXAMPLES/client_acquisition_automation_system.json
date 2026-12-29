@@ -199,26 +199,38 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Client Leads",
-        "fields": {
-          "Lead ID": "={{ $('Process Lead Data').item.json.lead_id }}",
-          "Lead Source": "={{ $('Process Lead Data').item.json.lead_source }}",
-          "Company Name": "={{ $('Process Lead Data').item.json.company_name }}",
-          "Contact Name": "={{ $('Process Lead Data').item.json.contact_name }}",
-          "Email": "={{ $('Process Lead Data').item.json.email }}",
-          "Phone": "={{ $('Process Lead Data').item.json.phone }}",
-          "Company Size": "={{ $('Process Lead Data').item.json.company_size }}",
-          "Industry": "={{ $('Process Lead Data').item.json.industry }}",
-          "Pain Points": "={{ $('Process Lead Data').item.json.pain_points }}",
-          "AI Analysis": "={{ $json.output[0].content[0].text }}",
-          "Status": "New",
-          "Created At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Client Leads",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $('Process Lead Data').item.json.lead_id }}",
+            "Lead Source": "={{ $('Process Lead Data').item.json.lead_source }}",
+            "Company Name": "={{ $('Process Lead Data').item.json.company_name }}",
+            "Contact Name": "={{ $('Process Lead Data').item.json.contact_name }}",
+            "Email": "={{ $('Process Lead Data').item.json.email }}",
+            "Phone": "={{ $('Process Lead Data').item.json.phone }}",
+            "Company Size": "={{ $('Process Lead Data').item.json.company_size }}",
+            "Industry": "={{ $('Process Lead Data').item.json.industry }}",
+            "Pain Points": "={{ $('Process Lead Data').item.json.pain_points }}",
+            "AI Analysis": "={{ $json.output[0].content[0].text }}",
+            "Status": "New",
+            "Created At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Lead Data",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         900,
         300
@@ -268,23 +280,55 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
-        "fields": {
-          "Title": "={{ 'Follow up with ' + $('Process Lead Data').item.json.contact_name + ' (' + $('Process Lead Data').item.json.company_name + ')' }}",
-          "Lead ID": "={{ $('Process Lead Data').item.json.lead_id }}",
-          "Company": "={{ $('Process Lead Data').item.json.company_name }}",
-          "Contact": "={{ $('Process Lead Data').item.json.contact_name }}",
-          "Industry": "={{ $('Process Lead Data').item.json.industry }}",
-          "Priority": "High",
-          "Due Date": "={{ $now.plus({ hours: 24 }) }}",
-          "Status": "To Do",
-          "Assigned To": "Sales Team"
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "title": "={{ 'Follow up with ' + $('Process Lead Data').item.json.contact_name + ' (' + $('Process Lead Data').item.json.company_name + ')' }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Lead ID|rich_text",
+              "textContent": "={{ $('Process Lead Data').item.json.lead_id }}"
+            },
+            {
+              "key": "Company|rich_text",
+              "textContent": "={{ $('Process Lead Data').item.json.company_name }}"
+            },
+            {
+              "key": "Contact|rich_text",
+              "textContent": "={{ $('Process Lead Data').item.json.contact_name }}"
+            },
+            {
+              "key": "Industry|rich_text",
+              "textContent": "={{ $('Process Lead Data').item.json.industry }}"
+            },
+            {
+              "key": "Priority|rich_text",
+              "textContent": "High"
+            },
+            {
+              "key": "Due Date|date",
+              "date": "={{ $now.plus({ hours: 24 }) }}"
+            },
+            {
+              "key": "Status|rich_text",
+              "textContent": "To Do"
+            },
+            {
+              "key": "Assigned To|rich_text",
+              "textContent": "Sales Team"
+            }
+          ]
+        },
+        "options": {}
       },
       "name": "Create Follow-up Task",
       "type": "n8n-nodes-base.notion",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         1560,
         300
@@ -309,18 +353,33 @@
     {
       "parameters": {
         "operation": "update",
-        "base": "your_base_id",
-        "table": "Client Leads",
-        "recordId": "={{ $('Process Lead Data').item.json.lead_id }}",
-        "fields": {
-          "Status": "Outreach Sent",
-          "Outreach Sent At": "={{ $now }}",
-          "Next Action": "Follow up in 24 hours"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Client Leads",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Store Lead Data').item.json.id }}",
+            "Status": "Outreach Sent",
+            "Outreach Sent At": "={{ $now }}",
+            "Next Action": "Follow up in 24 hours"
+          },
+          "matchingColumns": [
+            "id"
+          ]
+        },
+        "options": {}
       },
       "name": "Update Lead Status",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2000,
         300

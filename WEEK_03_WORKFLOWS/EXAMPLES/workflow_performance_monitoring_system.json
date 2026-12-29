@@ -173,36 +173,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "High Performance Workflow",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Workflow ID",
-              "textValue": "={{ $json.workflow_id }}"
+              "key": "Workflow ID|rich_text",
+              "textContent": "={{ $json.workflow_id }}"
             },
             {
-              "key": "Execution Time",
-              "textValue": "={{ $json.execution_time }}"
+              "key": "Execution Time|rich_text",
+              "textContent": "={{ $json.execution_time }}"
             },
             {
-              "key": "Success Rate",
-              "textValue": "={{ $json.success_rate }}"
+              "key": "Success Rate|rich_text",
+              "textContent": "={{ $json.success_rate }}"
             },
             {
-              "key": "Monitoring Date",
-              "dateValue": "={{ $json.monitoring_timestamp }}"
+              "key": "Monitoring Date|date",
+              "date": "={{ $json.monitoring_timestamp }}"
             },
             {
-              "key": "Performance Notes",
-              "textValue": "={{ $json.performance_notes }}"
+              "key": "Performance Notes|rich_text",
+              "textContent": "={{ $json.performance_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-high-performance-entry",
       "name": "Create High Performance Entry",
@@ -215,36 +218,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Workflow Performance Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Workflow ID",
-              "textValue": "={{ $json.workflow_id }}"
+              "key": "Workflow ID|rich_text",
+              "textContent": "={{ $json.workflow_id }}"
             },
             {
-              "key": "Execution Time",
-              "textValue": "={{ $json.execution_time }}"
+              "key": "Execution Time|rich_text",
+              "textContent": "={{ $json.execution_time }}"
             },
             {
-              "key": "Success Rate",
-              "textValue": "={{ $json.success_rate }}"
+              "key": "Success Rate|rich_text",
+              "textContent": "={{ $json.success_rate }}"
             },
             {
-              "key": "Monitoring Date",
-              "dateValue": "={{ $json.monitoring_timestamp }}"
+              "key": "Monitoring Date|date",
+              "date": "={{ $json.monitoring_timestamp }}"
             },
             {
-              "key": "Performance Notes",
-              "textValue": "={{ $json.performance_notes }}"
+              "key": "Performance Notes|rich_text",
+              "textContent": "={{ $json.performance_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-performance-entry",
       "name": "Create Performance Entry",

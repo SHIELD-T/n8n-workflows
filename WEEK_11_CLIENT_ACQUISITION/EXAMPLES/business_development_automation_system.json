@@ -195,25 +195,37 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Business Development",
-        "fields": {
-          "Business ID": "={{ $('Process Business Data').item.json.business_id }}",
-          "Business Name": "={{ $('Process Business Data').item.json.business_name }}",
-          "Business Type": "={{ $('Process Business Data').item.json.business_type }}",
-          "Industry": "={{ $('Process Business Data').item.json.industry }}",
-          "Business Size": "={{ $('Process Business Data').item.json.business_size }}",
-          "Revenue": "={{ $('Process Business Data').item.json.revenue }}",
-          "Growth Stage": "={{ $('Process Business Data').item.json.growth_stage }}",
-          "Automation Needs": "={{ $('Process Business Data').item.json.automation_needs }}",
-          "AI Analysis": "={{ $json.output[0].content[0].text }}",
-          "Status": "Active",
-          "Created At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Business Development",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Business ID": "={{ $('Process Business Data').item.json.business_id }}",
+            "Business Name": "={{ $('Process Business Data').item.json.business_name }}",
+            "Business Type": "={{ $('Process Business Data').item.json.business_type }}",
+            "Industry": "={{ $('Process Business Data').item.json.industry }}",
+            "Business Size": "={{ $('Process Business Data').item.json.business_size }}",
+            "Revenue": "={{ $('Process Business Data').item.json.revenue }}",
+            "Growth Stage": "={{ $('Process Business Data').item.json.growth_stage }}",
+            "Automation Needs": "={{ $('Process Business Data').item.json.automation_needs }}",
+            "AI Analysis": "={{ $json.output[0].content[0].text }}",
+            "Status": "Active",
+            "Created At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Business Data",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         900,
         300
@@ -222,22 +234,51 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
-        "fields": {
-          "Title": "={{ 'Business Development: ' + $('Process Business Data').item.json.business_name }}",
-          "Business ID": "={{ $('Process Business Data').item.json.business_id }}",
-          "Business Name": "={{ $('Process Business Data').item.json.business_name }}",
-          "Industry": "={{ $('Process Business Data').item.json.industry }}",
-          "Growth Stage": "={{ $('Process Business Data').item.json.growth_stage }}",
-          "Priority": "High",
-          "Status": "Active",
-          "Created At": "={{ $now }}"
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "title": "={{ 'Business Development: ' + $('Process Business Data').item.json.business_name }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Business ID|rich_text",
+              "textContent": "={{ $('Process Business Data').item.json.business_id }}"
+            },
+            {
+              "key": "Business Name|rich_text",
+              "textContent": "={{ $('Process Business Data').item.json.business_name }}"
+            },
+            {
+              "key": "Industry|rich_text",
+              "textContent": "={{ $('Process Business Data').item.json.industry }}"
+            },
+            {
+              "key": "Growth Stage|rich_text",
+              "textContent": "={{ $('Process Business Data').item.json.growth_stage }}"
+            },
+            {
+              "key": "Priority|rich_text",
+              "textContent": "High"
+            },
+            {
+              "key": "Status|rich_text",
+              "textContent": "Active"
+            },
+            {
+              "key": "Created At|date",
+              "date": "={{ $now }}"
+            }
+          ]
+        },
+        "options": {}
       },
       "name": "Create Business Task",
       "type": "n8n-nodes-base.notion",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         1120,
         300
@@ -303,20 +344,32 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Business Milestones",
-        "fields": {
-          "Business ID": "={{ $('Process Business Data').item.json.business_id }}",
-          "Business Name": "={{ $('Process Business Data').item.json.business_name }}",
-          "Milestone": "Business Analysis",
-          "Status": "Completed",
-          "Completion Date": "={{ $now }}",
-          "Notes": "Business successfully analyzed and team notified"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Business Milestones",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Business ID": "={{ $('Process Business Data').item.json.business_id }}",
+            "Business Name": "={{ $('Process Business Data').item.json.business_name }}",
+            "Milestone": "Business Analysis",
+            "Status": "Completed",
+            "Completion Date": "={{ $now }}",
+            "Notes": "Business successfully analyzed and team notified"
+          }
+        },
+        "options": {}
       },
       "name": "Log Business Milestone",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2000,
         300

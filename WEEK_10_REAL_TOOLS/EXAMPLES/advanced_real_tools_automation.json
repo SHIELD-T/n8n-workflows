@@ -138,36 +138,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Advanced Real Tools Automation Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Automation Type",
-              "textValue": "={{ $json.automation_type }}"
+              "key": "Automation Type|rich_text",
+              "textContent": "={{ $json.automation_type }}"
             },
             {
-              "key": "Tool Count",
-              "textValue": "={{ $json.tool_count }}"
+              "key": "Tool Count|rich_text",
+              "textContent": "={{ $json.tool_count }}"
             },
             {
-              "key": "Automation Complexity",
-              "textValue": "={{ $json.automation_complexity }}"
+              "key": "Automation Complexity|rich_text",
+              "textContent": "={{ $json.automation_complexity }}"
             },
             {
-              "key": "Automation Date",
-              "dateValue": "={{ $json.automation_timestamp }}"
+              "key": "Automation Date|date",
+              "date": "={{ $json.automation_timestamp }}"
             },
             {
-              "key": "Automation Notes",
-              "textValue": "={{ $json.automation_notes }}"
+              "key": "Automation Notes|rich_text",
+              "textContent": "={{ $json.automation_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-automation-entry",
       "name": "Create Automation Entry",

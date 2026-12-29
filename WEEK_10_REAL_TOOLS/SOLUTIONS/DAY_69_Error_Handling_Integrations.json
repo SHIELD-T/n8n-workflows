@@ -173,10 +173,14 @@
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Error Log"
+          "__rl": true,
+          "value": "Error Log",
+          "mode": "id"
         }
       }
     },

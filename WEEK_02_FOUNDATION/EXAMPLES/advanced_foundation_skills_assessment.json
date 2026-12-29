@@ -170,36 +170,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Advanced Skills Assessment",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Student ID",
-              "textValue": "={{ $json.student_id }}"
+              "key": "Student ID|rich_text",
+              "textContent": "={{ $json.student_id }}"
             },
             {
-              "key": "Skill Category",
-              "textValue": "={{ $json.skill_category }}"
+              "key": "Skill Category|rich_text",
+              "textContent": "={{ $json.skill_category }}"
             },
             {
-              "key": "Skill Level",
-              "textValue": "={{ $json.skill_level }}"
+              "key": "Skill Level|rich_text",
+              "textContent": "={{ $json.skill_level }}"
             },
             {
-              "key": "Assessment Date",
-              "dateValue": "={{ $json.assessment_timestamp }}"
+              "key": "Assessment Date|date",
+              "date": "={{ $json.assessment_timestamp }}"
             },
             {
-              "key": "Assessment Notes",
-              "textValue": "={{ $json.assessment_notes }}"
+              "key": "Assessment Notes|rich_text",
+              "textContent": "={{ $json.assessment_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-advanced-assessment",
       "name": "Create Advanced Assessment",
@@ -212,36 +215,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Skills Assessment Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Student ID",
-              "textValue": "={{ $json.student_id }}"
+              "key": "Student ID|rich_text",
+              "textContent": "={{ $json.student_id }}"
             },
             {
-              "key": "Skill Category",
-              "textValue": "={{ $json.skill_category }}"
+              "key": "Skill Category|rich_text",
+              "textContent": "={{ $json.skill_category }}"
             },
             {
-              "key": "Skill Level",
-              "textValue": "={{ $json.skill_level }}"
+              "key": "Skill Level|rich_text",
+              "textContent": "={{ $json.skill_level }}"
             },
             {
-              "key": "Assessment Date",
-              "dateValue": "={{ $json.assessment_timestamp }}"
+              "key": "Assessment Date|date",
+              "date": "={{ $json.assessment_timestamp }}"
             },
             {
-              "key": "Assessment Notes",
-              "textValue": "={{ $json.assessment_notes }}"
+              "key": "Assessment Notes|rich_text",
+              "textContent": "={{ $json.assessment_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-assessment-entry",
       "name": "Create Assessment Entry",

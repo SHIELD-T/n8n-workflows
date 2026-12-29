@@ -158,19 +158,18 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "getAll",
-        "databaseId": "your_database_id",
-        "options": {
-          "filter": {
-            "property": "Graduation Status",
-            "select": {
-              "equals": "Achieved"
-            }
-          }
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "returnAll": false,
+        "limit": 10,
+        "filterType": "json",
+        "filterJson": "{\"property\": \"Graduation Status\", \"select\": {\"equals\": \"Achieved\"}}",
+        "options": {}
       },
       "id": "update-graduation-database",
       "name": "Update Graduation Database",

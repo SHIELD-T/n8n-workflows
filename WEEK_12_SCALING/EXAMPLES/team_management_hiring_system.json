@@ -243,50 +243,55 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.jobPostingTemplate }} - Job Posting",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Position Type",
-              "textValue": "={{ $('Hiring Request Trigger').item.json.body.positionType }}"
+              "key": "Position Type|rich_text",
+              "textContent": "={{ $('Hiring Request Trigger').item.json.body.positionType }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.jobDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.jobDescription }}"
             },
             {
-              "key": "Requirements",
-              "textValue": "={{ $json.requirements }}"
+              "key": "Requirements|rich_text",
+              "textContent": "={{ $json.requirements }}"
             },
             {
-              "key": "Responsibilities",
-              "textValue": "={{ $json.responsibilities }}"
+              "key": "Responsibilities|rich_text",
+              "textContent": "={{ $json.responsibilities }}"
             },
             {
-              "key": "Compensation",
-              "textValue": "={{ $json.compensation }}"
+              "key": "Compensation|rich_text",
+              "textContent": "={{ $json.compensation }}"
             },
             {
-              "key": "Benefits",
-              "textValue": "={{ $json.benefits || 'N/A' }}"
+              "key": "Benefits|rich_text",
+              "textContent": "={{ $json.benefits || 'N/A' }}"
             },
             {
-              "key": "Timeline",
-              "textValue": "={{ $json.timeline || 'Full-time' }}"
+              "key": "Timeline|rich_text",
+              "textContent": "={{ $json.timeline || 'Full-time' }}"
             },
             {
-              "key": "Application Process",
-              "textValue": "={{ $json.applicationProcess }}"
+              "key": "Application Process|rich_text",
+              "textContent": "={{ $json.applicationProcess }}"
             },
             {
-              "key": "Status",
-              "textValue": "Open"
+              "key": "Status|rich_text",
+              "textContent": "Open"
             },
             {
-              "key": "Posted Date",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Posted Date|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -343,30 +348,35 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Team Management Dashboard",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Team Size",
-              "textValue": "={{ $('Hiring Request Trigger').item.json.body.currentTeamSize }}"
+              "key": "Team Size|rich_text",
+              "textContent": "={{ $('Hiring Request Trigger').item.json.body.currentTeamSize }}"
             },
             {
-              "key": "Open Positions",
-              "textValue": "={{ $('Hiring Request Trigger').item.json.body.openPositions }}"
+              "key": "Open Positions|rich_text",
+              "textContent": "={{ $('Hiring Request Trigger').item.json.body.openPositions }}"
             },
             {
-              "key": "Hiring Pipeline",
-              "textValue": "={{ $('Hiring Request Trigger').item.json.body.hiringPipeline }}"
+              "key": "Hiring Pipeline|rich_text",
+              "textContent": "={{ $('Hiring Request Trigger').item.json.body.hiringPipeline }}"
             },
             {
-              "key": "Team Performance",
-              "textValue": "={{ $('Hiring Request Trigger').item.json.body.teamPerformance }}"
+              "key": "Team Performance|rich_text",
+              "textContent": "={{ $('Hiring Request Trigger').item.json.body.teamPerformance }}"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

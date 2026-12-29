@@ -93,7 +93,7 @@
         460
       ],
       "parameters": {
-        "operation": "list",
+        "operation": "search",
         "base": {
           "__rl": true,
           "value": "your_base_id",

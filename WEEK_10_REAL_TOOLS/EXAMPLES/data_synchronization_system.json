@@ -351,24 +351,36 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Data Sync Log",
-        "fields": {
-          "Sync ID": "={{ $('Initialize Sync Process').item.json.sync_id }}",
-          "Sync Type": "={{ $('Initialize Sync Process').item.json.sync_type }}",
-          "Source System": "={{ $('Initialize Sync Process').item.json.source_system }}",
-          "Target Systems": "={{ $('Initialize Sync Process').item.json.target_systems.join(', ') }}",
-          "Conflicts": "={{ $('Resolve Data Conflicts').item.json.conflicts.length }}",
-          "Resolution Strategy": "={{ $('Resolve Data Conflicts').item.json.conflict_resolution_strategy }}",
-          "Validation Status": "={{ $json.validation_status }}",
-          "AI Analysis": "={{ $json.output[0].content[0].text }}",
-          "Status": "Completed",
-          "Timestamp": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Data Sync Log",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Sync ID": "={{ $('Initialize Sync Process').item.json.sync_id }}",
+            "Sync Type": "={{ $('Initialize Sync Process').item.json.sync_type }}",
+            "Source System": "={{ $('Initialize Sync Process').item.json.source_system }}",
+            "Target Systems": "={{ $('Initialize Sync Process').item.json.target_systems.join(', ') }}",
+            "Conflicts": "={{ $('Resolve Data Conflicts').item.json.conflicts.length }}",
+            "Resolution Strategy": "={{ $('Resolve Data Conflicts').item.json.conflict_resolution_strategy }}",
+            "Validation Status": "={{ $json.validation_status }}",
+            "AI Analysis": "={{ $json.output[0].content[0].text }}",
+            "Status": "Completed",
+            "Timestamp": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Sync Results",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2000,
         300

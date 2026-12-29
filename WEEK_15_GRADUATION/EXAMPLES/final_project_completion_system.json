@@ -158,19 +158,18 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "getAll",
-        "databaseId": "your_database_id",
-        "options": {
-          "filter": {
-            "property": "Project Status",
-            "select": {
-              "equals": "Complete"
-            }
-          }
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "returnAll": false,
+        "limit": 10,
+        "filterType": "json",
+        "filterJson": "{\"property\": \"Project Status\", \"select\": {\"equals\": \"Complete\"}}",
+        "options": {}
       },
       "id": "update-project-database",
       "name": "Update Project Database",

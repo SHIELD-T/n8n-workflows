@@ -143,36 +143,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "AI Agent Performance Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Agent ID",
-              "textValue": "={{ $json.agent_id }}"
+              "key": "Agent ID|rich_text",
+              "textContent": "={{ $json.agent_id }}"
             },
             {
-              "key": "Performance Metric",
-              "textValue": "={{ $json.performance_metric }}"
+              "key": "Performance Metric|rich_text",
+              "textContent": "={{ $json.performance_metric }}"
             },
             {
-              "key": "Performance Value",
-              "textValue": "={{ $json.performance_value }}"
+              "key": "Performance Value|rich_text",
+              "textContent": "={{ $json.performance_value }}"
             },
             {
-              "key": "Monitoring Date",
-              "dateValue": "={{ $json.monitoring_timestamp }}"
+              "key": "Monitoring Date|date",
+              "date": "={{ $json.monitoring_timestamp }}"
             },
             {
-              "key": "Performance Notes",
-              "textValue": "={{ $json.performance_notes }}"
+              "key": "Performance Notes|rich_text",
+              "textContent": "={{ $json.performance_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-performance-entry",
       "name": "Create Performance Entry",

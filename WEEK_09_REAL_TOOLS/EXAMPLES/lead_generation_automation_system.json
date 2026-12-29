@@ -187,26 +187,38 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Leads",
-        "fields": {
-          "Lead ID": "={{ $('Process Lead Data').item.json.lead_id }}",
-          "Name": "={{ $('Process Lead Data').item.json.name }}",
-          "Email": "={{ $('Process Lead Data').item.json.email }}",
-          "Company": "={{ $('Process Lead Data').item.json.company }}",
-          "Phone": "={{ $('Process Lead Data').item.json.phone }}",
-          "Message": "={{ $('Process Lead Data').item.json.message }}",
-          "Source": "={{ $('Process Lead Data').item.json.source }}",
-          "Lead Score": "={{ $json.output[0].content[0].text.split('Lead Score: ')[1]?.split('\\n')[0] }}",
-          "Industry": "={{ $json.output[0].content[0].text.split('Industry: ')[1]?.split('\\n')[0] }}",
-          "Company Size": "={{ $json.output[0].content[0].text.split('Company Size: ')[1]?.split('\\n')[0] }}",
-          "Status": "New",
-          "Created At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Lead ID": "={{ $('Process Lead Data').item.json.lead_id }}",
+            "Name": "={{ $('Process Lead Data').item.json.name }}",
+            "Email": "={{ $('Process Lead Data').item.json.email }}",
+            "Company": "={{ $('Process Lead Data').item.json.company }}",
+            "Phone": "={{ $('Process Lead Data').item.json.phone }}",
+            "Message": "={{ $('Process Lead Data').item.json.message }}",
+            "Source": "={{ $('Process Lead Data').item.json.source }}",
+            "Lead Score": "={{ $json.output[0].content[0].text.split('Lead Score: ')[1]?.split('\\n')[0] }}",
+            "Industry": "={{ $json.output[0].content[0].text.split('Industry: ')[1]?.split('\\n')[0] }}",
+            "Company Size": "={{ $json.output[0].content[0].text.split('Company Size: ')[1]?.split('\\n')[0] }}",
+            "Status": "New",
+            "Created At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Lead in CRM",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         900,
         300
@@ -256,20 +268,43 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
-        "fields": {
-          "Title": "={{ 'Follow up with ' + $('Process Lead Data').item.json.name + ' (' + $('Process Lead Data').item.json.company + ')' }}",
-          "Lead ID": "={{ $('Process Lead Data').item.json.lead_id }}",
-          "Priority": "={{ $('Enrich Lead Data').item.json.output[0].content[0].text.split('Lead Score: ')[1]?.split('\\n')[0] > 7 ? 'High' : 'Medium' }}",
-          "Due Date": "={{ $now.plus({ hours: 24 }) }}",
-          "Status": "To Do",
-          "Assigned To": "Sales Team"
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "title": "={{ 'Follow up with ' + $('Process Lead Data').item.json.name + ' (' + $('Process Lead Data').item.json.company + ')' }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Lead ID|rich_text",
+              "textContent": "={{ $('Process Lead Data').item.json.lead_id }}"
+            },
+            {
+              "key": "Priority|rich_text",
+              "textContent": "={{ $('Enrich Lead Data').item.json.output[0].content[0].text.split('Lead Score: ')[1]?.split('\\n')[0] > 7 ? 'High' : 'Medium' }}"
+            },
+            {
+              "key": "Due Date|date",
+              "date": "={{ $now.plus({ hours: 24 }) }}"
+            },
+            {
+              "key": "Status|rich_text",
+              "textContent": "To Do"
+            },
+            {
+              "key": "Assigned To|rich_text",
+              "textContent": "Sales Team"
+            }
+          ]
+        },
+        "options": {}
       },
       "name": "Create Follow-up Task",
       "type": "n8n-nodes-base.notion",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         1560,
         300

@@ -187,24 +187,36 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Content Management",
-        "fields": {
-          "Content ID": "={{ $('Process Content Data').item.json.content_id }}",
-          "Content Type": "={{ $('Process Content Data').item.json.content_type }}",
-          "Title": "={{ $('Process Content Data').item.json.title }}",
-          "Description": "={{ $('Process Content Data').item.json.description }}",
-          "Author": "={{ $('Process Content Data').item.json.author }}",
-          "Category": "={{ $('Process Content Data').item.json.category }}",
-          "Tags": "={{ $('Process Content Data').item.json.tags }}",
-          "Status": "Draft",
-          "Generated Content": "={{ $json.output[0].content[0].text }}",
-          "Created At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Content Management",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Content ID": "={{ $('Process Content Data').item.json.content_id }}",
+            "Content Type": "={{ $('Process Content Data').item.json.content_type }}",
+            "Title": "={{ $('Process Content Data').item.json.title }}",
+            "Description": "={{ $('Process Content Data').item.json.description }}",
+            "Author": "={{ $('Process Content Data').item.json.author }}",
+            "Category": "={{ $('Process Content Data').item.json.category }}",
+            "Tags": "={{ $('Process Content Data').item.json.tags }}",
+            "Status": "Draft",
+            "Generated Content": "={{ $json.output[0].content[0].text }}",
+            "Created At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Content Data",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         900,
         300
@@ -213,14 +225,27 @@
     },
     {
       "parameters": {
-        "operation": "createPage",
-        "parentId": "your_database_id",
+        "resource": "page",
+        "operation": "create",
+        "pageId": {
+          "__rl": true,
+          "value": "your_parent_page_id",
+          "mode": "id"
+        },
         "title": "={{ $('Process Content Data').item.json.title }}",
-        "content": "={{ $('Generate Structured Content').item.json.output[0].content[0].text }}"
+        "blockUi": {
+          "blockValues": [
+            {
+              "type": "paragraph",
+              "textContent": "={{ $('Generate Structured Content').item.json.output[0].content[0].text }}"
+            }
+          ]
+        },
+        "options": {}
       },
       "name": "Create Notion Page",
       "type": "n8n-nodes-base.notion",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         1120,
         300
@@ -270,22 +295,51 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
-        "fields": {
-          "Title": "={{ 'Review content: ' + $('Process Content Data').item.json.title }}",
-          "Content ID": "={{ $('Process Content Data').item.json.content_id }}",
-          "Author": "={{ $('Process Content Data').item.json.author }}",
-          "Content Type": "={{ $('Process Content Data').item.json.content_type }}",
-          "Category": "={{ $('Process Content Data').item.json.category }}",
-          "Due Date": "={{ $now.plus({ hours: 48 }) }}",
-          "Status": "To Do",
-          "Assigned To": "Content Review Team"
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "title": "={{ 'Review content: ' + $('Process Content Data').item.json.title }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Content ID|rich_text",
+              "textContent": "={{ $('Process Content Data').item.json.content_id }}"
+            },
+            {
+              "key": "Author|rich_text",
+              "textContent": "={{ $('Process Content Data').item.json.author }}"
+            },
+            {
+              "key": "Content Type|rich_text",
+              "textContent": "={{ $('Process Content Data').item.json.content_type }}"
+            },
+            {
+              "key": "Category|rich_text",
+              "textContent": "={{ $('Process Content Data').item.json.category }}"
+            },
+            {
+              "key": "Due Date|date",
+              "date": "={{ $now.plus({ hours: 48 }) }}"
+            },
+            {
+              "key": "Status|rich_text",
+              "textContent": "To Do"
+            },
+            {
+              "key": "Assigned To|rich_text",
+              "textContent": "Content Review Team"
+            }
+          ]
+        },
+        "options": {}
       },
       "name": "Create Review Task",
       "type": "n8n-nodes-base.notion",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         1780,
         300
@@ -310,20 +364,35 @@
     {
       "parameters": {
         "operation": "update",
-        "base": "your_base_id",
-        "table": "Content Management",
-        "recordId": "={{ $('Process Content Data').item.json.content_id }}",
-        "fields": {
-          "Status": "Created",
-          "Notion Page": "Created",
-          "Review Task": "Created",
-          "Notifications": "Sent",
-          "Updated At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Content Management",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $('Store Content Data').item.json.id }}",
+            "Status": "Created",
+            "Notion Page": "Created",
+            "Review Task": "Created",
+            "Notifications": "Sent",
+            "Updated At": "={{ $now }}"
+          },
+          "matchingColumns": [
+            "id"
+          ]
+        },
+        "options": {}
       },
       "name": "Update Content Status",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2220,
         300

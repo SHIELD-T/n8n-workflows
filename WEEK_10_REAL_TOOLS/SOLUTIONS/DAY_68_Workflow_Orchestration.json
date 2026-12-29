@@ -126,10 +126,14 @@
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Lead Interactions"
+          "__rl": true,
+          "value": "Lead Interactions",
+          "mode": "id"
         }
       }
     },

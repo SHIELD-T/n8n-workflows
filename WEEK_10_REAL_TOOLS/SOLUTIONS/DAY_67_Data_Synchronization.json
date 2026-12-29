@@ -55,10 +55,14 @@
       "parameters": {
         "operation": "search",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Contacts"
+          "__rl": true,
+          "value": "Contacts",
+          "mode": "id"
         },
         "filterByFormula": "=IS_AFTER({Last Updated}, '{{ $now.minus(15, \"minutes\") }}')"
       }
@@ -162,10 +166,14 @@
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Sync Log"
+          "__rl": true,
+          "value": "Sync Log",
+          "mode": "id"
         }
       }
     },
@@ -218,10 +226,14 @@
       "parameters": {
         "operation": "search",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Contacts"
+          "__rl": true,
+          "value": "Contacts",
+          "mode": "id"
         }
       },
       "alwaysOutputData": true
@@ -296,10 +308,14 @@
       "parameters": {
         "operation": "update",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Contacts"
+          "__rl": true,
+          "value": "Contacts",
+          "mode": "id"
         }
       }
     },
@@ -315,10 +331,14 @@
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Contacts"
+          "__rl": true,
+          "value": "Contacts",
+          "mode": "id"
         }
       }
     },
@@ -334,10 +354,14 @@
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Sync Log"
+          "__rl": true,
+          "value": "Sync Log",
+          "mode": "id"
         }
       }
     }

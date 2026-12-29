@@ -141,36 +141,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Real Tools Integration Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Tool Name",
-              "textValue": "={{ $json.tool_name }}"
+              "key": "Tool Name|rich_text",
+              "textContent": "={{ $json.tool_name }}"
             },
             {
-              "key": "Integration Status",
-              "textValue": "={{ $json.integration_status }}"
+              "key": "Integration Status|rich_text",
+              "textContent": "={{ $json.integration_status }}"
             },
             {
-              "key": "Integration Metric",
-              "textValue": "={{ $json.integration_metric }}"
+              "key": "Integration Metric|rich_text",
+              "textContent": "={{ $json.integration_metric }}"
             },
             {
-              "key": "Integration Date",
-              "dateValue": "={{ $json.integration_timestamp }}"
+              "key": "Integration Date|date",
+              "date": "={{ $json.integration_timestamp }}"
             },
             {
-              "key": "Integration Notes",
-              "textValue": "={{ $json.integration_notes }}"
+              "key": "Integration Notes|rich_text",
+              "textContent": "={{ $json.integration_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-integration-entry",
       "name": "Create Integration Entry",

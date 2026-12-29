@@ -138,36 +138,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Workflow Scaling Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Workflow ID",
-              "textValue": "={{ $json.workflow_id }}"
+              "key": "Workflow ID|rich_text",
+              "textContent": "={{ $json.workflow_id }}"
             },
             {
-              "key": "Scaling Action",
-              "textValue": "={{ $json.scaling_action }}"
+              "key": "Scaling Action|rich_text",
+              "textContent": "={{ $json.scaling_action }}"
             },
             {
-              "key": "Scaling Factor",
-              "textValue": "={{ $json.scaling_factor }}"
+              "key": "Scaling Factor|rich_text",
+              "textContent": "={{ $json.scaling_factor }}"
             },
             {
-              "key": "Scaling Date",
-              "dateValue": "={{ $json.scaling_timestamp }}"
+              "key": "Scaling Date|date",
+              "date": "={{ $json.scaling_timestamp }}"
             },
             {
-              "key": "Scaling Notes",
-              "textValue": "={{ $json.scaling_notes }}"
+              "key": "Scaling Notes|rich_text",
+              "textContent": "={{ $json.scaling_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-scaling-entry",
       "name": "Create Scaling Entry",

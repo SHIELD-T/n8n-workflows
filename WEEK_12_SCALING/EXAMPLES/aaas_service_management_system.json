@@ -390,58 +390,63 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.serviceName }} - Service Details",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Service Tier",
-              "textValue": "={{ $('AaaS Service Trigger').item.json.body.serviceTier }}"
+              "key": "Service Tier|rich_text",
+              "textContent": "={{ $('AaaS Service Trigger').item.json.body.serviceTier }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.serviceDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.serviceDescription }}"
             },
             {
-              "key": "Features",
-              "textValue": "={{ $json.serviceFeatures }}"
+              "key": "Features|rich_text",
+              "textContent": "={{ $json.serviceFeatures }}"
             },
             {
-              "key": "Monthly Price",
-              "textValue": "=${{ $json.monthlyPrice }}"
+              "key": "Monthly Price|rich_text",
+              "textContent": "=${{ $json.monthlyPrice }}"
             },
             {
-              "key": "Annual Price",
-              "textValue": "=${{ $json.annualPrice }}"
+              "key": "Annual Price|rich_text",
+              "textContent": "=${{ $json.annualPrice }}"
             },
             {
-              "key": "Setup Fee",
-              "textValue": "=${{ $json.setupFee }}"
+              "key": "Setup Fee|rich_text",
+              "textContent": "=${{ $json.setupFee }}"
             },
             {
-              "key": "SLA Uptime",
-              "textValue": "={{ $json.slaUptime }}"
+              "key": "SLA Uptime|rich_text",
+              "textContent": "={{ $json.slaUptime }}"
             },
             {
-              "key": "Response Time",
-              "textValue": "={{ $json.responseTime }}"
+              "key": "Response Time|rich_text",
+              "textContent": "={{ $json.responseTime }}"
             },
             {
-              "key": "Resolution Time",
-              "textValue": "={{ $json.resolutionTime }}"
+              "key": "Resolution Time|rich_text",
+              "textContent": "={{ $json.resolutionTime }}"
             },
             {
-              "key": "Target Market",
-              "textValue": "={{ $json.targetMarket }}"
+              "key": "Target Market|rich_text",
+              "textContent": "={{ $json.targetMarket }}"
             },
             {
-              "key": "Status",
-              "textValue": "Active"
+              "key": "Status|rich_text",
+              "textContent": "Active"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -498,38 +503,43 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "AaaS Revenue Dashboard",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Monthly Recurring Revenue",
-              "textValue": "={{ $('AaaS Service Trigger').item.json.body.monthlyRecurringRevenue }}"
+              "key": "Monthly Recurring Revenue|rich_text",
+              "textContent": "={{ $('AaaS Service Trigger').item.json.body.monthlyRecurringRevenue }}"
             },
             {
-              "key": "Annual Recurring Revenue",
-              "textValue": "={{ $('AaaS Service Trigger').item.json.body.annualRecurringRevenue }}"
+              "key": "Annual Recurring Revenue|rich_text",
+              "textContent": "={{ $('AaaS Service Trigger').item.json.body.annualRecurringRevenue }}"
             },
             {
-              "key": "Active Subscriptions",
-              "textValue": "={{ $('AaaS Service Trigger').item.json.body.activeSubscriptions }}"
+              "key": "Active Subscriptions|rich_text",
+              "textContent": "={{ $('AaaS Service Trigger').item.json.body.activeSubscriptions }}"
             },
             {
-              "key": "Churn Rate",
-              "textValue": "={{ $('AaaS Service Trigger').item.json.body.churnRate }}"
+              "key": "Churn Rate|rich_text",
+              "textContent": "={{ $('AaaS Service Trigger').item.json.body.churnRate }}"
             },
             {
-              "key": "Customer Lifetime Value",
-              "textValue": "={{ $('AaaS Service Trigger').item.json.body.customerLifetimeValue }}"
+              "key": "Customer Lifetime Value|rich_text",
+              "textContent": "={{ $('AaaS Service Trigger').item.json.body.customerLifetimeValue }}"
             },
             {
-              "key": "Average Revenue Per User",
-              "textValue": "={{ $('AaaS Service Trigger').item.json.body.averageRevenuePerUser }}"
+              "key": "Average Revenue Per User|rich_text",
+              "textContent": "={{ $('AaaS Service Trigger').item.json.body.averageRevenuePerUser }}"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },

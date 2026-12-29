@@ -155,12 +155,14 @@
         "resource": "sheet",
         "operation": "append",
         "documentId": {
-          "mode": "list",
-          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID"
+          "__rl": true,
+          "value": "REPLACE_WITH_YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
         },
         "sheetName": {
-          "mode": "list",
-          "value": "Feedback Log"
+          "__rl": true,
+          "value": "Feedback Log",
+          "mode": "name"
         },
         "columns": {
           "mappingMode": "defineBelow",
