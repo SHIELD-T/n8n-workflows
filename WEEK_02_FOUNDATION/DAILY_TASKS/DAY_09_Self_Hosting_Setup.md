@@ -13,7 +13,7 @@
 ## 🛠️ Build It: Step-by-Step
 1. In your Render dashboard, open your n8n web service from Week 1 (or create one) and go to Environment.
 2. Add/confirm these variables: `WEBHOOK_URL=https://<your-app>.onrender.com`, `GENERIC_TIMEZONE=UTC`, `N8N_ENCRYPTION_KEY` (generate a random 32+ character value and save it somewhere safe — losing it locks you out of existing credentials).
-3. If you're using a Dockerfile, add: `HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD curl -f http://localhost:10000/healthz || exit 1`.
+3. If you're using a Dockerfile, add: `HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD node -e "fetch('http://localhost:' + (process.env.N8N_PORT || 5678) + '/healthz').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"`. n8n listens on port 5678 unless you set `N8N_PORT`. The check uses `node` because n8n's Docker image always has it, while `curl` may be missing.
 4. In `render.yaml` (or the dashboard's Health Check Path field), set `healthCheckPath: /healthz`.
 5. Confirm your PostgreSQL database is connected, then add `DB_POSTGRESDB_SSL_ENABLED=true`, `DB_POSTGRESDB_CONNECTION_TIMEOUT=10000`, `DB_POSTGRESDB_POOL_SIZE=10`.
 6. Deploy/redeploy. Once live, verify from your terminal:

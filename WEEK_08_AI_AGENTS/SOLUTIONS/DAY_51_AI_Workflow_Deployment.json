@@ -130,7 +130,7 @@
       "position": [1240, 360],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"deployed\", \"workflow\": \"AI Agent Deploy Demo\", \"scenario\": $json.scenario, \"ai_response\": $json.choices[0].message.content } }}",
+        "responseBody": "={{ { \"status\": \"deployed\", \"workflow\": \"AI Agent Deploy Demo\", \"scenario\": $('Build Processed Result').item.json.scenario, \"ai_response\": $json.choices[0].message.content } }}",
         "options": {
           "responseCode": 200
         }
