@@ -120,7 +120,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://api.exchangerate.host/latest",
+        "url": "https://allratestoday.com/api/compat/exchangerate-host/latest",
         "options": {
           "response": {
             "response": {
