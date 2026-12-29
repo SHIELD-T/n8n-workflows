@@ -81,11 +81,8 @@
       "parameters": {
         "path": "week1-example",
         "httpMethod": "POST",
-        "options": {
-          "response": {
-            "responseMode": "responseNode"
-          }
-        }
+        "responseMode": "responseNode",
+        "options": {}
       },
       "typeVersion": 2
     },

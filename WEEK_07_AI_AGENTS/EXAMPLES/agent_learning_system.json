@@ -241,7 +241,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.learning-service.com/reinforcement-learning",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"learning_session_id\": $json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"reinforcement\", \"timestamp\": $now } }}"
       },
       "id": "reinforcement-learning",
@@ -257,7 +258,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.learning-service.com/supervised-learning",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"learning_session_id\": $json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"supervised\", \"timestamp\": $now } }}"
       },
       "id": "supervised-learning",
@@ -273,7 +275,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.learning-service.com/unsupervised-learning",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"learning_session_id\": $json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"unsupervised\", \"timestamp\": $now } }}"
       },
       "id": "unsupervised-learning",
@@ -388,7 +391,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.learning-service.com/results",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"results\": $json.learning_report, \"timestamp\": $now } }}"
       },
       "id": "send-learning-results",
@@ -404,7 +408,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.learning-log.com/log",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"type\": \"agent_learning\", \"data\": $json.learning_report, \"timestamp\": $now } }}"
       },
       "id": "log-learning-activity",

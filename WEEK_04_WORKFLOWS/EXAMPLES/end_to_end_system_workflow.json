@@ -282,7 +282,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.slack.com/api/chat.postMessage",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"channel\": \"#system-notifications\", \"text\": \"✅ End-to-End System Processing Complete\", \"attachments\": [{ \"color\": \"good\", \"fields\": [{ \"title\": \"System ID\", \"value\": $json.system_id, \"short\": true }, { \"title\": \"Processing Time\", \"value\": $json.processing_time + \"ms\", \"short\": true }, { \"title\": \"Status\", \"value\": $json.processing_status, \"short\": true }] }] } }}"
       },
       "id": "send-notification",

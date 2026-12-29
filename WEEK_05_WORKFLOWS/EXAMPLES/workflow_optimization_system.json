@@ -272,9 +272,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "workflow_name": "={{ $json.workflow_name }}",
-          "timeframe": "24h"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "workflow_name",
+              "value": "={{ $json.workflow_name }}"
+            },
+            {
+              "name": "timeframe",
+              "value": "24h"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -377,7 +386,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/optimize-execution",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"avg_execution_time\": $json.avg_execution_time, \"optimization_type\": \"execution_time\", \"timestamp\": $now } }}"
       },
       "id": "optimize-execution-time",
@@ -393,7 +403,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/optimize-memory",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"memory_usage\": $json.memory_usage, \"optimization_type\": \"memory_usage\", \"timestamp\": $now } }}"
       },
       "id": "optimize-memory-usage",
@@ -409,7 +420,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/optimize-cpu",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"cpu_usage\": $json.cpu_usage, \"optimization_type\": \"cpu_usage\", \"timestamp\": $now } }}"
       },
       "id": "optimize-cpu-usage",
@@ -425,7 +437,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/optimize-errors",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"error_rate\": $json.error_rate, \"optimization_type\": \"error_rate\", \"timestamp\": $now } }}"
       },
       "id": "optimize-error-rate",
@@ -441,9 +454,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.optimization-monitor.com/results",
-        "qs": {
-          "optimization_id": "={{ $json.optimization_id }}",
-          "timeframe": "10m"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "optimization_id",
+              "value": "={{ $json.optimization_id }}"
+            },
+            {
+              "name": "timeframe",
+              "value": "10m"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -540,7 +562,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-dashboard.com/update",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"dashboard\": \"workflow-optimization\", \"data\": $json.optimization_report, \"timestamp\": $now } }}"
       },
       "id": "update-optimization-dashboard",
@@ -556,7 +579,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.slack.com/api/chat.postMessage",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"channel\": \"#optimization-alerts\", \"text\": \"⚡ Workflow Optimization Complete\", \"attachments\": [{ \"color\": \"good\", \"fields\": [{ \"title\": \"Optimization ID\", \"value\": $json.optimization_id, \"short\": true }, { \"title\": \"Workflow\", \"value\": $json.workflow_name, \"short\": true }, { \"title\": \"Overall Improvement\", \"value\": $json.overall_improvement + \"%\", \"short\": true }, { \"title\": \"Execution\", \"value\": $json.execution_improvement + \"%\", \"short\": true }, { \"title\": \"Memory\", \"value\": $json.memory_improvement + \"%\", \"short\": true }, { \"title\": \"CPU\", \"value\": $json.cpu_improvement + \"%\", \"short\": true }, { \"title\": \"Errors\", \"value\": $json.error_improvement + \"%\", \"short\": true }] }] } }}"
       },
       "id": "send-optimization-notification",
@@ -572,7 +596,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-log.com/log",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"type\": \"workflow_optimization\", \"data\": $json.optimization_report, \"timestamp\": $now } }}"
       },
       "id": "log-optimization-data",

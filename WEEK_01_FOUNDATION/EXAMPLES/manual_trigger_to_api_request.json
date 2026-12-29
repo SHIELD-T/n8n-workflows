@@ -121,8 +121,8 @@
         "method": "POST",
         "url": "https://httpbin.org/post",
         "sendBody": true,
-        "bodyContentType": "json",
-        "jsonBody": "{\n  \"message\": \"{{ $json.message }}\",\n  \"timestamp\": \"{{ $json.timestamp }}\",\n  \"workflow\": \"First n8n Workflow\"\n}"
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"message\": \"{{ $json.message }}\",\n  \"timestamp\": \"{{ $json.timestamp }}\",\n  \"workflow\": \"First n8n Workflow\"\n}"
       },
       "typeVersion": 4.2
     }

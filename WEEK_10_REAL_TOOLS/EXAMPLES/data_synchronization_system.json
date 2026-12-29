@@ -198,12 +198,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.conflict-checker.com/check",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"sync_id\": $json.sync_id, \"source_system\": $json.source_system, \"target_systems\": $json.target_systems, \"sync_data\": $json.sync_data, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Check Data Conflicts (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         680,
         300
@@ -248,12 +249,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.system-b.com/sync",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"sync_id\": $json.sync_id, \"source_system\": $json.source_system, \"sync_data\": $json.resolved_data, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Sync to System B (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1120,
         300
@@ -264,12 +266,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.system-c.com/sync",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"sync_id\": $json.sync_id, \"source_system\": $json.source_system, \"sync_data\": $json.resolved_data, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Sync to System C (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1340,
         300
@@ -280,9 +283,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.sync-validator.com/validate",
-        "qs": {
-          "sync_id": "={{ $json.sync_id }}",
-          "target_systems": "={{ $json.target_systems.join(',') }}"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "sync_id",
+              "value": "={{ $json.sync_id }}"
+            },
+            {
+              "name": "target_systems",
+              "value": "={{ $json.target_systems.join(',') }}"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -294,7 +306,7 @@
       },
       "name": "⚠️ Validate Sync Results (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1560,
         300

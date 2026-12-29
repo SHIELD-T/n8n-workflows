@@ -254,10 +254,17 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.openai.com/v1/audio/transcriptions",
-        "headers": {
-          "Authorization": "Bearer {{ $credentials.openAi.apiKey }}"
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $credentials.openAi.apiKey }}"
+            }
+          ]
         },
-        "bodyContentType": "multipart-form-data",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
         "bodyParameters": {
           "parameters": [
             {
@@ -449,7 +456,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.multimodal-service.com/results",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"results\": $json.multimodal_report, \"timestamp\": $now } }}"
       },
       "id": "send-multi-modal-results",
@@ -465,7 +473,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.multimodal-log.com/log",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"type\": \"multimodal_processing\", \"data\": $json.multimodal_report, \"timestamp\": $now } }}"
       },
       "id": "log-multi-modal-activity",

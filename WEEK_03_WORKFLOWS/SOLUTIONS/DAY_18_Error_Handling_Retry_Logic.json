@@ -102,14 +102,13 @@
         "method": "GET",
         "url": "={{ $json.api_url }}",
         "options": {
-          "timeout": 10000,
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
-          }
+          "timeout": 10000
         },
         "onError": "continueRegularOutput"
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "id": "if1",

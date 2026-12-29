@@ -73,7 +73,9 @@
       ],
       "parameters": {
         "path": "test-webhook",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {

@@ -246,10 +246,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_a",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_a"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -261,7 +273,7 @@
       },
       "name": "⚠️ Analyze Integration A Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         680,
         300
@@ -272,10 +284,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_b",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_b"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -287,7 +311,7 @@
       },
       "name": "⚠️ Analyze Integration B Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         900,
         300
@@ -298,10 +322,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_c",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_c"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -313,7 +349,7 @@
       },
       "name": "⚠️ Analyze Integration C Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1120,
         300
@@ -324,10 +360,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_d",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_d"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -339,7 +387,7 @@
       },
       "name": "⚠️ Analyze Integration D Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1340,
         300
@@ -350,10 +398,22 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.performance-analyzer.com/analyze",
-        "qs": {
-          "integration": "integration_e",
-          "timeframe": "1h",
-          "metrics": "response_time,throughput,error_rate,resource_usage"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "integration",
+              "value": "integration_e"
+            },
+            {
+              "name": "timeframe",
+              "value": "1h"
+            },
+            {
+              "name": "metrics",
+              "value": "response_time,throughput,error_rate,resource_usage"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -365,7 +425,7 @@
       },
       "name": "⚠️ Analyze Integration E Performance (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1560,
         300
@@ -403,12 +463,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.optimization-engine.com/apply",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"target_integrations\": $json.target_integrations, \"optimization_goals\": $json.optimization_goals, \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Apply Optimizations (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         2000,
         300
@@ -419,9 +480,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.optimization-monitor.com/results",
-        "qs": {
-          "optimization_id": "={{ $json.optimization_id }}",
-          "timeframe": "10m"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "optimization_id",
+              "value": "={{ $json.optimization_id }}"
+            },
+            {
+              "name": "timeframe",
+              "value": "10m"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -433,7 +503,7 @@
       },
       "name": "⚠️ Monitor Optimization Results (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         2220,
         300

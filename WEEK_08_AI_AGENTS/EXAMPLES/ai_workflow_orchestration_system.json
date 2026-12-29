@@ -252,12 +252,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.workflow-orchestrator.com/orchestrate",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"orchestration_type\": $json.orchestration_type, \"targets\": $json.orchestration_targets, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Orchestrate Workflows (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         680,
         300
@@ -268,12 +269,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.process-orchestrator.com/coordinate",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"processes\": [\"data_processing\", \"ai_analysis\", \"decision_making\", \"output_generation\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Coordinate Processes (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         900,
         300
@@ -284,12 +286,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.task-orchestrator.com/schedule",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"tasks\": [\"priority_based\", \"dependency_based\", \"resource_based\", \"deadline_based\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Schedule Tasks (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1120,
         300
@@ -300,12 +303,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.resource-orchestrator.com/allocate",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"resources\": [\"cpu\", \"memory\", \"storage\", \"network\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Allocate Resources (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1340,
         300
@@ -316,9 +320,18 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.orchestration-monitor.com/status",
-        "qs": {
-          "orchestration_id": "={{ $json.orchestration_id }}",
-          "timeframe": "5m"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "orchestration_id",
+              "value": "={{ $json.orchestration_id }}"
+            },
+            {
+              "name": "timeframe",
+              "value": "5m"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -330,7 +343,7 @@
       },
       "name": "⚠️ Monitor Orchestration Status (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1560,
         300
@@ -372,12 +385,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.orchestration-optimizer.com/optimize",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"optimization_type\": \"efficiency\", \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Optimize Orchestration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         2000,
         300
@@ -416,12 +430,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.orchestration-service.com/results",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"results\": $json.orchestration_report, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Send Orchestration Results (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         2440,
         300
@@ -432,12 +447,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.orchestration-log.com/log",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"type\": \"ai_workflow_orchestration\", \"data\": $json.orchestration_report, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Log Orchestration Activity (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         2660,
         300

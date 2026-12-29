@@ -113,7 +113,9 @@
       ],
       "parameters": {
         "path": "trigger-actions",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {

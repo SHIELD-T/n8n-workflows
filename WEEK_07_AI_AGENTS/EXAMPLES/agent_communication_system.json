@@ -340,7 +340,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.agent-communication.com/process-request",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"communication_session_id\": $json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": $json.receiver_agent, \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
       },
       "id": "process-request-message",
@@ -356,7 +357,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.agent-communication.com/process-response",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"communication_session_id\": $json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": $json.receiver_agent, \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
       },
       "id": "process-response-message",
@@ -372,7 +374,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.agent-communication.com/process-broadcast",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"communication_session_id\": $json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": \"all\", \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
       },
       "id": "process-broadcast-message",
@@ -416,7 +419,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.communication-service.com/results",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"results\": $json.communication_report, \"timestamp\": $now } }}"
       },
       "id": "send-communication-results",
@@ -432,7 +436,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.communication-log.com/log",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"type\": \"agent_communication\", \"data\": $json.communication_report, \"timestamp\": $now } }}"
       },
       "id": "log-communication-activity",

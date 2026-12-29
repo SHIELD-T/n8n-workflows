@@ -61,18 +61,13 @@
         "method": "GET",
         "url": "https://httpbin.org/status/500",
         "options": {
-          "timeout": 10000,
-          "response": {
-            "response": {
-              "neverError": true
-            }
-          },
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
-          }
+          "timeout": 10000
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "id": "http3",
@@ -98,6 +93,14 @@
               "value": "your_openweathermap_api_key"
             }
           ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
         }
       }
     },

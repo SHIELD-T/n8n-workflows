@@ -272,7 +272,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.maintenance-service.com/log-cleanup",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"maintenance_id\": $json.maintenance_id, \"task\": \"log_cleanup\", \"retention_days\": 30, \"timestamp\": $now } }}"
       },
       "id": "execute-log-cleanup",
@@ -288,7 +289,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.maintenance-service.com/cache-clear",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"maintenance_id\": $json.maintenance_id, \"task\": \"cache_clear\", \"cache_types\": [\"workflow_cache\", \"data_cache\", \"session_cache\"], \"timestamp\": $now } }}"
       },
       "id": "execute-cache-clear",
@@ -304,7 +306,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.maintenance-service.com/database-optimization",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"maintenance_id\": $json.maintenance_id, \"task\": \"database_optimization\", \"optimization_types\": [\"index_rebuild\", \"statistics_update\", \"fragmentation_check\"], \"timestamp\": $now } }}"
       },
       "id": "execute-database-optimization",
@@ -320,7 +323,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.maintenance-service.com/workflow-health-check",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"maintenance_id\": $json.maintenance_id, \"task\": \"workflow_health_check\", \"check_types\": [\"execution_status\", \"error_rates\", \"performance_metrics\"], \"timestamp\": $now } }}"
       },
       "id": "execute-workflow-health-check",
@@ -336,7 +340,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.maintenance-service.com/performance-monitoring",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"maintenance_id\": $json.maintenance_id, \"task\": \"performance_monitoring\", \"monitoring_types\": [\"cpu_usage\", \"memory_usage\", \"disk_usage\", \"network_latency\"], \"timestamp\": $now } }}"
       },
       "id": "execute-performance-monitoring",
@@ -466,7 +471,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.maintenance-dashboard.com/update",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"dashboard\": \"maintenance-overview\", \"data\": $json.maintenance_report, \"timestamp\": $now } }}"
       },
       "id": "update-maintenance-dashboard",
@@ -482,7 +488,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.slack.com/api/chat.postMessage",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"channel\": \"#maintenance-alerts\", \"text\": \"🔧 Automated Maintenance Complete\", \"attachments\": [{ \"color\": $json.maintenance_status === 'success' ? \"good\" : \"warning\", \"fields\": [{ \"title\": \"Maintenance ID\", \"value\": $json.maintenance_id, \"short\": true }, { \"title\": \"Type\", \"value\": $json.maintenance_type, \"short\": true }, { \"title\": \"Success Rate\", \"value\": $json.maintenance_success_rate + \"%\", \"short\": true }, { \"title\": \"Status\", \"value\": $json.maintenance_status, \"short\": true }, { \"title\": \"Successful Tasks\", \"value\": $json.successful_tasks + \"/\" + $json.total_tasks, \"short\": true }, { \"title\": \"Log Cleanup\", \"value\": $json.log_cleanup_result, \"short\": true }, { \"title\": \"Cache Clear\", \"value\": $json.cache_clear_result, \"short\": true }, { \"title\": \"Database Optimization\", \"value\": $json.database_optimization_result, \"short\": true }] }] } }}"
       },
       "id": "send-maintenance-notification",
@@ -498,7 +505,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.maintenance-log.com/log",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"type\": \"maintenance_automation\", \"data\": $json.maintenance_report, \"timestamp\": $now } }}"
       },
       "id": "log-maintenance-data",

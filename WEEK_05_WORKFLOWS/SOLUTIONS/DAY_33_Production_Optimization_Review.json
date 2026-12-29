@@ -177,7 +177,7 @@
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { system_id: $('Initialize Production System').item.json.system_id, overall_production_health: $json.overall_production_health } }}"
       }
     }

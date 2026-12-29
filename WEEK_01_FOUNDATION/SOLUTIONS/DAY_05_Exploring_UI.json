@@ -146,7 +146,9 @@
       ],
       "parameters": {
         "path": "conditional-processing",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {

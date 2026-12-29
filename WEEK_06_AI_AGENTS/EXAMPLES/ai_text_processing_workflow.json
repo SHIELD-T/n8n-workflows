@@ -291,7 +291,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.text-analysis.com/results",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"results\": $json.text_report, \"timestamp\": $now } }}"
       },
       "id": "send-text-analysis-results",
@@ -307,7 +308,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.text-log.com/log",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"type\": \"text_processing\", \"data\": $json.text_report, \"timestamp\": $now } }}"
       },
       "id": "log-text-processing",

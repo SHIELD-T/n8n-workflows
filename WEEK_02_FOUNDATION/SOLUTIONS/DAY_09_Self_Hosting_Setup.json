@@ -77,6 +77,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -194,7 +195,7 @@
         "method": "POST",
         "url": "https://api.backup-service.com/v1/export",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { source: 'n8n-postgres', requested_at: $now } }}"
       }
     },

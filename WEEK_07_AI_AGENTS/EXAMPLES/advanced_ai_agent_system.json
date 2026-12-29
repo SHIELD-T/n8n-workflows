@@ -295,7 +295,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.agent-deployer.com/deploy-research-agent",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"agent_system_id\": $json.agent_system_id, \"agent_type\": \"research\", \"task\": \"Market research and trend analysis\", \"priority\": $json.priority_level, \"timestamp\": $now } }}"
       },
       "id": "deploy-research-agent",
@@ -311,7 +312,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.agent-deployer.com/deploy-analysis-agent",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"agent_system_id\": $json.agent_system_id, \"agent_type\": \"analysis\", \"task\": \"Data analysis and insights generation\", \"priority\": $json.priority_level, \"timestamp\": $now } }}"
       },
       "id": "deploy-analysis-agent",
@@ -327,7 +329,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.agent-deployer.com/deploy-communication-agent",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"agent_system_id\": $json.agent_system_id, \"agent_type\": \"communication\", \"task\": \"Stakeholder communication and reporting\", \"priority\": $json.priority_level, \"timestamp\": $now } }}"
       },
       "id": "deploy-communication-agent",
@@ -343,7 +346,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.agent-deployer.com/deploy-decision-agent",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"agent_system_id\": $json.agent_system_id, \"agent_type\": \"decision\", \"task\": \"Strategic decision making and recommendations\", \"priority\": $json.priority_level, \"timestamp\": $now } }}"
       },
       "id": "deploy-decision-agent",
@@ -464,7 +468,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.advanced-agent-service.com/results",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"results\": $json.advanced_agent_report, \"timestamp\": $now } }}"
       },
       "id": "send-advanced-agent-results",
@@ -480,7 +485,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.advanced-agent-log.com/log",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"type\": \"advanced_agent_processing\", \"data\": $json.advanced_agent_report, \"timestamp\": $now } }}"
       },
       "id": "log-advanced-agent-activity",

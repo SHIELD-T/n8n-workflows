@@ -204,15 +204,15 @@
           "timeout": 5000,
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
-          },
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
           }
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "id": "if2",

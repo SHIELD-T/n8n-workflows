@@ -201,8 +201,14 @@
       "parameters": {
         "method": "GET",
         "url": "https://api.workflow-manager.com/workflows",
-        "qs": {
-          "name": "={{ $json.source_workflow }}"
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.source_workflow }}"
+            }
+          ]
         },
         "options": {
           "response": {
@@ -356,7 +362,8 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.workflow-manager.com/workflows",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"workflow\": $json.modified_workflow, \"clone_id\": $json.clone_id, \"timestamp\": $now } }}"
       },
       "id": "save-cloned-workflow",

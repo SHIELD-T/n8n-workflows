@@ -34,7 +34,9 @@
       ],
       "parameters": {
         "path": "foundation-project",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {
@@ -119,20 +121,20 @@
         "method": "POST",
         "url": "https://jsonplaceholder.typicode.com/posts",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { \"data\": $json.processed_data, \"timestamp\": $json.processed_at } }}",
         "options": {
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
-          },
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
         }
-      }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "id": "if2",

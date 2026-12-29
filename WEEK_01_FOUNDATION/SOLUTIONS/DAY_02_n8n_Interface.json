@@ -69,7 +69,7 @@
         "method": "POST",
         "url": "https://httpbin.org/post",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { \"message\": $json.message } }}"
       }
     },

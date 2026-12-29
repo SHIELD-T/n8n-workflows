@@ -207,12 +207,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.service-a.com/process",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"data\": $json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service A Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         680,
         300
@@ -223,12 +224,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.service-b.com/process",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_a_result\": $('⚠️ Service A Integration (placeholder)').item.json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service B Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         900,
         300
@@ -239,12 +241,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.service-c.com/process",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_b_result\": $('⚠️ Service B Integration (placeholder)').item.json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service C Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1120,
         300
@@ -255,12 +258,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.service-d.com/process",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_c_result\": $('⚠️ Service C Integration (placeholder)').item.json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service D Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1340,
         300
@@ -271,12 +275,13 @@
       "parameters": {
         "method": "POST",
         "url": "https://api.service-e.com/process",
-        "bodyContentType": "json",
+        "sendBody": true,
+        "specifyBody": "json",
         "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_d_result\": $('⚠️ Service D Integration (placeholder)').item.json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service E Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 1,
+      "typeVersion": 4.2,
       "position": [
         1560,
         300

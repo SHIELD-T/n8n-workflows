@@ -203,7 +203,7 @@
         "method": "POST",
         "url": "https://api.audit-log-service.com/log",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { \"workflow\": $json.workflow, \"status\": $json.status, \"message\": $json.message, \"timestamp\": $now } }}"
       }
     },

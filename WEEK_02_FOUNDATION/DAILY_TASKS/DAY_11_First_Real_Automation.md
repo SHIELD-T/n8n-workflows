@@ -17,7 +17,7 @@
 4. Add **Set** node "Format Notification": `notification_message` = `*Name:* {{ $json.processed_name }}\n*Email:* {{ $json.processed_email }}\n*Message:* {{ $json.processed_message }}`.
 5. Add a **Slack** (or **Telegram**) node "Send Notification": connect your credential, set the channel/chat, Text = `{{ $json.notification_message }}`.
 6. Add a **Google Sheets** node "Log to Sheet": operation Append, pick your spreadsheet/sheet, map columns to `submission_id`, `processed_name`, `processed_email`, `processed_message`, `submitted_at`.
-7. Add a **Respond to Webhook** node returning `{{ { "status": "success", "submission_id": $json.submission_id } } }}`. On the IF node's false branch, add a second Respond to Webhook returning `{{ { "status": "error", "message": "Invalid form data" } } }}`.
+7. Add a **Respond to Webhook** node returning `{{ { "status": "success", "submission_id": $json.submission_id } }}`. In the Webhook node, set Respond to "Using 'Respond to Webhook' Node", or n8n won't let the workflow start. On the IF node's false branch, add a second Respond to Webhook returning `{{ { "status": "error", "message": "Invalid form data" } }}`.
 8. Publish the workflow. Test the full path:
    `curl -X POST <production-url> -H "Content-Type: application/json" -d '{"name":"Jane Doe","email":"jane@example.com","message":"Testing my automation"}'`
    Confirm: (a) curl gets back `{"status":"success",...}`, (b) a real message arrives in your Slack/Telegram, (c) a new row appears in your Google Sheet.

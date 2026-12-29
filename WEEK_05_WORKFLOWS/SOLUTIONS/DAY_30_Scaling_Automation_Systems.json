@@ -145,7 +145,7 @@
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { request_id: $json.request_id, action: 'scale_up', target_instances: 5 } }}"
       }
     },
@@ -162,7 +162,7 @@
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { request_id: $json.request_id, action: 'scale_down', target_instances: 1 } }}"
       }
     },

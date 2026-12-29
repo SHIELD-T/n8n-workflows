@@ -14,7 +14,7 @@
 1. Sketch (on paper or in a note) your Week 3 capstone workflow's architecture before building: 2 trigger types (Webhook + Schedule), one HTTP API call, one IF validation, one SplitInBatches loop, and both a success and error path. Keep the sketch to compare against what you actually build.
 2. Build the trigger layer: a Webhook node (path `advanced-workflow`, POST) and a Schedule Trigger (every 12 hours), both feeding a shared Set node "Advanced Data Processing" that normalizes both inputs into the same field names (`input_data`, `processing_type`).
 3. Add an IF node "Complex Data Validation" with 2 conditions (data not empty AND `processing_type` equals `advanced_workflow`) — both must pass to continue.
-4. Add an HTTP Request node calling `https://jsonplaceholder.typicode.com/posts` with retry (3 tries, 2000ms delay) configured in Options.
+4. Add an HTTP Request node calling `https://jsonplaceholder.typicode.com/posts` with Retry On Fail (3 tries, 2000ms delay) turned on in the node's Settings tab.
 5. Add a SplitInBatches node (batch size 5) followed by a Set node computing at least 2 expressions from this week (e.g. a `complexity_score` using math + string length, and `processing_time` using `$now.diffTo()`).
 6. Wire the IF node's false branch to a distinct error-handling Set node (reuse your Day 18 error-notification pattern), and wire the success path to a "Final Report Generation" Set node combining results into one readable multi-line report string.
 7. Test the complete workflow twice: once via curl to the webhook with valid data (confirm it reaches "Final Report Generation"), and once with an empty payload (confirm it reaches the error branch instead).

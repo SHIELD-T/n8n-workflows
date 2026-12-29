@@ -34,7 +34,9 @@
       ],
       "parameters": {
         "path": "form-submission",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {

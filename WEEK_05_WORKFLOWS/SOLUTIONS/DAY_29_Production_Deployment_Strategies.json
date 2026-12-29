@@ -134,7 +134,7 @@
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { deployment_id: $json.deployment_id, backup_type: 'pre_deployment' } }}"
       }
     },
@@ -153,6 +153,7 @@
         "options": {
           "response": {
             "response": {
+              "fullResponse": true,
               "neverError": true
             }
           }
@@ -206,7 +207,7 @@
         "method": "POST",
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
-        "bodyContentType": "json",
+        "specifyBody": "json",
         "jsonBody": "={{ { deployment_id: $json.deployment_id, action: 'switch_traffic' } }}"
       }
     },

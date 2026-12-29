@@ -12,7 +12,7 @@
 
 ## 🛠️ Build It: Step-by-Step
 1. Manual Trigger → Set node "Set API Configuration": `api_url` = `https://api.example.com/data` (deliberately unreachable, to force a real error), `max_retries` = 3, `retry_delay` = 2000, `start_time` = `{{ $now }}`.
-2. Add HTTP Request node "API Request with Retry": Method GET, URL `{{ $json.api_url }}`. Under Options → Retry On Fail, set Max Tries = 3, Wait Between Tries = 2000ms, Timeout = 10000ms.
+2. Add HTTP Request node "API Request with Retry": Method GET, URL `{{ $json.api_url }}`. In the Settings tab, turn on Retry On Fail with Max Tries = 3 and Wait Between Tries = 2000ms. Under Options, set Timeout = 10000ms.
 3. Execute the workflow and open the node's execution log — confirm it shows 3 retry attempts before finally failing.
 4. Enable **Continue On Fail** in the HTTP Request node's Settings so the workflow doesn't halt. Add an IF node "Check API Response" testing whether `{{ $json.error !== undefined }}` — true routes to failure, false to success.
 5. On the failure branch, add a Set node "Handle Final Error" building an `error_notification` string with the error type, message, and retry count.

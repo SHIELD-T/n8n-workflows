@@ -34,7 +34,9 @@
       ],
       "parameters": {
         "path": "google-form-submission",
-        "httpMethod": "POST"
+        "httpMethod": "POST",
+        "responseMode": "responseNode",
+        "options": {}
       }
     },
     {
