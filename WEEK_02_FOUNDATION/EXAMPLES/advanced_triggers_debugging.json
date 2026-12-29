@@ -122,20 +122,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-advanced-processing-1",
               "name": "trigger_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-processing-2",
               "name": "trigger_type",
-              "value": "advanced_multi_trigger"
+              "value": "advanced_multi_trigger",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-processing-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-processing-4",
               "name": "processing_mode",
-              "value": "advanced"
+              "value": "advanced",
+              "type": "string"
             }
           ]
         }
@@ -174,20 +182,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "advanced-data-processing-1",
               "name": "processed_data",
-              "value": "={{ $json.data || 'default_data' }}"
+              "value": "={{ $json.data || 'default_data' }}",
+              "type": "string"
             },
             {
+              "id": "advanced-data-processing-2",
               "name": "data_length",
-              "value": "={{ ($json.data || 'default_data').length }}"
+              "value": "={{ ($json.data || 'default_data').length }}",
+              "type": "number"
             },
             {
+              "id": "advanced-data-processing-3",
               "name": "processing_time",
-              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "type": "number"
             },
             {
+              "id": "advanced-data-processing-4",
               "name": "processing_status",
-              "value": "advanced_processed"
+              "value": "advanced_processed",
+              "type": "string"
             }
           ]
         }
@@ -227,16 +243,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-processing-delay-1",
               "name": "delay_warning",
-              "value": "Processing took longer than expected: {{ $json.processing_time }}ms"
+              "value": "Processing took longer than expected: {{ $json.processing_time }}ms",
+              "type": "string"
             },
             {
+              "id": "handle-processing-delay-2",
               "name": "warning_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "handle-processing-delay-3",
               "name": "warning_status",
-              "value": "performance_warning"
+              "value": "performance_warning",
+              "type": "string"
             }
           ]
         }
@@ -255,12 +277,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "advanced-debugging-1",
               "name": "debug_info",
-              "value": "={{ { \"trigger_id\": $json.trigger_id, \"trigger_type\": $json.trigger_type, \"processing_time\": $json.processing_time, \"data_length\": $json.data_length, \"processing_status\": $json.processing_status, \"debug_timestamp\": $now } }}"
+              "value": "={{ { \"trigger_id\": $json.trigger_id, \"trigger_type\": $json.trigger_type, \"processing_time\": $json.processing_time, \"data_length\": $json.data_length, \"processing_status\": $json.processing_status, \"debug_timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "advanced-debugging-2",
               "name": "debug_level",
-              "value": "advanced"
+              "value": "advanced",
+              "type": "string"
             }
           ]
         }
@@ -279,12 +305,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "advanced-result-processing-1",
               "name": "final_result",
-              "value": "={{ { \"trigger_id\": $json.trigger_id, \"processed_data\": $json.processed_data, \"processing_time\": $json.processing_time, \"processing_status\": $json.processing_status, \"debug_info\": $json.debug_info, \"completed_at\": $now } }}"
+              "value": "={{ { \"trigger_id\": $json.trigger_id, \"processed_data\": $json.processed_data, \"processing_time\": $json.processing_time, \"processing_status\": $json.processing_status, \"debug_info\": $json.debug_info, \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "advanced-result-processing-2",
               "name": "success_message",
-              "value": "✅ Advanced trigger processing completed successfully"
+              "value": "✅ Advanced trigger processing completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -307,12 +337,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-validation-error-1",
               "name": "validation_error",
-              "value": "={{ { \"error_type\": \"validation_failed\", \"trigger_id\": $json.trigger_id, \"message\": \"Data validation failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"validation_failed\", \"trigger_id\": $json.trigger_id, \"message\": \"Data validation failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-validation-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"trigger_id\": $json.trigger_id, \"message\": \"Advanced trigger validation failed\" } }}"
+              "value": "={{ { \"status\": \"error\", \"trigger_id\": $json.trigger_id, \"message\": \"Advanced trigger validation failed\" } }}",
+              "type": "object"
             }
           ]
         }

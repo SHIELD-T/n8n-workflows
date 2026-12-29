@@ -47,12 +47,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "required_env_vars",
-              "value": "={{ ['WEBHOOK_URL', 'GENERIC_TIMEZONE=UTC', 'N8N_ENCRYPTION_KEY', 'DB_POSTGRESDB_SSL_ENABLED=true', 'DB_POSTGRESDB_CONNECTION_TIMEOUT=10000', 'DB_POSTGRESDB_POOL_SIZE=10'] }}"
+              "value": "={{ ['WEBHOOK_URL', 'GENERIC_TIMEZONE=UTC', 'N8N_ENCRYPTION_KEY', 'DB_POSTGRESDB_SSL_ENABLED=true', 'DB_POSTGRESDB_CONNECTION_TIMEOUT=10000', 'DB_POSTGRESDB_POOL_SIZE=10'] }}",
+              "type": "array"
             },
             {
+              "id": "set1-2",
               "name": "health_check_path",
-              "value": "/healthz"
+              "value": "/healthz",
+              "type": "string"
             }
           ]
         }
@@ -113,8 +117,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "health_status",
-              "value": "healthy"
+              "value": "healthy",
+              "type": "string"
             }
           ]
         }
@@ -133,8 +139,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "health_status",
-              "value": "unhealthy - check env vars"
+              "value": "unhealthy - check env vars",
+              "type": "string"
             }
           ]
         }
@@ -205,12 +213,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "backup_completed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set4-2",
               "name": "backup_folder",
-              "value": "={{ 'n8n-backups/' + $now.format('yyyyMMdd') }}"
+              "value": "={{ 'n8n-backups/' + $now.format('yyyyMMdd') }}",
+              "type": "string"
             }
           ]
         }

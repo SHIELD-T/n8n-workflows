@@ -112,8 +112,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "flagged_workflows",
-              "value": "={{ $json.needsAttention }}"
+              "value": "={{ $json.needsAttention }}",
+              "type": "array"
             }
           ]
         }
@@ -149,8 +151,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "health_score",
-              "value": "={{ Math.max(0, Math.round(100 - $('Compute Health Metrics').item.json.errorRatePercent * 2 - $('Compute Health Metrics').item.json.avgDurationMs / 100)) }}"
+              "value": "={{ Math.max(0, Math.round(100 - $('Compute Health Metrics').item.json.errorRatePercent * 2 - $('Compute Health Metrics').item.json.avgDurationMs / 100)) }}",
+              "type": "number"
             }
           ]
         }

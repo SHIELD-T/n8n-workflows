@@ -125,47 +125,67 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "enterprise-service-data-1",
               "name": "serviceName",
-              "value": "Enterprise Automation Service"
+              "value": "Enterprise Automation Service",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-2",
               "name": "serviceDescription",
-              "value": "Full-scale automation for large organizations"
+              "value": "Full-scale automation for large organizations",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-3",
               "name": "serviceFeatures",
-              "value": "Unlimited workflows, All integrations, 24/7 support, Real-time monitoring, Premium SLA, Dedicated account manager"
+              "value": "Unlimited workflows, All integrations, 24/7 support, Real-time monitoring, Premium SLA, Dedicated account manager",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-4",
               "name": "monthlyPrice",
-              "value": "1997"
+              "value": "1997",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-5",
               "name": "annualPrice",
-              "value": "19970"
+              "value": "19970",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-6",
               "name": "setupFee",
-              "value": "2997"
+              "value": "2997",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-7",
               "name": "slaUptime",
-              "value": "99.9%"
+              "value": "99.9%",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-8",
               "name": "responseTime",
-              "value": "1 hour"
+              "value": "1 hour",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-9",
               "name": "resolutionTime",
-              "value": "4 hours"
+              "value": "4 hours",
+              "type": "string"
             },
             {
+              "id": "enterprise-service-data-10",
               "name": "targetMarket",
-              "value": "Large businesses (50+ employees)"
+              "value": "Large businesses (50+ employees)",
+              "type": "string"
             }
           ]
         },
@@ -174,7 +194,7 @@
       "id": "enterprise-service-data",
       "name": "Enterprise Service Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -182,47 +202,67 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "professional-service-data-1",
               "name": "serviceName",
-              "value": "Professional Automation Service"
+              "value": "Professional Automation Service",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-2",
               "name": "serviceDescription",
-              "value": "Comprehensive automation for growing businesses"
+              "value": "Comprehensive automation for growing businesses",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-3",
               "name": "serviceFeatures",
-              "value": "Up to 25 workflows, Advanced integrations, Priority support, Weekly reports, Advanced SLA, Custom development"
+              "value": "Up to 25 workflows, Advanced integrations, Priority support, Weekly reports, Advanced SLA, Custom development",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-4",
               "name": "monthlyPrice",
-              "value": "797"
+              "value": "797",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-5",
               "name": "annualPrice",
-              "value": "7970"
+              "value": "7970",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-6",
               "name": "setupFee",
-              "value": "1297"
+              "value": "1297",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-7",
               "name": "slaUptime",
-              "value": "99.5%"
+              "value": "99.5%",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-8",
               "name": "responseTime",
-              "value": "4 hours"
+              "value": "4 hours",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-9",
               "name": "resolutionTime",
-              "value": "24 hours"
+              "value": "24 hours",
+              "type": "string"
             },
             {
+              "id": "professional-service-data-10",
               "name": "targetMarket",
-              "value": "Medium businesses (10-50 employees)"
+              "value": "Medium businesses (10-50 employees)",
+              "type": "string"
             }
           ]
         },
@@ -231,7 +271,7 @@
       "id": "professional-service-data",
       "name": "Professional Service Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -239,47 +279,67 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "basic-service-data-1",
               "name": "serviceName",
-              "value": "Basic Automation Service"
+              "value": "Basic Automation Service",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-2",
               "name": "serviceDescription",
-              "value": "Essential automation for small businesses"
+              "value": "Essential automation for small businesses",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-3",
               "name": "serviceFeatures",
-              "value": "Up to 5 workflows, Basic integrations, Email support, Monthly reports, Basic SLA"
+              "value": "Up to 5 workflows, Basic integrations, Email support, Monthly reports, Basic SLA",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-4",
               "name": "monthlyPrice",
-              "value": "297"
+              "value": "297",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-5",
               "name": "annualPrice",
-              "value": "2970"
+              "value": "2970",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-6",
               "name": "setupFee",
-              "value": "497"
+              "value": "497",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-7",
               "name": "slaUptime",
-              "value": "99%"
+              "value": "99%",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-8",
               "name": "responseTime",
-              "value": "24 hours"
+              "value": "24 hours",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-9",
               "name": "resolutionTime",
-              "value": "72 hours"
+              "value": "72 hours",
+              "type": "string"
             },
             {
+              "id": "basic-service-data-10",
               "name": "targetMarket",
-              "value": "Small businesses (1-10 employees)"
+              "value": "Small businesses (1-10 employees)",
+              "type": "string"
             }
           ]
         },
@@ -288,7 +348,7 @@
       "id": "basic-service-data",
       "name": "Basic Service Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         600

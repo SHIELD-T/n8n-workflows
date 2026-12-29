@@ -116,20 +116,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "certificate-1",
               "name": "student_name",
-              "value": "REPLACE_WITH_YOUR_NAME"
+              "value": "REPLACE_WITH_YOUR_NAME",
+              "type": "string"
             },
             {
+              "id": "certificate-2",
               "name": "course",
-              "value": "Automator Pro: n8n + AI Automation"
+              "value": "Automator Pro: n8n + AI Automation",
+              "type": "string"
             },
             {
+              "id": "certificate-3",
               "name": "days_completed",
-              "value": 106
+              "value": 106,
+              "type": "number"
             },
             {
+              "id": "certificate-4",
               "name": "graduated_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

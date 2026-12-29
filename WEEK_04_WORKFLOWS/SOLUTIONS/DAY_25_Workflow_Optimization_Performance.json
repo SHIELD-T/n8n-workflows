@@ -51,12 +51,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "execution_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') + Math.floor(Math.random() * 10000) }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') + Math.floor(Math.random() * 10000) }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "start_time",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         },
@@ -109,12 +113,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "processed_data",
-              "value": "={{ $json.body.data.trim().toLowerCase() }}"
+              "value": "={{ $json.body.data.trim().toLowerCase() }}",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "processing_time",
-              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -153,12 +161,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "total_execution_time",
-              "value": "={{ $now.diffTo($('Performance Monitoring Start').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Performance Monitoring Start').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             },
             {
+              "id": "set3-2",
               "name": "api_response_time",
-              "value": "={{ $now.diffTo($('Performance Monitoring Start').item.json.start_time, 'milliseconds') - $('Optimized Data Processing').item.json.processing_time }}"
+              "value": "={{ $now.diffTo($('Performance Monitoring Start').item.json.start_time, 'milliseconds') - $('Optimized Data Processing').item.json.processing_time }}",
+              "type": "number"
             }
           ]
         }
@@ -177,8 +189,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "error",
-              "value": "data field is empty"
+              "value": "data field is empty",
+              "type": "string"
             }
           ]
         }

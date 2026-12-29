@@ -96,27 +96,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-performance-data-1",
               "name": "agent_id",
-              "value": "={{ $json.body.agent_id }}"
+              "value": "={{ $json.body.agent_id }}",
+              "type": "string"
             },
             {
+              "id": "set-performance-data-2",
               "name": "performance_metric",
-              "value": "={{ $json.body.performance_metric }}"
+              "value": "={{ $json.body.performance_metric }}",
+              "type": "string"
             },
             {
+              "id": "set-performance-data-3",
               "name": "performance_value",
-              "value": "={{ $json.body.performance_value }}"
+              "value": "={{ $json.body.performance_value }}",
+              "type": "string"
             },
             {
+              "id": "set-performance-data-4",
               "name": "monitoring_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-performance-data-5",
               "name": "performance_notes",
-              "value": "={{ $json.body.performance_notes }}"
+              "value": "={{ $json.body.performance_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -125,7 +135,7 @@
       "id": "set-performance-data",
       "name": "Set Performance Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

@@ -70,12 +70,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "system_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "system_version",
-              "value": "5.0-production"
+              "value": "5.0-production",
+              "type": "string"
             }
           ]
         }
@@ -151,8 +155,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "overall_production_health",
-              "value": "={{ ($('Execute: Production Deployment Pipeline').item && $('Execute: Scalable Load Handler').item && $('Execute: Automated Maintenance Sweep').item) ? 'excellent' : 'needs_attention' }}"
+              "value": "={{ ($('Execute: Production Deployment Pipeline').item && $('Execute: Scalable Load Handler').item && $('Execute: Automated Maintenance Sweep').item) ? 'excellent' : 'needs_attention' }}",
+              "type": "string"
             }
           ]
         }

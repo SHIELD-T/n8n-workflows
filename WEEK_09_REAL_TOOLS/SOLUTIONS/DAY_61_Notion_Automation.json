@@ -113,20 +113,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "parse-record-content-1",
               "name": "title",
-              "value": "={{ JSON.parse($json.choices[0].message.content).title }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).title }}",
+              "type": "string"
             },
             {
+              "id": "parse-record-content-2",
               "name": "description",
-              "value": "={{ JSON.parse($json.choices[0].message.content).description }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).description }}",
+              "type": "string"
             },
             {
+              "id": "parse-record-content-3",
               "name": "tags",
-              "value": "={{ JSON.parse($json.choices[0].message.content).tags }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).tags }}",
+              "type": "string"
             },
             {
+              "id": "parse-record-content-4",
               "name": "summary",
-              "value": "={{ JSON.parse($json.choices[0].message.content).summary }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).summary }}",
+              "type": "string"
             }
           ]
         }

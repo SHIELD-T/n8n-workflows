@@ -82,20 +82,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "extract-slack-fields-1",
               "name": "user_id",
-              "value": "={{ $json.body.event?.user }}"
+              "value": "={{ $json.body.event?.user }}",
+              "type": "string"
             },
             {
+              "id": "extract-slack-fields-2",
               "name": "channel_id",
-              "value": "={{ $json.body.event?.channel }}"
+              "value": "={{ $json.body.event?.channel }}",
+              "type": "string"
             },
             {
+              "id": "extract-slack-fields-3",
               "name": "message_text",
-              "value": "={{ $json.body.event?.text }}"
+              "value": "={{ $json.body.event?.text }}",
+              "type": "string"
             },
             {
+              "id": "extract-slack-fields-4",
               "name": "thread_ts",
-              "value": "={{ $json.body.event?.ts }}"
+              "value": "={{ $json.body.event?.ts }}",
+              "type": "string"
             }
           ]
         }

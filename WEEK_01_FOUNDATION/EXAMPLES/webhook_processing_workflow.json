@@ -101,16 +101,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "data-processing-1-1",
               "name": "received_data",
-              "value": "={{ $json }}"
+              "value": "={{ $json }}",
+              "type": "object"
             },
             {
+              "id": "data-processing-1-2",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "data-processing-1-3",
               "name": "data_type",
-              "value": "webhook_data"
+              "value": "webhook_data",
+              "type": "string"
             }
           ]
         }

@@ -50,12 +50,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "records",
-              "value": "={{ $json.body.records || [{id:1,name:'Valid A',email:'a@test.com'},{id:2,name:'',email:''},{id:3,name:'Valid B',email:'b@test.com'}] }}"
+              "value": "={{ $json.body.records || [{id:1,name:'Valid A',email:'a@test.com'},{id:2,name:'',email:''},{id:3,name:'Valid B',email:'b@test.com'}] }}",
+              "type": "array"
             }
           ]
         }
@@ -88,8 +92,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "local_data",
-              "value": "={{ { id: 99, source: 'local' } }}"
+              "value": "={{ { id: 99, source: 'local' } }}",
+              "type": "object"
             }
           ]
         }
@@ -108,8 +114,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "combined",
-              "value": "={{ { api: $('Branch 1: API Data').item.json, local: $('Branch 2: Local Data').item.json, records: $('Initialize Demo').item.json.records } }}"
+              "value": "={{ { api: $('Branch 1: API Data').item.json, local: $('Branch 2: Local Data').item.json, records: $('Initialize Demo').item.json.records } }}",
+              "type": "object"
             }
           ]
         }
@@ -128,12 +136,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "valid_records",
-              "value": "={{ $json.combined.records.filter(r => r.name && r.email).map(r => ({ id: r.id, label: r.name.toUpperCase() })) }}"
+              "value": "={{ $json.combined.records.filter(r => r.name && r.email).map(r => ({ id: r.id, label: r.name.toUpperCase() })) }}",
+              "type": "array"
             },
             {
+              "id": "set4-2",
               "name": "dropped_count",
-              "value": "={{ $json.combined.records.length - $json.combined.records.filter(r => r.name && r.email).length }}"
+              "value": "={{ $json.combined.records.length - $json.combined.records.filter(r => r.name && r.email).length }}",
+              "type": "number"
             }
           ]
         }
@@ -152,8 +164,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "total_time",
-              "value": "={{ $now.diffTo($('Initialize Demo').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Demo').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }

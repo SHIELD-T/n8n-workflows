@@ -96,43 +96,59 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-project-data-1",
               "name": "project_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "process-project-data-2",
               "name": "project_name",
-              "value": "={{ $json.body.project_name }}"
+              "value": "={{ $json.body.project_name }}",
+              "type": "string"
             },
             {
+              "id": "process-project-data-3",
               "name": "client_name",
-              "value": "={{ $json.body.client_name }}"
+              "value": "={{ $json.body.client_name }}",
+              "type": "string"
             },
             {
+              "id": "process-project-data-4",
               "name": "project_type",
-              "value": "={{ $json.body.project_type }}"
+              "value": "={{ $json.body.project_type }}",
+              "type": "string"
             },
             {
+              "id": "process-project-data-5",
               "name": "project_scope",
-              "value": "={{ $json.body.project_scope }}"
+              "value": "={{ $json.body.project_scope }}",
+              "type": "string"
             },
             {
+              "id": "process-project-data-6",
               "name": "budget",
-              "value": "={{ $json.body.budget }}"
+              "value": "={{ $json.body.budget }}",
+              "type": "string"
             },
             {
+              "id": "process-project-data-7",
               "name": "timeline",
-              "value": "={{ $json.body.timeline }}"
+              "value": "={{ $json.body.timeline }}",
+              "type": "string"
             },
             {
+              "id": "process-project-data-8",
               "name": "team_members",
-              "value": "={{ $json.body.team_members }}"
+              "value": "={{ $json.body.team_members }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Process Project Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

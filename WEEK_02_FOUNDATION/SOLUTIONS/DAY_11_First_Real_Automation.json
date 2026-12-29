@@ -74,24 +74,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "submission_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "processed_name",
-              "value": "={{ $json.body.name.trim() }}"
+              "value": "={{ $json.body.name.trim() }}",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "processed_email",
-              "value": "={{ $json.body.email.toLowerCase().trim() }}"
+              "value": "={{ $json.body.email.toLowerCase().trim() }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "processed_message",
-              "value": "={{ $json.body.message || 'No message provided' }}"
+              "value": "={{ $json.body.message || 'No message provided' }}",
+              "type": "string"
             },
             {
+              "id": "set1-5",
               "name": "submitted_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -110,8 +120,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "notification_message",
-              "value": "=*Name:* {{ $json.processed_name }}\\n*Email:* {{ $json.processed_email }}\\n*Message:* {{ $json.processed_message }}"
+              "value": "=*Name:* {{ $json.processed_name }}\\n*Email:* {{ $json.processed_email }}\\n*Message:* {{ $json.processed_message }}",
+              "type": "string"
             }
           ]
         }
@@ -198,8 +210,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             }
           ]
         }

@@ -117,24 +117,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "form-processing-4-1",
               "name": "data_type",
-              "value": "form_submission"
+              "value": "form_submission",
+              "type": "string"
             },
             {
+              "id": "form-processing-4-2",
               "name": "processed_name",
-              "value": "={{ $json.body.name.trim() }}"
+              "value": "={{ $json.body.name.trim() }}",
+              "type": "string"
             },
             {
+              "id": "form-processing-4-3",
               "name": "processed_email",
-              "value": "={{ $json.body.email.toLowerCase().trim() }}"
+              "value": "={{ $json.body.email.toLowerCase().trim() }}",
+              "type": "string"
             },
             {
+              "id": "form-processing-4-4",
               "name": "processed_message",
-              "value": "={{ $json.body.message || 'No message' }}"
+              "value": "={{ $json.body.message || 'No message' }}",
+              "type": "string"
             },
             {
+              "id": "form-processing-4-5",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -153,24 +163,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "api-processing-4-1",
               "name": "data_type",
-              "value": "api_request"
+              "value": "api_request",
+              "type": "string"
             },
             {
+              "id": "api-processing-4-2",
               "name": "processed_id",
-              "value": "={{ $json.body.id }}"
+              "value": "={{ $json.body.id }}",
+              "type": "string"
             },
             {
+              "id": "api-processing-4-3",
               "name": "processed_title",
-              "value": "={{ $json.body.title }}"
+              "value": "={{ $json.body.title }}",
+              "type": "string"
             },
             {
+              "id": "api-processing-4-4",
               "name": "processed_body",
-              "value": "={{ $json.body }}"
+              "value": "={{ $json.body }}",
+              "type": "object"
             },
             {
+              "id": "api-processing-4-5",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -209,12 +229,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "format-output-4-1",
               "name": "output_format",
-              "value": "={{ { \"type\": $json.data_type, \"data\": $json, \"processed_at\": $json.processed_at, \"status\": \"success\" } }}"
+              "value": "={{ { \"type\": $json.data_type, \"data\": $json, \"processed_at\": $json.processed_at, \"status\": \"success\" } }}",
+              "type": "object"
             },
             {
+              "id": "format-output-4-2",
               "name": "formatted_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -233,12 +257,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "send-notification-4-1",
               "name": "notification_message",
-              "value": "✅ Data processed successfully\n\n*Type:* {{ $json.output_format.type }}\n*Processed At:* {{ $json.output_format.processed_at }}\n*Status:* {{ $json.output_format.status }}"
+              "value": "✅ Data processed successfully\n\n*Type:* {{ $json.output_format.type }}\n*Processed At:* {{ $json.output_format.processed_at }}\n*Status:* {{ $json.output_format.status }}",
+              "type": "string"
             },
             {
+              "id": "send-notification-4-2",
               "name": "notification_sent",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -257,16 +285,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "error-handling-4-1",
               "name": "error_type",
-              "value": "validation_error"
+              "value": "validation_error",
+              "type": "string"
             },
             {
+              "id": "error-handling-4-2",
               "name": "error_message",
-              "value": "Invalid data received"
+              "value": "Invalid data received",
+              "type": "string"
             },
             {
+              "id": "error-handling-4-3",
               "name": "error_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -285,12 +319,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "error-notification-4-1",
               "name": "error_notification",
-              "value": "🚨 Error in data processing\n\n*Error Type:* {{ $json.error_type }}\n*Error Message:* {{ $json.error_message }}\n*Time:* {{ $json.error_time }}"
+              "value": "🚨 Error in data processing\n\n*Error Type:* {{ $json.error_type }}\n*Error Message:* {{ $json.error_message }}\n*Time:* {{ $json.error_time }}",
+              "type": "string"
             },
             {
+              "id": "error-notification-4-2",
               "name": "error_sent",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

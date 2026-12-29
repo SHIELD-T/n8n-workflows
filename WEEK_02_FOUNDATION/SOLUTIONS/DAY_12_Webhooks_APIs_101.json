@@ -135,8 +135,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "note",
-              "value": "rate limited, would retry"
+              "value": "rate limited, would retry",
+              "type": "string"
             }
           ]
         }
@@ -155,8 +157,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "items",
-              "value": "={{ [{id:1},{id:2},{id:3},{id:4},{id:5}] }}"
+              "value": "={{ [{id:1},{id:2},{id:3},{id:4},{id:5}] }}",
+              "type": "array"
             }
           ]
         }

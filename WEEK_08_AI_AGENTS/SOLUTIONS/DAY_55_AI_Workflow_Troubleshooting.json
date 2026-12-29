@@ -82,20 +82,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "missing-field-error-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             },
             {
+              "id": "missing-field-error-2",
               "name": "status_code",
-              "value": 400
+              "value": 400,
+              "type": "number"
             },
             {
+              "id": "missing-field-error-3",
               "name": "error_type",
-              "value": "missing_required_field"
+              "value": "missing_required_field",
+              "type": "string"
             },
             {
+              "id": "missing-field-error-4",
               "name": "message",
-              "value": "Missing required field: user_message"
+              "value": "Missing required field: user_message",
+              "type": "string"
             }
           ]
         }
@@ -177,20 +185,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "malformed-response-error-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             },
             {
+              "id": "malformed-response-error-2",
               "name": "status_code",
-              "value": 502
+              "value": 502,
+              "type": "number"
             },
             {
+              "id": "malformed-response-error-3",
               "name": "error_type",
-              "value": "malformed_ai_response"
+              "value": "malformed_ai_response",
+              "type": "string"
             },
             {
+              "id": "malformed-response-error-4",
               "name": "message",
-              "value": "AI response was empty or malformed — check the model's max_tokens setting and confirm the model didn't return a refusal."
+              "value": "AI response was empty or malformed — check the model's max_tokens setting and confirm the model didn't return a refusal.",
+              "type": "string"
             }
           ]
         }
@@ -209,16 +225,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "success-response-1",
               "name": "status",
-              "value": "success"
+              "value": "success",
+              "type": "string"
             },
             {
+              "id": "success-response-2",
               "name": "status_code",
-              "value": 200
+              "value": 200,
+              "type": "number"
             },
             {
+              "id": "success-response-3",
               "name": "ai_response",
-              "value": "={{ $json.choices[0].message.content }}"
+              "value": "={{ $json.choices[0].message.content }}",
+              "type": "string"
             }
           ]
         }

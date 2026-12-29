@@ -47,12 +47,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "message",
-              "value": "Manual trigger executed!"
+              "value": "Manual trigger executed!",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "timestamp",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -105,12 +109,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "received_data",
-              "value": "={{ $json }}"
+              "value": "={{ $json }}",
+              "type": "object"
             },
             {
+              "id": "set2-2",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -143,8 +151,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "error",
-              "value": "Missing required field: name"
+              "value": "Missing required field: name",
+              "type": "string"
             }
           ]
         }
@@ -200,16 +210,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "report_type",
-              "value": "scheduled_report"
+              "value": "scheduled_report",
+              "type": "string"
             },
             {
+              "id": "set4-2",
               "name": "generated_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set4-3",
               "name": "status",
-              "value": "Completed"
+              "value": "Completed",
+              "type": "string"
             }
           ]
         }

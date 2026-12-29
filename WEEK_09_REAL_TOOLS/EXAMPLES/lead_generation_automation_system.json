@@ -96,39 +96,53 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-lead-data-1",
               "name": "lead_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-2",
               "name": "name",
-              "value": "={{ $json.body.name }}"
+              "value": "={{ $json.body.name }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-3",
               "name": "email",
-              "value": "={{ $json.body.email }}"
+              "value": "={{ $json.body.email }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-4",
               "name": "company",
-              "value": "={{ $json.body.company }}"
+              "value": "={{ $json.body.company }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-5",
               "name": "phone",
-              "value": "={{ $json.body.phone }}"
+              "value": "={{ $json.body.phone }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-6",
               "name": "message",
-              "value": "={{ $json.body.message }}"
+              "value": "={{ $json.body.message }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-7",
               "name": "source",
-              "value": "={{ $json.body.source || 'website' }}"
+              "value": "={{ $json.body.source || 'website' }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Process Lead Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

@@ -98,16 +98,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "consistency-1",
               "name": "reviewed_days",
-              "value": "={{ [86,87,88,89,90] }}"
+              "value": "={{ [86,87,88,89,90] }}",
+              "type": "array"
             },
             {
+              "id": "consistency-2",
               "name": "strategy_is_consistent",
-              "value": true
+              "value": true,
+              "type": "boolean"
             },
             {
+              "id": "consistency-3",
               "name": "note",
-              "value": "Manually confirm: does the Day 87 partner actually sell into the Day 86 market? Does Day 88 pricing match what Day 90's content promises?"
+              "value": "Manually confirm: does the Day 87 partner actually sell into the Day 86 market? Does Day 88 pricing match what Day 90's content promises?",
+              "type": "string"
             }
           ]
         }

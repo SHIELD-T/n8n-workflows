@@ -47,16 +47,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "processing_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "data_sources",
-              "value": "={{ ['API', 'Database', 'Files'] }}"
+              "value": "={{ ['API', 'Database', 'Files'] }}",
+              "type": "array"
             },
             {
+              "id": "set1-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -89,8 +95,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "db_data",
-              "value": "={{ { id: 2, table: 'orders', record_count: 42 } }}"
+              "value": "={{ { id: 2, table: 'orders', record_count: 42 } }}",
+              "type": "object"
             }
           ]
         }
@@ -109,8 +117,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "file_data",
-              "value": "={{ { id: 3, filename: 'export.csv', size_kb: 128 } }}"
+              "value": "={{ { id: 3, filename: 'export.csv', size_kb: 128 } }}",
+              "type": "object"
             }
           ]
         }
@@ -129,20 +139,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "source",
-              "value": "API"
+              "value": "API",
+              "type": "string"
             },
             {
+              "id": "set4-2",
               "name": "record_id",
-              "value": "={{ $json.id }}"
+              "value": "={{ $json.id }}",
+              "type": "string"
             },
             {
+              "id": "set4-3",
               "name": "content",
-              "value": "={{ $json.title }}"
+              "value": "={{ $json.title }}",
+              "type": "string"
             },
             {
+              "id": "set4-4",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -161,20 +179,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "source",
-              "value": "Database"
+              "value": "Database",
+              "type": "string"
             },
             {
+              "id": "set5-2",
               "name": "record_id",
-              "value": "={{ $json.db_data.id }}"
+              "value": "={{ $json.db_data.id }}",
+              "type": "number"
             },
             {
+              "id": "set5-3",
               "name": "content",
-              "value": "={{ $json.db_data.table }}"
+              "value": "={{ $json.db_data.table }}",
+              "type": "string"
             },
             {
+              "id": "set5-4",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -193,20 +219,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set6-1",
               "name": "source",
-              "value": "Files"
+              "value": "Files",
+              "type": "string"
             },
             {
+              "id": "set6-2",
               "name": "record_id",
-              "value": "={{ $json.file_data.id }}"
+              "value": "={{ $json.file_data.id }}",
+              "type": "number"
             },
             {
+              "id": "set6-3",
               "name": "content",
-              "value": "={{ $json.file_data.filename }}"
+              "value": "={{ $json.file_data.filename }}",
+              "type": "string"
             },
             {
+              "id": "set6-4",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -225,8 +259,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set7-1",
               "name": "aggregated_data",
-              "value": "={{ { api: $('Process API Data').item.json, database: $('Process Database Data').item.json, files: $('Process File Data').item.json } }}"
+              "value": "={{ { api: $('Process API Data').item.json, database: $('Process Database Data').item.json, files: $('Process File Data').item.json } }}",
+              "type": "object"
             }
           ]
         }
@@ -293,12 +329,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set8-1",
               "name": "current_source",
-              "value": "={{ $json.source }}"
+              "value": "={{ $json.source }}",
+              "type": "string"
             },
             {
+              "id": "set8-2",
               "name": "loop_iteration",
-              "value": "={{ $runIndex }}"
+              "value": "={{ $runIndex }}",
+              "type": "number"
             }
           ]
         }
@@ -317,8 +357,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set9-1",
               "name": "validation_error",
-              "value": "aggregated_data.api.source was empty"
+              "value": "aggregated_data.api.source was empty",
+              "type": "string"
             }
           ]
         }

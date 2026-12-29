@@ -92,27 +92,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-optimization-data-1",
               "name": "workflow_id",
-              "value": "={{ $json.body.workflow_id }}"
+              "value": "={{ $json.body.workflow_id }}",
+              "type": "string"
             },
             {
+              "id": "set-optimization-data-2",
               "name": "optimization_type",
-              "value": "={{ $json.body.optimization_type }}"
+              "value": "={{ $json.body.optimization_type }}",
+              "type": "string"
             },
             {
+              "id": "set-optimization-data-3",
               "name": "improvement_percentage",
-              "value": "={{ $json.body.improvement_percentage }}"
+              "value": "={{ $json.body.improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "set-optimization-data-4",
               "name": "optimization_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-optimization-data-5",
               "name": "optimization_notes",
-              "value": "={{ $json.body.optimization_notes }}"
+              "value": "={{ $json.body.optimization_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -121,7 +131,7 @@
       "id": "set-optimization-data",
       "name": "Set Optimization Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

@@ -54,12 +54,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "prepare-request-1",
               "name": "user_request",
-              "value": "={{ $json.body.request }}"
+              "value": "={{ $json.body.request }}",
+              "type": "string"
             },
             {
+              "id": "prepare-request-2",
               "name": "session_id",
-              "value": "={{ $json.body.session_id || 'default-session' }}"
+              "value": "={{ $json.body.session_id || 'default-session' }}",
+              "type": "string"
             }
           ]
         }

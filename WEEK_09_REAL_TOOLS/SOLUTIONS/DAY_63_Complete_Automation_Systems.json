@@ -82,28 +82,40 @@
         "assignments": {
           "assignments": [
             {
+              "id": "clean-lead-fields-1",
               "name": "lead_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "clean-lead-fields-2",
               "name": "name",
-              "value": "={{ $json.body.name }}"
+              "value": "={{ $json.body.name }}",
+              "type": "string"
             },
             {
+              "id": "clean-lead-fields-3",
               "name": "email",
-              "value": "={{ $json.body.email }}"
+              "value": "={{ $json.body.email }}",
+              "type": "string"
             },
             {
+              "id": "clean-lead-fields-4",
               "name": "company",
-              "value": "={{ $json.body.company }}"
+              "value": "={{ $json.body.company }}",
+              "type": "string"
             },
             {
+              "id": "clean-lead-fields-5",
               "name": "message",
-              "value": "={{ $json.body.message }}"
+              "value": "={{ $json.body.message }}",
+              "type": "string"
             },
             {
+              "id": "clean-lead-fields-6",
               "name": "source",
-              "value": "={{ $json.body.source || 'website' }}"
+              "value": "={{ $json.body.source || 'website' }}",
+              "type": "string"
             }
           ]
         }
@@ -153,32 +165,46 @@
         "assignments": {
           "assignments": [
             {
+              "id": "parse-lead-enrichment-1",
               "name": "lead_id",
-              "value": "={{ $('Clean Lead Fields').item.json.lead_id }}"
+              "value": "={{ $('Clean Lead Fields').item.json.lead_id }}",
+              "type": "string"
             },
             {
+              "id": "parse-lead-enrichment-2",
               "name": "name",
-              "value": "={{ $('Clean Lead Fields').item.json.name }}"
+              "value": "={{ $('Clean Lead Fields').item.json.name }}",
+              "type": "string"
             },
             {
+              "id": "parse-lead-enrichment-3",
               "name": "email",
-              "value": "={{ $('Clean Lead Fields').item.json.email }}"
+              "value": "={{ $('Clean Lead Fields').item.json.email }}",
+              "type": "string"
             },
             {
+              "id": "parse-lead-enrichment-4",
               "name": "company",
-              "value": "={{ $('Clean Lead Fields').item.json.company }}"
+              "value": "={{ $('Clean Lead Fields').item.json.company }}",
+              "type": "string"
             },
             {
+              "id": "parse-lead-enrichment-5",
               "name": "lead_score",
-              "value": "={{ JSON.parse($json.choices[0].message.content).lead_score }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).lead_score }}",
+              "type": "string"
             },
             {
+              "id": "parse-lead-enrichment-6",
               "name": "industry",
-              "value": "={{ JSON.parse($json.choices[0].message.content).industry }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).industry }}",
+              "type": "string"
             },
             {
+              "id": "parse-lead-enrichment-7",
               "name": "recommended_action",
-              "value": "={{ JSON.parse($json.choices[0].message.content).recommended_action }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).recommended_action }}",
+              "type": "string"
             }
           ]
         }

@@ -91,27 +91,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-celebration-data-1",
               "name": "student_id",
-              "value": "={{ $json.body.student_id }}"
+              "value": "={{ $json.body.student_id }}",
+              "type": "string"
             },
             {
+              "id": "set-celebration-data-2",
               "name": "achievement_type",
-              "value": "={{ $json.body.achievement_type }}"
+              "value": "={{ $json.body.achievement_type }}",
+              "type": "string"
             },
             {
+              "id": "set-celebration-data-3",
               "name": "achievement_level",
-              "value": "={{ $json.body.achievement_level }}"
+              "value": "={{ $json.body.achievement_level }}",
+              "type": "string"
             },
             {
+              "id": "set-celebration-data-4",
               "name": "celebration_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-celebration-data-5",
               "name": "celebration_notes",
-              "value": "={{ $json.body.celebration_notes }}"
+              "value": "={{ $json.body.celebration_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -120,7 +130,7 @@
       "id": "set-celebration-data",
       "name": "Set Celebration Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

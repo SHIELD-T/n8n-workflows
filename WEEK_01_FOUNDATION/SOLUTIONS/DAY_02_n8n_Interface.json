@@ -47,8 +47,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "message",
-              "value": "Hello from n8n!"
+              "value": "Hello from n8n!",
+              "type": "string"
             }
           ]
         }
@@ -95,8 +97,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "text",
-              "value": "This is my first n8n workflow!"
+              "value": "This is my first n8n workflow!",
+              "type": "string"
             }
           ]
         }

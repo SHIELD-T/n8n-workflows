@@ -98,16 +98,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "build-processed-result-1",
               "name": "scenario",
-              "value": "={{ $json.body.scenario }}"
+              "value": "={{ $json.body.scenario }}",
+              "type": "string"
             },
             {
+              "id": "build-processed-result-2",
               "name": "processing_status",
-              "value": "processing"
+              "value": "processing",
+              "type": "string"
             },
             {
+              "id": "build-processed-result-3",
               "name": "received_at",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -174,16 +180,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "build-error-object-1",
               "name": "error_type",
-              "value": "missing_required_field"
+              "value": "missing_required_field",
+              "type": "string"
             },
             {
+              "id": "build-error-object-2",
               "name": "error_message",
-              "value": "Missing required field: scenario"
+              "value": "Missing required field: scenario",
+              "type": "string"
             },
             {
+              "id": "build-error-object-3",
               "name": "failed_at",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

@@ -65,16 +65,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "init-batch-context-1",
               "name": "items",
-              "value": "={{ $json.body.items || [] }}"
+              "value": "={{ $json.body.items || [] }}",
+              "type": "array"
             },
             {
+              "id": "init-batch-context-2",
               "name": "batch_start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "init-batch-context-3",
               "name": "total_item_count",
-              "value": "={{ ($json.body.items || []).length }}"
+              "value": "={{ ($json.body.items || []).length }}",
+              "type": "number"
             }
           ]
         }
@@ -152,20 +158,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-report-1",
               "name": "total_items",
-              "value": "={{ $('Init Batch Context').item.json.total_item_count }}"
+              "value": "={{ $('Init Batch Context').item.json.total_item_count }}",
+              "type": "number"
             },
             {
+              "id": "generate-report-2",
               "name": "success_count",
-              "value": "={{ $items().length }}"
+              "value": "={{ $items().length }}",
+              "type": "number"
             },
             {
+              "id": "generate-report-3",
               "name": "failure_count",
-              "value": "={{ $('Init Batch Context').item.json.total_item_count - $items().length }}"
+              "value": "={{ $('Init Batch Context').item.json.total_item_count - $items().length }}",
+              "type": "number"
             },
             {
+              "id": "generate-report-4",
               "name": "total_processing_time_ms",
-              "value": "={{ $now.diffTo($('Init Batch Context').item.json.batch_start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Init Batch Context').item.json.batch_start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }

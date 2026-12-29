@@ -125,43 +125,61 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "healthcare-market-data-1",
               "name": "marketName",
-              "value": "Healthcare Automation Market"
+              "value": "Healthcare Automation Market",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-2",
               "name": "marketSize",
-              "value": "$2.5B globally"
+              "value": "$2.5B globally",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-3",
               "name": "growthRate",
-              "value": "15% annually"
+              "value": "15% annually",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-4",
               "name": "entryStrategy",
-              "value": "Partnership with healthcare providers"
+              "value": "Partnership with healthcare providers",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-5",
               "name": "pricingModel",
-              "value": "Value-based pricing on ROI"
+              "value": "Value-based pricing on ROI",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-6",
               "name": "brandPositioning",
-              "value": "HIPAA-compliant automation expert"
+              "value": "HIPAA-compliant automation expert",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-7",
               "name": "partnershipApproach",
-              "value": "Joint ventures with healthcare IT firms"
+              "value": "Joint ventures with healthcare IT firms",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-8",
               "name": "timeline",
-              "value": "6-12 months"
+              "value": "6-12 months",
+              "type": "string"
             },
             {
+              "id": "healthcare-market-data-9",
               "name": "investment",
-              "value": "$50K-100K"
+              "value": "$50K-100K",
+              "type": "string"
             }
           ]
         },
@@ -170,7 +188,7 @@
       "id": "healthcare-market-data",
       "name": "Healthcare Market Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -178,43 +196,61 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "ecommerce-market-data-1",
               "name": "marketName",
-              "value": "E-commerce Automation Market"
+              "value": "E-commerce Automation Market",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-2",
               "name": "marketSize",
-              "value": "$1.8B globally"
+              "value": "$1.8B globally",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-3",
               "name": "growthRate",
-              "value": "20% annually"
+              "value": "20% annually",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-4",
               "name": "entryStrategy",
-              "value": "Direct sales to e-commerce businesses"
+              "value": "Direct sales to e-commerce businesses",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-5",
               "name": "pricingModel",
-              "value": "Tiered pricing based on transaction volume"
+              "value": "Tiered pricing based on transaction volume",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-6",
               "name": "brandPositioning",
-              "value": "E-commerce automation specialist"
+              "value": "E-commerce automation specialist",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-7",
               "name": "partnershipApproach",
-              "value": "Platform partnerships with Shopify, WooCommerce"
+              "value": "Platform partnerships with Shopify, WooCommerce",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-8",
               "name": "timeline",
-              "value": "3-6 months"
+              "value": "3-6 months",
+              "type": "string"
             },
             {
+              "id": "ecommerce-market-data-9",
               "name": "investment",
-              "value": "$25K-50K"
+              "value": "$25K-50K",
+              "type": "string"
             }
           ]
         },
@@ -223,7 +259,7 @@
       "id": "ecommerce-market-data",
       "name": "E-commerce Market Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -231,43 +267,61 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "real-estate-market-data-1",
               "name": "marketName",
-              "value": "Real Estate Automation Market"
+              "value": "Real Estate Automation Market",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-2",
               "name": "marketSize",
-              "value": "$800M globally"
+              "value": "$800M globally",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-3",
               "name": "growthRate",
-              "value": "12% annually"
+              "value": "12% annually",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-4",
               "name": "entryStrategy",
-              "value": "Partner with real estate agencies"
+              "value": "Partner with real estate agencies",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-5",
               "name": "pricingModel",
-              "value": "Commission-based pricing"
+              "value": "Commission-based pricing",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-6",
               "name": "brandPositioning",
-              "value": "Real estate automation expert"
+              "value": "Real estate automation expert",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-7",
               "name": "partnershipApproach",
-              "value": "Referral partnerships with real estate platforms"
+              "value": "Referral partnerships with real estate platforms",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-8",
               "name": "timeline",
-              "value": "4-8 months"
+              "value": "4-8 months",
+              "type": "string"
             },
             {
+              "id": "real-estate-market-data-9",
               "name": "investment",
-              "value": "$30K-75K"
+              "value": "$30K-75K",
+              "type": "string"
             }
           ]
         },
@@ -276,7 +330,7 @@
       "id": "real-estate-market-data",
       "name": "Real Estate Market Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         600

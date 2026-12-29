@@ -201,31 +201,41 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-optimization-1",
               "name": "optimization_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-2",
               "name": "optimization_type",
-              "value": "={{ $json.body.optimization_type || 'comprehensive' }}"
+              "value": "={{ $json.body.optimization_type || 'comprehensive' }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-3",
               "name": "target_integrations",
-              "value": "={{ $json.body.target_integrations || ['integration_a', 'integration_b', 'integration_c', 'integration_d', 'integration_e'] }}"
+              "value": "={{ $json.body.target_integrations || ['integration_a', 'integration_b', 'integration_c', 'integration_d', 'integration_e'] }}",
+              "type": "array"
             },
             {
+              "id": "initialize-optimization-4",
               "name": "optimization_goals",
-              "value": "={{ $json.body.optimization_goals || ['speed', 'efficiency', 'resource_usage', 'cost'] }}"
+              "value": "={{ $json.body.optimization_goals || ['speed', 'efficiency', 'resource_usage', 'cost'] }}",
+              "type": "array"
             },
             {
+              "id": "initialize-optimization-5",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Initialize Optimization",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

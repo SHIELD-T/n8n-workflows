@@ -47,24 +47,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "workflow_name",
-              "value": "REPLACE_WITH_REAL_WORKFLOW_NAME"
+              "value": "REPLACE_WITH_REAL_WORKFLOW_NAME",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "purpose",
-              "value": "One sentence: what business problem this solves"
+              "value": "One sentence: what business problem this solves",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "credentials_required",
-              "value": "={{ ['List each credential type by name'] }}"
+              "value": "={{ ['List each credential type by name'] }}",
+              "type": "array"
             },
             {
+              "id": "set1-4",
               "name": "known_failure_modes",
-              "value": "What breaks it, and what the fix is"
+              "value": "What breaks it, and what the fix is",
+              "type": "string"
             },
             {
+              "id": "set1-5",
               "name": "who_owns_this",
-              "value": "REPLACE_WITH_NAME"
+              "value": "REPLACE_WITH_NAME",
+              "type": "string"
             }
           ]
         }

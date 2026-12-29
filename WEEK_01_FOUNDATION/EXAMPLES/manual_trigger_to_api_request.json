@@ -93,12 +93,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set-node-1-1",
               "name": "message",
-              "value": "Hello from n8n! This is my first workflow."
+              "value": "Hello from n8n! This is my first workflow.",
+              "type": "string"
             },
             {
+              "id": "set-node-1-2",
               "name": "timestamp",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

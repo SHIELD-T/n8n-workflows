@@ -171,12 +171,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "incident_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "logged_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

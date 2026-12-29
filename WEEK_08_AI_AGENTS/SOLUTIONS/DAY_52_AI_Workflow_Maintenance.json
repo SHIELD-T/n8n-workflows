@@ -133,16 +133,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "log-healthy-entry-1",
               "name": "timestamp",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "log-healthy-entry-2",
               "name": "workflow_checked",
-              "value": "AI Agent Deploy Demo (Day 51)"
+              "value": "AI Agent Deploy Demo (Day 51)",
+              "type": "string"
             },
             {
+              "id": "log-healthy-entry-3",
               "name": "result",
-              "value": "healthy"
+              "value": "healthy",
+              "type": "string"
             }
           ]
         }
@@ -161,16 +167,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "build-alert-message-1",
               "name": "alert_workflow_name",
-              "value": "AI Agent Deploy Demo (Day 51)"
+              "value": "AI Agent Deploy Demo (Day 51)",
+              "type": "string"
             },
             {
+              "id": "build-alert-message-2",
               "name": "alert_timestamp",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "build-alert-message-3",
               "name": "alert_what_failed",
-              "value": "={{ 'Ping response status was \\'' + ($json.status || 'unknown') + '\\' instead of \\'deployed\\' — the production webhook may be unpublished or returning an unexpected payload.' }}"
+              "value": "={{ 'Ping response status was \\'' + ($json.status || 'unknown') + '\\' instead of \\'deployed\\' — the production webhook may be unpublished or returning an unexpected payload.' }}",
+              "type": "string"
             }
           ]
         }
@@ -189,20 +201,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "log-failed-entry-1",
               "name": "timestamp",
-              "value": "={{ $json.alert_timestamp }}"
+              "value": "={{ $json.alert_timestamp }}",
+              "type": "string"
             },
             {
+              "id": "log-failed-entry-2",
               "name": "workflow_checked",
-              "value": "={{ $json.alert_workflow_name }}"
+              "value": "={{ $json.alert_workflow_name }}",
+              "type": "string"
             },
             {
+              "id": "log-failed-entry-3",
               "name": "result",
-              "value": "unhealthy"
+              "value": "unhealthy",
+              "type": "string"
             },
             {
+              "id": "log-failed-entry-4",
               "name": "failure_reason",
-              "value": "={{ $json.alert_what_failed }}"
+              "value": "={{ $json.alert_what_failed }}",
+              "type": "string"
             }
           ]
         }

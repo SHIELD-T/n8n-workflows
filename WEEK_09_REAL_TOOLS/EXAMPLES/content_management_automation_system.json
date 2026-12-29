@@ -96,39 +96,53 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-content-data-1",
               "name": "content_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "process-content-data-2",
               "name": "content_type",
-              "value": "={{ $json.body.content_type }}"
+              "value": "={{ $json.body.content_type }}",
+              "type": "string"
             },
             {
+              "id": "process-content-data-3",
               "name": "title",
-              "value": "={{ $json.body.title }}"
+              "value": "={{ $json.body.title }}",
+              "type": "string"
             },
             {
+              "id": "process-content-data-4",
               "name": "description",
-              "value": "={{ $json.body.description }}"
+              "value": "={{ $json.body.description }}",
+              "type": "string"
             },
             {
+              "id": "process-content-data-5",
               "name": "author",
-              "value": "={{ $json.body.author }}"
+              "value": "={{ $json.body.author }}",
+              "type": "string"
             },
             {
+              "id": "process-content-data-6",
               "name": "category",
-              "value": "={{ $json.body.category }}"
+              "value": "={{ $json.body.category }}",
+              "type": "string"
             },
             {
+              "id": "process-content-data-7",
               "name": "tags",
-              "value": "={{ $json.body.tags }}"
+              "value": "={{ $json.body.tags }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Process Content Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

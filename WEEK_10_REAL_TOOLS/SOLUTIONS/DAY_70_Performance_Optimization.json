@@ -87,8 +87,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "useCache-1",
               "name": "source",
-              "value": "cache"
+              "value": "cache",
+              "type": "string"
             }
           ]
         }
@@ -188,20 +190,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "comparison-1",
               "name": "workflow_name",
-              "value": "Day 66 Weather/News Integration"
+              "value": "Day 66 Weather/News Integration",
+              "type": "string"
             },
             {
+              "id": "comparison-2",
               "name": "baseline_ms",
-              "value": 4200
+              "value": 4200,
+              "type": "number"
             },
             {
+              "id": "comparison-3",
               "name": "optimized_ms",
-              "value": 1800
+              "value": 1800,
+              "type": "number"
             },
             {
+              "id": "comparison-4",
               "name": "improvement_pct",
-              "value": "={{ Math.round((1 - 1800/4200) * 100) }}"
+              "value": "={{ Math.round((1 - 1800/4200) * 100) }}",
+              "type": "number"
             }
           ]
         }

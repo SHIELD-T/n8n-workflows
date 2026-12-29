@@ -125,39 +125,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "educational-content-data-1",
               "name": "contentTitle",
-              "value": "The Complete Guide to Business Process Automation"
+              "value": "The Complete Guide to Business Process Automation",
+              "type": "string"
             },
             {
+              "id": "educational-content-data-2",
               "name": "contentType",
-              "value": "Educational Content"
+              "value": "Educational Content",
+              "type": "string"
             },
             {
+              "id": "educational-content-data-3",
               "name": "contentDescription",
-              "value": "Comprehensive guide covering process identification, automation planning, implementation steps, and ROI calculation"
+              "value": "Comprehensive guide covering process identification, automation planning, implementation steps, and ROI calculation",
+              "type": "string"
             },
             {
+              "id": "educational-content-data-4",
               "name": "contentLength",
-              "value": "3000+ words"
+              "value": "3000+ words",
+              "type": "string"
             },
             {
+              "id": "educational-content-data-5",
               "name": "targetKeywords",
-              "value": "business process automation, process automation guide"
+              "value": "business process automation, process automation guide",
+              "type": "string"
             },
             {
+              "id": "educational-content-data-6",
               "name": "contentTopics",
-              "value": "Process identification, Automation planning, Implementation steps, ROI calculation"
+              "value": "Process identification, Automation planning, Implementation steps, ROI calculation",
+              "type": "string"
             },
             {
+              "id": "educational-content-data-7",
               "name": "brandAlignment",
-              "value": "Educational brand positioning and thought leadership"
+              "value": "Educational brand positioning and thought leadership",
+              "type": "string"
             },
             {
+              "id": "educational-content-data-8",
               "name": "distributionChannels",
-              "value": "Website blog, Email newsletter, Social media, Guest posting"
+              "value": "Website blog, Email newsletter, Social media, Guest posting",
+              "type": "string"
             }
           ]
         },
@@ -166,7 +182,7 @@
       "id": "educational-content-data",
       "name": "Educational Content Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -174,39 +190,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "case-study-content-data-1",
               "name": "contentTitle",
-              "value": "Client Success Story: How We Saved 20 Hours Per Week"
+              "value": "Client Success Story: How We Saved 20 Hours Per Week",
+              "type": "string"
             },
             {
+              "id": "case-study-content-data-2",
               "name": "contentType",
-              "value": "Case Study"
+              "value": "Case Study",
+              "type": "string"
             },
             {
+              "id": "case-study-content-data-3",
               "name": "contentDescription",
-              "value": "Detailed case study showing client challenge, solution implemented, and results achieved"
+              "value": "Detailed case study showing client challenge, solution implemented, and results achieved",
+              "type": "string"
             },
             {
+              "id": "case-study-content-data-4",
               "name": "contentLength",
-              "value": "2000+ words"
+              "value": "2000+ words",
+              "type": "string"
             },
             {
+              "id": "case-study-content-data-5",
               "name": "targetKeywords",
-              "value": "automation success, ROI automation, business transformation"
+              "value": "automation success, ROI automation, business transformation",
+              "type": "string"
             },
             {
+              "id": "case-study-content-data-6",
               "name": "contentTopics",
-              "value": "Client challenge, Solution implemented, Results achieved, ROI demonstration"
+              "value": "Client challenge, Solution implemented, Results achieved, ROI demonstration",
+              "type": "string"
             },
             {
+              "id": "case-study-content-data-7",
               "name": "brandAlignment",
-              "value": "Success-focused brand positioning and credibility building"
+              "value": "Success-focused brand positioning and credibility building",
+              "type": "string"
             },
             {
+              "id": "case-study-content-data-8",
               "name": "distributionChannels",
-              "value": "Website, Social media, Email, Client presentations"
+              "value": "Website, Social media, Email, Client presentations",
+              "type": "string"
             }
           ]
         },
@@ -215,7 +247,7 @@
       "id": "case-study-content-data",
       "name": "Case Study Content Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -223,39 +255,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "thought-leadership-content-data-1",
               "name": "contentTitle",
-              "value": "The Future of Business Automation: Trends to Watch"
+              "value": "The Future of Business Automation: Trends to Watch",
+              "type": "string"
             },
             {
+              "id": "thought-leadership-content-data-2",
               "name": "contentType",
-              "value": "Thought Leadership"
+              "value": "Thought Leadership",
+              "type": "string"
             },
             {
+              "id": "thought-leadership-content-data-3",
               "name": "contentDescription",
-              "value": "Industry trend analysis covering AI integration, technology evolution, and market predictions"
+              "value": "Industry trend analysis covering AI integration, technology evolution, and market predictions",
+              "type": "string"
             },
             {
+              "id": "thought-leadership-content-data-4",
               "name": "contentLength",
-              "value": "2500+ words"
+              "value": "2500+ words",
+              "type": "string"
             },
             {
+              "id": "thought-leadership-content-data-5",
               "name": "targetKeywords",
-              "value": "automation trends, future of automation"
+              "value": "automation trends, future of automation",
+              "type": "string"
             },
             {
+              "id": "thought-leadership-content-data-6",
               "name": "contentTopics",
-              "value": "AI integration, Industry trends, Technology evolution, Market predictions"
+              "value": "AI integration, Industry trends, Technology evolution, Market predictions",
+              "type": "string"
             },
             {
+              "id": "thought-leadership-content-data-7",
               "name": "brandAlignment",
-              "value": "Innovation-focused brand positioning and industry leadership"
+              "value": "Innovation-focused brand positioning and industry leadership",
+              "type": "string"
             },
             {
+              "id": "thought-leadership-content-data-8",
               "name": "distributionChannels",
-              "value": "Industry blogs, Podcasts, Conferences, Social media"
+              "value": "Industry blogs, Podcasts, Conferences, Social media",
+              "type": "string"
             }
           ]
         },
@@ -264,7 +312,7 @@
       "id": "thought-leadership-content-data",
       "name": "Thought Leadership Content Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         600

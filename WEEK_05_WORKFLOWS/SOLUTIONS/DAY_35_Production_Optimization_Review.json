@@ -50,12 +50,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "system_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "system_version",
-              "value": "5.0-production"
+              "value": "5.0-production",
+              "type": "string"
             }
           ]
         }
@@ -150,16 +154,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "overall_platform_health",
-              "value": "={{ ($('Execute: Production Deployment Pipeline').item && $('Execute: Scalable Load Handler').item && $('Execute: Automated Maintenance Sweep').item && $('Execute: Advanced Optimization Engine').item) ? 'excellent' : 'needs_attention' }}"
+              "value": "={{ ($('Execute: Production Deployment Pipeline').item && $('Execute: Scalable Load Handler').item && $('Execute: Automated Maintenance Sweep').item && $('Execute: Advanced Optimization Engine').item) ? 'excellent' : 'needs_attention' }}",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "platform_summary",
-              "value": "={{ { deployment: 'ok', scaling: 'ok', maintenance: 'ok', optimization: 'ok' } }}"
+              "value": "={{ { deployment: 'ok', scaling: 'ok', maintenance: 'ok', optimization: 'ok' } }}",
+              "type": "object"
             },
             {
+              "id": "set2-3",
               "name": "total_duration_note",
-              "value": "Check Execution History's Duration column for this run, then inspect each node's individual time to find the bottleneck."
+              "value": "Check Execution History's Duration column for this run, then inspect each node's individual time to find the bottleneck.",
+              "type": "string"
             }
           ]
         }

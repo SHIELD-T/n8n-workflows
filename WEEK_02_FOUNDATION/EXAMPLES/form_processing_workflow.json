@@ -120,28 +120,40 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-data-2-1",
               "name": "submission_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "process-data-2-2",
               "name": "processed_name",
-              "value": "={{ $json.body.name.trim() }}"
+              "value": "={{ $json.body.name.trim() }}",
+              "type": "string"
             },
             {
+              "id": "process-data-2-3",
               "name": "processed_email",
-              "value": "={{ $json.body.email.toLowerCase().trim() }}"
+              "value": "={{ $json.body.email.toLowerCase().trim() }}",
+              "type": "string"
             },
             {
+              "id": "process-data-2-4",
               "name": "processed_message",
-              "value": "={{ $json.body.message || 'No message provided' }}"
+              "value": "={{ $json.body.message || 'No message provided' }}",
+              "type": "string"
             },
             {
+              "id": "process-data-2-5",
               "name": "submitted_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "process-data-2-6",
               "name": "status",
-              "value": "processed"
+              "value": "processed",
+              "type": "string"
             }
           ]
         }
@@ -160,12 +172,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "format-notification-2-1",
               "name": "notification_title",
-              "value": "📝 New Form Submission"
+              "value": "📝 New Form Submission",
+              "type": "string"
             },
             {
+              "id": "format-notification-2-2",
               "name": "notification_message",
-              "value": "*Name:* {{ $json.processed_name }}\n*Email:* {{ $json.processed_email }}\n*Message:* {{ $json.processed_message }}\n*Submitted:* {{ $json.submitted_at.toDateTime().format('yyyy-MM-dd HH:mm:ss') }}\n*ID:* {{ $json.submission_id }}"
+              "value": "*Name:* {{ $json.processed_name }}\n*Email:* {{ $json.processed_email }}\n*Message:* {{ $json.processed_message }}\n*Submitted:* {{ $json.submitted_at.toDateTime().format('yyyy-MM-dd HH:mm:ss') }}\n*ID:* {{ $json.submission_id }}",
+              "type": "string"
             }
           ]
         }
@@ -184,12 +200,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "send-notification-2-1",
               "name": "notification_sent",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "send-notification-2-2",
               "name": "notification_status",
-              "value": "sent"
+              "value": "sent",
+              "type": "string"
             }
           ]
         }

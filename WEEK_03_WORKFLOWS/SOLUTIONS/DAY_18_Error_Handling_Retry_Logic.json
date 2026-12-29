@@ -47,20 +47,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "api_url",
-              "value": "https://api.nonexistent-service.com/data"
+              "value": "https://api.nonexistent-service.com/data",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "max_retries",
-              "value": 3
+              "value": 3,
+              "type": "number"
             },
             {
+              "id": "set1-3",
               "name": "retry_delay",
-              "value": 2000
+              "value": 2000,
+              "type": "number"
             },
             {
+              "id": "set1-4",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -137,8 +145,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "error_notification",
-              "value": "={{ 'API request failed after ' + $json.max_retries + ' retries: ' + ($json.error ? $json.error.message : 'unknown error') }}"
+              "value": "={{ 'API request failed after ' + $json.max_retries + ' retries: ' + ($json.error ? $json.error.message : 'unknown error') }}",
+              "type": "string"
             }
           ]
         }
@@ -157,8 +167,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "success_log",
-              "value": "={{ '✅ API request successful after ' + $now.diffTo($('Set API Configuration').item.json.start_time, 'milliseconds') + 'ms' }}"
+              "value": "={{ '✅ API request successful after ' + $now.diffTo($('Set API Configuration').item.json.start_time, 'milliseconds') + 'ms' }}",
+              "type": "string"
             }
           ]
         }

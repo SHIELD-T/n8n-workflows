@@ -79,28 +79,40 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "market",
-              "value": "REPLACE_WITH_REAL_MARKET"
+              "value": "REPLACE_WITH_REAL_MARKET",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "named_partner",
-              "value": "REPLACE_WITH_REAL_COMPANY_NAME"
+              "value": "REPLACE_WITH_REAL_COMPANY_NAME",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "pricing_reconciled_with_week_12",
-              "value": true
+              "value": true,
+              "type": "boolean"
             },
             {
+              "id": "set1-4",
               "name": "outreach_message_drafted",
-              "value": true
+              "value": true,
+              "type": "boolean"
             },
             {
+              "id": "set1-5",
               "name": "content_piece_written",
-              "value": true
+              "value": true,
+              "type": "boolean"
             },
             {
+              "id": "set1-6",
               "name": "plan_finalized_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

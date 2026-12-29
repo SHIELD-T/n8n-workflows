@@ -153,31 +153,41 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-sync-process-1",
               "name": "sync_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-sync-process-2",
               "name": "sync_type",
-              "value": "={{ $json.body.sync_type || 'bidirectional' }}"
+              "value": "={{ $json.body.sync_type || 'bidirectional' }}",
+              "type": "string"
             },
             {
+              "id": "initialize-sync-process-3",
               "name": "source_system",
-              "value": "={{ $json.body.source_system }}"
+              "value": "={{ $json.body.source_system }}",
+              "type": "string"
             },
             {
+              "id": "initialize-sync-process-4",
               "name": "target_systems",
-              "value": "={{ $json.body.target_systems || ['system_b', 'system_c'] }}"
+              "value": "={{ $json.body.target_systems || ['system_b', 'system_c'] }}",
+              "type": "array"
             },
             {
+              "id": "initialize-sync-process-5",
               "name": "sync_data",
-              "value": "={{ $json.body.sync_data }}"
+              "value": "={{ $json.body.sync_data }}",
+              "type": "object"
             }
           ]
         }
       },
       "name": "Initialize Sync Process",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -205,23 +215,29 @@
         "assignments": {
           "assignments": [
             {
+              "id": "resolve-data-conflicts-1",
               "name": "conflicts",
-              "value": "={{ $json.conflicts || [] }}"
+              "value": "={{ $json.conflicts || [] }}",
+              "type": "array"
             },
             {
+              "id": "resolve-data-conflicts-2",
               "name": "resolved_data",
-              "value": "={{ $json.conflicts.length > 0 ? $json.conflict_resolution : $json.sync_data }}"
+              "value": "={{ $json.conflicts.length > 0 ? $json.conflict_resolution : $json.sync_data }}",
+              "type": "object"
             },
             {
+              "id": "resolve-data-conflicts-3",
               "name": "conflict_resolution_strategy",
-              "value": "={{ $json.conflicts.length > 0 ? 'resolved' : 'no_conflicts' }}"
+              "value": "={{ $json.conflicts.length > 0 ? 'resolved' : 'no_conflicts' }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Resolve Data Conflicts",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         900,
         300

@@ -123,19 +123,25 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-completion-status-1",
               "name": "completion_status",
-              "value": "project_complete"
+              "value": "project_complete",
+              "type": "string"
             },
             {
+              "id": "set-completion-status-2",
               "name": "completion_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-completion-status-3",
               "name": "completion_message",
-              "value": "Final project completed successfully"
+              "value": "Final project completed successfully",
+              "type": "string"
             }
           ]
         },
@@ -144,7 +150,7 @@
       "id": "set-completion-status",
       "name": "Set Completion Status",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -196,19 +202,25 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-error-status-1",
               "name": "error_status",
-              "value": "project_incomplete"
+              "value": "project_incomplete",
+              "type": "string"
             },
             {
+              "id": "set-error-status-2",
               "name": "error_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-error-status-3",
               "name": "error_message",
-              "value": "Final project not yet complete"
+              "value": "Final project not yet complete",
+              "type": "string"
             }
           ]
         },
@@ -217,7 +229,7 @@
       "id": "set-error-status",
       "name": "Set Error Status",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400

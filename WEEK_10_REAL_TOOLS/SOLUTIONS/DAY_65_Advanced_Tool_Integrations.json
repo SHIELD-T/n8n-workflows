@@ -152,20 +152,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "score1-1",
               "name": "health_score",
-              "value": "={{ 100 - ($('Service A - Weather').item.json.current_weather ? 0 : 20) - ($('Service B - Exchange Rate').item.json.rates ? 0 : 20) - ($('Service C - Quote').item.json.content ? 0 : 20) }}"
+              "value": "={{ 100 - ($('Service A - Weather').item.json.current_weather ? 0 : 20) - ($('Service B - Exchange Rate').item.json.rates ? 0 : 20) - ($('Service C - Quote').item.json.content ? 0 : 20) }}",
+              "type": "number"
             },
             {
+              "id": "score1-2",
               "name": "weather_temp",
-              "value": "={{ $('Service A - Weather').item.json.current_weather?.temperature }}"
+              "value": "={{ $('Service A - Weather').item.json.current_weather?.temperature }}",
+              "type": "number"
             },
             {
+              "id": "score1-3",
               "name": "usd_to_eur",
-              "value": "={{ $('Service B - Exchange Rate').item.json.rates?.EUR }}"
+              "value": "={{ $('Service B - Exchange Rate').item.json.rates?.EUR }}",
+              "type": "number"
             },
             {
+              "id": "score1-4",
               "name": "quote",
-              "value": "={{ $('Service C - Quote').item.json.content }}"
+              "value": "={{ $('Service C - Quote').item.json.content }}",
+              "type": "string"
             }
           ]
         }

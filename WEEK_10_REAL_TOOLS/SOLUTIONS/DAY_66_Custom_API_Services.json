@@ -80,12 +80,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "weatherSet-1",
               "name": "city",
-              "value": "={{ $json.results ? $json.results[0].name : 'unknown' }}"
+              "value": "={{ $json.results ? $json.results[0].name : 'unknown' }}",
+              "type": "string"
             },
             {
+              "id": "weatherSet-2",
               "name": "http_status",
-              "value": "={{ $json.results ? 200 : 404 }}"
+              "value": "={{ $json.results ? 200 : 404 }}",
+              "type": "number"
             }
           ]
         }
@@ -138,16 +142,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "newsSet-1",
               "name": "article_title",
-              "value": "={{ $json.articles ? $json.articles[0].title : 'no articles' }}"
+              "value": "={{ $json.articles ? $json.articles[0].title : 'no articles' }}",
+              "type": "string"
             },
             {
+              "id": "newsSet-2",
               "name": "article_url",
-              "value": "={{ $json.articles ? $json.articles[0].url : '' }}"
+              "value": "={{ $json.articles ? $json.articles[0].url : '' }}",
+              "type": "string"
             },
             {
+              "id": "newsSet-3",
               "name": "http_status",
-              "value": "={{ $json.status === 'ok' ? 200 : 401 }}"
+              "value": "={{ $json.status === 'ok' ? 200 : 401 }}",
+              "type": "number"
             }
           ]
         }

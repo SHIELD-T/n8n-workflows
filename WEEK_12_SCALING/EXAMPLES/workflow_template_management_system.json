@@ -126,35 +126,49 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "lead-gen-template-data-1",
               "name": "templateId",
-              "value": "lead-gen-template-v2.1"
+              "value": "lead-gen-template-v2.1",
+              "type": "string"
             },
             {
+              "id": "lead-gen-template-data-2",
               "name": "templateName",
-              "value": "Lead Generation Automation Suite"
+              "value": "Lead Generation Automation Suite",
+              "type": "string"
             },
             {
+              "id": "lead-gen-template-data-3",
               "name": "templateDescription",
-              "value": "Complete lead capture and nurturing system with CRM integration"
+              "value": "Complete lead capture and nurturing system with CRM integration",
+              "type": "string"
             },
             {
+              "id": "lead-gen-template-data-4",
               "name": "templateFeatures",
-              "value": "Form integration, CRM integration, Email automation, Notifications, Lead scoring"
+              "value": "Form integration, CRM integration, Email automation, Notifications, Lead scoring",
+              "type": "string"
             },
             {
+              "id": "lead-gen-template-data-5",
               "name": "templatePrice",
-              "value": "997"
+              "value": "997",
+              "type": "string"
             },
             {
+              "id": "lead-gen-template-data-6",
               "name": "setupTime",
-              "value": "1 week"
+              "value": "1 week",
+              "type": "string"
             },
             {
+              "id": "lead-gen-template-data-7",
               "name": "customizationOptions",
-              "value": "Form source, CRM system, Email service, Notification channel"
+              "value": "Form source, CRM system, Email service, Notification channel",
+              "type": "string"
             }
           ]
         },
@@ -163,7 +177,7 @@
       "id": "lead-gen-template-data",
       "name": "Lead Gen Template Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -171,35 +185,49 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "customer-support-template-data-1",
               "name": "templateId",
-              "value": "customer-support-template-v1.8"
+              "value": "customer-support-template-v1.8",
+              "type": "string"
             },
             {
+              "id": "customer-support-template-data-2",
               "name": "templateName",
-              "value": "Customer Support Automation Suite"
+              "value": "Customer Support Automation Suite",
+              "type": "string"
             },
             {
+              "id": "customer-support-template-data-3",
               "name": "templateDescription",
-              "value": "Automated customer support and ticket management system"
+              "value": "Automated customer support and ticket management system",
+              "type": "string"
             },
             {
+              "id": "customer-support-template-data-4",
               "name": "templateFeatures",
-              "value": "Multi-channel support, AI classification, Automated responses, Escalation management"
+              "value": "Multi-channel support, AI classification, Automated responses, Escalation management",
+              "type": "string"
             },
             {
+              "id": "customer-support-template-data-5",
               "name": "templatePrice",
-              "value": "1497"
+              "value": "1497",
+              "type": "string"
             },
             {
+              "id": "customer-support-template-data-6",
               "name": "setupTime",
-              "value": "2 weeks"
+              "value": "2 weeks",
+              "type": "string"
             },
             {
+              "id": "customer-support-template-data-7",
               "name": "customizationOptions",
-              "value": "Support channel, Ticket system, AI model, Escalation rules"
+              "value": "Support channel, Ticket system, AI model, Escalation rules",
+              "type": "string"
             }
           ]
         },
@@ -208,7 +236,7 @@
       "id": "customer-support-template-data",
       "name": "Customer Support Template Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -216,35 +244,49 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "content-management-template-data-1",
               "name": "templateId",
-              "value": "content-management-template-v2.3"
+              "value": "content-management-template-v2.3",
+              "type": "string"
             },
             {
+              "id": "content-management-template-data-2",
               "name": "templateName",
-              "value": "Content Management Automation Suite"
+              "value": "Content Management Automation Suite",
+              "type": "string"
             },
             {
+              "id": "content-management-template-data-3",
               "name": "templateDescription",
-              "value": "Automated content creation and distribution system"
+              "value": "Automated content creation and distribution system",
+              "type": "string"
             },
             {
+              "id": "content-management-template-data-4",
               "name": "templateFeatures",
-              "value": "AI content generation, Multi-platform publishing, Social media automation, Analytics"
+              "value": "AI content generation, Multi-platform publishing, Social media automation, Analytics",
+              "type": "string"
             },
             {
+              "id": "content-management-template-data-5",
               "name": "templatePrice",
-              "value": "1297"
+              "value": "1297",
+              "type": "string"
             },
             {
+              "id": "content-management-template-data-6",
               "name": "setupTime",
-              "value": "1.5 weeks"
+              "value": "1.5 weeks",
+              "type": "string"
             },
             {
+              "id": "content-management-template-data-7",
               "name": "customizationOptions",
-              "value": "Content type, AI model, Publishing platforms, Social channels"
+              "value": "Content type, AI model, Publishing platforms, Social channels",
+              "type": "string"
             }
           ]
         },
@@ -253,7 +295,7 @@
       "id": "content-management-template-data",
       "name": "Content Management Template Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         600

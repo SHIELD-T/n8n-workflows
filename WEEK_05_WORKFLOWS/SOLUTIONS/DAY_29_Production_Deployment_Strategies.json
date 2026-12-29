@@ -50,20 +50,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "deployment_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "deployment_type",
-              "value": "blue_green"
+              "value": "blue_green",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "workflow_version",
-              "value": "={{ $json.body.version }}"
+              "value": "={{ $json.body.version }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -183,8 +191,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "deployment_duration",
-              "value": "={{ $now.diffTo($('Initialize Deployment').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Deployment').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -203,8 +213,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "rollback_reason",
-              "value": "Green environment health check did not return 200"
+              "value": "Green environment health check did not return 200",
+              "type": "string"
             }
           ]
         }
@@ -223,8 +235,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "error",
-              "value": "deployment_type must be blue_green and workflow_version must be present"
+              "value": "deployment_type must be blue_green and workflow_version must be present",
+              "type": "string"
             }
           ]
         }

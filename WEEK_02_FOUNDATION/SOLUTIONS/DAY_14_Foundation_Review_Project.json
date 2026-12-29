@@ -70,16 +70,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "processed_data",
-              "value": "={{ $json.body.data.trim().toUpperCase() }}"
+              "value": "={{ $json.body.data.trim().toUpperCase() }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "processed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "status",
-              "value": "processed"
+              "value": "processed",
+              "type": "string"
             }
           ]
         }
@@ -147,16 +153,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "error_type",
-              "value": "API_INTEGRATION_ERROR"
+              "value": "API_INTEGRATION_ERROR",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "error_message",
-              "value": "External API call failed"
+              "value": "External API call failed",
+              "type": "string"
             },
             {
+              "id": "set2-3",
               "name": "error_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -194,8 +206,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "success_logged_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -233,8 +247,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             }
           ]
         }

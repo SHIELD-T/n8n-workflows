@@ -93,20 +93,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "name",
-              "value": "={{ $json.body.name }}"
+              "value": "={{ $json.body.name }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "email",
-              "value": "={{ $json.body.email }}"
+              "value": "={{ $json.body.email }}",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "lead_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') + Math.floor(Math.random() * 1000) }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') + Math.floor(Math.random() * 1000) }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "lead_score",
-              "value": "={{ Math.floor(Math.random() * 100) }}"
+              "value": "={{ Math.floor(Math.random() * 100) }}",
+              "type": "number"
             }
           ]
         }
@@ -125,8 +133,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set6-1",
               "name": "priority",
-              "value": "={{ $json.lead_score > 70 ? 'high' : ($json.lead_score > 40 ? 'medium' : 'low') }}"
+              "value": "={{ $json.lead_score > 70 ? 'high' : ($json.lead_score > 40 ? 'medium' : 'low') }}",
+              "type": "string"
             }
           ]
         },
@@ -146,8 +156,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "is_duplicate",
-              "value": "={{ $json.email === 'duplicate@test.com' }}"
+              "value": "={{ $json.email === 'duplicate@test.com' }}",
+              "type": "boolean"
             }
           ]
         },
@@ -200,8 +212,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "outcome",
-              "value": "duplicate_lead_rejected"
+              "value": "duplicate_lead_rejected",
+              "type": "string"
             }
           ]
         }
@@ -237,12 +251,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "assigned_rep",
-              "value": "={{ $json.priority === 'high' ? 'senior-sales@company.com' : 'sales-team@company.com' }}"
+              "value": "={{ $json.priority === 'high' ? 'senior-sales@company.com' : 'sales-team@company.com' }}",
+              "type": "string"
             },
             {
+              "id": "set4-2",
               "name": "follow_up_time",
-              "value": "={{ $now.plus({ hours: 1 }) }}"
+              "value": "={{ $now.plus({ hours: 1 }).toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -261,8 +279,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "error",
-              "value": "Missing required name or email"
+              "value": "Missing required name or email",
+              "type": "string"
             }
           ]
         }

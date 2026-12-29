@@ -91,27 +91,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-progress-data-1",
               "name": "student_id",
-              "value": "={{ $json.body.student_id }}"
+              "value": "={{ $json.body.student_id }}",
+              "type": "string"
             },
             {
+              "id": "set-progress-data-2",
               "name": "lesson_completed",
-              "value": "={{ $json.body.lesson_name }}"
+              "value": "={{ $json.body.lesson_name }}",
+              "type": "string"
             },
             {
+              "id": "set-progress-data-3",
               "name": "completion_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-progress-data-4",
               "name": "progress_percentage",
-              "value": "={{ $json.body.progress_percentage }}"
+              "value": "={{ $json.body.progress_percentage }}",
+              "type": "number"
             },
             {
+              "id": "set-progress-data-5",
               "name": "learning_notes",
-              "value": "={{ $json.body.learning_notes }}"
+              "value": "={{ $json.body.learning_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -120,7 +130,7 @@
       "id": "set-progress-data",
       "name": "Set Progress Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

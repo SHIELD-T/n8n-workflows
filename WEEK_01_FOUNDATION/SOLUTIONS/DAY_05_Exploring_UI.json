@@ -67,8 +67,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "cleaned_data",
-              "value": "={{ $json.data.trim().toLowerCase() }}"
+              "value": "={{ $json.data.trim().toLowerCase() }}",
+              "type": "string"
             }
           ]
         }
@@ -87,8 +89,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "processed_data",
-              "value": "={{ $json.cleaned_data.split(' ').length }}"
+              "value": "={{ $json.cleaned_data.split(' ').length }}",
+              "type": "number"
             }
           ]
         }
@@ -107,8 +111,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "error",
-              "value": "Input data is empty"
+              "value": "Input data is empty",
+              "type": "string"
             }
           ]
         }
@@ -162,8 +168,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "priority",
-              "value": "HIGH"
+              "value": "HIGH",
+              "type": "string"
             }
           ]
         }
@@ -182,8 +190,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "priority",
-              "value": "NORMAL"
+              "value": "NORMAL",
+              "type": "string"
             }
           ]
         }
@@ -236,12 +246,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set6-1",
               "name": "report_id",
-              "value": "={{ $now.format('yyyy-MM-dd-HH') }}"
+              "value": "={{ $now.format('yyyy-MM-dd-HH') }}",
+              "type": "string"
             },
             {
+              "id": "set6-2",
               "name": "status",
-              "value": "Completed"
+              "value": "Completed",
+              "type": "string"
             }
           ]
         }

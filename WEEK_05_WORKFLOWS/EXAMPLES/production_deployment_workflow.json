@@ -166,24 +166,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-deployment-1",
               "name": "deployment_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-deployment-2",
               "name": "deployment_type",
-              "value": "blue_green"
+              "value": "blue_green",
+              "type": "string"
             },
             {
+              "id": "initialize-deployment-3",
               "name": "workflow_version",
-              "value": "={{ $json.body.version || 'latest' }}"
+              "value": "={{ $json.body.version || 'latest' }}",
+              "type": "string"
             },
             {
+              "id": "initialize-deployment-4",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-deployment-5",
               "name": "environments",
-              "value": "={{ ['blue', 'green'] }}"
+              "value": "={{ ['blue', 'green'] }}",
+              "type": "array"
             }
           ]
         }
@@ -347,20 +357,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "deployment-success-1",
               "name": "deployment_status",
-              "value": "success"
+              "value": "success",
+              "type": "string"
             },
             {
+              "id": "deployment-success-2",
               "name": "completion_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "deployment-success-3",
               "name": "deployment_duration",
-              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "type": "number"
             },
             {
+              "id": "deployment-success-4",
               "name": "success_report",
-              "value": "={{ { \"deployment_id\": $json.deployment_id, \"status\": \"success\", \"workflow_version\": $json.workflow_version, \"deployment_type\": $json.deployment_type, \"duration\": $json.deployment_duration, \"completed_at\": $json.completion_time } }}"
+              "value": "={{ { \"deployment_id\": $json.deployment_id, \"status\": \"success\", \"workflow_version\": $json.workflow_version, \"deployment_type\": $json.deployment_type, \"duration\": $json.deployment_duration, \"completed_at\": $json.completion_time } }}",
+              "type": "object"
             }
           ]
         }
@@ -399,12 +417,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-health-check-failure-1",
               "name": "health_check_error",
-              "value": "={{ { \"error_type\": \"health_check_failed\", \"deployment_id\": $json.deployment_id, \"environment\": \"green\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"health_check_failed\", \"deployment_id\": $json.deployment_id, \"environment\": \"green\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-health-check-failure-2",
               "name": "rollback_triggered",
-              "value": true
+              "value": true,
+              "type": "boolean"
             }
           ]
         }
@@ -455,12 +477,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-validation-error-1",
               "name": "validation_error",
-              "value": "={{ { \"error_type\": \"deployment_validation\", \"deployment_id\": $json.deployment_id, \"message\": \"Invalid deployment request\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"deployment_validation\", \"deployment_id\": $json.deployment_id, \"message\": \"Invalid deployment request\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-validation-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"deployment_id\": $json.deployment_id, \"message\": \"Deployment validation failed\" } }}"
+              "value": "={{ { \"status\": \"error\", \"deployment_id\": $json.deployment_id, \"message\": \"Deployment validation failed\" } }}",
+              "type": "object"
             }
           ]
         }

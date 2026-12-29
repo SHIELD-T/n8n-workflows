@@ -98,43 +98,59 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-business-data-1",
               "name": "business_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "process-business-data-2",
               "name": "business_name",
-              "value": "={{ $json.body.business_name }}"
+              "value": "={{ $json.body.business_name }}",
+              "type": "string"
             },
             {
+              "id": "process-business-data-3",
               "name": "business_type",
-              "value": "={{ $json.body.business_type }}"
+              "value": "={{ $json.body.business_type }}",
+              "type": "string"
             },
             {
+              "id": "process-business-data-4",
               "name": "industry",
-              "value": "={{ $json.body.industry }}"
+              "value": "={{ $json.body.industry }}",
+              "type": "string"
             },
             {
+              "id": "process-business-data-5",
               "name": "business_size",
-              "value": "={{ $json.body.business_size }}"
+              "value": "={{ $json.body.business_size }}",
+              "type": "string"
             },
             {
+              "id": "process-business-data-6",
               "name": "revenue",
-              "value": "={{ $json.body.revenue }}"
+              "value": "={{ $json.body.revenue }}",
+              "type": "string"
             },
             {
+              "id": "process-business-data-7",
               "name": "growth_stage",
-              "value": "={{ $json.body.growth_stage }}"
+              "value": "={{ $json.body.growth_stage }}",
+              "type": "string"
             },
             {
+              "id": "process-business-data-8",
               "name": "automation_needs",
-              "value": "={{ $json.body.automation_needs }}"
+              "value": "={{ $json.body.automation_needs }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Process Business Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

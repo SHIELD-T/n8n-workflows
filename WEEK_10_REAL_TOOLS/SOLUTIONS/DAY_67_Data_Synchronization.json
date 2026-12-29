@@ -222,8 +222,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "conflictCheck-1",
               "name": "winner",
-              "value": "={{ $json.notion_last_updated > $json.airtable_last_updated ? 'notion' : 'airtable' }}"
+              "value": "={{ $json.notion_last_updated > $json.airtable_last_updated ? 'notion' : 'airtable' }}",
+              "type": "string"
             }
           ]
         }

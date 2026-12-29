@@ -104,16 +104,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "gmail-extract-1",
               "name": "email_from",
-              "value": "={{ $json.from?.value?.[0]?.address || $json.from }}"
+              "value": "={{ $json.from?.value?.[0]?.address || $json.from }}",
+              "type": "string"
             },
             {
+              "id": "gmail-extract-2",
               "name": "email_subject",
-              "value": "={{ $json.subject || '(no subject)' }}"
+              "value": "={{ $json.subject || '(no subject)' }}",
+              "type": "string"
             },
             {
+              "id": "gmail-extract-3",
               "name": "email_body",
-              "value": "={{ $json.text || $json.snippet }}"
+              "value": "={{ $json.text || $json.snippet }}",
+              "type": "string"
             }
           ]
         }
@@ -163,20 +169,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "parse-classification-1",
               "name": "urgency",
-              "value": "={{ JSON.parse($json.choices[0].message.content).urgency }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).urgency }}",
+              "type": "string"
             },
             {
+              "id": "parse-classification-2",
               "name": "ai_summary",
-              "value": "={{ JSON.parse($json.choices[0].message.content).summary }}"
+              "value": "={{ JSON.parse($json.choices[0].message.content).summary }}",
+              "type": "string"
             },
             {
+              "id": "parse-classification-3",
               "name": "email_from",
-              "value": "={{ $('Extract Email Fields').item.json.email_from }}"
+              "value": "={{ $('Extract Email Fields').item.json.email_from }}",
+              "type": "string"
             },
             {
+              "id": "parse-classification-4",
               "name": "email_subject",
-              "value": "={{ $('Extract Email Fields').item.json.email_subject }}"
+              "value": "={{ $('Extract Email Fields').item.json.email_subject }}",
+              "type": "string"
             }
           ]
         }
@@ -354,12 +368,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "skip-no-attendees-1",
               "name": "skipped_reason",
-              "value": "No attendees on this event -- treated as a personal reminder, not a meeting."
+              "value": "No attendees on this event -- treated as a personal reminder, not a meeting.",
+              "type": "string"
             },
             {
+              "id": "skip-no-attendees-2",
               "name": "event_summary",
-              "value": "={{ $json.summary }}"
+              "value": "={{ $json.summary }}",
+              "type": "string"
             }
           ]
         }

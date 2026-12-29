@@ -50,20 +50,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "name",
-              "value": "={{ $json.body.name || 'Anonymous' }}"
+              "value": "={{ $json.body.name || 'Anonymous' }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "email",
-              "value": "={{ $json.body.email || 'No email provided' }}"
+              "value": "={{ $json.body.email || 'No email provided' }}",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "message",
-              "value": "={{ $json.body.message || 'No message provided' }}"
+              "value": "={{ $json.body.message || 'No message provided' }}",
+              "type": "string"
             },
             {
+              "id": "set1-4",
               "name": "submitted_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -82,8 +90,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "telegram_message",
-              "value": "=*Name:* {{ $json.name }}\\n*Email:* {{ $json.email }}\\n*Message:* {{ $json.message }}\\n*Submitted:* {{ $json.submitted_at }}"
+              "value": "=*Name:* {{ $json.name }}\\n*Email:* {{ $json.email }}\\n*Message:* {{ $json.message }}\\n*Submitted:* {{ $json.submitted_at }}",
+              "type": "string"
             }
           ]
         }

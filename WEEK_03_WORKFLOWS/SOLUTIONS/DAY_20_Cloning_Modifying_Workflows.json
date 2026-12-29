@@ -62,12 +62,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "api_url",
-              "value": "https://jsonplaceholder.typicode.com/users"
+              "value": "https://jsonplaceholder.typicode.com/users",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "batch_size",
-              "value": 5
+              "value": 5,
+              "type": "number"
             }
           ]
         }
@@ -134,16 +138,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "name",
-              "value": "={{ $json.name }}"
+              "value": "={{ $json.name }}",
+              "type": "string"
             },
             {
+              "id": "set2-2",
               "name": "email",
-              "value": "={{ $json.email }}"
+              "value": "={{ $json.email }}",
+              "type": "string"
             },
             {
+              "id": "set2-3",
               "name": "company_name",
-              "value": "={{ $json.company ? $json.company.name : '' }}"
+              "value": "={{ $json.company ? $json.company.name : '' }}",
+              "type": "string"
             }
           ]
         }
@@ -162,8 +172,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "error",
-              "value": "API response was empty or invalid"
+              "value": "API response was empty or invalid",
+              "type": "string"
             }
           ]
         }

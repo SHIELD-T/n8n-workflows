@@ -227,24 +227,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-optimization-1",
               "name": "optimization_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-2",
               "name": "workflow_name",
-              "value": "={{ $json.body.workflow_name || 'sample_workflow' }}"
+              "value": "={{ $json.body.workflow_name || 'sample_workflow' }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-3",
               "name": "optimization_type",
-              "value": "performance"
+              "value": "performance",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-4",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-optimization-5",
               "name": "optimization_targets",
-              "value": "={{ ['execution_time', 'memory_usage', 'cpu_usage', 'error_rate'] }}"
+              "value": "={{ ['execution_time', 'memory_usage', 'cpu_usage', 'error_rate'] }}",
+              "type": "array"
             }
           ]
         }
@@ -288,24 +298,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-performance-metrics-1",
               "name": "avg_execution_time",
-              "value": "={{ $json.avg_execution_time_ms }}"
+              "value": "={{ $json.avg_execution_time_ms }}",
+              "type": "number"
             },
             {
+              "id": "process-performance-metrics-2",
               "name": "memory_usage",
-              "value": "={{ $json.memory_usage_mb }}"
+              "value": "={{ $json.memory_usage_mb }}",
+              "type": "number"
             },
             {
+              "id": "process-performance-metrics-3",
               "name": "cpu_usage",
-              "value": "={{ $json.cpu_usage_percentage }}"
+              "value": "={{ $json.cpu_usage_percentage }}",
+              "type": "number"
             },
             {
+              "id": "process-performance-metrics-4",
               "name": "error_rate",
-              "value": "={{ $json.error_rate_percentage }}"
+              "value": "={{ $json.error_rate_percentage }}",
+              "type": "number"
             },
             {
+              "id": "process-performance-metrics-5",
               "name": "optimization_score",
-              "value": "={{ Math.round((100 - $json.avg_execution_time_ms / 100) * 0.3 + (100 - $json.memory_usage_mb) * 0.25 + (100 - $json.cpu_usage_percentage) * 0.25 + (100 - $json.error_rate_percentage) * 0.2) }}"
+              "value": "={{ Math.round((100 - $json.avg_execution_time_ms / 100) * 0.3 + (100 - $json.memory_usage_mb) * 0.25 + (100 - $json.cpu_usage_percentage) * 0.25 + (100 - $json.error_rate_percentage) * 0.2) }}",
+              "type": "number"
             }
           ]
         }
@@ -434,24 +454,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "analyze-optimization-results-1",
               "name": "execution_improvement",
-              "value": "={{ $json.execution_time_improvement_percentage }}"
+              "value": "={{ $json.execution_time_improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "analyze-optimization-results-2",
               "name": "memory_improvement",
-              "value": "={{ $json.memory_usage_improvement_percentage }}"
+              "value": "={{ $json.memory_usage_improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "analyze-optimization-results-3",
               "name": "cpu_improvement",
-              "value": "={{ $json.cpu_usage_improvement_percentage }}"
+              "value": "={{ $json.cpu_usage_improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "analyze-optimization-results-4",
               "name": "error_improvement",
-              "value": "={{ $json.error_rate_improvement_percentage }}"
+              "value": "={{ $json.error_rate_improvement_percentage }}",
+              "type": "number"
             },
             {
+              "id": "analyze-optimization-results-5",
               "name": "overall_improvement",
-              "value": "={{ Math.round(($json.execution_time_improvement_percentage + $json.memory_usage_improvement_percentage + $json.cpu_usage_improvement_percentage + $json.error_rate_improvement_percentage) / 4) }}"
+              "value": "={{ Math.round(($json.execution_time_improvement_percentage + $json.memory_usage_improvement_percentage + $json.cpu_usage_improvement_percentage + $json.error_rate_improvement_percentage) / 4) }}",
+              "type": "number"
             }
           ]
         }
@@ -470,12 +500,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-optimization-report-1",
               "name": "optimization_report",
-              "value": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"optimization_type\": $json.optimization_type, \"start_time\": $json.start_time, \"initial_score\": $json.optimization_score, \"execution_improvement\": $json.execution_improvement, \"memory_improvement\": $json.memory_improvement, \"cpu_improvement\": $json.cpu_improvement, \"error_improvement\": $json.error_improvement, \"overall_improvement\": $json.overall_improvement, \"optimization_targets\": $json.optimization_targets, \"completed_at\": $now } }}"
+              "value": "={{ { \"optimization_id\": $json.optimization_id, \"workflow_name\": $json.workflow_name, \"optimization_type\": $json.optimization_type, \"start_time\": $json.start_time, \"initial_score\": $json.optimization_score, \"execution_improvement\": $json.execution_improvement, \"memory_improvement\": $json.memory_improvement, \"cpu_improvement\": $json.cpu_improvement, \"error_improvement\": $json.error_improvement, \"overall_improvement\": $json.overall_improvement, \"optimization_targets\": $json.optimization_targets, \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-optimization-report-2",
               "name": "optimization_status",
-              "value": "completed"
+              "value": "completed",
+              "type": "string"
             }
           ]
         }
@@ -546,12 +580,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-optimization-error-1",
               "name": "optimization_error",
-              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_id\": $json.optimization_id, \"message\": \"Workflow optimization failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_id\": $json.optimization_id, \"message\": \"Workflow optimization failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-optimization-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"optimization_id\": $json.optimization_id, \"message\": \"Workflow optimization error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"optimization_id\": $json.optimization_id, \"message\": \"Workflow optimization error\" } }}",
+              "type": "object"
             }
           ]
         }

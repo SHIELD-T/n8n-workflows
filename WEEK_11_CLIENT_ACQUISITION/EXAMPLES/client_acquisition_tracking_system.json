@@ -91,27 +91,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-acquisition-data-1",
               "name": "client_id",
-              "value": "={{ $json.body.client_id }}"
+              "value": "={{ $json.body.client_id }}",
+              "type": "string"
             },
             {
+              "id": "set-acquisition-data-2",
               "name": "acquisition_source",
-              "value": "={{ $json.body.acquisition_source }}"
+              "value": "={{ $json.body.acquisition_source }}",
+              "type": "string"
             },
             {
+              "id": "set-acquisition-data-3",
               "name": "acquisition_status",
-              "value": "={{ $json.body.acquisition_status }}"
+              "value": "={{ $json.body.acquisition_status }}",
+              "type": "string"
             },
             {
+              "id": "set-acquisition-data-4",
               "name": "acquisition_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-acquisition-data-5",
               "name": "acquisition_notes",
-              "value": "={{ $json.body.acquisition_notes }}"
+              "value": "={{ $json.body.acquisition_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -120,7 +130,7 @@
       "id": "set-acquisition-data",
       "name": "Set Acquisition Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

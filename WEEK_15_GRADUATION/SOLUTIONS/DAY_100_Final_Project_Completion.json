@@ -64,16 +64,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "report-1",
               "name": "capstone_project",
-              "value": "REPLACE_WITH_WORKFLOW_NAME"
+              "value": "REPLACE_WITH_WORKFLOW_NAME",
+              "type": "string"
             },
             {
+              "id": "report-2",
               "name": "ran_successfully",
-              "value": true
+              "value": true,
+              "type": "boolean"
             },
             {
+              "id": "report-3",
               "name": "completed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

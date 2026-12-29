@@ -97,16 +97,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "intake-validation-error-1",
               "name": "status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             },
             {
+              "id": "intake-validation-error-2",
               "name": "message",
-              "value": "Request must include a non-empty 'items' array."
+              "value": "Request must include a non-empty 'items' array.",
+              "type": "string"
             },
             {
+              "id": "intake-validation-error-3",
               "name": "workflow",
-              "value": "AI Capstone System - Intake"
+              "value": "AI Capstone System - Intake",
+              "type": "string"
             }
           ]
         }
@@ -125,20 +131,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "init-intake-batch-1",
               "name": "intake_id",
-              "value": "={{ $now.format('yyyyLLddHHmmss') }}"
+              "value": "={{ $now.format('yyyyLLddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "init-intake-batch-2",
               "name": "items",
-              "value": "={{ $json.body.items }}"
+              "value": "={{ $json.body.items }}",
+              "type": "array"
             },
             {
+              "id": "init-intake-batch-3",
               "name": "total_item_count",
-              "value": "={{ $json.body.items.length }}"
+              "value": "={{ $json.body.items.length }}",
+              "type": "number"
             },
             {
+              "id": "init-intake-batch-4",
               "name": "batch_start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -265,24 +279,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "final-system-report-1",
               "name": "intake_id",
-              "value": "={{ $('Init Intake Batch').item.json.intake_id }}"
+              "value": "={{ $('Init Intake Batch').item.json.intake_id }}",
+              "type": "string"
             },
             {
+              "id": "final-system-report-2",
               "name": "total_items",
-              "value": "={{ $('Init Intake Batch').item.json.total_item_count }}"
+              "value": "={{ $('Init Intake Batch').item.json.total_item_count }}",
+              "type": "number"
             },
             {
+              "id": "final-system-report-3",
               "name": "ai_decision",
-              "value": "={{ $('Synthesize Decision').item.json.choices[0].message.content }}"
+              "value": "={{ $('Synthesize Decision').item.json.choices[0].message.content }}",
+              "type": "string"
             },
             {
+              "id": "final-system-report-4",
               "name": "reporting_status",
-              "value": "sent_to_workflow_3"
+              "value": "sent_to_workflow_3",
+              "type": "string"
             },
             {
+              "id": "final-system-report-5",
               "name": "completed_at",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -411,12 +435,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "aggregate-health-report-1",
               "name": "combined_health_report",
-              "value": "={{ { \"intake\": $('Health Check: Intake').item.json, \"process\": $('Health Check: Process').item.json, \"report\": $('Health Check: Report').item.json } }}"
+              "value": "={{ { \"intake\": $('Health Check: Intake').item.json, \"process\": $('Health Check: Process').item.json, \"report\": $('Health Check: Report').item.json } }}",
+              "type": "object"
             },
             {
+              "id": "aggregate-health-report-2",
               "name": "checked_at",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

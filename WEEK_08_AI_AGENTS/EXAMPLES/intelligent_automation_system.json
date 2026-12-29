@@ -211,27 +211,35 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-automation-system-1",
               "name": "automation_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-automation-system-2",
               "name": "automation_type",
-              "value": "intelligent"
+              "value": "intelligent",
+              "type": "string"
             },
             {
+              "id": "initialize-automation-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-automation-system-4",
               "name": "automation_targets",
-              "value": "={{ ['decision_making', 'learning', 'adaptation', 'optimization'] }}"
+              "value": "={{ ['decision_making', 'learning', 'adaptation', 'optimization'] }}",
+              "type": "array"
             }
           ]
         }
       },
       "name": "Initialize Automation System",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -379,19 +387,23 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-automation-report-1",
               "name": "automation_report",
-              "value": "={{ { \"automation_id\": $json.automation_id, \"automation_type\": $json.automation_type, \"start_time\": $json.start_time, \"automation_targets\": $json.automation_targets, \"automation_status\": { \"decision_making_status\": $json.decision_making_status, \"learning_status\": $json.learning_status, \"adaptation_status\": $json.adaptation_status, \"optimization_status\": $json.optimization_status, \"overall_performance\": $json.overall_performance }, \"ai_automation_analysis\": $json.choices[0].message.content, \"automation_results\": $json, \"optimization_status\": $('⚠️ Optimize Automation (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"automation_id\": $json.automation_id, \"automation_type\": $json.automation_type, \"start_time\": $json.start_time, \"automation_targets\": $json.automation_targets, \"automation_status\": { \"decision_making_status\": $json.decision_making_status, \"learning_status\": $json.learning_status, \"adaptation_status\": $json.adaptation_status, \"optimization_status\": $json.optimization_status, \"overall_performance\": $json.overall_performance }, \"ai_automation_analysis\": $json.choices[0].message.content, \"automation_results\": $json, \"optimization_status\": $('⚠️ Optimize Automation (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-automation-report-2",
               "name": "success_message",
-              "value": "✅ Intelligent automation completed successfully"
+              "value": "✅ Intelligent automation completed successfully",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Generate Automation Report",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         2220,
         300
@@ -435,19 +447,23 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-automation-error-1",
               "name": "automation_error",
-              "value": "={{ { \"error_type\": \"automation_failed\", \"automation_id\": $json.automation_id, \"message\": \"Intelligent automation failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"automation_failed\", \"automation_id\": $json.automation_id, \"message\": \"Intelligent automation failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-automation-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"automation_id\": $json.automation_id, \"message\": \"Intelligent automation workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"automation_id\": $json.automation_id, \"message\": \"Intelligent automation workflow error\" } }}",
+              "type": "object"
             }
           ]
         }
       },
       "name": "Handle Automation Error",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         500,
         500

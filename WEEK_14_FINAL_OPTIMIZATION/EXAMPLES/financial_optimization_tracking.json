@@ -125,39 +125,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "revenue-optimization-data-1",
               "name": "financialOptimizationName",
-              "value": "Revenue Optimization Strategy"
+              "value": "Revenue Optimization Strategy",
+              "type": "string"
             },
             {
+              "id": "revenue-optimization-data-2",
               "name": "financialOptimizationDescription",
-              "value": "Optimize pricing strategies, billing processes, and revenue recognition"
+              "value": "Optimize pricing strategies, billing processes, and revenue recognition",
+              "type": "string"
             },
             {
+              "id": "revenue-optimization-data-3",
               "name": "currentRevenueMetrics",
-              "value": "Average deal size: $2,500, Pricing consistency: 70%, Price realization: 85%"
+              "value": "Average deal size: $2,500, Pricing consistency: 70%, Price realization: 85%",
+              "type": "string"
             },
             {
+              "id": "revenue-optimization-data-4",
               "name": "revenueOptimizationGoals",
-              "value": "Deal size: $3,500, Consistency: 95%, Realization: 95%"
+              "value": "Deal size: $3,500, Consistency: 95%, Realization: 95%",
+              "type": "string"
             },
             {
+              "id": "revenue-optimization-data-5",
               "name": "revenueOptimizationStrategies",
-              "value": "Value-based pricing, Dynamic pricing, Tiered pricing, Pricing automation"
+              "value": "Value-based pricing, Dynamic pricing, Tiered pricing, Pricing automation",
+              "type": "string"
             },
             {
+              "id": "revenue-optimization-data-6",
               "name": "expectedRevenueImprovements",
-              "value": "40% deal size increase, 36% consistency improvement, 12% realization improvement"
+              "value": "40% deal size increase, 36% consistency improvement, 12% realization improvement",
+              "type": "string"
             },
             {
+              "id": "revenue-optimization-data-7",
               "name": "revenueImplementationTimeline",
-              "value": "3 months"
+              "value": "3 months",
+              "type": "string"
             },
             {
+              "id": "revenue-optimization-data-8",
               "name": "revenueSuccessMetrics",
-              "value": "Deal size, Pricing consistency, Price realization, Revenue per customer"
+              "value": "Deal size, Pricing consistency, Price realization, Revenue per customer",
+              "type": "string"
             }
           ]
         },
@@ -166,7 +182,7 @@
       "id": "revenue-optimization-data",
       "name": "Revenue Optimization Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         200
@@ -174,39 +190,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "cost-optimization-data-1",
               "name": "financialOptimizationName",
-              "value": "Cost Optimization Strategy"
+              "value": "Cost Optimization Strategy",
+              "type": "string"
             },
             {
+              "id": "cost-optimization-data-2",
               "name": "financialOptimizationDescription",
-              "value": "Optimize operational costs, resource utilization, and efficiency"
+              "value": "Optimize operational costs, resource utilization, and efficiency",
+              "type": "string"
             },
             {
+              "id": "cost-optimization-data-3",
               "name": "currentCostMetrics",
-              "value": "Operational efficiency: 75%, Cost per transaction: $50, Resource utilization: 70%"
+              "value": "Operational efficiency: 75%, Cost per transaction: $50, Resource utilization: 70%",
+              "type": "string"
             },
             {
+              "id": "cost-optimization-data-4",
               "name": "costOptimizationGoals",
-              "value": "Efficiency: 90%, Cost: $30, Utilization: 85%"
+              "value": "Efficiency: 90%, Cost: $30, Utilization: 85%",
+              "type": "string"
             },
             {
+              "id": "cost-optimization-data-5",
               "name": "costOptimizationStrategies",
-              "value": "Process automation, Resource optimization, Waste reduction, Efficiency monitoring"
+              "value": "Process automation, Resource optimization, Waste reduction, Efficiency monitoring",
+              "type": "string"
             },
             {
+              "id": "cost-optimization-data-6",
               "name": "expectedCostImprovements",
-              "value": "20% efficiency improvement, 40% cost reduction, 21% utilization improvement"
+              "value": "20% efficiency improvement, 40% cost reduction, 21% utilization improvement",
+              "type": "string"
             },
             {
+              "id": "cost-optimization-data-7",
               "name": "costImplementationTimeline",
-              "value": "2 months"
+              "value": "2 months",
+              "type": "string"
             },
             {
+              "id": "cost-optimization-data-8",
               "name": "costSuccessMetrics",
-              "value": "Operational efficiency, Cost per transaction, Resource utilization, Waste reduction"
+              "value": "Operational efficiency, Cost per transaction, Resource utilization, Waste reduction",
+              "type": "string"
             }
           ]
         },
@@ -215,7 +247,7 @@
       "id": "cost-optimization-data",
       "name": "Cost Optimization Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         400
@@ -223,39 +255,55 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "cash-flow-optimization-data-1",
               "name": "financialOptimizationName",
-              "value": "Cash Flow Optimization Strategy"
+              "value": "Cash Flow Optimization Strategy",
+              "type": "string"
             },
             {
+              "id": "cash-flow-optimization-data-2",
               "name": "financialOptimizationDescription",
-              "value": "Optimize working capital, cash flow timing, and liquidity management"
+              "value": "Optimize working capital, cash flow timing, and liquidity management",
+              "type": "string"
             },
             {
+              "id": "cash-flow-optimization-data-3",
               "name": "currentCashFlowMetrics",
-              "value": "Cash conversion cycle: 45 days, Working capital ratio: 1.5, Visibility: Weekly"
+              "value": "Cash conversion cycle: 45 days, Working capital ratio: 1.5, Visibility: Weekly",
+              "type": "string"
             },
             {
+              "id": "cash-flow-optimization-data-4",
               "name": "cashFlowOptimizationGoals",
-              "value": "Cycle: 25 days, Ratio: 2.0, Visibility: Real-time"
+              "value": "Cycle: 25 days, Ratio: 2.0, Visibility: Real-time",
+              "type": "string"
             },
             {
+              "id": "cash-flow-optimization-data-5",
               "name": "cashFlowOptimizationStrategies",
-              "value": "Receivables management, Payables optimization, Inventory management, Cash monitoring"
+              "value": "Receivables management, Payables optimization, Inventory management, Cash monitoring",
+              "type": "string"
             },
             {
+              "id": "cash-flow-optimization-data-6",
               "name": "expectedCashFlowImprovements",
-              "value": "44% cycle reduction, 33% ratio improvement, Real-time visibility"
+              "value": "44% cycle reduction, 33% ratio improvement, Real-time visibility",
+              "type": "string"
             },
             {
+              "id": "cash-flow-optimization-data-7",
               "name": "cashFlowImplementationTimeline",
-              "value": "1 month"
+              "value": "1 month",
+              "type": "string"
             },
             {
+              "id": "cash-flow-optimization-data-8",
               "name": "cashFlowSuccessMetrics",
-              "value": "Cash conversion cycle, Working capital ratio, Cash flow visibility, Forecasting accuracy"
+              "value": "Cash conversion cycle, Working capital ratio, Cash flow visibility, Forecasting accuracy",
+              "type": "string"
             }
           ]
         },
@@ -264,7 +312,7 @@
       "id": "cash-flow-optimization-data",
       "name": "Cash Flow Optimization Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         680,
         600

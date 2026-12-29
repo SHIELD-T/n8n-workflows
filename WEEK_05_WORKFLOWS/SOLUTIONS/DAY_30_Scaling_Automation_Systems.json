@@ -50,12 +50,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "request_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "current_load",
-              "value": "={{ $json.body.load_percentage }}"
+              "value": "={{ $json.body.load_percentage }}",
+              "type": "number"
             }
           ]
         }

@@ -106,20 +106,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-end-to-end-system-1",
               "name": "system_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-end-to-end-system-2",
               "name": "system_type",
-              "value": "end_to_end"
+              "value": "end_to_end",
+              "type": "string"
             },
             {
+              "id": "initialize-end-to-end-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-end-to-end-system-4",
               "name": "integration_points",
-              "value": "={{ ['input', 'processing', 'output', 'notification'] }}"
+              "value": "={{ ['input', 'processing', 'output', 'notification'] }}",
+              "type": "array"
             }
           ]
         }
@@ -138,16 +146,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "input-data-collection-1",
               "name": "input_data",
-              "value": "={{ $json.data || 'Sample input data' }}"
+              "value": "={{ $json.data || 'Sample input data' }}",
+              "type": "string"
             },
             {
+              "id": "input-data-collection-2",
               "name": "input_source",
-              "value": "webhook"
+              "value": "webhook",
+              "type": "string"
             },
             {
+              "id": "input-data-collection-3",
               "name": "collection_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -186,16 +200,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "data-processing-1",
               "name": "processed_data",
-              "value": "={{ $json.input_data.trim().toUpperCase() }}"
+              "value": "={{ $json.input_data.trim().toUpperCase() }}",
+              "type": "string"
             },
             {
+              "id": "data-processing-2",
               "name": "processing_time",
-              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "type": "number"
             },
             {
+              "id": "data-processing-3",
               "name": "processing_status",
-              "value": "completed"
+              "value": "completed",
+              "type": "string"
             }
           ]
         }
@@ -214,16 +234,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "output-generation-1",
               "name": "output_data",
-              "value": "={{ { \"original\": $json.input_data, \"processed\": $json.processed_data, \"processing_time\": $json.processing_time, \"system_id\": $json.system_id } }}"
+              "value": "={{ { \"original\": $json.input_data, \"processed\": $json.processed_data, \"processing_time\": $json.processing_time, \"system_id\": $json.system_id } }}",
+              "type": "object"
             },
             {
+              "id": "output-generation-2",
               "name": "output_format",
-              "value": "json"
+              "value": "json",
+              "type": "string"
             },
             {
+              "id": "output-generation-3",
               "name": "generation_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -258,12 +284,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "final-system-report-1",
               "name": "system_report",
-              "value": "={{ { \"system_id\": $json.system_id, \"system_type\": $json.system_type, \"start_time\": $json.start_time, \"input_data\": $json.input_data, \"processed_data\": $json.processed_data, \"output_data\": $json.output_data, \"processing_time\": $json.processing_time, \"processing_status\": $json.processing_status, \"integration_points\": $json.integration_points, \"completed_at\": $now } }}"
+              "value": "={{ { \"system_id\": $json.system_id, \"system_type\": $json.system_type, \"start_time\": $json.start_time, \"input_data\": $json.input_data, \"processed_data\": $json.processed_data, \"output_data\": $json.output_data, \"processing_time\": $json.processing_time, \"processing_status\": $json.processing_status, \"integration_points\": $json.integration_points, \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "final-system-report-2",
               "name": "success_message",
-              "value": "✅ End-to-end system processing completed successfully"
+              "value": "✅ End-to-end system processing completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -286,12 +316,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-validation-error-1",
               "name": "validation_error",
-              "value": "={{ { \"error_type\": \"input_validation\", \"system_id\": $json.system_id, \"message\": \"Invalid input data\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"input_validation\", \"system_id\": $json.system_id, \"message\": \"Invalid input data\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-validation-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"system_id\": $json.system_id, \"message\": \"End-to-end system validation failed\" } }}"
+              "value": "={{ { \"status\": \"error\", \"system_id\": $json.system_id, \"message\": \"End-to-end system validation failed\" } }}",
+              "type": "object"
             }
           ]
         }

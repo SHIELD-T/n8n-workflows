@@ -91,27 +91,37 @@
     },
     {
       "parameters": {
-        "values": {
-          "string": [
+        "assignments": {
+          "assignments": [
             {
+              "id": "set-scaling-data-1",
               "name": "workflow_id",
-              "value": "={{ $json.body.workflow_id }}"
+              "value": "={{ $json.body.workflow_id }}",
+              "type": "string"
             },
             {
+              "id": "set-scaling-data-2",
               "name": "scaling_action",
-              "value": "={{ $json.body.scaling_action }}"
+              "value": "={{ $json.body.scaling_action }}",
+              "type": "string"
             },
             {
+              "id": "set-scaling-data-3",
               "name": "scaling_factor",
-              "value": "={{ $json.body.scaling_factor }}"
+              "value": "={{ $json.body.scaling_factor }}",
+              "type": "string"
             },
             {
+              "id": "set-scaling-data-4",
               "name": "scaling_timestamp",
-              "value": "={{ new Date().toISOString() }}"
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
             },
             {
+              "id": "set-scaling-data-5",
               "name": "scaling_notes",
-              "value": "={{ $json.body.scaling_notes }}"
+              "value": "={{ $json.body.scaling_notes }}",
+              "type": "string"
             }
           ]
         },
@@ -120,7 +130,7 @@
       "id": "set-scaling-data",
       "name": "Set Scaling Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 3.3,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

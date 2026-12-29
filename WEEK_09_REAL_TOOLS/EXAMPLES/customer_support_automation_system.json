@@ -96,39 +96,53 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-support-ticket-1",
               "name": "ticket_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "process-support-ticket-2",
               "name": "customer_name",
-              "value": "={{ $json.body.customer_name }}"
+              "value": "={{ $json.body.customer_name }}",
+              "type": "string"
             },
             {
+              "id": "process-support-ticket-3",
               "name": "customer_email",
-              "value": "={{ $json.body.customer_email }}"
+              "value": "={{ $json.body.customer_email }}",
+              "type": "string"
             },
             {
+              "id": "process-support-ticket-4",
               "name": "subject",
-              "value": "={{ $json.body.subject }}"
+              "value": "={{ $json.body.subject }}",
+              "type": "string"
             },
             {
+              "id": "process-support-ticket-5",
               "name": "description",
-              "value": "={{ $json.body.description }}"
+              "value": "={{ $json.body.description }}",
+              "type": "string"
             },
             {
+              "id": "process-support-ticket-6",
               "name": "priority",
-              "value": "={{ $json.body.priority || 'medium' }}"
+              "value": "={{ $json.body.priority || 'medium' }}",
+              "type": "string"
             },
             {
+              "id": "process-support-ticket-7",
               "name": "category",
-              "value": "={{ $json.body.category || 'general' }}"
+              "value": "={{ $json.body.category || 'general' }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Process Support Ticket",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

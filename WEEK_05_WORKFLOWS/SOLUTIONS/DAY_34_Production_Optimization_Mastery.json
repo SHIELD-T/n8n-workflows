@@ -85,8 +85,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "trim_action",
-              "value": "={{ 'trimmed ' + JSON.stringify($json).slice(0, 50) + '...' }}"
+              "value": "={{ 'trimmed ' + JSON.stringify($json).slice(0, 50) + '...' }}",
+              "type": "string"
             }
           ]
         }
@@ -105,8 +107,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "dedupe_action",
-              "value": "={{ [...new Set(Object.keys($json))].join(',') }}"
+              "value": "={{ [...new Set(Object.keys($json))].join(',') }}",
+              "type": "string"
             }
           ]
         }
@@ -125,8 +129,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "rounded_score",
-              "value": "={{ Math.round($json.optimization_score) }}"
+              "value": "={{ Math.round($json.optimization_score) }}",
+              "type": "number"
             }
           ]
         }
@@ -145,8 +151,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "scale_review_flagged",
-              "value": true
+              "value": true,
+              "type": "boolean"
             }
           ]
         }
@@ -165,12 +173,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set5-1",
               "name": "optimization_ran",
-              "value": "={{ $('Below Threshold?').item.json.optimization_score < 80 }}"
+              "value": "={{ $('Below Threshold?').item.json.optimization_score < 80 }}",
+              "type": "boolean"
             },
             {
+              "id": "set5-2",
               "name": "final_score",
-              "value": "={{ $('Compute Optimization Score').item.json.optimization_score }}"
+              "value": "={{ $('Compute Optimization Score').item.json.optimization_score }}",
+              "type": "number"
             }
           ]
         }

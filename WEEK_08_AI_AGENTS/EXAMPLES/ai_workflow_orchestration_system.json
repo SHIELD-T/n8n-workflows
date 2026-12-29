@@ -213,27 +213,35 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-orchestration-system-1",
               "name": "orchestration_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-orchestration-system-2",
               "name": "orchestration_type",
-              "value": "intelligent"
+              "value": "intelligent",
+              "type": "string"
             },
             {
+              "id": "initialize-orchestration-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-orchestration-system-4",
               "name": "orchestration_targets",
-              "value": "={{ ['workflows', 'processes', 'tasks', 'resources'] }}"
+              "value": "={{ ['workflows', 'processes', 'tasks', 'resources'] }}",
+              "type": "array"
             }
           ]
         }
       },
       "name": "Initialize Orchestration System",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -381,19 +389,23 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-orchestration-report-1",
               "name": "orchestration_report",
-              "value": "={{ { \"orchestration_id\": $json.orchestration_id, \"orchestration_type\": $json.orchestration_type, \"start_time\": $json.start_time, \"orchestration_targets\": $json.orchestration_targets, \"orchestration_status\": { \"workflows_status\": $json.workflows_status, \"processes_status\": $json.processes_status, \"tasks_status\": $json.tasks_status, \"resources_status\": $json.resources_status, \"overall_status\": $json.overall_status }, \"ai_orchestration_analysis\": $json.choices[0].message.content, \"orchestration_results\": $json, \"optimization_status\": $('⚠️ Optimize Orchestration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"orchestration_id\": $json.orchestration_id, \"orchestration_type\": $json.orchestration_type, \"start_time\": $json.start_time, \"orchestration_targets\": $json.orchestration_targets, \"orchestration_status\": { \"workflows_status\": $json.workflows_status, \"processes_status\": $json.processes_status, \"tasks_status\": $json.tasks_status, \"resources_status\": $json.resources_status, \"overall_status\": $json.overall_status }, \"ai_orchestration_analysis\": $json.choices[0].message.content, \"orchestration_results\": $json, \"optimization_status\": $('⚠️ Optimize Orchestration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-orchestration-report-2",
               "name": "success_message",
-              "value": "✅ AI workflow orchestration completed successfully"
+              "value": "✅ AI workflow orchestration completed successfully",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Generate Orchestration Report",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         2220,
         300
@@ -437,19 +449,23 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-orchestration-error-1",
               "name": "orchestration_error",
-              "value": "={{ { \"error_type\": \"orchestration_failed\", \"orchestration_id\": $json.orchestration_id, \"message\": \"AI workflow orchestration failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"orchestration_failed\", \"orchestration_id\": $json.orchestration_id, \"message\": \"AI workflow orchestration failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-orchestration-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"orchestration_id\": $json.orchestration_id, \"message\": \"AI workflow orchestration workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"orchestration_id\": $json.orchestration_id, \"message\": \"AI workflow orchestration workflow error\" } }}",
+              "type": "object"
             }
           ]
         }
       },
       "name": "Handle Orchestration Error",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         500,
         500

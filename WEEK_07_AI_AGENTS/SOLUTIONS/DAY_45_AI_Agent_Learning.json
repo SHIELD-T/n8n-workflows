@@ -52,20 +52,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-learning-system-1",
               "name": "learning_session_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-learning-system-2",
               "name": "learning_type",
-              "value": "adaptive"
+              "value": "adaptive",
+              "type": "string"
             },
             {
+              "id": "initialize-learning-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-learning-system-4",
               "name": "learning_algorithms",
-              "value": "={{ ['reinforcement', 'supervised', 'unsupervised'] }}"
+              "value": "={{ ['reinforcement', 'supervised', 'unsupervised'] }}",
+              "type": "array"
             }
           ]
         }
@@ -84,16 +92,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-learning-data-1",
               "name": "training_data",
-              "value": "={{ $json.training_data || 'Sample training data for learning' }}"
+              "value": "={{ $json.training_data || 'Sample training data for learning' }}",
+              "type": "string"
             },
             {
+              "id": "process-learning-data-2",
               "name": "performance_metrics",
-              "value": "={{ $json.metrics || { 'accuracy': 75, 'efficiency': 80, 'satisfaction': 4.0 } }}"
+              "value": "={{ $json.metrics || { 'accuracy': 75, 'efficiency': 80, 'satisfaction': 4.0 } }}",
+              "type": "object"
             },
             {
+              "id": "process-learning-data-3",
               "name": "learning_objectives",
-              "value": "={{ $json.objectives || ['improve_accuracy', 'increase_efficiency', 'enhance_satisfaction'] }}"
+              "value": "={{ $json.objectives || ['improve_accuracy', 'increase_efficiency', 'enhance_satisfaction'] }}",
+              "type": "array"
             }
           ]
         }
@@ -166,24 +180,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "compute-improvement-1",
               "name": "history_count",
-              "value": "={{ $json.history.length }}"
+              "value": "={{ $json.history.length }}",
+              "type": "number"
             },
             {
+              "id": "compute-improvement-2",
               "name": "avg_historical_accuracy",
-              "value": "={{ $json.history.length ? $json.history.reduce((sum, item) => sum + (item.accuracy || 0), 0) / $json.history.length : $('Process Learning Data').item.json.performance_metrics.accuracy }}"
+              "value": "={{ $json.history.length ? $json.history.reduce((sum, item) => sum + (item.accuracy || 0), 0) / $json.history.length : $('Process Learning Data').item.json.performance_metrics.accuracy }}",
+              "type": "number"
             },
             {
+              "id": "compute-improvement-3",
               "name": "current_accuracy",
-              "value": "={{ $('Process Learning Data').item.json.performance_metrics.accuracy }}"
+              "value": "={{ $('Process Learning Data').item.json.performance_metrics.accuracy }}",
+              "type": "number"
             },
             {
+              "id": "compute-improvement-4",
               "name": "learning_improvement",
-              "value": "={{ Math.round(($('Process Learning Data').item.json.performance_metrics.accuracy - ($json.history.length ? $json.history.reduce((sum, item) => sum + (item.accuracy || 0), 0) / $json.history.length : $('Process Learning Data').item.json.performance_metrics.accuracy)) * 100) / 100 }}"
+              "value": "={{ Math.round(($('Process Learning Data').item.json.performance_metrics.accuracy - ($json.history.length ? $json.history.reduce((sum, item) => sum + (item.accuracy || 0), 0) / $json.history.length : $('Process Learning Data').item.json.performance_metrics.accuracy)) * 100) / 100 }}",
+              "type": "number"
             },
             {
+              "id": "compute-improvement-5",
               "name": "trend_direction",
-              "value": "={{ $json.learning_improvement > 0 ? 'improving' : ($json.learning_improvement < 0 ? 'declining' : 'flat') }}"
+              "value": "={{ $json.learning_improvement > 0 ? 'improving' : ($json.learning_improvement < 0 ? 'declining' : 'flat') }}",
+              "type": "string"
             }
           ]
         }
@@ -233,12 +257,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-learning-report-1",
               "name": "learning_report",
-              "value": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"learning_type\": $('Initialize Learning System').item.json.learning_type, \"start_time\": $('Initialize Learning System').item.json.start_time, \"training_data\": $('Process Learning Data').item.json.training_data, \"performance_metrics\": $('Process Learning Data').item.json.performance_metrics, \"learning_objectives\": $('Process Learning Data').item.json.learning_objectives, \"history_count\": $('Compute Improvement').item.json.history_count, \"avg_historical_accuracy\": $('Compute Improvement').item.json.avg_historical_accuracy, \"learning_improvement\": $('Compute Improvement').item.json.learning_improvement, \"trend_direction\": $('Compute Improvement').item.json.trend_direction, \"adaptive_updates\": $json.message.content, \"processing_time\": $now.diffTo($('Initialize Learning System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"learning_type\": $('Initialize Learning System').item.json.learning_type, \"start_time\": $('Initialize Learning System').item.json.start_time, \"training_data\": $('Process Learning Data').item.json.training_data, \"performance_metrics\": $('Process Learning Data').item.json.performance_metrics, \"learning_objectives\": $('Process Learning Data').item.json.learning_objectives, \"history_count\": $('Compute Improvement').item.json.history_count, \"avg_historical_accuracy\": $('Compute Improvement').item.json.avg_historical_accuracy, \"learning_improvement\": $('Compute Improvement').item.json.learning_improvement, \"trend_direction\": $('Compute Improvement').item.json.trend_direction, \"adaptive_updates\": $json.message.content, \"processing_time\": $now.diffTo($('Initialize Learning System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-learning-report-2",
               "name": "success_message",
-              "value": "✅ AI agent learning processing completed successfully"
+              "value": "✅ AI agent learning processing completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -308,12 +336,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-learning-error-1",
               "name": "learning_error",
-              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-learning-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}",
+              "type": "object"
             }
           ]
         }

@@ -98,16 +98,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "snapshot-1",
               "name": "monthly_workflow_hours_saved_for_clients",
-              "value": "REPLACE_WITH_REAL_ESTIMATE"
+              "value": "REPLACE_WITH_REAL_ESTIMATE",
+              "type": "string"
             },
             {
+              "id": "snapshot-2",
               "name": "current_or_projected_mrr",
-              "value": "REPLACE_WITH_REAL_NUMBER"
+              "value": "REPLACE_WITH_REAL_NUMBER",
+              "type": "string"
             },
             {
+              "id": "snapshot-3",
               "name": "tracked_operational_metric",
-              "value": "REPLACE: e.g. 99.2% workflow success rate over last 30 days"
+              "value": "REPLACE: e.g. 99.2% workflow success rate over last 30 days",
+              "type": "string"
             }
           ]
         }
@@ -126,20 +132,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handoff-1",
               "name": "where_workflows_live",
-              "value": "REPLACE: e.g. n8n instance at automation.yourdomain.com"
+              "value": "REPLACE: e.g. n8n instance at automation.yourdomain.com",
+              "type": "string"
             },
             {
+              "id": "handoff-2",
               "name": "credential_owner",
-              "value": "REPLACE_WITH_NAME"
+              "value": "REPLACE_WITH_NAME",
+              "type": "string"
             },
             {
+              "id": "handoff-3",
               "name": "production_ready_workflows",
-              "value": "={{ ['List the ones that are real'] }}"
+              "value": "={{ ['List the ones that are real'] }}",
+              "type": "array"
             },
             {
+              "id": "handoff-4",
               "name": "placeholder_workflows",
-              "value": "={{ ['List anything still a demo/stub'] }}"
+              "value": "={{ ['List anything still a demo/stub'] }}",
+              "type": "array"
             }
           ]
         }

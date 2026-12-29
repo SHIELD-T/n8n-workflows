@@ -47,16 +47,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "checks-1",
               "name": "has_error_handling",
-              "value": true
+              "value": true,
+              "type": "boolean"
             },
             {
+              "id": "checks-2",
               "name": "has_sticky_note_docs",
-              "value": true
+              "value": true,
+              "type": "boolean"
             },
             {
+              "id": "checks-3",
               "name": "has_been_tested_with_bad_input",
-              "value": true
+              "value": true,
+              "type": "boolean"
             }
           ]
         }
@@ -104,8 +110,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "ready-1",
               "name": "status",
-              "value": "ready_to_ship"
+              "value": "ready_to_ship",
+              "type": "string"
             }
           ]
         }
@@ -124,8 +132,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "blocked-1",
               "name": "status",
-              "value": "blocked_needs_work"
+              "value": "blocked_needs_work",
+              "type": "string"
             }
           ]
         }

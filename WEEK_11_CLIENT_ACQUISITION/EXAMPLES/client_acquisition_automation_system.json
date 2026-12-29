@@ -96,47 +96,65 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-lead-data-1",
               "name": "lead_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-2",
               "name": "lead_source",
-              "value": "={{ $json.body.lead_source }}"
+              "value": "={{ $json.body.lead_source }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-3",
               "name": "company_name",
-              "value": "={{ $json.body.company_name }}"
+              "value": "={{ $json.body.company_name }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-4",
               "name": "contact_name",
-              "value": "={{ $json.body.contact_name }}"
+              "value": "={{ $json.body.contact_name }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-5",
               "name": "email",
-              "value": "={{ $json.body.email }}"
+              "value": "={{ $json.body.email }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-6",
               "name": "phone",
-              "value": "={{ $json.body.phone }}"
+              "value": "={{ $json.body.phone }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-7",
               "name": "company_size",
-              "value": "={{ $json.body.company_size }}"
+              "value": "={{ $json.body.company_size }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-8",
               "name": "industry",
-              "value": "={{ $json.body.industry }}"
+              "value": "={{ $json.body.industry }}",
+              "type": "string"
             },
             {
+              "id": "process-lead-data-9",
               "name": "pain_points",
-              "value": "={{ $json.body.pain_points }}"
+              "value": "={{ $json.body.pain_points }}",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Process Lead Data",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300

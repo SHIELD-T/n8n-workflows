@@ -168,20 +168,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-learning-system-1",
               "name": "learning_session_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-learning-system-2",
               "name": "learning_type",
-              "value": "adaptive"
+              "value": "adaptive",
+              "type": "string"
             },
             {
+              "id": "initialize-learning-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-learning-system-4",
               "name": "learning_algorithms",
-              "value": "={{ ['reinforcement', 'supervised', 'unsupervised'] }}"
+              "value": "={{ ['reinforcement', 'supervised', 'unsupervised'] }}",
+              "type": "array"
             }
           ]
         }
@@ -200,16 +208,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-learning-data-1",
               "name": "training_data",
-              "value": "={{ $json.training_data || 'Sample training data for learning' }}"
+              "value": "={{ $json.training_data || 'Sample training data for learning' }}",
+              "type": "string"
             },
             {
+              "id": "process-learning-data-2",
               "name": "performance_metrics",
-              "value": "={{ $json.metrics || { 'accuracy': 75, 'efficiency': 80, 'satisfaction': 4.0 } }}"
+              "value": "={{ $json.metrics || { 'accuracy': 75, 'efficiency': 80, 'satisfaction': 4.0 } }}",
+              "type": "object"
             },
             {
+              "id": "process-learning-data-3",
               "name": "learning_objectives",
-              "value": "={{ $json.objectives || ['improve_accuracy', 'increase_efficiency', 'enhance_satisfaction'] }}"
+              "value": "={{ $json.objectives || ['improve_accuracy', 'increase_efficiency', 'enhance_satisfaction'] }}",
+              "type": "array"
             }
           ]
         }
@@ -276,20 +290,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "analyze-learning-results-1",
               "name": "reinforcement_results",
-              "value": "={{ $('⚠️ Reinforcement Learning (placeholder)').item.json.results }}"
+              "value": "={{ $('⚠️ Reinforcement Learning (placeholder)').item.json.results }}",
+              "type": "string"
             },
             {
+              "id": "analyze-learning-results-2",
               "name": "supervised_results",
-              "value": "={{ $('⚠️ Supervised Learning (placeholder)').item.json.results }}"
+              "value": "={{ $('⚠️ Supervised Learning (placeholder)').item.json.results }}",
+              "type": "string"
             },
             {
+              "id": "analyze-learning-results-3",
               "name": "unsupervised_results",
-              "value": "={{ $('⚠️ Unsupervised Learning (placeholder)').item.json.results }}"
+              "value": "={{ $('⚠️ Unsupervised Learning (placeholder)').item.json.results }}",
+              "type": "string"
             },
             {
+              "id": "analyze-learning-results-4",
               "name": "learning_improvement",
-              "value": "={{ Math.floor(Math.random() * 20) + 10 }}"
+              "value": "={{ Math.floor(Math.random() * 20) + 10 }}",
+              "type": "number"
             }
           ]
         }
@@ -339,12 +361,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-learning-report-1",
               "name": "learning_report",
-              "value": "={{ { \"learning_session_id\": $json.learning_session_id, \"learning_type\": $json.learning_type, \"start_time\": $json.start_time, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_objectives\": $json.learning_objectives, \"reinforcement_results\": $json.reinforcement_results, \"supervised_results\": $json.supervised_results, \"unsupervised_results\": $json.unsupervised_results, \"learning_improvement\": $json.learning_improvement, \"adaptive_updates\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"learning_session_id\": $json.learning_session_id, \"learning_type\": $json.learning_type, \"start_time\": $json.start_time, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_objectives\": $json.learning_objectives, \"reinforcement_results\": $json.reinforcement_results, \"supervised_results\": $json.supervised_results, \"unsupervised_results\": $json.unsupervised_results, \"learning_improvement\": $json.learning_improvement, \"adaptive_updates\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-learning-report-2",
               "name": "success_message",
-              "value": "✅ AI agent learning processing completed successfully"
+              "value": "✅ AI agent learning processing completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -399,12 +425,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-learning-error-1",
               "name": "learning_error",
-              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-learning-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}",
+              "type": "object"
             }
           ]
         }

@@ -69,12 +69,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "prepare-request-1",
               "name": "user_request",
-              "value": "={{ $json.body.request }}"
+              "value": "={{ $json.body.request }}",
+              "type": "string"
             },
             {
+              "id": "prepare-request-2",
               "name": "conversation_id",
-              "value": "={{ $json.body.conversation_id || 'default-session' }}"
+              "value": "={{ $json.body.conversation_id || 'default-session' }}",
+              "type": "string"
             }
           ]
         }
@@ -215,12 +219,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "capture-rating-1",
               "name": "synthesis_answer",
-              "value": "={{ $json.output }}"
+              "value": "={{ $json.output }}",
+              "type": "string"
             },
             {
+              "id": "capture-rating-2",
               "name": "rating",
-              "value": "={{ Number($('AI Agent Review Trigger').item.json.body.rating) || (Math.floor(Math.random() * 5) + 1) }}"
+              "value": "={{ Number($('AI Agent Review Trigger').item.json.body.rating) || (Math.floor(Math.random() * 5) + 1) }}",
+              "type": "number"
             }
           ]
         }
@@ -272,12 +280,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "good-no-action-needed-1",
               "name": "overall_status",
-              "value": "excellent"
+              "value": "excellent",
+              "type": "string"
             },
             {
+              "id": "good-no-action-needed-2",
               "name": "feedback_note",
-              "value": "Rating was 4 or higher — no logging needed."
+              "value": "Rating was 4 or higher — no logging needed.",
+              "type": "string"
             }
           ]
         }
@@ -296,16 +308,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "log-low-rating-simulated-1",
               "name": "overall_status",
-              "value": "needs_improvement"
+              "value": "needs_improvement",
+              "type": "string"
             },
             {
+              "id": "log-low-rating-simulated-2",
               "name": "logged_row",
-              "value": "={{ { timestamp: $now.toISO(), rating: $json.rating, user_request: $('Prepare Request').item.json.user_request, synthesis_answer: $json.synthesis_answer } }}"
+              "value": "={{ { timestamp: $now.toISO(), rating: $json.rating, user_request: $('Prepare Request').item.json.user_request, synthesis_answer: $json.synthesis_answer } }}",
+              "type": "object"
             },
             {
+              "id": "log-low-rating-simulated-3",
               "name": "note",
-              "value": "In production this would append to Google Sheets or a database — simulated here as a Set node per Day 40's pattern."
+              "value": "In production this would append to Google Sheets or a database — simulated here as a Set node per Day 40's pattern.",
+              "type": "string"
             }
           ]
         }
@@ -324,16 +342,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "build-error-response-1",
               "name": "overall_status",
-              "value": "error"
+              "value": "error",
+              "type": "string"
             },
             {
+              "id": "build-error-response-2",
               "name": "error_response",
-              "value": "Sorry — the assistant couldn't finish that request. Please try again in a minute."
+              "value": "Sorry — the assistant couldn't finish that request. Please try again in a minute.",
+              "type": "string"
             },
             {
+              "id": "build-error-response-3",
               "name": "error_detail",
-              "value": "={{ $json.error?.message || JSON.stringify($json.error || $json) }}"
+              "value": "={{ $json.error?.message || JSON.stringify($json.error || $json) }}",
+              "type": "string"
             }
           ]
         }

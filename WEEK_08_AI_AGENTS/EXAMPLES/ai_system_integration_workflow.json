@@ -213,27 +213,35 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-integration-system-1",
               "name": "integration_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-integration-system-2",
               "name": "integration_type",
-              "value": "comprehensive"
+              "value": "comprehensive",
+              "type": "string"
             },
             {
+              "id": "initialize-integration-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-integration-system-4",
               "name": "integration_targets",
-              "value": "={{ ['ai_services', 'data_sources', 'apis', 'workflows'] }}"
+              "value": "={{ ['ai_services', 'data_sources', 'apis', 'workflows'] }}",
+              "type": "array"
             }
           ]
         }
       },
       "name": "Initialize Integration System",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -381,19 +389,23 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-integration-report-1",
               "name": "integration_report",
-              "value": "={{ { \"integration_id\": $json.integration_id, \"integration_type\": $json.integration_type, \"start_time\": $json.start_time, \"integration_targets\": $json.integration_targets, \"integration_status\": { \"ai_services_status\": $json.ai_services_status, \"data_sources_status\": $json.data_sources_status, \"apis_status\": $json.apis_status, \"workflows_status\": $json.workflows_status, \"overall_status\": $json.overall_status }, \"ai_integration_analysis\": $json.choices[0].message.content, \"integration_results\": $json, \"optimization_status\": $('⚠️ Optimize Integration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"integration_id\": $json.integration_id, \"integration_type\": $json.integration_type, \"start_time\": $json.start_time, \"integration_targets\": $json.integration_targets, \"integration_status\": { \"ai_services_status\": $json.ai_services_status, \"data_sources_status\": $json.data_sources_status, \"apis_status\": $json.apis_status, \"workflows_status\": $json.workflows_status, \"overall_status\": $json.overall_status }, \"ai_integration_analysis\": $json.choices[0].message.content, \"integration_results\": $json, \"optimization_status\": $('⚠️ Optimize Integration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-integration-report-2",
               "name": "success_message",
-              "value": "✅ AI system integration completed successfully"
+              "value": "✅ AI system integration completed successfully",
+              "type": "string"
             }
           ]
         }
       },
       "name": "Generate Integration Report",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         2220,
         300
@@ -437,19 +449,23 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-integration-error-1",
               "name": "integration_error",
-              "value": "={{ { \"error_type\": \"integration_failed\", \"integration_id\": $json.integration_id, \"message\": \"AI system integration failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"integration_failed\", \"integration_id\": $json.integration_id, \"message\": \"AI system integration failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-integration-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"integration_id\": $json.integration_id, \"message\": \"AI system integration workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"integration_id\": $json.integration_id, \"message\": \"AI system integration workflow error\" } }}",
+              "type": "object"
             }
           ]
         }
       },
       "name": "Handle Integration Error",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         500,
         500

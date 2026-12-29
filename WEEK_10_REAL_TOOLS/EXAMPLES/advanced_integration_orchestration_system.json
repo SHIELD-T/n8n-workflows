@@ -168,27 +168,35 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-orchestration-system-1",
               "name": "orchestration_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-orchestration-system-2",
               "name": "orchestration_type",
-              "value": "advanced"
+              "value": "advanced",
+              "type": "string"
             },
             {
+              "id": "initialize-orchestration-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-orchestration-system-4",
               "name": "services",
-              "value": "={{ ['service_a', 'service_b', 'service_c', 'service_d', 'service_e'] }}"
+              "value": "={{ ['service_a', 'service_b', 'service_c', 'service_d', 'service_e'] }}",
+              "type": "array"
             }
           ]
         }
       },
       "name": "Initialize Orchestration System",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         460,
         300
@@ -280,19 +288,23 @@
         "assignments": {
           "assignments": [
             {
+              "id": "data-transformation-pipeline-1",
               "name": "transformed_data",
-              "value": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_a\": $('⚠️ Service A Integration (placeholder)').item.json, \"service_b\": $('⚠️ Service B Integration (placeholder)').item.json, \"service_c\": $('⚠️ Service C Integration (placeholder)').item.json, \"service_d\": $('⚠️ Service D Integration (placeholder)').item.json, \"service_e\": $('⚠️ Service E Integration (placeholder)').item.json, \"transformation_timestamp\": $now } }}"
+              "value": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_a\": $('⚠️ Service A Integration (placeholder)').item.json, \"service_b\": $('⚠️ Service B Integration (placeholder)').item.json, \"service_c\": $('⚠️ Service C Integration (placeholder)').item.json, \"service_d\": $('⚠️ Service D Integration (placeholder)').item.json, \"service_e\": $('⚠️ Service E Integration (placeholder)').item.json, \"transformation_timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "data-transformation-pipeline-2",
               "name": "data_quality_score",
-              "value": "={{ Math.round(($('⚠️ Service A Integration (placeholder)').item.json.quality_score + $('⚠️ Service B Integration (placeholder)').item.json.quality_score + $('⚠️ Service C Integration (placeholder)').item.json.quality_score + $('⚠️ Service D Integration (placeholder)').item.json.quality_score + $('⚠️ Service E Integration (placeholder)').item.json.quality_score) / 5) }}"
+              "value": "={{ Math.round(($('⚠️ Service A Integration (placeholder)').item.json.quality_score + $('⚠️ Service B Integration (placeholder)').item.json.quality_score + $('⚠️ Service C Integration (placeholder)').item.json.quality_score + $('⚠️ Service D Integration (placeholder)').item.json.quality_score + $('⚠️ Service E Integration (placeholder)').item.json.quality_score) / 5) }}",
+              "type": "number"
             }
           ]
         }
       },
       "name": "Data Transformation Pipeline",
       "type": "n8n-nodes-base.set",
-      "typeVersion": 1,
+      "typeVersion": 3.4,
       "position": [
         1780,
         300

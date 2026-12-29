@@ -47,12 +47,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "w1set-1",
               "name": "is_valid",
-              "value": "={{ !!$json.email && !!$json.name }}"
+              "value": "={{ !!$json.email && !!$json.name }}",
+              "type": "boolean"
             },
             {
+              "id": "w1set-2",
               "name": "lead_score",
-              "value": "={{ $json.company ? 80 : 40 }}"
+              "value": "={{ $json.company ? 80 : 40 }}",
+              "type": "number"
             }
           ]
         }
@@ -317,16 +321,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "orchSummary-1",
               "name": "workers_run",
-              "value": "={{ ['Validate Lead','Enrich Lead','Log to Airtable','Post Slack Update'] }}"
+              "value": "={{ ['Validate Lead','Enrich Lead','Log to Airtable','Post Slack Update'] }}",
+              "type": "array"
             },
             {
+              "id": "orchSummary-2",
               "name": "sales_notified",
-              "value": "={{ $('Lead Score Above Threshold?').item.json !== undefined }}"
+              "value": "={{ $('Lead Score Above Threshold?').item.json !== undefined }}",
+              "type": "boolean"
             },
             {
+              "id": "orchSummary-3",
               "name": "run_completed_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

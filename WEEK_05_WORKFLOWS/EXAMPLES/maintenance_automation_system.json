@@ -233,20 +233,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-maintenance-1",
               "name": "maintenance_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-maintenance-2",
               "name": "maintenance_type",
-              "value": "automated"
+              "value": "automated",
+              "type": "string"
             },
             {
+              "id": "initialize-maintenance-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-maintenance-4",
               "name": "maintenance_tasks",
-              "value": "={{ ['log_cleanup', 'cache_clear', 'database_optimization', 'workflow_health_check', 'performance_monitoring'] }}"
+              "value": "={{ ['log_cleanup', 'cache_clear', 'database_optimization', 'workflow_health_check', 'performance_monitoring'] }}",
+              "type": "array"
             }
           ]
         }
@@ -345,24 +353,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "collect-maintenance-results-1",
               "name": "log_cleanup_result",
-              "value": "={{ $('⚠️ Execute Log Cleanup (placeholder)').item.json.status }}"
+              "value": "={{ $('⚠️ Execute Log Cleanup (placeholder)').item.json.status }}",
+              "type": "string"
             },
             {
+              "id": "collect-maintenance-results-2",
               "name": "cache_clear_result",
-              "value": "={{ $('⚠️ Execute Cache Clear (placeholder)').item.json.status }}"
+              "value": "={{ $('⚠️ Execute Cache Clear (placeholder)').item.json.status }}",
+              "type": "string"
             },
             {
+              "id": "collect-maintenance-results-3",
               "name": "database_optimization_result",
-              "value": "={{ $('⚠️ Execute Database Optimization (placeholder)').item.json.status }}"
+              "value": "={{ $('⚠️ Execute Database Optimization (placeholder)').item.json.status }}",
+              "type": "string"
             },
             {
+              "id": "collect-maintenance-results-4",
               "name": "workflow_health_result",
-              "value": "={{ $('⚠️ Execute Workflow Health Check (placeholder)').item.json.status }}"
+              "value": "={{ $('⚠️ Execute Workflow Health Check (placeholder)').item.json.status }}",
+              "type": "string"
             },
             {
+              "id": "collect-maintenance-results-5",
               "name": "performance_monitoring_result",
-              "value": "={{ $('⚠️ Execute Performance Monitoring (placeholder)').item.json.status }}"
+              "value": "={{ $('⚠️ Execute Performance Monitoring (placeholder)').item.json.status }}",
+              "type": "string"
             }
           ]
         }
@@ -381,20 +399,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "analyze-maintenance-results-1",
               "name": "successful_tasks",
-              "value": "={{ [$json.log_cleanup_result, $json.cache_clear_result, $json.database_optimization_result, $json.workflow_health_result, $json.performance_monitoring_result].filter(result => result === 'success').length }}"
+              "value": "={{ [$json.log_cleanup_result, $json.cache_clear_result, $json.database_optimization_result, $json.workflow_health_result, $json.performance_monitoring_result].filter(result => result === 'success').length }}",
+              "type": "number"
             },
             {
+              "id": "analyze-maintenance-results-2",
               "name": "total_tasks",
-              "value": 5
+              "value": 5,
+              "type": "number"
             },
             {
+              "id": "analyze-maintenance-results-3",
               "name": "maintenance_success_rate",
-              "value": "={{ Math.round(($json.successful_tasks / $json.total_tasks) * 100) }}"
+              "value": "={{ Math.round(($json.successful_tasks / $json.total_tasks) * 100) }}",
+              "type": "number"
             },
             {
+              "id": "analyze-maintenance-results-4",
               "name": "maintenance_status",
-              "value": "={{ $json.maintenance_success_rate >= 80 ? 'success' : 'partial_success' }}"
+              "value": "={{ $json.maintenance_success_rate >= 80 ? 'success' : 'partial_success' }}",
+              "type": "string"
             }
           ]
         }
@@ -413,12 +439,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-maintenance-report-1",
               "name": "maintenance_report",
-              "value": "={{ { \"maintenance_id\": $json.maintenance_id, \"maintenance_type\": $json.maintenance_type, \"start_time\": $json.start_time, \"maintenance_tasks\": $json.maintenance_tasks, \"log_cleanup_result\": $json.log_cleanup_result, \"cache_clear_result\": $json.cache_clear_result, \"database_optimization_result\": $json.database_optimization_result, \"workflow_health_result\": $json.workflow_health_result, \"performance_monitoring_result\": $json.performance_monitoring_result, \"successful_tasks\": $json.successful_tasks, \"total_tasks\": $json.total_tasks, \"maintenance_success_rate\": $json.maintenance_success_rate, \"maintenance_status\": $json.maintenance_status, \"completed_at\": $now } }}"
+              "value": "={{ { \"maintenance_id\": $json.maintenance_id, \"maintenance_type\": $json.maintenance_type, \"start_time\": $json.start_time, \"maintenance_tasks\": $json.maintenance_tasks, \"log_cleanup_result\": $json.log_cleanup_result, \"cache_clear_result\": $json.cache_clear_result, \"database_optimization_result\": $json.database_optimization_result, \"workflow_health_result\": $json.workflow_health_result, \"performance_monitoring_result\": $json.performance_monitoring_result, \"successful_tasks\": $json.successful_tasks, \"total_tasks\": $json.total_tasks, \"maintenance_success_rate\": $json.maintenance_success_rate, \"maintenance_status\": $json.maintenance_status, \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-maintenance-report-2",
               "name": "report_generated",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -485,16 +515,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "schedule-next-maintenance-1",
               "name": "next_maintenance",
-              "value": "={{ $now.plus(6, 'hours') }}"
+              "value": "={{ $now.plus(6, 'hours').toISO() }}",
+              "type": "string"
             },
             {
+              "id": "schedule-next-maintenance-2",
               "name": "maintenance_cycle",
-              "value": "continuous"
+              "value": "continuous",
+              "type": "string"
             },
             {
+              "id": "schedule-next-maintenance-3",
               "name": "scheduled_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -517,12 +553,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-maintenance-error-1",
               "name": "maintenance_error",
-              "value": "={{ { \"error_type\": \"maintenance_failed\", \"maintenance_id\": $json.maintenance_id, \"message\": \"Automated maintenance failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"maintenance_failed\", \"maintenance_id\": $json.maintenance_id, \"message\": \"Automated maintenance failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-maintenance-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"maintenance_id\": $json.maintenance_id, \"message\": \"Maintenance automation error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"maintenance_id\": $json.maintenance_id, \"message\": \"Maintenance automation error\" } }}",
+              "type": "object"
             }
           ]
         }

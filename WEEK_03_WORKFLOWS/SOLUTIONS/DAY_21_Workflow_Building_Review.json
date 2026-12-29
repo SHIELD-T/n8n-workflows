@@ -70,16 +70,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set1-1",
               "name": "input_data",
-              "value": "={{ $json.body.data || 'scheduled-run' }}"
+              "value": "={{ $json.body.data || 'scheduled-run' }}",
+              "type": "string"
             },
             {
+              "id": "set1-2",
               "name": "processing_type",
-              "value": "advanced_workflow"
+              "value": "advanced_workflow",
+              "type": "string"
             },
             {
+              "id": "set1-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }
@@ -157,12 +163,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set2-1",
               "name": "complexity_score",
-              "value": "={{ Math.round(($json.length || 1) * 1.5) }}"
+              "value": "={{ Math.round(($json.length || 1) * 1.5) }}",
+              "type": "number"
             },
             {
+              "id": "set2-2",
               "name": "processing_time",
-              "value": "={{ $now.diffTo($('Advanced Data Processing').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Advanced Data Processing').item.json.start_time, 'milliseconds') }}",
+              "type": "number"
             }
           ]
         }
@@ -181,8 +191,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set3-1",
               "name": "report",
-              "value": "=Processing Type: {{ $('Advanced Data Processing').item.json.processing_type }}\\nComplexity Score: {{ $json.complexity_score }}\\nProcessing Time: {{ $json.processing_time }}ms\\nGenerated At: {{ $now }}"
+              "value": "=Processing Type: {{ $('Advanced Data Processing').item.json.processing_type }}\\nComplexity Score: {{ $json.complexity_score }}\\nProcessing Time: {{ $json.processing_time }}ms\\nGenerated At: {{ $now }}",
+              "type": "string"
             }
           ]
         }
@@ -201,8 +213,10 @@
         "assignments": {
           "assignments": [
             {
+              "id": "set4-1",
               "name": "error_notification",
-              "value": "=Complex Data Validation failed: input_data empty or processing_type mismatch at {{ $now }}"
+              "value": "=Complex Data Validation failed: input_data empty or processing_type mismatch at {{ $now }}",
+              "type": "string"
             }
           ]
         }

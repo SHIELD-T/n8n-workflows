@@ -113,16 +113,22 @@
         "assignments": {
           "assignments": [
             {
+              "id": "collect-1",
               "name": "week_10_days_rerun",
-              "value": "={{ [65,66,67,68,69,70] }}"
+              "value": "={{ [65,66,67,68,69,70] }}",
+              "type": "array"
             },
             {
+              "id": "collect-2",
               "name": "all_passed",
-              "value": true
+              "value": true,
+              "type": "boolean"
             },
             {
+              "id": "collect-3",
               "name": "portfolio_candidate_exported_at",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

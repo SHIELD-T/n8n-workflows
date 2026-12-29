@@ -54,20 +54,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "capture-feedback-1",
               "name": "user_rating",
-              "value": "={{ Number($json.body.rating) }}"
+              "value": "={{ Number($json.body.rating) }}",
+              "type": "number"
             },
             {
+              "id": "capture-feedback-2",
               "name": "response_time_ms",
-              "value": "={{ $json.body.response_time_ms }}"
+              "value": "={{ $json.body.response_time_ms }}",
+              "type": "number"
             },
             {
+              "id": "capture-feedback-3",
               "name": "had_error",
-              "value": "={{ $json.body.had_error || false }}"
+              "value": "={{ $json.body.had_error || false }}",
+              "type": "boolean"
             },
             {
+              "id": "capture-feedback-4",
               "name": "original_prompt",
-              "value": "={{ $json.body.original_prompt || $json.body.text || 'N/A' }}"
+              "value": "={{ $json.body.original_prompt || $json.body.text || 'N/A' }}",
+              "type": "string"
             }
           ]
         }
@@ -119,12 +127,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "mark-excellent-1",
               "name": "overall_status",
-              "value": "excellent"
+              "value": "excellent",
+              "type": "string"
             },
             {
+              "id": "mark-excellent-2",
               "name": "improvement_plan",
-              "value": "No action needed — response was rated highly."
+              "value": "No action needed — response was rated highly.",
+              "type": "string"
             }
           ]
         }
@@ -210,12 +222,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "build-improvement-plan-1",
               "name": "improvement_plan",
-              "value": "={{ $json.output }}"
+              "value": "={{ $json.output }}",
+              "type": "string"
             },
             {
+              "id": "build-improvement-plan-2",
               "name": "overall_status",
-              "value": "needs_improvement"
+              "value": "needs_improvement",
+              "type": "string"
             }
           ]
         }

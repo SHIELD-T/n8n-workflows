@@ -164,28 +164,40 @@
         "assignments": {
           "assignments": [
             {
+              "id": "credential-test-summary-1",
               "name": "slack_oauth_passed",
-              "value": "={{ $('Test Slack - List Channels').isExecuted }}"
+              "value": "={{ $('Test Slack - List Channels').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-2",
               "name": "notion_oauth_passed",
-              "value": "={{ $('Test Notion - List Databases').isExecuted }}"
+              "value": "={{ $('Test Notion - List Databases').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-3",
               "name": "airtable_api_key_passed",
-              "value": "={{ $('Test Airtable - List Records').isExecuted }}"
+              "value": "={{ $('Test Airtable - List Records').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-4",
               "name": "gmail_oauth_passed",
-              "value": "={{ $('Test Gmail - List Messages').isExecuted }}"
+              "value": "={{ $('Test Gmail - List Messages').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-5",
               "name": "openai_api_key_passed",
-              "value": "={{ $('Test OpenAI - Simple Completion').isExecuted }}"
+              "value": "={{ $('Test OpenAI - Simple Completion').isExecuted }}",
+              "type": "boolean"
             },
             {
+              "id": "credential-test-summary-6",
               "name": "tested_at",
-              "value": "={{ $now.toISO() }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             }
           ]
         }

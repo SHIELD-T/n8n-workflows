@@ -185,20 +185,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "initialize-advanced-agent-system-1",
               "name": "agent_system_id",
-              "value": "={{ $now.format('yyyyMMddHHmmss') }}"
+              "value": "={{ $now.format('yyyyMMddHHmmss') }}",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-agent-system-2",
               "name": "system_type",
-              "value": "advanced_multi_agent"
+              "value": "advanced_multi_agent",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-agent-system-3",
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
             },
             {
+              "id": "initialize-advanced-agent-system-4",
               "name": "agent_hierarchy",
-              "value": "={{ { \"master\": \"orchestrator\", \"workers\": [\"research_agent\", \"analysis_agent\", \"communication_agent\", \"decision_agent\"] } }}"
+              "value": "={{ { \"master\": \"orchestrator\", \"workers\": [\"research_agent\", \"analysis_agent\", \"communication_agent\", \"decision_agent\"] } }}",
+              "type": "object"
             }
           ]
         }
@@ -217,20 +225,28 @@
         "assignments": {
           "assignments": [
             {
+              "id": "process-complex-request-1",
               "name": "complex_request",
-              "value": "={{ $json.request || 'Analyze market trends, research competitors, and provide strategic recommendations for AI automation business.' }}"
+              "value": "={{ $json.request || 'Analyze market trends, research competitors, and provide strategic recommendations for AI automation business.' }}",
+              "type": "string"
             },
             {
+              "id": "process-complex-request-2",
               "name": "request_complexity",
-              "value": "high"
+              "value": "high",
+              "type": "string"
             },
             {
+              "id": "process-complex-request-3",
               "name": "required_agents",
-              "value": "={{ ['research_agent', 'analysis_agent', 'communication_agent', 'decision_agent'] }}"
+              "value": "={{ ['research_agent', 'analysis_agent', 'communication_agent', 'decision_agent'] }}",
+              "type": "array"
             },
             {
+              "id": "process-complex-request-4",
               "name": "priority_level",
-              "value": "critical"
+              "value": "critical",
+              "type": "string"
             }
           ]
         }
@@ -344,24 +360,34 @@
         "assignments": {
           "assignments": [
             {
+              "id": "collect-agent-results-1",
               "name": "research_results",
-              "value": "={{ $('⚠️ Deploy Research Agent (placeholder)').item.json.results }}"
+              "value": "={{ $('⚠️ Deploy Research Agent (placeholder)').item.json.results }}",
+              "type": "string"
             },
             {
+              "id": "collect-agent-results-2",
               "name": "analysis_results",
-              "value": "={{ $('⚠️ Deploy Analysis Agent (placeholder)').item.json.results }}"
+              "value": "={{ $('⚠️ Deploy Analysis Agent (placeholder)').item.json.results }}",
+              "type": "string"
             },
             {
+              "id": "collect-agent-results-3",
               "name": "communication_results",
-              "value": "={{ $('⚠️ Deploy Communication Agent (placeholder)').item.json.results }}"
+              "value": "={{ $('⚠️ Deploy Communication Agent (placeholder)').item.json.results }}",
+              "type": "string"
             },
             {
+              "id": "collect-agent-results-4",
               "name": "decision_results",
-              "value": "={{ $('⚠️ Deploy Decision Agent (placeholder)').item.json.results }}"
+              "value": "={{ $('⚠️ Deploy Decision Agent (placeholder)').item.json.results }}",
+              "type": "string"
             },
             {
+              "id": "collect-agent-results-5",
               "name": "all_agent_results",
-              "value": "={{ { \"research\": $('⚠️ Deploy Research Agent (placeholder)').item.json.results, \"analysis\": $('⚠️ Deploy Analysis Agent (placeholder)').item.json.results, \"communication\": $('⚠️ Deploy Communication Agent (placeholder)').item.json.results, \"decision\": $('⚠️ Deploy Decision Agent (placeholder)').item.json.results } }}"
+              "value": "={{ { \"research\": $('⚠️ Deploy Research Agent (placeholder)').item.json.results, \"analysis\": $('⚠️ Deploy Analysis Agent (placeholder)').item.json.results, \"communication\": $('⚠️ Deploy Communication Agent (placeholder)').item.json.results, \"decision\": $('⚠️ Deploy Decision Agent (placeholder)').item.json.results } }}",
+              "type": "object"
             }
           ]
         }
@@ -411,12 +437,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "generate-advanced-agent-report-1",
               "name": "advanced_agent_report",
-              "value": "={{ { \"agent_system_id\": $json.agent_system_id, \"system_type\": $json.system_type, \"start_time\": $json.start_time, \"complex_request\": $json.complex_request, \"request_complexity\": $json.request_complexity, \"required_agents\": $json.required_agents, \"agent_hierarchy\": $json.agent_hierarchy, \"master_agent_plan\": $json.choices[0].message.content, \"all_agent_results\": $json.all_agent_results, \"master_synthesis\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}"
+              "value": "={{ { \"agent_system_id\": $json.agent_system_id, \"system_type\": $json.system_type, \"start_time\": $json.start_time, \"complex_request\": $json.complex_request, \"request_complexity\": $json.request_complexity, \"required_agents\": $json.required_agents, \"agent_hierarchy\": $json.agent_hierarchy, \"master_agent_plan\": $json.choices[0].message.content, \"all_agent_results\": $json.all_agent_results, \"master_synthesis\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "generate-advanced-agent-report-2",
               "name": "success_message",
-              "value": "✅ Advanced AI agent system processing completed successfully"
+              "value": "✅ Advanced AI agent system processing completed successfully",
+              "type": "string"
             }
           ]
         }
@@ -471,12 +501,16 @@
         "assignments": {
           "assignments": [
             {
+              "id": "handle-advanced-agent-error-1",
               "name": "advanced_agent_error",
-              "value": "={{ { \"error_type\": \"advanced_agent_failed\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent system failed\", \"timestamp\": $now } }}"
+              "value": "={{ { \"error_type\": \"advanced_agent_failed\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent system failed\", \"timestamp\": $now } }}",
+              "type": "object"
             },
             {
+              "id": "handle-advanced-agent-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent workflow error\" } }}"
+              "value": "={{ { \"status\": \"error\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent workflow error\" } }}",
+              "type": "object"
             }
           ]
         }
