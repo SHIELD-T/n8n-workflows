@@ -284,10 +284,9 @@ Productize a workflow & create onboarding flow for a VA/assistant
 ## 🎯 **SUCCESS METRICS & EXPECTATIONS**
 
 ### **What You Can Expect:**
-- **90%** complete Phase 1
-- **75%** build first AI workflow
-- **50%** land first client within 90 days
-- **25%** scale to agency level
+- By the end of Phase 1 you have built and run your first automations
+- In Week 6 you build your first AI workflow
+- From Week 11 you start contacting possible clients; how soon one says yes depends on you and your market
 
 ### **Realistic Outcomes:**
 - **Month 1:** Master n8n basics and build first workflows
@@ -345,7 +344,7 @@ Productize a workflow & create onboarding flow for a VA/assistant
 **A:** Yes, we offer a 30-day money-back guarantee if you're not satisfied.
 
 ### **Q: Will I really get a client in 90 days?**
-**A:** 50% of students land their first client within 90 days. Success depends on your effort and engagement.
+**A:** It depends on your effort, your niche and your local market, so no one can promise a date. Weeks 11 to 13 take you through finding prospects, pricing and outreach.
 
 ### **Q: What if I have questions?**
 **A:** We have live Q&A sessions, office hours, and an active community to help you.

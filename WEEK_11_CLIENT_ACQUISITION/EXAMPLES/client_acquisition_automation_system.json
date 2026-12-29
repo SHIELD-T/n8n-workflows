@@ -244,7 +244,7 @@
         "sendTo": "={{ $('Process Lead Data').item.json.email }}",
         "subject": "={{ 'Automation Opportunity for ' + $('Process Lead Data').item.json.company_name }}",
         "emailType": "text",
-        "message": "={{ 'Hi ' + $('Process Lead Data').item.json.contact_name + ',\\n\\nI noticed ' + $('Process Lead Data').item.json.company_name + ' is in the ' + $('Process Lead Data').item.json.industry + ' industry, and I believe there\\'s a significant opportunity to automate your processes and save your team valuable time.\\n\\nBased on your company size and industry, I\\'ve helped similar businesses save 10+ hours per week through automation.\\n\\nWould you be interested in a brief 15-minute call to discuss how automation could benefit ' + $('Process Lead Data').item.json.company_name + '?\\n\\nBest regards,\\n[Your Name]' }}",
+        "message": "={{ 'Hi ' + $('Process Lead Data').item.json.contact_name + ',\\n\\nI noticed ' + $('Process Lead Data').item.json.company_name + ' is in the ' + $('Process Lead Data').item.json.industry + ' industry, and I believe there\\'s a significant opportunity to automate your processes and save your team valuable time.\\n\\nI build automations for repetitive work such as follow-ups, data entry and reports, and I can show you a working example.\\n\\nWould you be interested in a brief 15-minute call to discuss how automation could benefit ' + $('Process Lead Data').item.json.company_name + '?\\n\\nBest regards,\\n[Your Name]' }}",
         "options": {}
       },
       "name": "Send Initial Outreach",

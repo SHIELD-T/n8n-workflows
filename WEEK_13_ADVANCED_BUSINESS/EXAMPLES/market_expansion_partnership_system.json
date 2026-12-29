@@ -170,13 +170,13 @@
             {
               "id": "healthcare-market-data-2",
               "name": "marketSize",
-              "value": "$2.5B globally",
+              "value": "REPLACE: number of businesses you can reach",
               "type": "string"
             },
             {
               "id": "healthcare-market-data-3",
               "name": "growthRate",
-              "value": "15% annually",
+              "value": "REPLACE: what you can check yourself",
               "type": "string"
             },
             {
@@ -241,13 +241,13 @@
             {
               "id": "ecommerce-market-data-2",
               "name": "marketSize",
-              "value": "$1.8B globally",
+              "value": "REPLACE: number of businesses you can reach",
               "type": "string"
             },
             {
               "id": "ecommerce-market-data-3",
               "name": "growthRate",
-              "value": "20% annually",
+              "value": "REPLACE: what you can check yourself",
               "type": "string"
             },
             {
@@ -312,13 +312,13 @@
             {
               "id": "real-estate-market-data-2",
               "name": "marketSize",
-              "value": "$800M globally",
+              "value": "REPLACE: number of businesses you can reach",
               "type": "string"
             },
             {
               "id": "real-estate-market-data-3",
               "name": "growthRate",
-              "value": "12% annually",
+              "value": "REPLACE: what you can check yourself",
               "type": "string"
             },
             {

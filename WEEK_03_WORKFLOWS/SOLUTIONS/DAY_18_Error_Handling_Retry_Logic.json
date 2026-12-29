@@ -1,6 +1,6 @@
 {
   "name": "Day 18 Solution: Error Handling and Retry Logic",
-  "description": "HTTP Request with retry + Continue On Fail, followed by an IF check on $json.error routing to distinct success/failure Set nodes.",
+  "description": "HTTP Request with retry + On Error: Continue, followed by an IF check on $json.error routing to distinct success/failure Set nodes.",
   "tags": [
     "week-03",
     "day-18",
