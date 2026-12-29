@@ -234,7 +234,7 @@
       "typeVersion": 2,
       "position": [
         1920,
-        300
+        700
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
@@ -323,7 +323,7 @@
       "type": "n8n-nodes-base.set",
       "position": [
         500,
-        300
+        500
       ],
       "parameters": {
         "assignments": {

@@ -386,7 +386,8 @@
         1780,
         300
       ],
-      "id": "ai-integration-analysis"
+      "id": "ai-integration-analysis",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -474,13 +475,13 @@
             {
               "id": "handle-integration-error-1",
               "name": "integration_error",
-              "value": "={{ { \"error_type\": \"integration_failed\", \"integration_id\": $json.integration_id, \"message\": \"AI system integration failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"integration_failed\", \"integration_id\": $('Initialize Integration System').item.json.integration_id, \"message\": \"AI system integration failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-integration-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"integration_id\": $json.integration_id, \"message\": \"AI system integration workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"integration_id\": $('Initialize Integration System').item.json.integration_id, \"message\": \"AI system integration workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -490,8 +491,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        500,
-        500
+        2020,
+        560
       ],
       "id": "handle-integration-error"
     }
@@ -579,6 +580,13 @@
         [
           {
             "node": "⚠️ Optimize Integration (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Integration Error",
             "type": "main",
             "index": 0
           }

@@ -113,7 +113,8 @@
             }
           }
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "id": "sticky-n8n-api-credential",
@@ -292,8 +293,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        600
+        960,
+        560
       ],
       "parameters": {
         "assignments": {
@@ -301,13 +302,13 @@
             {
               "id": "handle-monitoring-error-1",
               "name": "monitoring_error",
-              "value": "={{ { \"error_type\": \"monitoring_failed\", \"monitoring_session_id\": $json.monitoring_session_id, \"message\": \"AI agent monitoring failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"monitoring_failed\", \"monitoring_session_id\": $('Initialize Monitoring System').item.json.monitoring_session_id, \"message\": \"AI agent monitoring failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-monitoring-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"monitoring_session_id\": $json.monitoring_session_id, \"message\": \"AI agent monitoring workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"monitoring_session_id\": $('Initialize Monitoring System').item.json.monitoring_session_id, \"message\": \"AI agent monitoring workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -334,11 +335,6 @@
             "node": "Get Recent Executions (n8n API)",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Monitoring Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -348,6 +344,13 @@
         [
           {
             "node": "Compute Health Stats",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Monitoring Error",
             "type": "main",
             "index": 0
           }

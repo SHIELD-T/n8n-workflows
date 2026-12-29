@@ -250,7 +250,8 @@
       "position": [
         960,
         300
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "name": "⚠️ Supervised Learning (placeholder)",
@@ -267,7 +268,8 @@
       "position": [
         960,
         480
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "name": "⚠️ Unsupervised Learning (placeholder)",
@@ -284,7 +286,8 @@
       "position": [
         960,
         660
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "id": "merge-all",
@@ -445,8 +448,8 @@
       "name": "Handle Learning Error",
       "type": "n8n-nodes-base.set",
       "position": [
-        500,
-        300
+        1200,
+        920
       ],
       "parameters": {
         "assignments": {
@@ -510,11 +513,6 @@
             "node": "⚠️ Unsupervised Learning (placeholder)",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Learning Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -524,6 +522,13 @@
         [
           {
             "node": "Wait for All Branches",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Learning Error",
             "type": "main",
             "index": 0
           }
@@ -538,6 +543,13 @@
             "type": "main",
             "index": 1
           }
+        ],
+        [
+          {
+            "node": "Handle Learning Error",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -548,6 +560,13 @@
             "node": "Wait for All Branches",
             "type": "main",
             "index": 2
+          }
+        ],
+        [
+          {
+            "node": "Handle Learning Error",
+            "type": "main",
+            "index": 0
           }
         ]
       ]

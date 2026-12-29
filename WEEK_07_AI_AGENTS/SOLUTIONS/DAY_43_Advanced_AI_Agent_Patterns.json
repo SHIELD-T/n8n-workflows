@@ -155,7 +155,8 @@
           "temperature": 0.2,
           "maxTokens": 600
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "id": "log-plan-to-airtable",
@@ -430,8 +431,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        600
+        1200,
+        560
       ],
       "parameters": {
         "assignments": {
@@ -439,13 +440,13 @@
             {
               "id": "handle-advanced-agent-error-1",
               "name": "advanced_agent_error",
-              "value": "={{ { \"error_type\": \"advanced_agent_failed\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent system failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"advanced_agent_failed\", \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"message\": \"Advanced AI agent system failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-advanced-agent-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"message\": \"Advanced AI agent workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -470,11 +471,6 @@
         [
           {
             "node": "Process Complex Request",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Handle Advanced Agent Error",
             "type": "main",
             "index": 0
           }
@@ -502,6 +498,13 @@
           },
           {
             "node": "Post Plan to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Advanced Agent Error",
             "type": "main",
             "index": 0
           }

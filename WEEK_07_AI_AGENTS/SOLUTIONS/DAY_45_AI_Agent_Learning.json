@@ -137,7 +137,8 @@
         "returnAll": false,
         "limit": 5,
         "options": {}
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "id": "sticky-learning-services",
@@ -220,7 +221,7 @@
       "typeVersion": 2,
       "position": [
         1440,
-        300
+        500
       ],
       "parameters": {
         "resource": "text",
@@ -336,8 +337,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        600
+        1200,
+        560
       ],
       "parameters": {
         "assignments": {
@@ -345,13 +346,13 @@
             {
               "id": "handle-learning-error-1",
               "name": "learning_error",
-              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-learning-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -378,11 +379,6 @@
             "node": "Process Learning Data",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Learning Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -403,6 +399,13 @@
         [
           {
             "node": "Consolidate Learning History",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Learning Error",
             "type": "main",
             "index": 0
           }

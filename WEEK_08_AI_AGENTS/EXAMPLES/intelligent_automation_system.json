@@ -384,7 +384,8 @@
         1780,
         300
       ],
-      "id": "ai-automation-analysis"
+      "id": "ai-automation-analysis",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -472,13 +473,13 @@
             {
               "id": "handle-automation-error-1",
               "name": "automation_error",
-              "value": "={{ { \"error_type\": \"automation_failed\", \"automation_id\": $json.automation_id, \"message\": \"Intelligent automation failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"automation_failed\", \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"message\": \"Intelligent automation failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-automation-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"automation_id\": $json.automation_id, \"message\": \"Intelligent automation workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"message\": \"Intelligent automation workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -488,8 +489,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        500,
-        500
+        2020,
+        560
       ],
       "id": "handle-automation-error"
     }
@@ -577,6 +578,13 @@
         [
           {
             "node": "⚠️ Optimize Automation (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Automation Error",
             "type": "main",
             "index": 0
           }

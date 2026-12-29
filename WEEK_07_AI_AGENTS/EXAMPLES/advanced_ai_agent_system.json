@@ -294,7 +294,8 @@
       "position": [
         960,
         300
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "name": "⚠️ Deploy Research Agent (placeholder)",
@@ -529,8 +530,8 @@
       "name": "Handle Advanced Agent Error",
       "type": "n8n-nodes-base.set",
       "position": [
-        500,
-        300
+        1200,
+        960
       ],
       "parameters": {
         "assignments": {
@@ -610,7 +611,9 @@
             "node": "⚠️ Deploy Decision Agent (placeholder)",
             "type": "main",
             "index": 0
-          },
+          }
+        ],
+        [
           {
             "node": "Handle Advanced Agent Error",
             "type": "main",

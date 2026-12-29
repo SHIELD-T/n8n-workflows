@@ -113,7 +113,8 @@
             }
           }
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "id": "sticky-n8n-api-credential",
@@ -316,8 +317,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        600
+        960,
+        560
       ],
       "parameters": {
         "assignments": {
@@ -325,13 +326,13 @@
             {
               "id": "handle-optimization-error-1",
               "name": "optimization_error",
-              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_session_id\": $json.optimization_session_id, \"message\": \"AI agent optimization failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_session_id\": $('Initialize Optimization System').item.json.optimization_session_id, \"message\": \"AI agent optimization failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-optimization-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"optimization_session_id\": $json.optimization_session_id, \"message\": \"AI agent optimization workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"optimization_session_id\": $('Initialize Optimization System').item.json.optimization_session_id, \"message\": \"AI agent optimization workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -358,11 +359,6 @@
             "node": "Get Recent Executions (n8n API)",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Optimization Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -372,6 +368,13 @@
         [
           {
             "node": "Compute Aggregate Stats",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Optimization Error",
             "type": "main",
             "index": 0
           }

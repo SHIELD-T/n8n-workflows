@@ -386,7 +386,8 @@
         1780,
         300
       ],
-      "id": "ai-orchestration-analysis"
+      "id": "ai-orchestration-analysis",
+      "onError": "continueErrorOutput"
     },
     {
       "parameters": {
@@ -474,13 +475,13 @@
             {
               "id": "handle-orchestration-error-1",
               "name": "orchestration_error",
-              "value": "={{ { \"error_type\": \"orchestration_failed\", \"orchestration_id\": $json.orchestration_id, \"message\": \"AI workflow orchestration failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"orchestration_failed\", \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"message\": \"AI workflow orchestration failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-orchestration-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"orchestration_id\": $json.orchestration_id, \"message\": \"AI workflow orchestration workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"message\": \"AI workflow orchestration workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -490,8 +491,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        500,
-        500
+        2020,
+        560
       ],
       "id": "handle-orchestration-error"
     }
@@ -579,6 +580,13 @@
         [
           {
             "node": "⚠️ Optimize Orchestration (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Orchestration Error",
             "type": "main",
             "index": 0
           }

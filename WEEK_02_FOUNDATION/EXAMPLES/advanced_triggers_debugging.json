@@ -365,7 +365,7 @@
       "type": "n8n-nodes-base.set",
       "position": [
         500,
-        300
+        500
       ],
       "parameters": {
         "assignments": {

@@ -234,7 +234,8 @@
       "position": [
         960,
         300
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "name": "Image AI Processing",
@@ -260,7 +261,8 @@
       "position": [
         960,
         480
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "id": "download-audio",
@@ -280,7 +282,8 @@
             }
           }
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "name": "Audio AI Processing",
@@ -538,8 +541,8 @@
       "name": "Handle Multi-Modal Error",
       "type": "n8n-nodes-base.set",
       "position": [
-        500,
-        300
+        1200,
+        920
       ],
       "parameters": {
         "assignments": {
@@ -603,11 +606,6 @@
             "node": "Download Audio",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Multi-Modal Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -620,6 +618,13 @@
             "type": "main",
             "index": 0
           }
+        ],
+        [
+          {
+            "node": "Handle Multi-Modal Error",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -628,6 +633,13 @@
         [
           {
             "node": "Process Image Results",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Multi-Modal Error",
             "type": "main",
             "index": 0
           }
@@ -727,6 +739,13 @@
         [
           {
             "node": "Audio AI Processing",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Multi-Modal Error",
             "type": "main",
             "index": 0
           }

@@ -281,7 +281,8 @@
       "position": [
         720,
         300
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "name": "⚠️ Execute Cache Clear (placeholder)",
@@ -554,8 +555,8 @@
       "name": "Handle Maintenance Error",
       "type": "n8n-nodes-base.set",
       "position": [
-        500,
-        300
+        960,
+        560
       ],
       "parameters": {
         "assignments": {
@@ -620,7 +621,9 @@
             "node": "⚠️ Execute Cache Clear (placeholder)",
             "type": "main",
             "index": 0
-          },
+          }
+        ],
+        [
           {
             "node": "Handle Maintenance Error",
             "type": "main",

@@ -155,7 +155,8 @@
           "temperature": 0.3,
           "maxTokens": 500
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "id": "strategic-analysis",
@@ -408,8 +409,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        600
+        1200,
+        560
       ],
       "parameters": {
         "assignments": {
@@ -417,13 +418,13 @@
             {
               "id": "handle-decision-error-1",
               "name": "decision_error",
-              "value": "={{ { \"error_type\": \"decision_making_failed\", \"decision_session_id\": $json.decision_session_id, \"message\": \"AI agent decision making failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"decision_making_failed\", \"decision_session_id\": $('Initialize Decision System').item.json.decision_session_id, \"message\": \"AI agent decision making failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-decision-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"decision_session_id\": $json.decision_session_id, \"message\": \"AI agent decision making workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"decision_session_id\": $('Initialize Decision System').item.json.decision_session_id, \"message\": \"AI agent decision making workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -450,11 +451,6 @@
             "node": "Process Decision Request",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Decision Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -475,6 +471,13 @@
         [
           {
             "node": "Strategic Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Decision Error",
             "type": "main",
             "index": 0
           }
