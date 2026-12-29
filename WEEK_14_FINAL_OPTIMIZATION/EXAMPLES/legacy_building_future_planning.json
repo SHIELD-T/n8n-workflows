@@ -93,31 +93,65 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "legacy-type-condition",
-              "leftValue": "={{ $json.body.legacyType }}",
-              "rightValue": "knowledge",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "legacy-type-condition-1",
+                    "leftValue": "={{ $json.body.legacyType }}",
+                    "rightValue": "knowledge",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "knowledge"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "legacy-type-condition-2",
+                    "leftValue": "={{ $json.body.legacyType }}",
+                    "rightValue": "process",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "process"
             }
-          ],
-          "combinator": "and"
+          ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "id": "legacy-type-router",
       "name": "Legacy Type Router",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         460,
         300
@@ -327,7 +361,7 @@
           "propertyValues": [
             {
               "key": "Legacy Type",
-              "textValue": "={{ $json.legacyType }}"
+              "textValue": "={{ $('Legacy Future Trigger').item.json.body.legacyType }}"
             },
             {
               "key": "Description",
@@ -457,7 +491,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Legacy building plan processed successfully',\n  legacyType: $json.legacyType,\n  legacyName: ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Legacy building plan processed successfully',\n  legacyType: $('Legacy Future Trigger').item.json.body.legacyType,\n  legacyName: ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "legacy-future-response",

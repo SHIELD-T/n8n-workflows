@@ -224,7 +224,7 @@
             },
             {
               "role": "user",
-              "content": "={{ 'Intake ID: ' + $json.intake_id + '\\nTotal items processed: ' + $json.total_item_count }}"
+              "content": "={{ 'Intake ID: ' + $('Init Intake Batch').item.json.intake_id + '\\nTotal items processed: ' + $('Init Intake Batch').item.json.total_item_count }}"
             }
           ]
         },

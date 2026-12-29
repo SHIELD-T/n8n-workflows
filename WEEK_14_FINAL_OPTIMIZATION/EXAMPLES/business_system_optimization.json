@@ -96,31 +96,65 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "optimization-type-condition",
-              "leftValue": "={{ $json.body.optimizationType }}",
-              "rightValue": "workflow",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "optimization-type-condition-1",
+                    "leftValue": "={{ $json.body.optimizationType }}",
+                    "rightValue": "workflow",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "workflow"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "optimization-type-condition-2",
+                    "leftValue": "={{ $json.body.optimizationType }}",
+                    "rightValue": "client",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "client"
             }
-          ],
-          "combinator": "and"
+          ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "id": "optimization-type-router",
       "name": "Optimization Type Router",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         460,
         300
@@ -330,7 +364,7 @@
           "propertyValues": [
             {
               "key": "Optimization Type",
-              "textValue": "={{ $json.optimizationType }}"
+              "textValue": "={{ $('Optimization Trigger').item.json.body.optimizationType }}"
             },
             {
               "key": "Description",
@@ -460,7 +494,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Optimization plan processed successfully',\n  optimizationType: $json.optimizationType,\n  optimizationName: ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Optimization plan processed successfully',\n  optimizationType: $('Optimization Trigger').item.json.body.optimizationType,\n  optimizationName: ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "optimization-response",

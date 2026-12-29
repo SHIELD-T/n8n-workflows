@@ -93,31 +93,65 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "service-tier-condition",
-              "leftValue": "={{ $json.body.serviceTier }}",
-              "rightValue": "enterprise",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "service-tier-condition-1",
+                    "leftValue": "={{ $json.body.serviceTier }}",
+                    "rightValue": "enterprise",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "enterprise"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "service-tier-condition-2",
+                    "leftValue": "={{ $json.body.serviceTier }}",
+                    "rightValue": "professional",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "professional"
             }
-          ],
-          "combinator": "and"
+          ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "id": "service-tier-router",
       "name": "Service Tier Router",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         460,
         300
@@ -363,7 +397,7 @@
           "propertyValues": [
             {
               "key": "Service Tier",
-              "textValue": "={{ $json.serviceTier }}"
+              "textValue": "={{ $('AaaS Service Trigger').item.json.body.serviceTier }}"
             },
             {
               "key": "Description",
@@ -509,7 +543,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'AaaS service processed successfully',\n  serviceTier: $json.serviceTier,\n  serviceName: ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.serviceName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'AaaS service processed successfully',\n  serviceTier: $('AaaS Service Trigger').item.json.body.serviceTier,\n  serviceName: ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.serviceName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "aaas-service-response",

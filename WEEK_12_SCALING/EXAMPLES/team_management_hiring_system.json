@@ -250,7 +250,7 @@
           "propertyValues": [
             {
               "key": "Position Type",
-              "textValue": "={{ $json.positionType }}"
+              "textValue": "={{ $('Hiring Request Trigger').item.json.body.positionType }}"
             },
             {
               "key": "Description",
@@ -380,7 +380,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Hiring request processed successfully',\n  positionType: $json.positionType,\n  jobPosting: ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate,\n  status: 'Posted and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Hiring request processed successfully',\n  positionType: $('Hiring Request Trigger').item.json.body.positionType,\n  jobPosting: ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate,\n  status: 'Posted and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "hiring-response",

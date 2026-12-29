@@ -93,31 +93,65 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "financial-type-condition",
-              "leftValue": "={{ $json.body.financialType }}",
-              "rightValue": "revenue",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "financial-type-condition-1",
+                    "leftValue": "={{ $json.body.financialType }}",
+                    "rightValue": "revenue",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "revenue"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "financial-type-condition-2",
+                    "leftValue": "={{ $json.body.financialType }}",
+                    "rightValue": "cost",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "cost"
             }
-          ],
-          "combinator": "and"
+          ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "id": "financial-type-router",
       "name": "Financial Type Router",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         460,
         300
@@ -327,7 +361,7 @@
           "propertyValues": [
             {
               "key": "Financial Type",
-              "textValue": "={{ $json.financialType }}"
+              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.financialType }}"
             },
             {
               "key": "Description",
@@ -457,7 +491,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Financial optimization plan processed successfully',\n  financialType: $json.financialType,\n  financialOptimizationName: ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Financial optimization plan processed successfully',\n  financialType: $('Financial Optimization Trigger').item.json.body.financialType,\n  financialOptimizationName: ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "financial-optimization-response",

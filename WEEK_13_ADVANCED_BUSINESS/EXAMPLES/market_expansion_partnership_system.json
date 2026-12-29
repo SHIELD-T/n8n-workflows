@@ -93,31 +93,65 @@
     },
     {
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "market-type-condition",
-              "leftValue": "={{ $json.body.marketType }}",
-              "rightValue": "healthcare",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "market-type-condition-1",
+                    "leftValue": "={{ $json.body.marketType }}",
+                    "rightValue": "healthcare",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "healthcare"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict"
+                },
+                "conditions": [
+                  {
+                    "id": "market-type-condition-2",
+                    "leftValue": "={{ $json.body.marketType }}",
+                    "rightValue": "e-commerce",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "e-commerce"
             }
-          ],
-          "combinator": "and"
+          ]
         },
-        "options": {}
+        "options": {
+          "fallbackOutput": "extra"
+        }
       },
       "id": "market-type-router",
       "name": "Market Type Router",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         460,
         300
@@ -345,7 +379,7 @@
           "propertyValues": [
             {
               "key": "Market Type",
-              "textValue": "={{ $json.marketType }}"
+              "textValue": "={{ $('Market Expansion Trigger').item.json.body.marketType }}"
             },
             {
               "key": "Market Size",
@@ -479,7 +513,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Market expansion plan processed successfully',\n  marketType: $json.marketType,\n  marketName: ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Market expansion plan processed successfully',\n  marketType: $('Market Expansion Trigger').item.json.body.marketType,\n  marketName: ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketName,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "market-expansion-response",
