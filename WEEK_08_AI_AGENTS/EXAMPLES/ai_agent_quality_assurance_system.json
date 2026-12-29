@@ -187,7 +187,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=✅ AI Agent Quality Update\n\nAgent: {{ $json.agent_id }}\nMetric: {{ $json.quality_metric }}\nScore: {{ $json.quality_score }}\nAssessed: {{ $json.quality_timestamp }}\nNotes: {{ $json.quality_notes }}",
+        "text": "=✅ AI Agent Quality Update\n\nAgent: {{ $('Set Quality Data').item.json.agent_id }}\nMetric: {{ $('Set Quality Data').item.json.quality_metric }}\nScore: {{ $('Set Quality Data').item.json.quality_score }}\nAssessed: {{ $('Set Quality Data').item.json.quality_timestamp }}\nNotes: {{ $('Set Quality Data').item.json.quality_notes }}",
         "otherOptions": {}
       },
       "id": "send-quality-notification",

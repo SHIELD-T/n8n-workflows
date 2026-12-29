@@ -215,7 +215,7 @@
             {
               "id": "data-analysis-3-3",
               "name": "total_duration",
-              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "value": "={{ $now.diffTo($('Input Data').item.json.start_time, 'milliseconds') }}",
               "type": "number"
             }
           ]

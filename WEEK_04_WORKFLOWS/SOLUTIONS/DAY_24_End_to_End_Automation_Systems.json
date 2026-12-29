@@ -253,7 +253,7 @@
             {
               "id": "set4-1",
               "name": "assigned_rep",
-              "value": "={{ $json.priority === 'high' ? 'senior-sales@company.com' : 'sales-team@company.com' }}",
+              "value": "={{ $('Process New Lead').item.json.priority === 'high' ? 'senior-sales@company.com' : 'sales-team@company.com' }}",
               "type": "string"
             },
             {

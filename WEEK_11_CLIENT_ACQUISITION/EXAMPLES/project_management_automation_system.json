@@ -188,14 +188,14 @@
         "base": "your_base_id",
         "table": "Projects",
         "fields": {
-          "Project ID": "={{ $json.project_id }}",
-          "Project Name": "={{ $json.project_name }}",
-          "Client Name": "={{ $json.client_name }}",
-          "Project Type": "={{ $json.project_type }}",
-          "Project Scope": "={{ $json.project_scope }}",
-          "Budget": "={{ $json.budget }}",
-          "Timeline": "={{ $json.timeline }}",
-          "Team Members": "={{ $json.team_members }}",
+          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
+          "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
+          "Client Name": "={{ $('Process Project Data').item.json.client_name }}",
+          "Project Type": "={{ $('Process Project Data').item.json.project_type }}",
+          "Project Scope": "={{ $('Process Project Data').item.json.project_scope }}",
+          "Budget": "={{ $('Process Project Data').item.json.budget }}",
+          "Timeline": "={{ $('Process Project Data').item.json.timeline }}",
+          "Team Members": "={{ $('Process Project Data').item.json.team_members }}",
           "AI Analysis": "={{ $json.choices[0].message.content }}",
           "Status": "Active",
           "Created At": "={{ $now }}"
@@ -215,13 +215,13 @@
         "operation": "create",
         "databaseId": "your_database_id",
         "fields": {
-          "Title": "={{ 'Project: ' + $json.project_name }}",
-          "Project ID": "={{ $json.project_id }}",
-          "Client": "={{ $json.client_name }}",
-          "Type": "={{ $json.project_type }}",
-          "Budget": "={{ $json.budget }}",
-          "Timeline": "={{ $json.timeline }}",
-          "Team": "={{ $json.team_members }}",
+          "Title": "={{ 'Project: ' + $('Process Project Data').item.json.project_name }}",
+          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
+          "Client": "={{ $('Process Project Data').item.json.client_name }}",
+          "Type": "={{ $('Process Project Data').item.json.project_type }}",
+          "Budget": "={{ $('Process Project Data').item.json.budget }}",
+          "Timeline": "={{ $('Process Project Data').item.json.timeline }}",
+          "Team": "={{ $('Process Project Data').item.json.team_members }}",
           "Priority": "High",
           "Status": "Active",
           "Created At": "={{ $now }}"
@@ -239,9 +239,9 @@
     {
       "parameters": {
         "operation": "send",
-        "toEmail": "={{ $json.client_name }}",
-        "subject": "={{ 'Project Started: ' + $json.project_name }}",
-        "message": "={{ 'Hi,\\n\\nWe\\'re excited to start working on your ' + $json.project_name + ' project!\\n\\nProject Details:\\n- Project ID: ' + $json.project_id + '\\n- Project Type: ' + $json.project_type + '\\n- Timeline: ' + $json.timeline + '\\n- Team: ' + $json.team_members + '\\n\\nWe\\'ll keep you updated on progress and will be in touch soon with the first milestone.\\n\\nBest regards,\\nProject Team' }}"
+        "toEmail": "={{ $('Process Project Data').item.json.client_name }}",
+        "subject": "={{ 'Project Started: ' + $('Process Project Data').item.json.project_name }}",
+        "message": "={{ 'Hi,\\n\\nWe\\'re excited to start working on your ' + $('Process Project Data').item.json.project_name + ' project!\\n\\nProject Details:\\n- Project ID: ' + $('Process Project Data').item.json.project_id + '\\n- Project Type: ' + $('Process Project Data').item.json.project_type + '\\n- Timeline: ' + $('Process Project Data').item.json.timeline + '\\n- Team: ' + $('Process Project Data').item.json.team_members + '\\n\\nWe\\'ll keep you updated on progress and will be in touch soon with the first milestone.\\n\\nBest regards,\\nProject Team' }}"
       },
       "name": "Send Project Start Email",
       "type": "n8n-nodes-base.gmail",
@@ -256,7 +256,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#project-updates",
-        "text": "={{ '🚀 New Project Started\\nProject: ' + $json.project_name + '\\nClient: ' + $json.client_name + '\\nType: ' + $json.project_type + '\\nBudget: ' + $json.budget + '\\nTimeline: ' + $json.timeline + '\\nTeam: ' + $json.team_members + '\\nProject ID: ' + $json.project_id }}"
+        "text": "={{ '🚀 New Project Started\\nProject: ' + $('Process Project Data').item.json.project_name + '\\nClient: ' + $('Process Project Data').item.json.client_name + '\\nType: ' + $('Process Project Data').item.json.project_type + '\\nBudget: ' + $('Process Project Data').item.json.budget + '\\nTimeline: ' + $('Process Project Data').item.json.timeline + '\\nTeam: ' + $('Process Project Data').item.json.team_members + '\\nProject ID: ' + $('Process Project Data').item.json.project_id }}"
       },
       "name": "Notify Project Team",
       "type": "n8n-nodes-base.slack",
@@ -271,7 +271,7 @@
       "parameters": {
         "operation": "sendMessage",
         "chatId": "your_chat_id",
-        "text": "={{ '🚀 New Project: ' + $json.project_name + '\\nClient: ' + $json.client_name + '\\nBudget: ' + $json.budget + '\\nTimeline: ' + $json.timeline }}"
+        "text": "={{ '🚀 New Project: ' + $('Process Project Data').item.json.project_name + '\\nClient: ' + $('Process Project Data').item.json.client_name + '\\nBudget: ' + $('Process Project Data').item.json.budget + '\\nTimeline: ' + $('Process Project Data').item.json.timeline }}"
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
@@ -288,8 +288,8 @@
         "base": "your_base_id",
         "table": "Project Milestones",
         "fields": {
-          "Project ID": "={{ $json.project_id }}",
-          "Project Name": "={{ $json.project_name }}",
+          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
+          "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
           "Milestone": "Project Initiation",
           "Status": "Completed",
           "Completion Date": "={{ $now }}",

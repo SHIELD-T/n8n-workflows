@@ -246,7 +246,7 @@
             {
               "id": "log-error-3-1",
               "name": "log_entry",
-              "value": "={{ { \"error_type\": $json.error_type, \"error_code\": $json.error_code, \"error_message\": $json.error_message, \"severity\": $json.severity, \"timestamp\": $json.error_time, \"alert_sent\": $json.alert_sent } }}",
+              "value": "={{ { \"error_type\": $('Check Severity').item.json.error_type, \"error_code\": $('Check Severity').item.json.error_code, \"error_message\": $('Check Severity').item.json.error_message, \"severity\": $('Check Severity').item.json.severity, \"timestamp\": $('Check Severity').item.json.error_time, \"alert_sent\": $json.alert_sent } }}",
               "type": "object"
             },
             {

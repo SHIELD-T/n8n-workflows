@@ -208,7 +208,7 @@
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { deployment_id: $json.deployment_id, action: 'switch_traffic' } }}"
+        "jsonBody": "={{ { deployment_id: $('Validate Deployment Request').item.json.deployment_id, action: 'switch_traffic' } }}"
       }
     },
     {

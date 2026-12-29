@@ -130,7 +130,7 @@
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"success\", \"name\": $json.name } }}"
+        "responseBody": "={{ { \"status\": \"success\", \"name\": $('Normalize Submission').item.json.name } }}"
       }
     }
   ],

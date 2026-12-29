@@ -223,7 +223,7 @@
             {
               "id": "data-processing-2",
               "name": "processing_time",
-              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "value": "={{ $now.diffTo($('Initialize End-to-End System').item.json.start_time, 'milliseconds') }}",
               "type": "number"
             },
             {
@@ -251,7 +251,7 @@
             {
               "id": "output-generation-1",
               "name": "output_data",
-              "value": "={{ { \"original\": $json.input_data, \"processed\": $json.processed_data, \"processing_time\": $json.processing_time, \"system_id\": $json.system_id } }}",
+              "value": "={{ { \"original\": $('Data Validation').item.json.input_data, \"processed\": $json.processed_data, \"processing_time\": $json.processing_time, \"system_id\": $('Initialize End-to-End System').item.json.system_id } }}",
               "type": "object"
             },
             {
@@ -284,7 +284,7 @@
         "url": "https://api.slack.com/api/chat.postMessage",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"channel\": \"#system-notifications\", \"text\": \"✅ End-to-End System Processing Complete\", \"attachments\": [{ \"color\": \"good\", \"fields\": [{ \"title\": \"System ID\", \"value\": $json.system_id, \"short\": true }, { \"title\": \"Processing Time\", \"value\": $json.processing_time + \"ms\", \"short\": true }, { \"title\": \"Status\", \"value\": $json.processing_status, \"short\": true }] }] } }}"
+        "jsonBody": "={{ { \"channel\": \"#system-notifications\", \"text\": \"✅ End-to-End System Processing Complete\", \"attachments\": [{ \"color\": \"good\", \"fields\": [{ \"title\": \"System ID\", \"value\": $('Initialize End-to-End System').item.json.system_id, \"short\": true }, { \"title\": \"Processing Time\", \"value\": $('Data Processing').item.json.processing_time + \"ms\", \"short\": true }, { \"title\": \"Status\", \"value\": $('Data Processing').item.json.processing_status, \"short\": true }] }] } }}"
       },
       "id": "send-notification",
       "typeVersion": 4.2,
@@ -302,7 +302,7 @@
             {
               "id": "final-system-report-1",
               "name": "system_report",
-              "value": "={{ { \"system_id\": $json.system_id, \"system_type\": $json.system_type, \"start_time\": $json.start_time, \"input_data\": $json.input_data, \"processed_data\": $json.processed_data, \"output_data\": $json.output_data, \"processing_time\": $json.processing_time, \"processing_status\": $json.processing_status, \"integration_points\": $json.integration_points, \"completed_at\": $now } }}",
+              "value": "={{ { \"system_id\": $('Initialize End-to-End System').item.json.system_id, \"system_type\": $('Initialize End-to-End System').item.json.system_type, \"start_time\": $('Initialize End-to-End System').item.json.start_time, \"input_data\": $('Data Validation').item.json.input_data, \"processed_data\": $('Data Processing').item.json.processed_data, \"output_data\": $('Output Generation').item.json.output_data, \"processing_time\": $('Data Processing').item.json.processing_time, \"processing_status\": $('Data Processing').item.json.processing_status, \"integration_points\": $('Initialize End-to-End System').item.json.integration_points, \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -334,13 +334,13 @@
             {
               "id": "handle-validation-error-1",
               "name": "validation_error",
-              "value": "={{ { \"error_type\": \"input_validation\", \"system_id\": $json.system_id, \"message\": \"Invalid input data\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"input_validation\", \"system_id\": $('Initialize End-to-End System').item.json.system_id, \"message\": \"Invalid input data\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-validation-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"system_id\": $json.system_id, \"message\": \"End-to-end system validation failed\" } }}",
+              "value": "={{ { \"status\": \"error\", \"system_id\": $('Initialize End-to-End System').item.json.system_id, \"message\": \"End-to-end system validation failed\" } }}",
               "type": "object"
             }
           ]

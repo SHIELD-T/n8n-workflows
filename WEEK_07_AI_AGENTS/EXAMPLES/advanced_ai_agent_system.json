@@ -297,7 +297,7 @@
         "url": "https://api.agent-deployer.com/deploy-research-agent",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"agent_system_id\": $json.agent_system_id, \"agent_type\": \"research\", \"task\": \"Market research and trend analysis\", \"priority\": $json.priority_level, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"agent_type\": \"research\", \"task\": \"Market research and trend analysis\", \"priority\": $('Process Complex Request').item.json.priority_level, \"timestamp\": $now } }}"
       },
       "id": "deploy-research-agent",
       "typeVersion": 4.2,
@@ -314,7 +314,7 @@
         "url": "https://api.agent-deployer.com/deploy-analysis-agent",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"agent_system_id\": $json.agent_system_id, \"agent_type\": \"analysis\", \"task\": \"Data analysis and insights generation\", \"priority\": $json.priority_level, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"agent_type\": \"analysis\", \"task\": \"Data analysis and insights generation\", \"priority\": $('Process Complex Request').item.json.priority_level, \"timestamp\": $now } }}"
       },
       "id": "deploy-analysis-agent",
       "typeVersion": 4.2,
@@ -331,7 +331,7 @@
         "url": "https://api.agent-deployer.com/deploy-communication-agent",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"agent_system_id\": $json.agent_system_id, \"agent_type\": \"communication\", \"task\": \"Stakeholder communication and reporting\", \"priority\": $json.priority_level, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"agent_type\": \"communication\", \"task\": \"Stakeholder communication and reporting\", \"priority\": $('Process Complex Request').item.json.priority_level, \"timestamp\": $now } }}"
       },
       "id": "deploy-communication-agent",
       "typeVersion": 4.2,
@@ -348,7 +348,7 @@
         "url": "https://api.agent-deployer.com/deploy-decision-agent",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"agent_system_id\": $json.agent_system_id, \"agent_type\": \"decision\", \"task\": \"Strategic decision making and recommendations\", \"priority\": $json.priority_level, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"agent_type\": \"decision\", \"task\": \"Strategic decision making and recommendations\", \"priority\": $('Process Complex Request').item.json.priority_level, \"timestamp\": $now } }}"
       },
       "id": "deploy-decision-agent",
       "typeVersion": 4.2,
@@ -418,7 +418,7 @@
             },
             {
               "role": "user",
-              "content": "={{ 'Original Request: ' + $json.complex_request + '\\n\\nAgent Results:\\n' + JSON.stringify($json.all_agent_results, null, 2) + '\\n\\nProvide a comprehensive synthesis and final recommendations.' }}"
+              "content": "={{ 'Original Request: ' + $('Process Complex Request').item.json.complex_request + '\\n\\nAgent Results:\\n' + JSON.stringify($json.all_agent_results, null, 2) + '\\n\\nProvide a comprehensive synthesis and final recommendations.' }}"
             }
           ]
         },
@@ -443,7 +443,7 @@
             {
               "id": "generate-advanced-agent-report-1",
               "name": "advanced_agent_report",
-              "value": "={{ { \"agent_system_id\": $json.agent_system_id, \"system_type\": $json.system_type, \"start_time\": $json.start_time, \"complex_request\": $json.complex_request, \"request_complexity\": $json.request_complexity, \"required_agents\": $json.required_agents, \"agent_hierarchy\": $json.agent_hierarchy, \"master_agent_plan\": $json.choices[0].message.content, \"all_agent_results\": $json.all_agent_results, \"master_synthesis\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"system_type\": $('Initialize Advanced Agent System').item.json.system_type, \"start_time\": $('Initialize Advanced Agent System').item.json.start_time, \"complex_request\": $('Process Complex Request').item.json.complex_request, \"request_complexity\": $('Process Complex Request').item.json.request_complexity, \"required_agents\": $('Process Complex Request').item.json.required_agents, \"agent_hierarchy\": $('Initialize Advanced Agent System').item.json.agent_hierarchy, \"master_agent_plan\": $json.choices[0].message.content, \"all_agent_results\": $('Collect Agent Results').item.json.all_agent_results, \"master_synthesis\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($('Initialize Advanced Agent System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -487,7 +487,7 @@
         "url": "https://api.advanced-agent-log.com/log",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"type\": \"advanced_agent_processing\", \"data\": $json.advanced_agent_report, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"type\": \"advanced_agent_processing\", \"data\": $('Generate Advanced Agent Report').item.json.advanced_agent_report, \"timestamp\": $now } }}"
       },
       "id": "log-advanced-agent-activity",
       "typeVersion": 4.2,
@@ -509,13 +509,13 @@
             {
               "id": "handle-advanced-agent-error-1",
               "name": "advanced_agent_error",
-              "value": "={{ { \"error_type\": \"advanced_agent_failed\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent system failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"advanced_agent_failed\", \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"message\": \"Advanced AI agent system failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-advanced-agent-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"agent_system_id\": $json.agent_system_id, \"message\": \"Advanced AI agent workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"agent_system_id\": $('Initialize Advanced Agent System').item.json.agent_system_id, \"message\": \"Advanced AI agent workflow error\" } }}",
               "type": "object"
             }
           ]

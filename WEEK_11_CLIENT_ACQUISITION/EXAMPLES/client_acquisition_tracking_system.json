@@ -185,7 +185,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=🎯 Client Acquisition Update\n\nClient: {{ $json.client_id }}\nSource: {{ $json.acquisition_source }}\nStatus: {{ $json.acquisition_status }}\nAcquired: {{ $json.acquisition_timestamp }}\nNotes: {{ $json.acquisition_notes }}",
+        "text": "=🎯 Client Acquisition Update\n\nClient: {{ $('Set Acquisition Data').item.json.client_id }}\nSource: {{ $('Set Acquisition Data').item.json.acquisition_source }}\nStatus: {{ $('Set Acquisition Data').item.json.acquisition_status }}\nAcquired: {{ $('Set Acquisition Data').item.json.acquisition_timestamp }}\nNotes: {{ $('Set Acquisition Data').item.json.acquisition_notes }}",
         "otherOptions": {}
       },
       "id": "send-acquisition-notification",

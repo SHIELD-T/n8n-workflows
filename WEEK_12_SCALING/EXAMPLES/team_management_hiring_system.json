@@ -307,7 +307,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.hiringSlackChannel }}",
-        "text": "=🎯 New Job Posting!\n\n**{{ $json.jobPostingTemplate }}**\n\n{{ $json.jobDescription }}\n\n**Requirements:**\n{{ $json.requirements }}\n\n**Responsibilities:**\n{{ $json.responsibilities }}\n\n**Compensation:** {{ $json.compensation }}\n\n**Application Process:**\n{{ $json.applicationProcess }}\n\nReady to hire! 🚀",
+        "text": "=🎯 New Job Posting!\n\n**{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate }}**\n\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobDescription }}\n\n**Requirements:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.requirements }}\n\n**Responsibilities:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.responsibilities }}\n\n**Compensation:** {{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.compensation }}\n\n**Application Process:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.applicationProcess }}\n\nReady to hire! 🚀",
         "options": {}
       },
       "id": "slack-hiring-notification",
@@ -325,7 +325,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.hiringTelegramChannel }}",
-        "text": "=🎯 New Job Posting!\n\n**{{ $json.jobPostingTemplate }}**\n\n{{ $json.jobDescription }}\n\n**Requirements:**\n{{ $json.requirements }}\n\n**Responsibilities:**\n{{ $json.responsibilities }}\n\n**Compensation:** {{ $json.compensation }}\n\n**Application Process:**\n{{ $json.applicationProcess }}\n\nReady to hire! 🚀",
+        "text": "=🎯 New Job Posting!\n\n**{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate }}**\n\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobDescription }}\n\n**Requirements:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.requirements }}\n\n**Responsibilities:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.responsibilities }}\n\n**Compensation:** {{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.compensation }}\n\n**Application Process:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.applicationProcess }}\n\nReady to hire! 🚀",
         "options": {}
       },
       "id": "telegram-hiring-notification",
@@ -380,7 +380,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Hiring request processed successfully',\n  positionType: $json.positionType,\n  jobPosting: $json.jobPostingTemplate,\n  status: 'Posted and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Hiring request processed successfully',\n  positionType: $json.positionType,\n  jobPosting: ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate,\n  status: 'Posted and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "hiring-response",

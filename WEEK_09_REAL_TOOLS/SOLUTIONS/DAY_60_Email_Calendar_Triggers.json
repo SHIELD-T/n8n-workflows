@@ -268,10 +268,10 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "From": "={{ $json.email_from }}",
-            "Subject": "={{ $json.email_subject }}",
-            "Urgency": "={{ $json.urgency }}",
-            "Summary": "={{ $json.ai_summary }}",
+            "From": "={{ $('Is Urgent').item.json.email_from }}",
+            "Subject": "={{ $('Is Urgent').item.json.email_subject }}",
+            "Urgency": "={{ $('Is Urgent').item.json.urgency }}",
+            "Summary": "={{ $('Is Urgent').item.json.ai_summary }}",
             "Logged At": "={{ $now.toISO() }}"
           }
         }

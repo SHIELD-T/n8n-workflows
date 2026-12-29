@@ -185,7 +185,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=⚡ Final Optimization Update\n\nType: {{ $json.optimization_type }}\nImpact: {{ $json.optimization_impact }}\nStatus: {{ $json.optimization_status }}\nOptimized: {{ $json.optimization_timestamp }}\nNotes: {{ $json.optimization_notes }}",
+        "text": "=⚡ Final Optimization Update\n\nType: {{ $('Set Optimization Data').item.json.optimization_type }}\nImpact: {{ $('Set Optimization Data').item.json.optimization_impact }}\nStatus: {{ $('Set Optimization Data').item.json.optimization_status }}\nOptimized: {{ $('Set Optimization Data').item.json.optimization_timestamp }}\nNotes: {{ $('Set Optimization Data').item.json.optimization_notes }}",
         "otherOptions": {}
       },
       "id": "send-optimization-notification",

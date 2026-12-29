@@ -117,7 +117,7 @@
             {
               "id": "set3-2",
               "name": "processing_duration",
-              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "value": "={{ $now.diffTo($('Set Dynamic Data').item.json.start_time, 'milliseconds') }}",
               "type": "number"
             },
             {
@@ -151,7 +151,7 @@
             {
               "id": "set4-2",
               "name": "percentage",
-              "value": "={{ Math.round(($json.word_count / $json.text_length) * 100) }}",
+              "value": "={{ Math.round(($('Expression 1: String Processing').item.json.word_count / $('Expression 1: String Processing').item.json.text_length) * 100) }}",
               "type": "number"
             }
           ]
@@ -173,13 +173,13 @@
             {
               "id": "set5-1",
               "name": "text_category",
-              "value": "={{ $json.text_length > 50 ? 'long' : 'short' }}",
+              "value": "={{ $('Expression 1: String Processing').item.json.text_length > 50 ? 'long' : 'short' }}",
               "type": "string"
             },
             {
               "id": "set5-2",
               "name": "complexity_level",
-              "value": "={{ $json.word_count > 10 ? 'complex' : 'simple' }}",
+              "value": "={{ $('Expression 1: String Processing').item.json.word_count > 10 ? 'complex' : 'simple' }}",
               "type": "string"
             }
           ]
@@ -201,7 +201,7 @@
             {
               "id": "set6-1",
               "name": "final_report",
-              "value": "=Text Category: {{ $json.text_category }}\\nComplexity: {{ $json.complexity_level }}\\nWord Count: {{ $json.word_count }}\\nText Length: {{ $json.text_length }}\\nRandom Number: {{ $json.random_number }}",
+              "value": "=Text Category: {{ $json.text_category }}\\nComplexity: {{ $json.complexity_level }}\\nWord Count: {{ $('Expression 1: String Processing').item.json.word_count }}\\nText Length: {{ $('Expression 1: String Processing').item.json.text_length }}\\nRandom Number: {{ $('Expression 3: Math Operations').item.json.random_number }}",
               "type": "string"
             }
           ]

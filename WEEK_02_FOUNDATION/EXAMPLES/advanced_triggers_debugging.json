@@ -307,7 +307,7 @@
             {
               "id": "advanced-debugging-1",
               "name": "debug_info",
-              "value": "={{ { \"trigger_id\": $json.trigger_id, \"trigger_type\": $json.trigger_type, \"processing_time\": $json.processing_time, \"data_length\": $json.data_length, \"processing_status\": $json.processing_status, \"debug_timestamp\": $now } }}",
+              "value": "={{ { \"trigger_id\": $('Advanced Data Validation').item.json.trigger_id, \"trigger_type\": $('Advanced Data Validation').item.json.trigger_type, \"processing_time\": $('Advanced Error Handling').item.json.processing_time, \"data_length\": $('Advanced Error Handling').item.json.data_length, \"processing_status\": $('Advanced Error Handling').item.json.processing_status, \"debug_timestamp\": $now } }}",
               "type": "object"
             },
             {
@@ -335,7 +335,7 @@
             {
               "id": "advanced-result-processing-1",
               "name": "final_result",
-              "value": "={{ { \"trigger_id\": $json.trigger_id, \"processed_data\": $json.processed_data, \"processing_time\": $json.processing_time, \"processing_status\": $json.processing_status, \"debug_info\": $json.debug_info, \"completed_at\": $now } }}",
+              "value": "={{ { \"trigger_id\": $('Advanced Data Validation').item.json.trigger_id, \"processed_data\": $('Advanced Error Handling').item.json.processed_data, \"processing_time\": $('Advanced Error Handling').item.json.processing_time, \"processing_status\": $('Advanced Error Handling').item.json.processing_status, \"debug_info\": $json.debug_info, \"completed_at\": $now } }}",
               "type": "object"
             },
             {

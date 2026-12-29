@@ -198,7 +198,7 @@
       "parameters": {
         "resource": "chat",
         "operation": "create",
-        "model": "={{ $json.ai_model }}",
+        "model": "={{ $('Initialize Text Processing').item.json.ai_model }}",
         "messages": {
           "values": [
             {
@@ -238,7 +238,7 @@
             {
               "id": "process-analysis-results-2",
               "name": "processing_time",
-              "value": "={{ $now.diffTo($json.start_time, 'milliseconds') }}",
+              "value": "={{ $now.diffTo($('Initialize Text Processing').item.json.start_time, 'milliseconds') }}",
               "type": "number"
             },
             {
@@ -266,7 +266,7 @@
             {
               "id": "generate-text-report-1",
               "name": "text_report",
-              "value": "={{ { \"processing_id\": $json.processing_id, \"processing_type\": $json.processing_type, \"input_text\": $json.input_text, \"text_length\": $json.text_length, \"analysis_type\": $json.analysis_type, \"analysis_results\": $json.analysis_results, \"processing_time\": $json.processing_time, \"analysis_quality\": $json.analysis_quality, \"completed_at\": $now } }}",
+              "value": "={{ { \"processing_id\": $('Initialize Text Processing').item.json.processing_id, \"processing_type\": $('Initialize Text Processing').item.json.processing_type, \"input_text\": $('Process Input Text').item.json.input_text, \"text_length\": $('Process Input Text').item.json.text_length, \"analysis_type\": $('Process Input Text').item.json.analysis_type, \"analysis_results\": $json.analysis_results, \"processing_time\": $json.processing_time, \"analysis_quality\": $json.analysis_quality, \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -310,7 +310,7 @@
         "url": "https://api.text-log.com/log",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"type\": \"text_processing\", \"data\": $json.text_report, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"type\": \"text_processing\", \"data\": $('Generate Text Report').item.json.text_report, \"timestamp\": $now } }}"
       },
       "id": "log-text-processing",
       "typeVersion": 4.2,
@@ -332,13 +332,13 @@
             {
               "id": "handle-text-processing-error-1",
               "name": "text_error",
-              "value": "={{ { \"error_type\": \"text_processing_failed\", \"processing_id\": $json.processing_id, \"message\": \"AI text processing failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"text_processing_failed\", \"processing_id\": $('Initialize Text Processing').item.json.processing_id, \"message\": \"AI text processing failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-text-processing-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"processing_id\": $json.processing_id, \"message\": \"Text processing workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"processing_id\": $('Initialize Text Processing').item.json.processing_id, \"message\": \"Text processing workflow error\" } }}",
               "type": "object"
             }
           ]

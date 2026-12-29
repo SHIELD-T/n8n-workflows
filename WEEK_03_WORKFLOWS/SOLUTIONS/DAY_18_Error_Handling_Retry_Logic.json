@@ -160,7 +160,7 @@
             {
               "id": "set2-1",
               "name": "error_notification",
-              "value": "={{ 'API request failed after ' + $json.max_retries + ' retries: ' + ($json.error ? $json.error.message : 'unknown error') }}",
+              "value": "={{ 'API request failed after ' + $('Set API Configuration').item.json.max_retries + ' retries: ' + ($json.error ? $json.error.message : 'unknown error') }}",
               "type": "string"
             }
           ]

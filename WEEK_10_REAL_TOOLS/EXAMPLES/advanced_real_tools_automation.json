@@ -185,7 +185,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=🚀 Advanced Real Tools Automation\n\nType: {{ $json.automation_type }}\nTools: {{ $json.tool_count }}\nComplexity: {{ $json.automation_complexity }}\nAutomated: {{ $json.automation_timestamp }}\nNotes: {{ $json.automation_notes }}",
+        "text": "=🚀 Advanced Real Tools Automation\n\nType: {{ $('Set Automation Data').item.json.automation_type }}\nTools: {{ $('Set Automation Data').item.json.tool_count }}\nComplexity: {{ $('Set Automation Data').item.json.automation_complexity }}\nAutomated: {{ $('Set Automation Data').item.json.automation_timestamp }}\nNotes: {{ $('Set Automation Data').item.json.automation_notes }}",
         "otherOptions": {}
       },
       "id": "send-automation-notification",

@@ -226,7 +226,7 @@
         "url": "https://api.service-b.com/process",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_a_result\": $('⚠️ Service A Integration (placeholder)').item.json, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"service_a_result\": $('⚠️ Service A Integration (placeholder)').item.json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service B Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -243,7 +243,7 @@
         "url": "https://api.service-c.com/process",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_b_result\": $('⚠️ Service B Integration (placeholder)').item.json, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"service_b_result\": $('⚠️ Service B Integration (placeholder)').item.json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service C Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -260,7 +260,7 @@
         "url": "https://api.service-d.com/process",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_c_result\": $('⚠️ Service C Integration (placeholder)').item.json, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"service_c_result\": $('⚠️ Service C Integration (placeholder)').item.json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service D Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -277,7 +277,7 @@
         "url": "https://api.service-e.com/process",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_d_result\": $('⚠️ Service D Integration (placeholder)').item.json, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"service_d_result\": $('⚠️ Service D Integration (placeholder)').item.json, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Service E Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -295,7 +295,7 @@
             {
               "id": "data-transformation-pipeline-1",
               "name": "transformed_data",
-              "value": "={{ { \"orchestration_id\": $json.orchestration_id, \"service_a\": $('⚠️ Service A Integration (placeholder)').item.json, \"service_b\": $('⚠️ Service B Integration (placeholder)').item.json, \"service_c\": $('⚠️ Service C Integration (placeholder)').item.json, \"service_d\": $('⚠️ Service D Integration (placeholder)').item.json, \"service_e\": $('⚠️ Service E Integration (placeholder)').item.json, \"transformation_timestamp\": $now } }}",
+              "value": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"service_a\": $('⚠️ Service A Integration (placeholder)').item.json, \"service_b\": $('⚠️ Service B Integration (placeholder)').item.json, \"service_c\": $('⚠️ Service C Integration (placeholder)').item.json, \"service_d\": $('⚠️ Service D Integration (placeholder)').item.json, \"service_e\": $('⚠️ Service E Integration (placeholder)').item.json, \"transformation_timestamp\": $now } }}",
               "type": "object"
             },
             {
@@ -329,7 +329,7 @@
             },
             {
               "role": "user",
-              "content": "={{ 'Analyze this multi-service integration data:\\nOrchestration ID: ' + $json.orchestration_id + '\\nServices: ' + $json.services.join(', ') + '\\nData Quality Score: ' + $json.data_quality_score + '\\n\\nGenerate: integration insights, performance analysis, and optimization recommendations.' }}"
+              "content": "={{ 'Analyze this multi-service integration data:\\nOrchestration ID: ' + $('Initialize Orchestration System').item.json.orchestration_id + '\\nServices: ' + $('Initialize Orchestration System').item.json.services.join(', ') + '\\nData Quality Score: ' + $json.data_quality_score + '\\n\\nGenerate: integration insights, performance analysis, and optimization recommendations.' }}"
             }
           ]
         }
@@ -349,13 +349,13 @@
         "base": "your_base_id",
         "table": "Advanced Integrations",
         "fields": {
-          "Orchestration ID": "={{ $json.orchestration_id }}",
-          "Orchestration Type": "={{ $json.orchestration_type }}",
-          "Services": "={{ $json.services.join(', ') }}",
-          "Data Quality Score": "={{ $json.data_quality_score }}",
+          "Orchestration ID": "={{ $('Initialize Orchestration System').item.json.orchestration_id }}",
+          "Orchestration Type": "={{ $('Initialize Orchestration System').item.json.orchestration_type }}",
+          "Services": "={{ $('Initialize Orchestration System').item.json.services.join(', ') }}",
+          "Data Quality Score": "={{ $('Data Transformation Pipeline').item.json.data_quality_score }}",
           "AI Analysis": "={{ $json.choices[0].message.content }}",
           "Status": "Completed",
-          "Created At": "={{ $json.start_time }}",
+          "Created At": "={{ $('Initialize Orchestration System').item.json.start_time }}",
           "Completed At": "={{ $now }}"
         }
       },
@@ -372,7 +372,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#integration-reports",
-        "text": "={{ '🔗 Advanced Integration Orchestration Completed\\nID: ' + $json.orchestration_id + '\\nServices: ' + $json.services.join(', ') + '\\nQuality Score: ' + $json.data_quality_score + '\\nProcessing Time: ' + $now.diffTo($json.start_time, 'milliseconds') + 'ms' }}"
+        "text": "={{ '🔗 Advanced Integration Orchestration Completed\\nID: ' + $('Initialize Orchestration System').item.json.orchestration_id + '\\nServices: ' + $('Initialize Orchestration System').item.json.services.join(', ') + '\\nQuality Score: ' + $('Data Transformation Pipeline').item.json.data_quality_score + '\\nProcessing Time: ' + $now.diffTo($('Initialize Orchestration System').item.json.start_time, 'milliseconds') + 'ms' }}"
       },
       "name": "Send Integration Report",
       "type": "n8n-nodes-base.slack",

@@ -182,13 +182,13 @@
         "base": "your_base_id",
         "table": "Support Tickets",
         "fields": {
-          "Ticket ID": "={{ $json.ticket_id }}",
-          "Customer Name": "={{ $json.customer_name }}",
-          "Customer Email": "={{ $json.customer_email }}",
-          "Subject": "={{ $json.subject }}",
-          "Description": "={{ $json.description }}",
-          "Priority": "={{ $json.priority }}",
-          "Category": "={{ $json.category }}",
+          "Ticket ID": "={{ $('Process Support Ticket').item.json.ticket_id }}",
+          "Customer Name": "={{ $('Process Support Ticket').item.json.customer_name }}",
+          "Customer Email": "={{ $('Process Support Ticket').item.json.customer_email }}",
+          "Subject": "={{ $('Process Support Ticket').item.json.subject }}",
+          "Description": "={{ $('Process Support Ticket').item.json.description }}",
+          "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
+          "Category": "={{ $('Process Support Ticket').item.json.category }}",
           "Status": "Open",
           "Classification": "={{ $json.choices[0].message.content.split('Classification: ')[1]?.split('\\n')[0] }}",
           "Escalation Level": "={{ $json.choices[0].message.content.split('Escalation Level: ')[1]?.split('\\n')[0] }}",
@@ -207,9 +207,9 @@
     {
       "parameters": {
         "operation": "send",
-        "toEmail": "={{ $json.customer_email }}",
-        "subject": "={{ 'Support Ticket #' + $json.ticket_id + ' - ' + $json.subject }}",
-        "message": "={{ 'Hi ' + $json.customer_name + ',\\n\\nThank you for contacting our support team. We\\'ve received your ticket and will get back to you soon.\\n\\nTicket ID: ' + $json.ticket_id + '\\nSubject: ' + $json.subject + '\\nPriority: ' + $json.priority + '\\n\\nWe\\'ll update you on the progress.\\n\\nBest regards,\\nSupport Team' }}"
+        "toEmail": "={{ $('Process Support Ticket').item.json.customer_email }}",
+        "subject": "={{ 'Support Ticket #' + $('Process Support Ticket').item.json.ticket_id + ' - ' + $('Process Support Ticket').item.json.subject }}",
+        "message": "={{ 'Hi ' + $('Process Support Ticket').item.json.customer_name + ',\\n\\nThank you for contacting our support team. We\\'ve received your ticket and will get back to you soon.\\n\\nTicket ID: ' + $('Process Support Ticket').item.json.ticket_id + '\\nSubject: ' + $('Process Support Ticket').item.json.subject + '\\nPriority: ' + $('Process Support Ticket').item.json.priority + '\\n\\nWe\\'ll update you on the progress.\\n\\nBest regards,\\nSupport Team' }}"
       },
       "name": "Send Ticket Confirmation",
       "type": "n8n-nodes-base.gmail",
@@ -224,7 +224,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#support-tickets",
-        "text": "={{ '🎫 New Support Ticket\\nID: ' + $json.ticket_id + '\\nCustomer: ' + $json.customer_name + '\\nSubject: ' + $json.subject + '\\nPriority: ' + $json.priority + '\\nCategory: ' + $json.category + '\\nClassification: ' + $json.choices[0].message.content.split('Classification: ')[1]?.split('\\n')[0] }}"
+        "text": "={{ '🎫 New Support Ticket\\nID: ' + $('Process Support Ticket').item.json.ticket_id + '\\nCustomer: ' + $('Process Support Ticket').item.json.customer_name + '\\nSubject: ' + $('Process Support Ticket').item.json.subject + '\\nPriority: ' + $('Process Support Ticket').item.json.priority + '\\nCategory: ' + $('Process Support Ticket').item.json.category + '\\nClassification: ' + $json.choices[0].message.content.split('Classification: ')[1]?.split('\\n')[0] }}"
       },
       "name": "Notify Support Team",
       "type": "n8n-nodes-base.slack",
@@ -240,12 +240,12 @@
         "operation": "create",
         "databaseId": "your_database_id",
         "fields": {
-          "Title": "={{ 'Resolve ticket #' + $json.ticket_id + ' - ' + $json.subject }}",
-          "Ticket ID": "={{ $json.ticket_id }}",
-          "Customer": "={{ $json.customer_name }}",
-          "Priority": "={{ $json.priority }}",
-          "Category": "={{ $json.category }}",
-          "Due Date": "={{ $json.priority === 'high' ? $now.plus({ hours: 4 }) : $now.plus({ hours: 24 }) }}",
+          "Title": "={{ 'Resolve ticket #' + $('Process Support Ticket').item.json.ticket_id + ' - ' + $('Process Support Ticket').item.json.subject }}",
+          "Ticket ID": "={{ $('Process Support Ticket').item.json.ticket_id }}",
+          "Customer": "={{ $('Process Support Ticket').item.json.customer_name }}",
+          "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
+          "Category": "={{ $('Process Support Ticket').item.json.category }}",
+          "Due Date": "={{ $('Process Support Ticket').item.json.priority === 'high' ? $now.plus({ hours: 4 }) : $now.plus({ hours: 24 }) }}",
           "Status": "To Do",
           "Assigned To": "Support Team"
         }
@@ -263,7 +263,7 @@
       "parameters": {
         "operation": "sendMessage",
         "chatId": "your_chat_id",
-        "text": "={{ '🎫 New Support Ticket: ' + $json.ticket_id + '\\nCustomer: ' + $json.customer_name + '\\nPriority: ' + $json.priority }}"
+        "text": "={{ '🎫 New Support Ticket: ' + $('Process Support Ticket').item.json.ticket_id + '\\nCustomer: ' + $('Process Support Ticket').item.json.customer_name + '\\nPriority: ' + $('Process Support Ticket').item.json.priority }}"
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
@@ -280,12 +280,12 @@
         "base": "your_base_id",
         "table": "Customer Interactions",
         "fields": {
-          "Customer Name": "={{ $json.customer_name }}",
-          "Customer Email": "={{ $json.customer_email }}",
+          "Customer Name": "={{ $('Process Support Ticket').item.json.customer_name }}",
+          "Customer Email": "={{ $('Process Support Ticket').item.json.customer_email }}",
           "Interaction Type": "Support Ticket",
-          "Ticket ID": "={{ $json.ticket_id }}",
-          "Subject": "={{ $json.subject }}",
-          "Priority": "={{ $json.priority }}",
+          "Ticket ID": "={{ $('Process Support Ticket').item.json.ticket_id }}",
+          "Subject": "={{ $('Process Support Ticket').item.json.subject }}",
+          "Priority": "={{ $('Process Support Ticket').item.json.priority }}",
           "Status": "Open",
           "Created At": "={{ $now }}"
         }

@@ -271,7 +271,7 @@
         "url": "https://api.data-integration.com/connect",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"integration_id\": $json.integration_id, \"data_sources\": [\"database\", \"api\", \"file\", \"stream\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"integration_id\": $('Initialize Integration System').item.json.integration_id, \"data_sources\": [\"database\", \"api\", \"file\", \"stream\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Connect Data Sources (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -288,7 +288,7 @@
         "url": "https://api.api-integration.com/connect",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"integration_id\": $json.integration_id, \"apis\": [\"rest\", \"graphql\", \"webhook\", \"streaming\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"integration_id\": $('Initialize Integration System').item.json.integration_id, \"apis\": [\"rest\", \"graphql\", \"webhook\", \"streaming\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Integrate APIs (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -305,7 +305,7 @@
         "url": "https://api.workflow-integration.com/connect",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"integration_id\": $json.integration_id, \"workflows\": [\"automation\", \"orchestration\", \"coordination\", \"synchronization\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"integration_id\": $('Initialize Integration System').item.json.integration_id, \"workflows\": [\"automation\", \"orchestration\", \"coordination\", \"synchronization\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Integrate Workflows (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -325,7 +325,7 @@
           "parameters": [
             {
               "name": "integration_id",
-              "value": "={{ $json.integration_id }}"
+              "value": "={{ $('Initialize Integration System').item.json.integration_id }}"
             },
             {
               "name": "timeframe",
@@ -387,7 +387,7 @@
         "url": "https://api.integration-optimizer.com/optimize",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"integration_id\": $json.integration_id, \"optimization_type\": \"performance\", \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"integration_id\": $('Initialize Integration System').item.json.integration_id, \"optimization_type\": \"performance\", \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Optimize Integration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -405,7 +405,7 @@
             {
               "id": "generate-integration-report-1",
               "name": "integration_report",
-              "value": "={{ { \"integration_id\": $json.integration_id, \"integration_type\": $json.integration_type, \"start_time\": $json.start_time, \"integration_targets\": $json.integration_targets, \"integration_status\": { \"ai_services_status\": $json.ai_services_status, \"data_sources_status\": $json.data_sources_status, \"apis_status\": $json.apis_status, \"workflows_status\": $json.workflows_status, \"overall_status\": $json.overall_status }, \"ai_integration_analysis\": $json.choices[0].message.content, \"integration_results\": $json, \"optimization_status\": $('⚠️ Optimize Integration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"integration_id\": $('Initialize Integration System').item.json.integration_id, \"integration_type\": $('Initialize Integration System').item.json.integration_type, \"start_time\": $('Initialize Integration System').item.json.start_time, \"integration_targets\": $('Initialize Integration System').item.json.integration_targets, \"integration_status\": { \"ai_services_status\": $json.ai_services_status, \"data_sources_status\": $json.data_sources_status, \"apis_status\": $json.apis_status, \"workflows_status\": $json.workflows_status, \"overall_status\": $json.overall_status }, \"ai_integration_analysis\": $json.choices[0].message.content, \"integration_results\": $json, \"optimization_status\": $('⚠️ Optimize Integration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($('Initialize Integration System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -449,7 +449,7 @@
         "url": "https://api.integration-log.com/log",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"type\": \"ai_system_integration\", \"data\": $json.integration_report, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"type\": \"ai_system_integration\", \"data\": $('Generate Integration Report').item.json.integration_report, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Log Integration Activity (placeholder)",
       "type": "n8n-nodes-base.httpRequest",

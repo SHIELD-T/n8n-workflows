@@ -190,14 +190,14 @@
         "base": "your_base_id",
         "table": "Business Development",
         "fields": {
-          "Business ID": "={{ $json.business_id }}",
-          "Business Name": "={{ $json.business_name }}",
-          "Business Type": "={{ $json.business_type }}",
-          "Industry": "={{ $json.industry }}",
-          "Business Size": "={{ $json.business_size }}",
-          "Revenue": "={{ $json.revenue }}",
-          "Growth Stage": "={{ $json.growth_stage }}",
-          "Automation Needs": "={{ $json.automation_needs }}",
+          "Business ID": "={{ $('Process Business Data').item.json.business_id }}",
+          "Business Name": "={{ $('Process Business Data').item.json.business_name }}",
+          "Business Type": "={{ $('Process Business Data').item.json.business_type }}",
+          "Industry": "={{ $('Process Business Data').item.json.industry }}",
+          "Business Size": "={{ $('Process Business Data').item.json.business_size }}",
+          "Revenue": "={{ $('Process Business Data').item.json.revenue }}",
+          "Growth Stage": "={{ $('Process Business Data').item.json.growth_stage }}",
+          "Automation Needs": "={{ $('Process Business Data').item.json.automation_needs }}",
           "AI Analysis": "={{ $json.choices[0].message.content }}",
           "Status": "Active",
           "Created At": "={{ $now }}"
@@ -217,11 +217,11 @@
         "operation": "create",
         "databaseId": "your_database_id",
         "fields": {
-          "Title": "={{ 'Business Development: ' + $json.business_name }}",
-          "Business ID": "={{ $json.business_id }}",
-          "Business Name": "={{ $json.business_name }}",
-          "Industry": "={{ $json.industry }}",
-          "Growth Stage": "={{ $json.growth_stage }}",
+          "Title": "={{ 'Business Development: ' + $('Process Business Data').item.json.business_name }}",
+          "Business ID": "={{ $('Process Business Data').item.json.business_id }}",
+          "Business Name": "={{ $('Process Business Data').item.json.business_name }}",
+          "Industry": "={{ $('Process Business Data').item.json.industry }}",
+          "Growth Stage": "={{ $('Process Business Data').item.json.growth_stage }}",
           "Priority": "High",
           "Status": "Active",
           "Created At": "={{ $now }}"
@@ -239,9 +239,9 @@
     {
       "parameters": {
         "operation": "send",
-        "toEmail": "={{ $json.business_name }}",
-        "subject": "={{ 'Business Development Opportunity for ' + $json.business_name }}",
-        "message": "={{ 'Hi,\\n\\nWe\\'re excited to explore business development opportunities with ' + $json.business_name + '!\\n\\nBusiness Details:\\n- Business ID: ' + $json.business_id + '\\n- Industry: ' + $json.industry + '\\n- Growth Stage: ' + $json.growth_stage + '\\n- Automation Needs: ' + $json.automation_needs + '\\n\\nWe\\'ll analyze your business and provide recommendations for growth and automation.\\n\\nBest regards,\\nBusiness Development Team' }}"
+        "toEmail": "={{ $('Process Business Data').item.json.business_name }}",
+        "subject": "={{ 'Business Development Opportunity for ' + $('Process Business Data').item.json.business_name }}",
+        "message": "={{ 'Hi,\\n\\nWe\\'re excited to explore business development opportunities with ' + $('Process Business Data').item.json.business_name + '!\\n\\nBusiness Details:\\n- Business ID: ' + $('Process Business Data').item.json.business_id + '\\n- Industry: ' + $('Process Business Data').item.json.industry + '\\n- Growth Stage: ' + $('Process Business Data').item.json.growth_stage + '\\n- Automation Needs: ' + $('Process Business Data').item.json.automation_needs + '\\n\\nWe\\'ll analyze your business and provide recommendations for growth and automation.\\n\\nBest regards,\\nBusiness Development Team' }}"
       },
       "name": "Send Business Email",
       "type": "n8n-nodes-base.gmail",
@@ -256,7 +256,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#business-development",
-        "text": "={{ '📈 New Business Development Opportunity\\nBusiness: ' + $json.business_name + '\\nType: ' + $json.business_type + '\\nIndustry: ' + $json.industry + '\\nSize: ' + $json.business_size + '\\nRevenue: ' + $json.revenue + '\\nGrowth Stage: ' + $json.growth_stage + '\\nBusiness ID: ' + $json.business_id }}"
+        "text": "={{ '📈 New Business Development Opportunity\\nBusiness: ' + $('Process Business Data').item.json.business_name + '\\nType: ' + $('Process Business Data').item.json.business_type + '\\nIndustry: ' + $('Process Business Data').item.json.industry + '\\nSize: ' + $('Process Business Data').item.json.business_size + '\\nRevenue: ' + $('Process Business Data').item.json.revenue + '\\nGrowth Stage: ' + $('Process Business Data').item.json.growth_stage + '\\nBusiness ID: ' + $('Process Business Data').item.json.business_id }}"
       },
       "name": "Notify Business Team",
       "type": "n8n-nodes-base.slack",
@@ -271,7 +271,7 @@
       "parameters": {
         "operation": "sendMessage",
         "chatId": "your_chat_id",
-        "text": "={{ '📈 New Business: ' + $json.business_name + '\\nIndustry: ' + $json.industry + '\\nGrowth Stage: ' + $json.growth_stage + '\\nRevenue: ' + $json.revenue }}"
+        "text": "={{ '📈 New Business: ' + $('Process Business Data').item.json.business_name + '\\nIndustry: ' + $('Process Business Data').item.json.industry + '\\nGrowth Stage: ' + $('Process Business Data').item.json.growth_stage + '\\nRevenue: ' + $('Process Business Data').item.json.revenue }}"
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
@@ -288,8 +288,8 @@
         "base": "your_base_id",
         "table": "Business Milestones",
         "fields": {
-          "Business ID": "={{ $json.business_id }}",
-          "Business Name": "={{ $json.business_name }}",
+          "Business ID": "={{ $('Process Business Data').item.json.business_id }}",
+          "Business Name": "={{ $('Process Business Data').item.json.business_name }}",
           "Milestone": "Business Analysis",
           "Status": "Completed",
           "Completion Date": "={{ $now }}",

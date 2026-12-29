@@ -189,7 +189,7 @@
           "conditions": [
             {
               "id": "progress-milestone-check",
-              "leftValue": "={{ $json.progress_percentage }}",
+              "leftValue": "={{ $('Set Progress Data').item.json.progress_percentage }}",
               "rightValue": "100",
               "operator": {
                 "type": "number",
@@ -217,7 +217,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=🎉 Foundation Week Complete!\n\nStudent: {{ $json.student_id }}\nLesson: {{ $json.lesson_completed }}\nProgress: {{ $json.progress_percentage }}%\nCompleted: {{ $json.completion_timestamp }}\nNotes: {{ $json.learning_notes }}",
+        "text": "=🎉 Foundation Week Complete!\n\nStudent: {{ $('Set Progress Data').item.json.student_id }}\nLesson: {{ $('Set Progress Data').item.json.lesson_completed }}\nProgress: {{ $('Set Progress Data').item.json.progress_percentage }}%\nCompleted: {{ $('Set Progress Data').item.json.completion_timestamp }}\nNotes: {{ $('Set Progress Data').item.json.learning_notes }}",
         "otherOptions": {}
       },
       "id": "send-completion-celebration",
@@ -236,7 +236,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=📚 Learning Progress Update\n\nStudent: {{ $json.student_id }}\nLesson: {{ $json.lesson_completed }}\nProgress: {{ $json.progress_percentage }}%\nUpdated: {{ $json.completion_timestamp }}\nNotes: {{ $json.learning_notes }}",
+        "text": "=📚 Learning Progress Update\n\nStudent: {{ $('Set Progress Data').item.json.student_id }}\nLesson: {{ $('Set Progress Data').item.json.lesson_completed }}\nProgress: {{ $('Set Progress Data').item.json.progress_percentage }}%\nUpdated: {{ $('Set Progress Data').item.json.completion_timestamp }}\nNotes: {{ $('Set Progress Data').item.json.learning_notes }}",
         "otherOptions": {}
       },
       "id": "send-progress-update",

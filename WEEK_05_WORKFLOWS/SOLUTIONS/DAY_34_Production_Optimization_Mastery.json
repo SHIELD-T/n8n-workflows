@@ -144,7 +144,7 @@
             {
               "id": "set3-1",
               "name": "rounded_score",
-              "value": "={{ Math.round($json.optimization_score) }}",
+              "value": "={{ Math.round($('Below Threshold?').item.json.optimization_score) }}",
               "type": "number"
             }
           ]

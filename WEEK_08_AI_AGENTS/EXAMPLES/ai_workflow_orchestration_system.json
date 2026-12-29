@@ -271,7 +271,7 @@
         "url": "https://api.process-orchestrator.com/coordinate",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"processes\": [\"data_processing\", \"ai_analysis\", \"decision_making\", \"output_generation\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"processes\": [\"data_processing\", \"ai_analysis\", \"decision_making\", \"output_generation\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Coordinate Processes (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -288,7 +288,7 @@
         "url": "https://api.task-orchestrator.com/schedule",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"tasks\": [\"priority_based\", \"dependency_based\", \"resource_based\", \"deadline_based\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"tasks\": [\"priority_based\", \"dependency_based\", \"resource_based\", \"deadline_based\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Schedule Tasks (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -305,7 +305,7 @@
         "url": "https://api.resource-orchestrator.com/allocate",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"resources\": [\"cpu\", \"memory\", \"storage\", \"network\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"resources\": [\"cpu\", \"memory\", \"storage\", \"network\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Allocate Resources (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -325,7 +325,7 @@
           "parameters": [
             {
               "name": "orchestration_id",
-              "value": "={{ $json.orchestration_id }}"
+              "value": "={{ $('Initialize Orchestration System').item.json.orchestration_id }}"
             },
             {
               "name": "timeframe",
@@ -387,7 +387,7 @@
         "url": "https://api.orchestration-optimizer.com/optimize",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"orchestration_id\": $json.orchestration_id, \"optimization_type\": \"efficiency\", \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"optimization_type\": \"efficiency\", \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Optimize Orchestration (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -405,7 +405,7 @@
             {
               "id": "generate-orchestration-report-1",
               "name": "orchestration_report",
-              "value": "={{ { \"orchestration_id\": $json.orchestration_id, \"orchestration_type\": $json.orchestration_type, \"start_time\": $json.start_time, \"orchestration_targets\": $json.orchestration_targets, \"orchestration_status\": { \"workflows_status\": $json.workflows_status, \"processes_status\": $json.processes_status, \"tasks_status\": $json.tasks_status, \"resources_status\": $json.resources_status, \"overall_status\": $json.overall_status }, \"ai_orchestration_analysis\": $json.choices[0].message.content, \"orchestration_results\": $json, \"optimization_status\": $('⚠️ Optimize Orchestration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"orchestration_id\": $('Initialize Orchestration System').item.json.orchestration_id, \"orchestration_type\": $('Initialize Orchestration System').item.json.orchestration_type, \"start_time\": $('Initialize Orchestration System').item.json.start_time, \"orchestration_targets\": $('Initialize Orchestration System').item.json.orchestration_targets, \"orchestration_status\": { \"workflows_status\": $json.workflows_status, \"processes_status\": $json.processes_status, \"tasks_status\": $json.tasks_status, \"resources_status\": $json.resources_status, \"overall_status\": $json.overall_status }, \"ai_orchestration_analysis\": $json.choices[0].message.content, \"orchestration_results\": $json, \"optimization_status\": $('⚠️ Optimize Orchestration (placeholder)').item.json.status, \"processing_time\": $now.diffTo($('Initialize Orchestration System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -449,7 +449,7 @@
         "url": "https://api.orchestration-log.com/log",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"type\": \"ai_workflow_orchestration\", \"data\": $json.orchestration_report, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"type\": \"ai_workflow_orchestration\", \"data\": $('Generate Orchestration Report').item.json.orchestration_report, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Log Orchestration Activity (placeholder)",
       "type": "n8n-nodes-base.httpRequest",

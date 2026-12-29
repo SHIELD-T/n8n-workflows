@@ -172,7 +172,7 @@
           "conditions": [
             {
               "id": "if2-1",
-              "leftValue": "={{ $json.batch_size }}",
+              "leftValue": "={{ $('Set API Configuration').item.json.batch_size }}",
               "rightValue": 0,
               "operator": {
                 "type": "number",

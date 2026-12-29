@@ -280,7 +280,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "#content-review",
-        "text": "={{ 'New draft ready for review \u2014 ' + $json.format + ': ' + $json.topic + '\\n\\n' + $json.draft_text }}",
+        "text": "={{ 'New draft ready for review \u2014 ' + $('Mark Drafted').item.json.format + ': ' + $('Mark Drafted').item.json.topic + '\\n\\n' + $('Mark Drafted').item.json.draft_text }}",
         "otherOptions": {}
       }
     },

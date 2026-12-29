@@ -185,7 +185,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=🎓 Graduation Achievement Celebration!\n\nStudent: {{ $json.student_id }}\nAchievement: {{ $json.achievement_type }}\nLevel: {{ $json.achievement_level }}\nCelebrated: {{ $json.celebration_timestamp }}\nNotes: {{ $json.celebration_notes }}",
+        "text": "=🎓 Graduation Achievement Celebration!\n\nStudent: {{ $('Set Celebration Data').item.json.student_id }}\nAchievement: {{ $('Set Celebration Data').item.json.achievement_type }}\nLevel: {{ $('Set Celebration Data').item.json.achievement_level }}\nCelebrated: {{ $('Set Celebration Data').item.json.celebration_timestamp }}\nNotes: {{ $('Set Celebration Data').item.json.celebration_notes }}",
         "otherOptions": {}
       },
       "id": "send-celebration-notification",

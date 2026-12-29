@@ -362,7 +362,7 @@
             {
               "id": "final-processing-1",
               "name": "final_result",
-              "value": "={{ { \"processing_id\": $json.processing_id, \"pattern_type\": $json.pattern_type, \"total_branches\": $json.total_branches, \"aggregated_data\": $json.aggregated_data, \"current_result\": $json.current_result, \"completed_at\": $now } }}",
+              "value": "={{ { \"processing_id\": $('Initialize Advanced Processing').item.json.processing_id, \"pattern_type\": $('Initialize Advanced Processing').item.json.pattern_type, \"total_branches\": $json.total_branches, \"aggregated_data\": $json.aggregated_data, \"current_result\": $json.current_result, \"completed_at\": $now } }}",
               "type": "object"
             },
             {

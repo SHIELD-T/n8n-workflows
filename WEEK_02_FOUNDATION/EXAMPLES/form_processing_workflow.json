@@ -249,7 +249,7 @@
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"success\", \"submission_id\": $json.submission_id, \"processed_at\": $json.submitted_at } }}"
+        "responseBody": "={{ { \"status\": \"success\", \"submission_id\": $('Process Form Data').item.json.submission_id, \"processed_at\": $('Process Form Data').item.json.submitted_at } }}"
       },
       "typeVersion": 1.1
     },

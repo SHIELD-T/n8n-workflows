@@ -342,7 +342,7 @@
         "url": "https://api.agent-communication.com/process-request",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"communication_session_id\": $json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": $json.receiver_agent, \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"communication_session_id\": $('Initialize Communication System').item.json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": $json.receiver_agent, \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
       },
       "id": "process-request-message",
       "typeVersion": 4.2,
@@ -359,7 +359,7 @@
         "url": "https://api.agent-communication.com/process-response",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"communication_session_id\": $json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": $json.receiver_agent, \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"communication_session_id\": $('Initialize Communication System').item.json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": $json.receiver_agent, \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
       },
       "id": "process-response-message",
       "typeVersion": 4.2,
@@ -376,7 +376,7 @@
         "url": "https://api.agent-communication.com/process-broadcast",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"communication_session_id\": $json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": \"all\", \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"communication_session_id\": $('Initialize Communication System').item.json.communication_session_id, \"sender_agent\": $json.sender_agent, \"receiver_agent\": \"all\", \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"timestamp\": $now } }}"
       },
       "id": "process-broadcast-message",
       "typeVersion": 4.2,
@@ -394,7 +394,7 @@
             {
               "id": "generate-communication-report-1",
               "name": "communication_report",
-              "value": "={{ { \"communication_session_id\": $json.communication_session_id, \"communication_protocol\": $json.communication_protocol, \"start_time\": $json.start_time, \"sender_agent\": $json.sender_agent, \"receiver_agent\": $json.receiver_agent, \"message_type\": $json.message_type, \"message_content\": $json.message_content, \"message_priority\": $json.message_priority, \"participating_agents\": $json.participating_agents, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"communication_session_id\": $('Initialize Communication System').item.json.communication_session_id, \"communication_protocol\": $('Initialize Communication System').item.json.communication_protocol, \"start_time\": $('Initialize Communication System').item.json.start_time, \"sender_agent\": $('Route Message').item.json.sender_agent, \"receiver_agent\": $('Route Message').item.json.receiver_agent, \"message_type\": $('Route Message').item.json.message_type, \"message_content\": $('Route Message').item.json.message_content, \"message_priority\": $('Route Message').item.json.message_priority, \"participating_agents\": $('Initialize Communication System').item.json.participating_agents, \"processing_time\": $now.diffTo($('Initialize Communication System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -438,7 +438,7 @@
         "url": "https://api.communication-log.com/log",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"type\": \"agent_communication\", \"data\": $json.communication_report, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"type\": \"agent_communication\", \"data\": $('Generate Communication Report').item.json.communication_report, \"timestamp\": $now } }}"
       },
       "id": "log-communication-activity",
       "typeVersion": 4.2,
@@ -460,13 +460,13 @@
             {
               "id": "handle-communication-error-1",
               "name": "communication_error",
-              "value": "={{ { \"error_type\": \"communication_failed\", \"communication_session_id\": $json.communication_session_id, \"message\": \"Agent communication failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"communication_failed\", \"communication_session_id\": $('Initialize Communication System').item.json.communication_session_id, \"message\": \"Agent communication failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-communication-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"communication_session_id\": $json.communication_session_id, \"message\": \"Agent communication workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"communication_session_id\": $('Initialize Communication System').item.json.communication_session_id, \"message\": \"Agent communication workflow error\" } }}",
               "type": "object"
             }
           ]

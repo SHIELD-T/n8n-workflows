@@ -384,7 +384,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.businessSlackChannel }}",
-        "text": "=💰 New Pricing Strategy!\n\n**{{ $json.pricingModel }}**\n\n{{ $json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Target Market:**\n{{ $json.targetMarket }}\n\nReady to optimize! 🚀",
+        "text": "=💰 New Pricing Strategy!\n\n**{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingModel }}**\n\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $('Value-Based Pricing Data').item.json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $('Value-Based Pricing Data').item.json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $('Value-Based Pricing Data').item.json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.brandAlignment }}\n\n**Target Market:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.targetMarket }}\n\nReady to optimize! 🚀",
         "options": {}
       },
       "id": "slack-pricing-strategy",
@@ -402,7 +402,7 @@
         "resource": "message",
         "operation": "post",
         "chatId": "={{ $json.businessTelegramChannel }}",
-        "text": "=💰 New Pricing Strategy!\n\n**{{ $json.pricingModel }}**\n\n{{ $json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ $json.brandAlignment }}\n\n**Target Market:**\n{{ $json.targetMarket }}\n\nReady to optimize! 🚀",
+        "text": "=💰 New Pricing Strategy!\n\n**{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingModel }}**\n\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $('Value-Based Pricing Data').item.json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $('Value-Based Pricing Data').item.json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $('Value-Based Pricing Data').item.json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.brandAlignment }}\n\n**Target Market:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.targetMarket }}\n\nReady to optimize! 🚀",
         "options": {}
       },
       "id": "telegram-pricing-strategy",
@@ -457,7 +457,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Pricing and brand strategy processed successfully',\n  pricingType: $json.pricingType,\n  pricingModel: $json.pricingModel,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
+        "responseBody": "={{ JSON.stringify({\n  success: true,\n  message: 'Pricing and brand strategy processed successfully',\n  pricingType: $json.pricingType,\n  pricingModel: ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingModel,\n  status: 'Documented and Notified',\n  timestamp: new Date().toISOString()\n}) }}",
         "options": {}
       },
       "id": "pricing-brand-response",

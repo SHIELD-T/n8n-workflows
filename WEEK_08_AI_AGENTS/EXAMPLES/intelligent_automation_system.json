@@ -269,7 +269,7 @@
         "url": "https://api.decision-engine.com/make-decision",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"automation_id\": $json.automation_id, \"decision_type\": \"intelligent\", \"decision_criteria\": [\"data_analysis\", \"pattern_recognition\", \"risk_assessment\", \"optimization\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"decision_type\": \"intelligent\", \"decision_criteria\": [\"data_analysis\", \"pattern_recognition\", \"risk_assessment\", \"optimization\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Make Intelligent Decisions (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -286,7 +286,7 @@
         "url": "https://api.learning-engine.com/learn",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"automation_id\": $json.automation_id, \"learning_type\": \"continuous\", \"learning_sources\": [\"feedback\", \"performance_data\", \"user_interactions\", \"system_metrics\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"learning_type\": \"continuous\", \"learning_sources\": [\"feedback\", \"performance_data\", \"user_interactions\", \"system_metrics\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Learn from Experience (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -303,7 +303,7 @@
         "url": "https://api.adaptation-engine.com/adapt",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"automation_id\": $json.automation_id, \"adaptation_type\": \"dynamic\", \"adaptation_triggers\": [\"performance_changes\", \"environment_changes\", \"user_preferences\", \"system_requirements\"], \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"adaptation_type\": \"dynamic\", \"adaptation_triggers\": [\"performance_changes\", \"environment_changes\", \"user_preferences\", \"system_requirements\"], \"timestamp\": $now } }}"
       },
       "name": "⚠️ Adapt to Changes (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -323,7 +323,7 @@
           "parameters": [
             {
               "name": "automation_id",
-              "value": "={{ $json.automation_id }}"
+              "value": "={{ $('Initialize Automation System').item.json.automation_id }}"
             },
             {
               "name": "timeframe",
@@ -385,7 +385,7 @@
         "url": "https://api.automation-optimizer.com/optimize",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"automation_id\": $json.automation_id, \"optimization_type\": \"intelligent\", \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"optimization_type\": \"intelligent\", \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Optimize Automation (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -403,7 +403,7 @@
             {
               "id": "generate-automation-report-1",
               "name": "automation_report",
-              "value": "={{ { \"automation_id\": $json.automation_id, \"automation_type\": $json.automation_type, \"start_time\": $json.start_time, \"automation_targets\": $json.automation_targets, \"automation_status\": { \"decision_making_status\": $json.decision_making_status, \"learning_status\": $json.learning_status, \"adaptation_status\": $json.adaptation_status, \"optimization_status\": $json.optimization_status, \"overall_performance\": $json.overall_performance }, \"ai_automation_analysis\": $json.choices[0].message.content, \"automation_results\": $json, \"optimization_status\": $('⚠️ Optimize Automation (placeholder)').item.json.status, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"automation_id\": $('Initialize Automation System').item.json.automation_id, \"automation_type\": $('Initialize Automation System').item.json.automation_type, \"start_time\": $('Initialize Automation System').item.json.start_time, \"automation_targets\": $('Initialize Automation System').item.json.automation_targets, \"automation_status\": { \"decision_making_status\": $json.decision_making_status, \"learning_status\": $json.learning_status, \"adaptation_status\": $json.adaptation_status, \"optimization_status\": $json.optimization_status, \"overall_performance\": $json.overall_performance }, \"ai_automation_analysis\": $json.choices[0].message.content, \"automation_results\": $json, \"optimization_status\": $('⚠️ Optimize Automation (placeholder)').item.json.status, \"processing_time\": $now.diffTo($('Initialize Automation System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -447,7 +447,7 @@
         "url": "https://api.automation-log.com/log",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"type\": \"intelligent_automation\", \"data\": $json.automation_report, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"type\": \"intelligent_automation\", \"data\": $('Generate Automation Report').item.json.automation_report, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Log Automation Activity (placeholder)",
       "type": "n8n-nodes-base.httpRequest",

@@ -190,7 +190,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=🤖 AI Agent Performance Update\n\nAgent: {{ $json.agent_id }}\nMetric: {{ $json.performance_metric }}\nValue: {{ $json.performance_value }}\nMonitored: {{ $json.monitoring_timestamp }}\nNotes: {{ $json.performance_notes }}",
+        "text": "=🤖 AI Agent Performance Update\n\nAgent: {{ $('Set Performance Data').item.json.agent_id }}\nMetric: {{ $('Set Performance Data').item.json.performance_metric }}\nValue: {{ $('Set Performance Data').item.json.performance_value }}\nMonitored: {{ $('Set Performance Data').item.json.monitoring_timestamp }}\nNotes: {{ $('Set Performance Data').item.json.performance_notes }}",
         "otherOptions": {}
       },
       "id": "send-performance-notification",

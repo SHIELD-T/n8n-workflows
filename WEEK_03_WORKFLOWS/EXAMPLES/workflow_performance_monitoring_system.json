@@ -262,7 +262,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=🚀 High Performance Workflow!\n\nWorkflow: {{ $json.workflow_id }}\nExecution Time: {{ $json.execution_time }}\nSuccess Rate: {{ $json.success_rate }}%\nMonitored: {{ $json.monitoring_timestamp }}\nNotes: {{ $json.performance_notes }}",
+        "text": "=🚀 High Performance Workflow!\n\nWorkflow: {{ $('Performance Threshold Check').item.json.workflow_id }}\nExecution Time: {{ $('Performance Threshold Check').item.json.execution_time }}\nSuccess Rate: {{ $('Performance Threshold Check').item.json.success_rate }}%\nMonitored: {{ $('Performance Threshold Check').item.json.monitoring_timestamp }}\nNotes: {{ $('Performance Threshold Check').item.json.performance_notes }}",
         "otherOptions": {}
       },
       "id": "send-high-performance-alert",
@@ -281,7 +281,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=📊 Workflow Performance Update\n\nWorkflow: {{ $json.workflow_id }}\nExecution Time: {{ $json.execution_time }}\nSuccess Rate: {{ $json.success_rate }}%\nMonitored: {{ $json.monitoring_timestamp }}\nNotes: {{ $json.performance_notes }}",
+        "text": "=📊 Workflow Performance Update\n\nWorkflow: {{ $('Performance Threshold Check').item.json.workflow_id }}\nExecution Time: {{ $('Performance Threshold Check').item.json.execution_time }}\nSuccess Rate: {{ $('Performance Threshold Check').item.json.success_rate }}%\nMonitored: {{ $('Performance Threshold Check').item.json.monitoring_timestamp }}\nNotes: {{ $('Performance Threshold Check').item.json.performance_notes }}",
         "otherOptions": {}
       },
       "id": "send-performance-update",

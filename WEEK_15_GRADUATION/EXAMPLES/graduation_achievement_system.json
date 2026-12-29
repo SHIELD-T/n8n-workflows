@@ -188,7 +188,7 @@
         "resource": "message",
         "operation": "post",
         "channel": "={{ $json.slack_channel }}",
-        "text": "=🎓 Graduation Achieved!\n\nStudent: {{ $json.student_name }}\nStatus: {{ $json.achievement_status }}\nAchieved: {{ $json.achievement_timestamp }}\nMessage: {{ $json.achievement_message }}",
+        "text": "=🎓 Graduation Achieved!\n\nStudent: {{ $json.student_name }}\nStatus: {{ $('Set Achievement Status').item.json.achievement_status }}\nAchieved: {{ $('Set Achievement Status').item.json.achievement_timestamp }}\nMessage: {{ $('Set Achievement Status').item.json.achievement_message }}",
         "otherOptions": {}
       },
       "id": "send-achievement-notification",

@@ -243,7 +243,7 @@
         "url": "https://api.learning-service.com/reinforcement-learning",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"learning_session_id\": $json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"reinforcement\", \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"reinforcement\", \"timestamp\": $now } }}"
       },
       "id": "reinforcement-learning",
       "typeVersion": 4.2,
@@ -260,7 +260,7 @@
         "url": "https://api.learning-service.com/supervised-learning",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"learning_session_id\": $json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"supervised\", \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"supervised\", \"timestamp\": $now } }}"
       },
       "id": "supervised-learning",
       "typeVersion": 4.2,
@@ -277,7 +277,7 @@
         "url": "https://api.learning-service.com/unsupervised-learning",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"learning_session_id\": $json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"unsupervised\", \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_type\": \"unsupervised\", \"timestamp\": $now } }}"
       },
       "id": "unsupervised-learning",
       "typeVersion": 4.2,
@@ -366,7 +366,7 @@
             {
               "id": "generate-learning-report-1",
               "name": "learning_report",
-              "value": "={{ { \"learning_session_id\": $json.learning_session_id, \"learning_type\": $json.learning_type, \"start_time\": $json.start_time, \"training_data\": $json.training_data, \"performance_metrics\": $json.performance_metrics, \"learning_objectives\": $json.learning_objectives, \"reinforcement_results\": $json.reinforcement_results, \"supervised_results\": $json.supervised_results, \"unsupervised_results\": $json.unsupervised_results, \"learning_improvement\": $json.learning_improvement, \"adaptive_updates\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"learning_type\": $('Initialize Learning System').item.json.learning_type, \"start_time\": $('Initialize Learning System').item.json.start_time, \"training_data\": $('Process Learning Data').item.json.training_data, \"performance_metrics\": $('Process Learning Data').item.json.performance_metrics, \"learning_objectives\": $('Process Learning Data').item.json.learning_objectives, \"reinforcement_results\": $('Analyze Learning Results').item.json.reinforcement_results, \"supervised_results\": $('Analyze Learning Results').item.json.supervised_results, \"unsupervised_results\": $('Analyze Learning Results').item.json.unsupervised_results, \"learning_improvement\": $('Analyze Learning Results').item.json.learning_improvement, \"adaptive_updates\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($('Initialize Learning System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -410,7 +410,7 @@
         "url": "https://api.learning-log.com/log",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"type\": \"agent_learning\", \"data\": $json.learning_report, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"type\": \"agent_learning\", \"data\": $('Generate Learning Report').item.json.learning_report, \"timestamp\": $now } }}"
       },
       "id": "log-learning-activity",
       "typeVersion": 4.2,
@@ -432,13 +432,13 @@
             {
               "id": "handle-learning-error-1",
               "name": "learning_error",
-              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-learning-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}",
               "type": "object"
             }
           ]

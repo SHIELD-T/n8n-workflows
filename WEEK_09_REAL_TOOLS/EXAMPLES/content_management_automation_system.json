@@ -182,13 +182,13 @@
         "base": "your_base_id",
         "table": "Content Management",
         "fields": {
-          "Content ID": "={{ $json.content_id }}",
-          "Content Type": "={{ $json.content_type }}",
-          "Title": "={{ $json.title }}",
-          "Description": "={{ $json.description }}",
-          "Author": "={{ $json.author }}",
-          "Category": "={{ $json.category }}",
-          "Tags": "={{ $json.tags }}",
+          "Content ID": "={{ $('Process Content Data').item.json.content_id }}",
+          "Content Type": "={{ $('Process Content Data').item.json.content_type }}",
+          "Title": "={{ $('Process Content Data').item.json.title }}",
+          "Description": "={{ $('Process Content Data').item.json.description }}",
+          "Author": "={{ $('Process Content Data').item.json.author }}",
+          "Category": "={{ $('Process Content Data').item.json.category }}",
+          "Tags": "={{ $('Process Content Data').item.json.tags }}",
           "Status": "Draft",
           "Generated Content": "={{ $json.choices[0].message.content }}",
           "Created At": "={{ $now }}"
@@ -207,7 +207,7 @@
       "parameters": {
         "operation": "createPage",
         "parentId": "your_database_id",
-        "title": "={{ $json.title }}",
+        "title": "={{ $('Process Content Data').item.json.title }}",
         "content": "={{ $json.choices[0].message.content }}"
       },
       "name": "Create Notion Page",
@@ -222,9 +222,9 @@
     {
       "parameters": {
         "operation": "send",
-        "toEmail": "={{ $json.author }}",
-        "subject": "={{ 'Content Created: ' + $json.title }}",
-        "message": "={{ 'Hi ' + $json.author + ',\\n\\nYour content has been created and is ready for review.\\n\\nTitle: ' + $json.title + '\\nType: ' + $json.content_type + '\\nCategory: ' + $json.category + '\\n\\nContent ID: ' + $json.content_id + '\\n\\nPlease review and approve the content.\\n\\nBest regards,\\nContent Management System' }}"
+        "toEmail": "={{ $('Process Content Data').item.json.author }}",
+        "subject": "={{ 'Content Created: ' + $('Process Content Data').item.json.title }}",
+        "message": "={{ 'Hi ' + $('Process Content Data').item.json.author + ',\\n\\nYour content has been created and is ready for review.\\n\\nTitle: ' + $('Process Content Data').item.json.title + '\\nType: ' + $('Process Content Data').item.json.content_type + '\\nCategory: ' + $('Process Content Data').item.json.category + '\\n\\nContent ID: ' + $('Process Content Data').item.json.content_id + '\\n\\nPlease review and approve the content.\\n\\nBest regards,\\nContent Management System' }}"
       },
       "name": "Send Content Notification",
       "type": "n8n-nodes-base.gmail",
@@ -239,7 +239,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#content-updates",
-        "text": "={{ '📝 New Content Created\\nTitle: ' + $json.title + '\\nType: ' + $json.content_type + '\\nAuthor: ' + $json.author + '\\nCategory: ' + $json.category + '\\nContent ID: ' + $json.content_id }}"
+        "text": "={{ '📝 New Content Created\\nTitle: ' + $('Process Content Data').item.json.title + '\\nType: ' + $('Process Content Data').item.json.content_type + '\\nAuthor: ' + $('Process Content Data').item.json.author + '\\nCategory: ' + $('Process Content Data').item.json.category + '\\nContent ID: ' + $('Process Content Data').item.json.content_id }}"
       },
       "name": "Notify Content Team",
       "type": "n8n-nodes-base.slack",
@@ -255,11 +255,11 @@
         "operation": "create",
         "databaseId": "your_database_id",
         "fields": {
-          "Title": "={{ 'Review content: ' + $json.title }}",
-          "Content ID": "={{ $json.content_id }}",
-          "Author": "={{ $json.author }}",
-          "Content Type": "={{ $json.content_type }}",
-          "Category": "={{ $json.category }}",
+          "Title": "={{ 'Review content: ' + $('Process Content Data').item.json.title }}",
+          "Content ID": "={{ $('Process Content Data').item.json.content_id }}",
+          "Author": "={{ $('Process Content Data').item.json.author }}",
+          "Content Type": "={{ $('Process Content Data').item.json.content_type }}",
+          "Category": "={{ $('Process Content Data').item.json.category }}",
           "Due Date": "={{ $now.plus({ hours: 48 }) }}",
           "Status": "To Do",
           "Assigned To": "Content Review Team"
@@ -278,7 +278,7 @@
       "parameters": {
         "operation": "sendMessage",
         "chatId": "your_chat_id",
-        "text": "={{ '📝 New Content: ' + $json.title + '\\nAuthor: ' + $json.author + '\\nType: ' + $json.content_type }}"
+        "text": "={{ '📝 New Content: ' + $('Process Content Data').item.json.title + '\\nAuthor: ' + $('Process Content Data').item.json.author + '\\nType: ' + $('Process Content Data').item.json.content_type }}"
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
@@ -294,7 +294,7 @@
         "operation": "update",
         "base": "your_base_id",
         "table": "Content Management",
-        "recordId": "={{ $json.content_id }}",
+        "recordId": "={{ $('Process Content Data').item.json.content_id }}",
         "fields": {
           "Status": "Created",
           "Notion Page": "Created",

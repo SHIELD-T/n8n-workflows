@@ -195,11 +195,11 @@
         "columns": {
           "mappingMode": "defineBelow",
           "value": {
-            "submission_id": "={{ $json.submission_id }}",
-            "processed_name": "={{ $json.processed_name }}",
-            "processed_email": "={{ $json.processed_email }}",
-            "processed_message": "={{ $json.processed_message }}",
-            "submitted_at": "={{ $json.submitted_at }}"
+            "submission_id": "={{ $('Process Form Data').item.json.submission_id }}",
+            "processed_name": "={{ $('Process Form Data').item.json.processed_name }}",
+            "processed_email": "={{ $('Process Form Data').item.json.processed_email }}",
+            "processed_message": "={{ $('Process Form Data').item.json.processed_message }}",
+            "submitted_at": "={{ $('Process Form Data').item.json.submitted_at }}"
           },
           "matchingColumns": [],
           "schema": []
@@ -217,7 +217,7 @@
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"status\": \"success\", \"submission_id\": $json.submission_id } }}"
+        "responseBody": "={{ { \"status\": \"success\", \"submission_id\": $('Process Form Data').item.json.submission_id } }}"
       }
     },
     {

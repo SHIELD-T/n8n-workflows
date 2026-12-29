@@ -465,7 +465,7 @@
         "url": "https://api.optimization-engine.com/apply",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"optimization_id\": $json.optimization_id, \"target_integrations\": $json.target_integrations, \"optimization_goals\": $json.optimization_goals, \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
+        "jsonBody": "={{ { \"optimization_id\": $('Initialize Optimization').item.json.optimization_id, \"target_integrations\": $('Initialize Optimization').item.json.target_integrations, \"optimization_goals\": $('Initialize Optimization').item.json.optimization_goals, \"ai_recommendations\": $json.choices[0].message.content, \"timestamp\": $now } }}"
       },
       "name": "⚠️ Apply Optimizations (placeholder)",
       "type": "n8n-nodes-base.httpRequest",
@@ -485,7 +485,7 @@
           "parameters": [
             {
               "name": "optimization_id",
-              "value": "={{ $json.optimization_id }}"
+              "value": "={{ $('Initialize Optimization').item.json.optimization_id }}"
             },
             {
               "name": "timeframe",
@@ -516,14 +516,14 @@
         "base": "your_base_id",
         "table": "Performance Optimization",
         "fields": {
-          "Optimization ID": "={{ $json.optimization_id }}",
-          "Optimization Type": "={{ $json.optimization_type }}",
-          "Target Integrations": "={{ $json.target_integrations.join(', ') }}",
-          "Optimization Goals": "={{ $json.optimization_goals.join(', ') }}",
+          "Optimization ID": "={{ $('Initialize Optimization').item.json.optimization_id }}",
+          "Optimization Type": "={{ $('Initialize Optimization').item.json.optimization_type }}",
+          "Target Integrations": "={{ $('Initialize Optimization').item.json.target_integrations.join(', ') }}",
+          "Optimization Goals": "={{ $('Initialize Optimization').item.json.optimization_goals.join(', ') }}",
           "AI Recommendations": "={{ $json.choices[0].message.content }}",
           "Optimization Results": "={{ JSON.stringify($json) }}",
           "Status": "Completed",
-          "Start Time": "={{ $json.start_time }}",
+          "Start Time": "={{ $('Initialize Optimization').item.json.start_time }}",
           "Completed At": "={{ $now }}"
         }
       },
@@ -540,7 +540,7 @@
       "parameters": {
         "operation": "postMessage",
         "channel": "#optimization-reports",
-        "text": "={{ '⚡ Performance Optimization Completed\\nID: ' + $json.optimization_id + '\\nIntegrations: ' + $json.target_integrations.join(', ') + '\\nGoals: ' + $json.optimization_goals.join(', ') + '\\nProcessing Time: ' + $now.diffTo($json.start_time, 'milliseconds') + 'ms' }}"
+        "text": "={{ '⚡ Performance Optimization Completed\\nID: ' + $('Initialize Optimization').item.json.optimization_id + '\\nIntegrations: ' + $('Initialize Optimization').item.json.target_integrations.join(', ') + '\\nGoals: ' + $('Initialize Optimization').item.json.optimization_goals.join(', ') + '\\nProcessing Time: ' + $now.diffTo($('Initialize Optimization').item.json.start_time, 'milliseconds') + 'ms' }}"
       },
       "name": "Send Optimization Report",
       "type": "n8n-nodes-base.slack",
