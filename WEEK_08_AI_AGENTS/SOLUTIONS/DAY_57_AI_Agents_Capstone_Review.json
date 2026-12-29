@@ -250,7 +250,7 @@
       "typeVersion": 1,
       "position": [
         1490,
-        20
+        -80
       ],
       "parameters": {
         "content": "## ⚠️ Workflow 2 & 3: Chained Webhooks (placeholder)\n\nIn real use, Workflow 2 (Process/Decision) and Workflow 3 (Reporting) would be two **separately deployed, separately Active** n8n workflows, each with its own production webhook. This file simulates that chain with HTTP Request calls to placeholder URLs (`.../webhook/capstone-process`, `.../webhook/capstone-report`) — replace them with your real Day 51-style production URLs once all 3 workflows are actually deployed.\n\nThe **Synthesize Decision** OpenAI node stands in for the AI logic that would live inside Workflow 2.",
@@ -334,8 +334,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        180,
-        780
+        -200,
+        860
       ],
       "parameters": {
         "content": "## Maintenance Layer (Day 52 pattern)\n\nA separate Schedule Trigger health-checks all 3 chained production webhooks (Intake, Process, Report) and aggregates one combined health report — the same pattern as the Day 52 solution, extended to 3 targets instead of 1.\n\nThe Intake check sends an empty list on purpose: it proves the webhook answers without starting any paid AI calls.",
@@ -496,8 +496,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        990,
-        780
+        1260,
+        880
       ],
       "parameters": {
         "content": "## System Status\n\n**Deployed:** 3 chained workflows (Intake, Process/Decision, Reporting), each intended to run Active with its own production webhook, called via HTTP Request the way separately-deployed n8n workflows chain together.\n\n**Monitored:** A Schedule Trigger health-checks all 3 production webhooks hourly and aggregates one combined health report (maintenance layer, Day 52 pattern).\n\n**Documented:** Every section carries a Sticky Note explaining its role; the input/output contracts follow the same shape established in the Day 51/54/56 solutions.\n\n**Real gaps before client handoff:**\n1. **No real authentication on the chained webhooks** — anyone who guesses/finds the URLs can call them; production would need header-based auth or n8n's built-in webhook authentication.\n2. **No persistent logging store** — the audit trail relies on n8n's own execution history rather than an external log (Google Sheets/Airtable/DB), so history is lost if executions are pruned.",
@@ -525,8 +525,8 @@
       "type": "n8n-nodes-base.executeWorkflowTrigger",
       "typeVersion": 1.1,
       "position": [
-        240,
-        220
+        0,
+        400
       ],
       "parameters": {
         "inputSource": "passthrough"

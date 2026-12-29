@@ -29,8 +29,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -40,
-        180
+        1150,
+        40
       ],
       "parameters": {
         "content": "## Model Next Quarter Plan\n\n**Market:** Healthcare automation (Day 86)\n**Partner:** [Named local healthcare IT consultancy] — outreach sent Week 13\n**Pricing:** Starter $297 / Pro $797 / Enterprise $1,997 (matches Day 12 & Day 88, reconciled)\n**Brand line:** \"Automation you can actually understand and edit yourself.\"\n**Content published:** LinkedIn silent-failure post (Day 90)\n**Outreach draft:** \"I noticed you implement patient-intake systems for clinics — I build the automation layer around them and think there's a referral fit. 15 min this week?\"",
