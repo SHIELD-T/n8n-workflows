@@ -11,7 +11,7 @@
 Watch for how the decision logic is broken into separate scoring steps before a final recommendation — resist the urge to let one LLM call do all of it.
 
 ## 🛠️ Build It: Step-by-Step
-1. Create a workflow with a **Webhook** trigger (path `decision-agent`) accepting `scenario` (text) and `options` (an array of 2-4 named choices).
+1. Create a workflow with a **Webhook** trigger (path `decision-agent`) accepting `scenario` (text) and `options` (an array of 2-4 named choices). A Webhook puts what you send under `body`, so read them as `{{ $json.body.options }}` and so on.
 2. Add an **OpenAI** node ("Risk Assessment") that, for each option, returns a risk score 0-100 and a one-line justification, as structured JSON output.
 3. Add an **OpenAI** node ("Strategic Analysis") that returns a reward/opportunity score 0-100 per option, also as structured JSON.
 4. Add a **Code** node ("Calculate Weighted Scores") that computes a real weighted score per option, e.g. `score = reward*0.5 + (100-risk)*0.3 + feasibility*0.2`, using the actual numbers returned in steps 2-3 (not `Math.random()`).

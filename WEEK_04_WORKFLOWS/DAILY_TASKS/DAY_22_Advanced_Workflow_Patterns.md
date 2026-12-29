@@ -14,12 +14,12 @@
 1. Manual Trigger → Set node "Initialize Processing" with `processing_id` = `{{ $now.format('yyyyMMddHHmmss') }}`, `data_sources` = `{{ ['API', 'Database', 'Files'] }}`, `start_time` = `{{ $now.toISO() }}`.
 2. From "Initialize Processing", drag 3 separate connections off its output to build 3 parallel branches: Branch 1 = HTTP Request GET `https://jsonplaceholder.typicode.com/posts/1`; Branch 2 = Set node with a hardcoded `db_data` object; Branch 3 = Set node with a hardcoded `file_data` object.
 3. After each branch, add a dedicated "Process X Data" Set node that reshapes that branch's output into a common shape: `{ source, id, title/content, processed_at }`.
-4. Add a downstream Set node "Aggregate Parallel Results" using 3 separate node references — `$('Process API Data').item.json...`, `$('Process Database Data').item.json...`, `$('Process File Data').item.json...` — to combine all 3 branches into one `aggregated_data` object. Execute and confirm the aggregated object contains all 3 sources simultaneously.
+4. Add a **Merge** node "Wait for All Branches" (Mode: Append, Number of Inputs: 3) and connect each "Process X Data" node to its own input. Without it, the next step runs as soon as the first branch arrives, before the other two have any data. After it, add a Set node "Aggregate Parallel Results" (turn on **Settings → Execute Once**) using 3 separate node references — `$('Process API Data').first().json...`, `$('Process Database Data').first().json...`, `$('Process File Data').first().json...` — to combine all 3 branches into one `aggregated_data` object. Execute and confirm the aggregated object contains all 3 sources simultaneously.
 5. Add an IF node "Conditional Data Validation" checking `{{ $json.source }}` is not empty — wire its false branch to a distinct "Handle Validation Error" Set node.
 6. Add a SplitInBatches node (batch size 1) after aggregation to loop through each source one at a time, followed by a "Process Each Data Source" Set node capturing `current_source` and `loop_iteration`.
 7. Execute the full workflow and confirm in Execution History that all 3 branches ran before the aggregation step, and that the batch loop iterated exactly 3 times (once per source).
 
-**Stuck?** Import `WEEK_04_WORKFLOWS/EXAMPLES/advanced_pattern_workflow.json` (Menu → Import from File in n8n) to see a working 3-branch parallel-then-aggregate-then-loop pattern, then compare its "Aggregate Results" node's use of `$('Process Branch 1').item.json...` to your own aggregation step.
+**Stuck?** Import `WEEK_04_WORKFLOWS/EXAMPLES/advanced_pattern_workflow.json` (Menu → Import from File in n8n) to see a working 3-branch parallel-then-aggregate-then-loop pattern, then compare its "Aggregate Results" node's use of `$('Process Branch 1').first().json...` to your own aggregation step.
 
 ## 🔑 Credentials Needed
 None — jsonplaceholder.typicode.com is free/no-auth for the API branch.
