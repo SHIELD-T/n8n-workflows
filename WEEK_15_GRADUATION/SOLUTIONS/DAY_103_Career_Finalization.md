@@ -11,7 +11,7 @@ Freelance/agency (Week 11-13 business), building on the HVAC & home-services nic
 ### LinkedIn / Resume Headline
 
 Before: "Completed an n8n automation course."
-After: "Built and shipped 5+ production n8n workflows for home-services clients, including a missed-call recovery system and an AI ticket-triage agent — now taking on new automation clients."
+After: "n8n automation builder for home-services businesses. Built and tested 5+ workflows as training projects, including missed-call text-back and AI ticket triage. Taking on first clients."
 
 **Portfolio link:** added prominently to LinkedIn About section and resume header; verified working from a second device.
 

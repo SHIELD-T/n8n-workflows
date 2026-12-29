@@ -33,7 +33,7 @@
         -140
       ],
       "parameters": {
-        "content": "## Financial Health Snapshot (5 lines)\n\n1. Monthly revenue: $6,400 (2 retainer clients + 1 AaaS Professional tier).\n2. Monthly cost: $2,850 (my time at $75/hr x ~30hrs + $300 tool subscriptions).\n3. Gross margin: see `Compute Financial Health Snapshot` node output \u2014 computed, not quoted from memory.\n4. Cost I could realistically cut: the $89/mo duplicate AI-writing tool now that the Day 90 OpenAI drafting pipeline replaces it.\n5. Pricing change that moves margin most: moving the remaining Basic-tier client to Professional (Day 83 tiers) \u2014 same workload, higher price, ~$400/mo margin gain.",
+        "content": "## Financial Health Snapshot (5 lines)\n\n*Made-up practice numbers, not real results. Put your own into `My Numbers (replace)`.*\n\n1. Monthly revenue: $6,400 (2 retainer clients + 1 AaaS Professional tier).\n2. Monthly cost: $2,550 (my time at $75/hr x ~30hrs + $300 tool subscriptions).\n3. Gross margin: see `Compute Financial Health Snapshot` node output \u2014 computed, not quoted from memory.\n4. Cost I could realistically cut: the $89/mo duplicate AI-writing tool now that the Day 90 OpenAI drafting pipeline replaces it.\n5. Pricing change that moves margin most: moving the remaining Basic-tier client to Professional (Day 83 tiers) \u2014 same workload, higher price, ~$400/mo margin gain.",
         "height": 260,
         "width": 480
       }

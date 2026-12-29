@@ -10,7 +10,7 @@
 
 **Who you serve:** [LIVE] HVAC & home-services contractors (5-25 employees) in the local metro.
 
-**Pricing:** [LIVE] Starter $600-900 | Growth $1,800-2,800 + $350-500/mo | Pro $3,500+ + $800-1,200/mo (Day 88, reconciled through Day 92).
+**Pricing:** [LIVE] Starter $600-900 | Growth $1,800-2,800 + $350-500/mo | Pro $3,500+ + $800-1,200/mo (Day 73 project prices; the Day 88 monthly tiers are for the hosted service).
 
 **How you deliver:** [LIVE] 3-phase project template (Discovery & Design → Build & Test → Deploy & Train), documented in Day 77's handover process.
 

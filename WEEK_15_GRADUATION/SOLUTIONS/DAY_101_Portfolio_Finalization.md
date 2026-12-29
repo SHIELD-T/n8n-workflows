@@ -8,10 +8,12 @@
 
 | # | Project | Skill demonstrated | Result |
 |---|---|---|---|
-| 1 | AI Ticket Triage Agent | Multi-LLM AI agent system | 80% less manual triage time |
-| 2 | Missed-Call Text-Back | Business-automation workflow | ~15% callback recovery |
+| 1 | AI Ticket Triage Agent | Multi-LLM AI agent system | Tickets reach the right channel without manual sorting |
+| 2 | Missed-Call Text-Back | Business-automation workflow | Missed callers get a text within a minute |
 | 3 | Weekly Ops Report Pipeline | Integration-heavy, multi-API data pipeline | Automatic Monday 8am summary |
-| 4 | Lead Capture & CRM Sync | End-to-end lead automation | Response time cut from 24 hrs to <5 min |
+| 4 | Lead Capture & CRM Sync | End-to-end lead automation | New leads reach the team within minutes |
+
+These are training projects, so the results describe what each workflow does. Add measured numbers when you have them.
 
 **Publishing home:** Notion public page (chosen for speed — no custom site needed).
 

@@ -18,7 +18,7 @@
 
 **LinkedIn version (shorter/casual):** "Hey [Name] — saw Coastal Air is growing fast. Quick idea that could save your team a few hours a week on callback/scheduling — open to a quick chat?"
 
-**Follow-up 1 (3 days later):** Quick bump + new value: "Just circling back — one stat that might be useful: missed-call text-back alone recovers ~15% of jobs that would otherwise go to voicemail."
+**Follow-up 1 (3 days later):** Quick bump + new value: "Just circling back — one thing you can check in two minutes: count last week's missed calls in your phone log and multiply by what a typical job is worth. That's the number I'd want to bring down."
 
 **Follow-up 2 (1 week later):** Shorter, lower-commitment: "No worries if timing's off — happy to send a free 5-minute audit of your current lead flow instead, no call needed."
 

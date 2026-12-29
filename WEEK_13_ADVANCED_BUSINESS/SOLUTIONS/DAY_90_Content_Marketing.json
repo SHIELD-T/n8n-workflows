@@ -48,7 +48,7 @@
         280
       ],
       "parameters": {
-        "content": "## Model LinkedIn Post (finished piece from this pipeline)\n\n\"I spent 3 hours this week rebuilding a client's lead-routing workflow because their old one silently failed for 6 weeks. No alerts, no logs, nothing.\n\nThe fix wasn't clever \u2014 it was one Slack alert node on the failure path. That's it.\n\nIf your automation doesn't tell you when it breaks, it's not automation. It's a liability with extra steps.\"",
+        "content": "## Model LinkedIn Post (finished piece from this pipeline)\n\n\"I broke one of my own practice workflows on purpose this week, to see how I'd find out. I didn't. No alert, no message, nothing.\n\nThe fix was one Slack step on the failure path.\n\nIf you run automations, try it: switch off something they depend on and time how long it takes you to notice.\"\n\nWrite only what really happened to you. Don't invent a client story.",
         "height": 240,
         "width": 480
       }
