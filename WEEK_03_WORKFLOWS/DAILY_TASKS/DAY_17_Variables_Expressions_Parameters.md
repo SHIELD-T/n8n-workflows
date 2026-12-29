@@ -11,7 +11,7 @@
 - [Using Expressions in n8n](https://www.youtube.com/watch?v=4cQWJViybAQ) — complete ~12 minute expression tutorial. Pay attention to how `$json` changes context between nodes, and how date functions like `.format()` and `.diffTo()` chain together.
 
 ## 🛠️ Build It: Step-by-Step
-1. Manual Trigger → Set node "Set Dynamic Data": `user_input` = `{{ $json.input || 'Sample User Data' }}`, `start_time` = `{{ $now }}`.
+1. Manual Trigger → Set node "Set Dynamic Data": `user_input` = `{{ $json.input || 'Sample User Data' }}`, `start_time` = `{{ $now.toISO() }}`.
 2. Add Set node "Expression 1: String Processing": `processed_text` = `{{ $json.user_input.trim().toUpperCase() }}`, `text_length` = `{{ $json.user_input.length }}`, `word_count` = `{{ $json.user_input.split(' ').length }}`.
 3. Add Set node "Expression 2: Date Calculations": `current_date` = `{{ $now.format('yyyy-MM-dd') }}`, `processing_duration` = `{{ $now.diffTo($json.start_time, 'milliseconds') }}`, `future_date` = `{{ $now.plus(7, 'days').format('yyyy-MM-dd') }}`.
 4. Add Set node "Expression 3: Math Operations": `random_number` = `{{ Math.floor(Math.random() * 100) }}`, `percentage` = `{{ Math.round(($json.word_count / $json.text_length) * 100) }}`.

@@ -12,7 +12,7 @@
 
 ## 🛠️ Build It: Step-by-Step
 1. Schedule Trigger "Monitoring Schedule Trigger": every 5 minutes.
-2. Set node "Initialize Monitoring": `monitoring_id` = `{{ $now.format('yyyyMMddHHmmss') }}`, `check_time` = `{{ $now }}`.
+2. Set node "Initialize Monitoring": `monitoring_id` = `{{ $now.format('yyyyMMddHHmmss') }}`, `check_time` = `{{ $now.toISO() }}`.
 3. Since you likely don't have n8n's own management API exposed, simulate "Check Workflow Health" with an HTTP Request to `https://jsonplaceholder.typicode.com/todos` and treat the response's `completed: true` ratio as a stand-in for "active workflow" ratio: Set node "Analyze Workflow Status" computing `health_score` = `{{ Math.round(($json.filter(t => t.completed).length / $json.length) * 100) }}`.
 4. Set node "Analyze Execution Metrics" (simulated): hardcode `total_executions` = 50, and vary `failed_executions` between test runs (e.g. 2 vs. 15). Compute `success_rate` = `{{ Math.round(($json.total_executions - $json.failed_executions) / $json.total_executions * 100) }}`.
 5. Set node "Generate Health Report" combining both signals: `overall_health` = `{{ $json.health_score > 80 && $json.success_rate > 90 ? 'healthy' : 'needs_attention' }}`.

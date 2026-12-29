@@ -11,7 +11,7 @@
 - [N8N FULL COURSE 5 HOURS (Build & Automate Anything)](https://www.youtube.com/watch?v=7WsbtZwOx_U) — advanced workflow patterns section. Watch how the parallel branches are wired from a single node and how their outputs are re-merged before the next step.
 
 ## 🛠️ Build It: Step-by-Step
-1. Manual Trigger → Set node "Initialize Processing" with `processing_id` = `{{ $now.format('yyyyMMddHHmmss') }}`, `data_sources` = `{{ ['API', 'Database', 'Files'] }}`, `start_time` = `{{ $now }}`.
+1. Manual Trigger → Set node "Initialize Processing" with `processing_id` = `{{ $now.format('yyyyMMddHHmmss') }}`, `data_sources` = `{{ ['API', 'Database', 'Files'] }}`, `start_time` = `{{ $now.toISO() }}`.
 2. From "Initialize Processing", drag 3 separate connections off its output to build 3 parallel branches: Branch 1 = HTTP Request GET `https://jsonplaceholder.typicode.com/posts/1`; Branch 2 = Set node with a hardcoded `db_data` object; Branch 3 = Set node with a hardcoded `file_data` object.
 3. After each branch, add a dedicated "Process X Data" Set node that reshapes that branch's output into a common shape: `{ source, id, title/content, processed_at }`.
 4. Add a downstream Set node "Aggregate Parallel Results" using 3 separate node references — `$('Process API Data').item.json...`, `$('Process Database Data').item.json...`, `$('Process File Data').item.json...` — to combine all 3 branches into one `aggregated_data` object. Execute and confirm the aggregated object contains all 3 sources simultaneously.
