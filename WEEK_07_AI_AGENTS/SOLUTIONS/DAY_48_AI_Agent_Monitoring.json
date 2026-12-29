@@ -20,7 +20,7 @@
         -280
       ],
       "parameters": {
-        "content": "## Day 48 Solution: AI Agent Monitoring\n\nCalls n8n's own REST API for recent executions, computes a real weighted 0-100 health score in a Code node (successRate*0.6 + durationScore*0.4), then an IF node gates the result: below threshold sends a real Slack alert naming the failing execution and its error; at/above threshold just records \"healthy\". Either branch logs the check to Airtable so you can see trend over time.\n\n**What changed from the audited version:** the six fake HTTP calls to `api.performance-monitor.com`, `api.health-monitor.com`, `api.availability-monitor.com`, `api.error-monitor.com`, `api.monitoring-service.com`, and `api.monitoring-log.com` are gone. In their place: one real HTTP Request node calling `https://n8n-takumi.onrender.com/api/v1/executions`, a real Code node computing the health score, a real IF node gating on that score (added — the audited version computed a score but never branched on it), a real Slack alert node, and a real Airtable logging node.\n\n**Credentials needed to run for real:** an n8n API key credential — create a **Header Auth** credential named e.g. \"n8n API Key\" with header name `X-N8N-API-KEY` and your key as the value (n8n Settings → API), then attach it to the \"Get Recent Executions\" node's Authentication field. Slack OAuth2 for the alert node. Airtable Personal Access Token for the history log.\n\nSee DAILY_TASKS/DAY_48_AI_Agent_Monitoring.md for the full lesson this solves.",
+        "content": "## Day 48 Solution: AI Agent Monitoring\n\nCalls n8n's own REST API for recent executions, computes a real weighted 0-100 health score in a Code node (successRate*0.6 + durationScore*0.4), then an IF node gates the result: below threshold sends a real Slack alert naming the failing execution and its error; at/above threshold just records \"healthy\". Either branch logs the check to Airtable so you can see trend over time.\n\n**What changed from the audited version:** the six fake HTTP calls to `api.performance-monitor.com`, `api.health-monitor.com`, `api.availability-monitor.com`, `api.error-monitor.com`, `api.monitoring-service.com`, and `api.monitoring-log.com` are gone. In their place: one real HTTP Request node calling `https://your-n8n-instance.example.com/api/v1/executions`, a real Code node computing the health score, a real IF node gating on that score (added — the audited version computed a score but never branched on it), a real Slack alert node, and a real Airtable logging node.\n\n**Credentials needed to run for real:** an n8n API key credential — create a **Header Auth** credential named e.g. \"n8n API Key\" with header name `X-N8N-API-KEY` and your key as the value (n8n Settings → API), then attach it to the \"Get Recent Executions\" node's Authentication field. Slack OAuth2 for the alert node. Airtable Personal Access Token for the history log.\n\nSee DAILY_TASKS/DAY_48_AI_Agent_Monitoring.md for the full lesson this solves.",
         "height": 440,
         "width": 560
       }
@@ -90,7 +90,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://n8n-takumi.onrender.com/api/v1/executions",
+        "url": "https://your-n8n-instance.example.com/api/v1/executions",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendQuery": true,

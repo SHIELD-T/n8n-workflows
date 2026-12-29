@@ -18,8 +18,8 @@
         -340
       ],
       "parameters": {
-        "content": "## Day 29 Solution: Production Workflow Deployment Strategies\n\nBlue-green deployment pipeline: Webhook -> Set (deployment metadata) -> IF validate -> HTTP backup -> HTTP health check -> IF status 200 -> HTTP switch traffic -> Set success, else Set rollback. Replace the webhook.site URL placeholder with your own free capture URL from webhook.site. Credentials needed: None — webhook.site requires no signup.\n\nSee DAILY_TASKS/DAY_29_Production_Deployment_Strategies.md.",
-        "height": 320,
+        "content": "## Day 29 Solution: Production Workflow Deployment Strategies\n\nBlue-green deployment pipeline: Webhook -> Set (deployment metadata) -> IF validate -> HTTP backup -> HTTP health check -> IF status 200 -> HTTP switch traffic -> Set success, else Set rollback. Replace the webhook.site URL placeholder with your own free capture URL from webhook.site. Credentials needed: None — webhook.site requires no signup.\n\nSee DAILY_TASKS/DAY_29_Production_Deployment_Strategies.md.\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one. It expects the same data the webhook gets, inside a `body` field.",
+        "height": 400,
         "width": 540
       }
     },
@@ -276,6 +276,19 @@
           ]
         }
       }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        380
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
     }
   ],
   "connections": {
@@ -364,6 +377,17 @@
         [
           {
             "node": "Deployment Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Initialize Deployment",
             "type": "main",
             "index": 0
           }

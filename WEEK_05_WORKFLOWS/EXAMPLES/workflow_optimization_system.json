@@ -478,9 +478,10 @@
       "id": "monitor-optimization-results",
       "typeVersion": 4.2,
       "position": [
-        1680,
+        1920,
         300
-      ]
+      ],
+      "executeOnce": true
     },
     {
       "name": "Analyze Optimization Results",
@@ -524,7 +525,7 @@
       "id": "analyze-optimization-results",
       "typeVersion": 3.4,
       "position": [
-        1920,
+        2160,
         300
       ]
     },
@@ -552,7 +553,7 @@
       "id": "generate-optimization-report",
       "typeVersion": 3.4,
       "position": [
-        2160,
+        2400,
         300
       ]
     },
@@ -569,7 +570,7 @@
       "id": "update-optimization-dashboard",
       "typeVersion": 4.2,
       "position": [
-        2400,
+        2640,
         300
       ]
     },
@@ -586,7 +587,7 @@
       "id": "send-optimization-notification",
       "typeVersion": 4.2,
       "position": [
-        2640,
+        2880,
         300
       ]
     },
@@ -603,7 +604,7 @@
       "id": "log-optimization-data",
       "typeVersion": 4.2,
       "position": [
-        2880,
+        3120,
         300
       ]
     },
@@ -634,6 +635,20 @@
       },
       "id": "handle-optimization-error",
       "typeVersion": 3.4
+    },
+    {
+      "id": "wait-for-all-branches",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1680,
+        300
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      }
     }
   ],
   "connections": {
@@ -718,7 +733,7 @@
       "main": [
         [
           {
-            "node": "⚠️ Monitor Optimization Results (placeholder)",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -729,9 +744,9 @@
       "main": [
         [
           {
-            "node": "⚠️ Monitor Optimization Results (placeholder)",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -740,9 +755,9 @@
       "main": [
         [
           {
-            "node": "⚠️ Monitor Optimization Results (placeholder)",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 2
           }
         ]
       ]
@@ -751,9 +766,9 @@
       "main": [
         [
           {
-            "node": "⚠️ Monitor Optimization Results (placeholder)",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 3
           }
         ]
       ]
@@ -807,6 +822,17 @@
         [
           {
             "node": "⚠️ Log Optimization Data (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
+      "main": [
+        [
+          {
+            "node": "⚠️ Monitor Optimization Results (placeholder)",
             "type": "main",
             "index": 0
           }

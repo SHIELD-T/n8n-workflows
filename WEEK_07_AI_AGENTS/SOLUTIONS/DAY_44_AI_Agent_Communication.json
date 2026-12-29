@@ -183,34 +183,89 @@
     {
       "id": "route-message",
       "name": "Route Message",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
       "position": [
         1200,
         220
       ],
       "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "loose"
-          },
-          "conditions": [
+        "mode": "rules",
+        "rules": {
+          "values": [
             {
-              "id": "route-message-1",
-              "leftValue": "={{ $json.message_type }}",
-              "rightValue": "request",
-              "operator": {
-                "type": "string",
-                "operation": "equals"
-              }
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "route-request-1",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "request",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "request",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "route-response-1",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "response",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "response",
+              "renameOutput": true
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "route-broadcast-1",
+                    "leftValue": "={{ $json.message_type }}",
+                    "rightValue": "broadcast",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "broadcast",
+              "renameOutput": true
             }
-          ],
-          "combinator": "and"
+          ]
         },
         "options": {
-          "looseTypeValidation": true
+          "fallbackOutput": "extra"
         }
       }
     },
@@ -479,9 +534,18 @@
             "node": "Send Response via Telegram",
             "type": "main",
             "index": 0
-          },
+          }
+        ],
+        [
           {
             "node": "Broadcast to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Communication Error",
             "type": "main",
             "index": 0
           }

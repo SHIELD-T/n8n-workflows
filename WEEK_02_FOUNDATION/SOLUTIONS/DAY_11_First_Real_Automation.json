@@ -18,7 +18,7 @@
         -300
       ],
       "parameters": {
-        "content": "## Day 11 Solution: Your First Real Automation\n\nWebhook -> IF validate name+email -> Set (process) -> Set (format) -> Slack notification + Google Sheets log -> Respond success. False branch responds with a 400 error. Credentials needed: Slack API credential (or swap for Telegram) and Google Sheets OAuth2 credential to actually deliver/log; the branching logic can be tested without them.\n\nSee DAILY_TASKS/DAY_11_First_Real_Automation.md.",
+        "content": "## Day 11 Solution: Your First Real Automation\n\nWebhook -> IF validate name+email -> Set (process) -> Set (format) -> Slack notification -> Google Sheets log -> Respond success. False branch responds with a 400 error. Credentials needed: Slack API credential (or swap for Telegram) and Google Sheets OAuth2 credential to actually deliver/log; the branching logic can be tested without them.\n\nSee DAILY_TASKS/DAY_11_First_Real_Automation.md.",
         "height": 280,
         "width": 500
       }
@@ -145,7 +145,7 @@
             {
               "id": "set2-1",
               "name": "notification_message",
-              "value": "=*Name:* {{ $json.processed_name }}\\n*Email:* {{ $json.processed_email }}\\n*Message:* {{ $json.processed_message }}",
+              "value": "=*Name:* {{ $json.processed_name }}\n*Email:* {{ $json.processed_email }}\n*Message:* {{ $json.processed_message }}",
               "type": "string"
             }
           ]
@@ -180,8 +180,8 @@
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        1040,
-        140
+        1280,
+        0
       ],
       "parameters": {
         "operation": "append",
@@ -215,8 +215,8 @@
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        1280,
-        60
+        1520,
+        0
       ],
       "parameters": {
         "respondWith": "json",
@@ -311,11 +311,6 @@
             "node": "Send Notification",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Log to Sheet",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -324,7 +319,7 @@
       "main": [
         [
           {
-            "node": "Respond Success",
+            "node": "Log to Sheet",
             "type": "main",
             "index": 0
           }

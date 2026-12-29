@@ -164,7 +164,7 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        990,
+        1240,
         400
       ],
       "parameters": {
@@ -178,7 +178,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        1240,
+        1490,
         560
       ],
       "parameters": {
@@ -192,7 +192,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1490,
+        1740,
         560
       ],
       "parameters": {
@@ -200,8 +200,9 @@
         "url": "https://your-n8n-instance.example.com/webhook/capstone-process",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"intake_id\": $('Init Intake Batch').item.json.intake_id, \"batch_item\": $json } }}"
-      }
+        "jsonBody": "={{ { \"intake_id\": $('Init Intake Batch').first().json.intake_id, \"batch_item\": $json } }}"
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "synthesize-decision",
@@ -209,7 +210,7 @@
       "type": "@n8n/n8n-nodes-langchain.openAi",
       "typeVersion": 2,
       "position": [
-        1240,
+        1490,
         240
       ],
       "parameters": {
@@ -230,7 +231,7 @@
             {
               "type": "text",
               "role": "user",
-              "content": "={{ 'Intake ID: ' + $('Init Intake Batch').item.json.intake_id + '\\nTotal items processed: ' + $('Init Intake Batch').item.json.total_item_count }}"
+              "content": "={{ 'Intake ID: ' + $('Init Intake Batch').first().json.intake_id + '\\nTotal items: ' + $('Init Intake Batch').first().json.total_item_count + '\\nItems that failed: ' + $('Intake Split In Batches').all(0).filter(i => i.json.error).length }}"
             }
           ]
         },
@@ -239,7 +240,8 @@
           "temperature": 0.3,
           "maxTokens": 400
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "section-process-sticky",
@@ -262,7 +264,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1490,
+        1740,
         240
       ],
       "parameters": {
@@ -270,8 +272,9 @@
         "url": "https://your-n8n-instance.example.com/webhook/capstone-report",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"intake_id\": $('Init Intake Batch').item.json.intake_id, \"decision\": $json.output[0].content[0].text, \"total_item_count\": $('Init Intake Batch').item.json.total_item_count } }}"
-      }
+        "jsonBody": "={{ { \"intake_id\": $('Init Intake Batch').first().json.intake_id, \"decision\": $json.output[0].content[0].text, \"total_item_count\": $('Init Intake Batch').first().json.total_item_count } }}"
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "final-system-report",
@@ -279,7 +282,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1740,
+        1990,
         240
       ],
       "parameters": {
@@ -288,25 +291,31 @@
             {
               "id": "final-system-report-1",
               "name": "intake_id",
-              "value": "={{ $('Init Intake Batch').item.json.intake_id }}",
+              "value": "={{ $('Init Intake Batch').first().json.intake_id }}",
               "type": "string"
             },
             {
               "id": "final-system-report-2",
               "name": "total_items",
-              "value": "={{ $('Init Intake Batch').item.json.total_item_count }}",
+              "value": "={{ $('Init Intake Batch').first().json.total_item_count }}",
+              "type": "number"
+            },
+            {
+              "id": "final-system-report-6",
+              "name": "failed_items",
+              "value": "={{ $('Intake Split In Batches').all(0).filter(i => i.json.error).length }}",
               "type": "number"
             },
             {
               "id": "final-system-report-3",
               "name": "ai_decision",
-              "value": "={{ $('Synthesize Decision').item.json.output[0].content[0].text }}",
+              "value": "={{ $('Synthesize Decision').first().json.output[0].content[0].text }}",
               "type": "string"
             },
             {
               "id": "final-system-report-4",
               "name": "reporting_status",
-              "value": "sent_to_workflow_3",
+              "value": "={{ $json.error ? 'workflow_3_failed' : 'sent_to_workflow_3' }}",
               "type": "string"
             },
             {
@@ -329,8 +338,8 @@
         780
       ],
       "parameters": {
-        "content": "## Maintenance Layer (Day 52 pattern)\n\nA separate Schedule Trigger health-checks all 3 chained production webhooks (Intake, Process, Report) and aggregates one combined health report — the same pattern as the Day 52 solution, extended to 3 targets instead of 1.",
-        "height": 160,
+        "content": "## Maintenance Layer (Day 52 pattern)\n\nA separate Schedule Trigger health-checks all 3 chained production webhooks (Intake, Process, Report) and aggregates one combined health report — the same pattern as the Day 52 solution, extended to 3 targets instead of 1.\n\nThe Intake check sends an empty list on purpose: it proves the webhook answers without starting any paid AI calls.",
+        "height": 240,
         "width": 340
       }
     },
@@ -368,7 +377,7 @@
         "url": "https://your-n8n-instance.example.com/webhook/capstone-intake",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { \"items\": [ { \"text\": \"health-check ping\" } ] } }}",
+        "jsonBody": "={{ { \"items\": [] } }}",
         "options": {
           "response": {
             "response": {
@@ -377,7 +386,8 @@
           },
           "timeout": 10000
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "health-check-process",
@@ -402,7 +412,8 @@
           },
           "timeout": 10000
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "health-check-report",
@@ -427,7 +438,8 @@
           },
           "timeout": 10000
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "merge-all",
@@ -455,6 +467,12 @@
       "parameters": {
         "assignments": {
           "assignments": [
+            {
+              "id": "aggregate-health-report-3",
+              "name": "all_healthy",
+              "value": "={{ !$('Health Check: Intake').first().json.error && !$('Health Check: Process').first().json.error && !$('Health Check: Report').first().json.error }}",
+              "type": "boolean"
+            },
             {
               "id": "aggregate-health-report-1",
               "name": "combined_health_report",
@@ -485,6 +503,33 @@
         "content": "## System Status\n\n**Deployed:** 3 chained workflows (Intake, Process/Decision, Reporting), each intended to run Active with its own production webhook, called via HTTP Request the way separately-deployed n8n workflows chain together.\n\n**Monitored:** A Schedule Trigger health-checks all 3 production webhooks hourly and aggregates one combined health report (maintenance layer, Day 52 pattern).\n\n**Documented:** Every section carries a Sticky Note explaining its role; the input/output contracts follow the same shape established in the Day 51/54/56 solutions.\n\n**Real gaps before client handoff:**\n1. **No real authentication on the chained webhooks** — anyone who guesses/finds the URLs can call them; production would need header-based auth or n8n's built-in webhook authentication.\n2. **No persistent logging store** — the audit trail relies on n8n's own execution history rather than an external log (Google Sheets/Airtable/DB), so history is lost if executions are pruned.",
         "height": 300,
         "width": 460
+      }
+    },
+    {
+      "id": "split-intake-items",
+      "name": "Split Intake Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        990,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Turn the one list into one item per entry, so the loop can count them\nreturn $input.first().json.items.map(i => ({ json: i }));"
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        220
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -522,7 +567,7 @@
       "main": [
         [
           {
-            "node": "Intake Split In Batches",
+            "node": "Split Intake Items",
             "type": "main",
             "index": 0
           }
@@ -650,6 +695,28 @@
         [
           {
             "node": "Aggregate Health Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Intake Items": {
+      "main": [
+        [
+          {
+            "node": "Intake Split In Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Validate Intake Input",
             "type": "main",
             "index": 0
           }

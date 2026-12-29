@@ -61,20 +61,21 @@
         "assignments": {
           "assignments": [
             {
-              "id": "set1-1",
+              "id": "extract-post-stats-1",
               "name": "total_posts",
-              "value": "={{ $json.length }}",
+              "value": "={{ $('Get Public Data').all().length }}",
               "type": "number"
             },
             {
-              "id": "set1-2",
+              "id": "extract-post-stats-2",
               "name": "first_post_title",
-              "value": "={{ $json[0].title }}",
+              "value": "={{ $json.title }}",
               "type": "string"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "http2",
@@ -105,7 +106,8 @@
             }
           ]
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "id": "set2",
@@ -190,6 +192,34 @@
           ]
         }
       }
+    },
+    {
+      "id": "log-401-response",
+      "name": "Log 401 Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        800,
+        240
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "log-401-response-1",
+              "name": "error_message",
+              "value": "={{ $json.error.message || $json.error }}",
+              "type": "string"
+            },
+            {
+              "id": "log-401-response-2",
+              "name": "note",
+              "value": "401 = the address is right but the API key is missing or wrong",
+              "type": "string"
+            }
+          ]
+        }
+      }
     }
   ],
   "connections": {
@@ -230,6 +260,13 @@
         [
           {
             "node": "Format Weather",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Log 401 Response",
             "type": "main",
             "index": 0
           }

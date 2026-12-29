@@ -18,8 +18,8 @@
         -340
       ],
       "parameters": {
-        "content": "## Day 30 Solution: Scaling Automation Systems\n\nWebhook -> Set init -> Switch (scale_up / scale_down / maintain via fallback) -> HTTP Request per branch (webhook.site placeholders) -> Code node using $getWorkflowStaticData for a real running counter. Fire 10 concurrent curl requests to test. Credentials needed: None — a free webhook.site URL is optional.\n\nSee DAILY_TASKS/DAY_30_Scaling_Automation_Systems.md.",
-        "height": 320,
+        "content": "## Day 30 Solution: Scaling Automation Systems\n\nWebhook -> Set init -> Switch (scale_up / scale_down / maintain via fallback) -> HTTP Request per branch (webhook.site placeholders) -> Code node using $getWorkflowStaticData for a real running counter. Fire 10 concurrent curl requests to test. Credentials needed: None — a free webhook.site URL is optional.\n\nSee DAILY_TASKS/DAY_30_Scaling_Automation_Systems.md.\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one. It expects the same data the webhook gets, inside a `body` field.",
+        "height": 400,
         "width": 540
       }
     },
@@ -127,8 +127,7 @@
           ]
         },
         "options": {
-          "fallbackOutput": "extra",
-          "looseTypeValidation": true
+          "fallbackOutput": "extra"
         }
       }
     },
@@ -189,6 +188,19 @@
       "parameters": {
         "mode": "runOnceForAllItems",
         "jsCode": "const staticData = $getWorkflowStaticData('global');\nstaticData.requestsServed = (staticData.requestsServed || 0) + 1;\nreturn [{ json: { ...items[0].json, requestsServed: staticData.requestsServed } }];"
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        380
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -267,6 +279,17 @@
         [
           {
             "node": "Process With Caching",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Initialize Scaling System",
             "type": "main",
             "index": 0
           }

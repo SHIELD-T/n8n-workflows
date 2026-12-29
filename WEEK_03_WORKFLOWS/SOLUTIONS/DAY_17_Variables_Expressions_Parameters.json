@@ -201,7 +201,7 @@
             {
               "id": "set6-1",
               "name": "final_report",
-              "value": "=Text Category: {{ $json.text_category }}\\nComplexity: {{ $json.complexity_level }}\\nWord Count: {{ $('Expression 1: String Processing').item.json.word_count }}\\nText Length: {{ $('Expression 1: String Processing').item.json.text_length }}\\nRandom Number: {{ $('Expression 3: Math Operations').item.json.random_number }}",
+              "value": "=Text Category: {{ $json.text_category }}\nComplexity: {{ $json.complexity_level }}\nWord Count: {{ $('Expression 1: String Processing').item.json.word_count }}\nText Length: {{ $('Expression 1: String Processing').item.json.text_length }}\nRandom Number: {{ $('Expression 3: Math Operations').item.json.random_number }}",
               "type": "string"
             }
           ]

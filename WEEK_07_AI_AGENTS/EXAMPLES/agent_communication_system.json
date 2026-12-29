@@ -474,6 +474,40 @@
       },
       "id": "handle-communication-error",
       "typeVersion": 3.4
+    },
+    {
+      "id": "response-or-broadcast",
+      "name": "Response or Broadcast?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        560
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "response-or-broadcast-1",
+              "leftValue": "={{ $json.message_type }}",
+              "rightValue": "response",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
+        }
+      }
     }
   ],
   "connections": {
@@ -535,16 +569,11 @@
             "node": "⚠️ Process Request Message (placeholder)",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "⚠️ Process Response Message (placeholder)",
-            "type": "main",
-            "index": 0
           }
         ],
         [
           {
-            "node": "⚠️ Process Broadcast Message (placeholder)",
+            "node": "Response or Broadcast?",
             "type": "main",
             "index": 0
           }
@@ -600,6 +629,24 @@
         [
           {
             "node": "⚠️ Log Communication Activity (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Response or Broadcast?": {
+      "main": [
+        [
+          {
+            "node": "⚠️ Process Response Message (placeholder)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "⚠️ Process Broadcast Message (placeholder)",
             "type": "main",
             "index": 0
           }

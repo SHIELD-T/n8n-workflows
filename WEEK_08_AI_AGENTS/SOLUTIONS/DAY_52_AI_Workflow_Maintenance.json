@@ -18,8 +18,8 @@
         20
       ],
       "parameters": {
-        "content": "## Day 52 Solution: AI Workflow Maintenance\n\nA separate Schedule Trigger workflow that pings your Day 51 production webhook once a day, checks the response shape (not just the HTTP status), and writes a maintenance log entry to either the Healthy or Unhealthy branch.\n\n**Credentials needed to run for real:** None — this only calls your own deployed webhook over HTTP.\n\nSee DAILY_TASKS/DAY_52_AI_Workflow_Maintenance.md for the full task.",
-        "height": 260,
+        "content": "## Day 52 Solution: AI Workflow Maintenance\n\nA separate Schedule Trigger workflow that pings your Day 51 production webhook once a day, checks the response shape (not just the HTTP status), and writes a maintenance log entry to either the Healthy or Unhealthy branch.\n\n**Credentials needed to run for real:** None — this only calls your own deployed webhook over HTTP.\n\nSee DAILY_TASKS/DAY_52_AI_Workflow_Maintenance.md for the full task.\n\nThe ping step has On Error set to Continue, so a workflow that is down reaches the Unhealthy branch instead of stopping this check.",
+        "height": 340,
         "width": 420
       }
     },
@@ -72,7 +72,8 @@
           },
           "timeout": 10000
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "placeholder-sticky",
@@ -107,7 +108,7 @@
           "conditions": [
             {
               "id": "cond-status-deployed",
-              "leftValue": "={{ $json.status }}",
+              "leftValue": "={{ $json.status || 'no_answer' }}",
               "rightValue": "deployed",
               "operator": {
                 "type": "string",

@@ -60,6 +60,12 @@
               "name": "system_version",
               "value": "5.0-production",
               "type": "string"
+            },
+            {
+              "id": "set1-3",
+              "name": "body",
+              "value": "={{ { version: '5.0', load_percentage: 50, cpu_percentage: 40, memory_percentage: 50, disk_percentage: 30, network_latency_ms: 40, avg_response_time_ms: 200 } }}",
+              "type": "object"
             }
           ]
         }
@@ -82,7 +88,8 @@
           "mode": "list",
           "cachedResultName": "Day 29 Solution: Production Workflow Deployment Strategies"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "exec2",
@@ -101,7 +108,8 @@
           "mode": "list",
           "cachedResultName": "Day 30 Solution: Scaling Automation Systems"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "exec3",
@@ -120,7 +128,8 @@
           "mode": "list",
           "cachedResultName": "Day 31 Solution: Workflow Optimization & Maintenance"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "exec4",
@@ -139,7 +148,8 @@
           "mode": "list",
           "cachedResultName": "Day 34 Solution: Production Optimization Mastery"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "merge-all",
@@ -168,19 +178,19 @@
         "assignments": {
           "assignments": [
             {
-              "id": "set2-1",
+              "id": "generate-platform-report-1",
               "name": "overall_platform_health",
-              "value": "={{ ($('Execute: Production Deployment Pipeline').first() && $('Execute: Scalable Load Handler').first() && $('Execute: Automated Maintenance Sweep').first() && $('Execute: Advanced Optimization Engine').first()) ? 'excellent' : 'needs_attention' }}",
+              "value": "={{ !$('Execute: Production Deployment Pipeline').first().json.error && !$('Execute: Scalable Load Handler').first().json.error && !$('Execute: Automated Maintenance Sweep').first().json.error && !$('Execute: Advanced Optimization Engine').first().json.error ? 'excellent' : 'needs_attention' }}",
               "type": "string"
             },
             {
-              "id": "set2-2",
-              "name": "platform_summary",
-              "value": "={{ { deployment: 'ok', scaling: 'ok', maintenance: 'ok', optimization: 'ok' } }}",
+              "id": "generate-platform-report-2",
+              "name": "sub_workflows",
+              "value": "={{ { deployment: !$('Execute: Production Deployment Pipeline').first().json.error ? 'ok' : 'failed', scaling: !$('Execute: Scalable Load Handler').first().json.error ? 'ok' : 'failed', maintenance: !$('Execute: Automated Maintenance Sweep').first().json.error ? 'ok' : 'failed', optimization: !$('Execute: Advanced Optimization Engine').first().json.error ? 'ok' : 'failed' } }}",
               "type": "object"
             },
             {
-              "id": "set2-3",
+              "id": "generate-platform-report-3",
               "name": "total_duration_note",
               "value": "Check Execution History's Duration column for this run, then inspect each node's individual time to find the bottleneck.",
               "type": "string"
@@ -189,6 +199,19 @@
         }
       },
       "executeOnce": true
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        420
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
     }
   ],
   "connections": {
@@ -278,6 +301,17 @@
         [
           {
             "node": "Generate Platform Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Initialize Production System",
             "type": "main",
             "index": 0
           }
