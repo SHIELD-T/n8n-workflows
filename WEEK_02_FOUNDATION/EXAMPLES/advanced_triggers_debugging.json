@@ -160,12 +160,27 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.data || 'default_data' }}",
-              "operation": "isNotEmpty"
+              "id": "advanced-data-validation-1",
+              "leftValue": "={{ $json.data || 'default_data' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "advanced-data-validation",
@@ -220,13 +235,26 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.processing_time }}",
-              "operation": "larger",
-              "value2": 5000
+              "id": "advanced-error-handling-1",
+              "leftValue": "={{ $json.processing_time }}",
+              "rightValue": 5000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "advanced-error-handling",

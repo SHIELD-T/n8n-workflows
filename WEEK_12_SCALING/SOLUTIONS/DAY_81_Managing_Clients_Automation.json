@@ -113,55 +113,102 @@
           "values": [
             {
               "conditions": {
-                "string": [
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
                   {
-                    "value1": "={{ $json.category }}",
-                    "operation": "equals",
-                    "value2": "faq"
+                    "id": "41b57e6e-918b-4f0b-8bbf-92f3b5af7c3c-1-1",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "faq",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
-              "outputKey": "faq"
+              "outputKey": "faq",
+              "renameOutput": true
             },
             {
               "conditions": {
-                "string": [
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
                   {
-                    "value1": "={{ $json.category }}",
-                    "operation": "equals",
-                    "value2": "billing"
+                    "id": "41b57e6e-918b-4f0b-8bbf-92f3b5af7c3c-2-1",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "billing",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
-              "outputKey": "billing"
+              "outputKey": "billing",
+              "renameOutput": true
             },
             {
               "conditions": {
-                "string": [
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
                   {
-                    "value1": "={{ $json.category }}",
-                    "operation": "equals",
-                    "value2": "technical_issue"
+                    "id": "41b57e6e-918b-4f0b-8bbf-92f3b5af7c3c-3-1",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "technical_issue",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
-              "outputKey": "technical_issue"
+              "outputKey": "technical_issue",
+              "renameOutput": true
             },
             {
               "conditions": {
-                "string": [
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
                   {
-                    "value1": "={{ $json.category }}",
-                    "operation": "equals",
-                    "value2": "feature_request"
+                    "id": "41b57e6e-918b-4f0b-8bbf-92f3b5af7c3c-4-1",
+                    "leftValue": "={{ $json.category }}",
+                    "rightValue": "feature_request",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
-              "outputKey": "feature_request"
+              "outputKey": "feature_request",
+              "renameOutput": true
             }
           ]
         },
-        "fallbackOutput": "extra"
+        "options": {
+          "fallbackOutput": "extra",
+          "looseTypeValidation": true
+        }
       }
     },
     {

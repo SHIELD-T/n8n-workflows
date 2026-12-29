@@ -342,13 +342,26 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.optimization_score }}",
-              "operation": "smaller",
-              "value2": 70
+              "id": "check-optimization-need-1",
+              "leftValue": "={{ $json.optimization_score }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "check-optimization-need",

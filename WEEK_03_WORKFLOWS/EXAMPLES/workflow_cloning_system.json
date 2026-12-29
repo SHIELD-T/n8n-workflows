@@ -165,12 +165,27 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.source_workflow }}",
-              "operation": "isNotEmpty"
+              "id": "validate-source-workflow-1",
+              "leftValue": "={{ $json.source_workflow }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "validate-source-workflow",
@@ -305,12 +320,27 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "array": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.modified_workflow.nodes }}",
-              "operation": "isNotEmpty"
+              "id": "validate-cloned-workflow-1",
+              "leftValue": "={{ $json.modified_workflow.nodes }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "validate-cloned-workflow",

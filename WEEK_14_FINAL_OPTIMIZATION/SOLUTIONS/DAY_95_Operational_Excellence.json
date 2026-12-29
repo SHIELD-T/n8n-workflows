@@ -79,21 +79,47 @@
       ],
       "parameters": {
         "conditions": {
-          "boolean": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.has_error_handling }}",
-              "value2": true
+              "id": "ifGate-1",
+              "leftValue": "={{ $json.has_error_handling }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             },
             {
-              "value1": "={{ $json.has_sticky_note_docs }}",
-              "value2": true
+              "id": "ifGate-2",
+              "leftValue": "={{ $json.has_sticky_note_docs }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             },
             {
-              "value1": "={{ $json.has_been_tested_with_bad_input }}",
-              "value2": true
+              "id": "ifGate-3",
+              "leftValue": "={{ $json.has_been_tested_with_bad_input }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
             }
           ],
           "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },

@@ -64,13 +64,26 @@
       ],
       "parameters": {
         "conditions": {
-          "dateTime": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.cached_at }}",
-              "operation": "after",
-              "value2": "={{ $now.minus(10, 'minutes') }}"
+              "id": "cacheFresh-1",
+              "leftValue": "={{ $json.cached_at }}",
+              "rightValue": "={{ $now.minus(10, 'minutes') }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "after"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },

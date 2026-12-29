@@ -129,12 +129,27 @@
       "type": "n8n-nodes-base.if",
       "parameters": {
         "conditions": {
-          "array": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.sample_data }}",
-              "operation": "isNotEmpty"
+              "id": "validate-input-data-1",
+              "leftValue": "={{ $json.sample_data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       },
       "id": "validate-input-data",

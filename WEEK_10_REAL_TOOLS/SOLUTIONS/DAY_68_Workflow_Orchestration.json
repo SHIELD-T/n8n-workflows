@@ -270,13 +270,26 @@
       ],
       "parameters": {
         "conditions": {
-          "number": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $('Call Validate Lead').item.json.lead_score }}",
-              "operation": "largerEqual",
-              "value2": 70
+              "id": "orchIf-1",
+              "leftValue": "={{ $('Call Validate Lead').item.json.lead_score }}",
+              "rightValue": 70,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },

@@ -174,13 +174,26 @@
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.overall_health }}",
-              "operation": "equal",
-              "value2": "needs_attention"
+              "id": "if1-1",
+              "leftValue": "={{ $json.overall_health }}",
+              "rightValue": "needs_attention",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
             }
-          ]
+          ],
+          "combinator": "and"
+        },
+        "options": {
+          "looseTypeValidation": true
         }
       }
     },

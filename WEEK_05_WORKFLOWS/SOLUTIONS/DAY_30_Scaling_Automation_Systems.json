@@ -80,31 +80,56 @@
           "values": [
             {
               "conditions": {
-                "number": [
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
                   {
-                    "value1": "={{ $json.current_load }}",
-                    "operation": "larger",
-                    "value2": 80
+                    "id": "switch1-1-1",
+                    "leftValue": "={{ $json.current_load }}",
+                    "rightValue": 80,
+                    "operator": {
+                      "type": "number",
+                      "operation": "gt"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
-              "outputKey": "scale_up"
+              "outputKey": "scale_up",
+              "renameOutput": true
             },
             {
               "conditions": {
-                "number": [
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
                   {
-                    "value1": "={{ $json.current_load }}",
-                    "operation": "smaller",
-                    "value2": 20
+                    "id": "switch1-2-1",
+                    "leftValue": "={{ $json.current_load }}",
+                    "rightValue": 20,
+                    "operator": {
+                      "type": "number",
+                      "operation": "lt"
+                    }
                   }
-                ]
+                ],
+                "combinator": "and"
               },
-              "outputKey": "scale_down"
+              "outputKey": "scale_down",
+              "renameOutput": true
             }
           ]
         },
-        "fallbackOutput": "extra"
+        "options": {
+          "fallbackOutput": "extra",
+          "looseTypeValidation": true
+        }
       }
     },
     {
