@@ -235,11 +235,14 @@
         560
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#ops-optimization",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ops-optimization",
+          "mode": "name"
+        },
         "text": "={{ 'Bottleneck analysis (' + $json.clients_analyzed + ' clients): slowest stage is ' + $json.slowest_stage + ' at ' + $json.baseline_avg_hours + 'h avg. Fix applied: ' + $json.fix_applied + '. Projected after: ' + $json.after_avg_hours + 'h.' }}",
         "otherOptions": {}
       }

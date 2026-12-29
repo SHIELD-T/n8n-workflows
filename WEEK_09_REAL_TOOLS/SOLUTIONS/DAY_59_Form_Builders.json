@@ -175,6 +175,7 @@
         "operation": "send",
         "sendTo": "={{ $json.email }}",
         "subject": "We received your message",
+        "emailType": "text",
         "message": "={{ 'Hi ' + $json.name + ',\\n\\nThanks for reaching out -- we received your message and will reply within 1 business day.\\n\\nYour message: ' + $json.message }}",
         "options": {}
       }
@@ -344,6 +345,7 @@
         "operation": "send",
         "sendTo": "={{ $json.email }}",
         "subject": "We received your submission",
+        "emailType": "text",
         "message": "={{ 'Hi ' + $json.name + ',\\n\\nThanks for filling out our form -- we received your submission and will follow up shortly.\\n\\nYour message: ' + $json.message }}",
         "options": {}
       }

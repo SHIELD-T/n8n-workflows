@@ -162,11 +162,14 @@
         0
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#leads",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#leads",
+          "mode": "name"
+        },
         "text": "={{ $json.notification_message }}",
         "otherOptions": {}
       }

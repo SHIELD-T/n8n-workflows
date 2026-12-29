@@ -106,11 +106,14 @@
         300
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#goal-tracking",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#goal-tracking",
+          "mode": "name"
+        },
         "text": "={{ 'Monthly Progress Check \u2014 ' + $now.toFormat('yyyy-MM-dd') + '\\n\\n' + $json.summary_text }}",
         "otherOptions": {}
       }

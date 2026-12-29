@@ -69,8 +69,8 @@
         40
       ],
       "parameters": {
-        "content": "## Team Management and Hiring System\n\nAutomated workflow for Scaling phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## Team Management and Hiring System\n\nAutomated workflow for Scaling phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `currentTeamSize`, `hiringPipeline`, `hiringSlackChannel`, `hiringTelegramChannel`, `openPositions`, `teamPerformance`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -306,9 +306,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.hiringSlackChannel }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Hiring Request Trigger').item.json.body.hiringSlackChannel }}",
+          "mode": "id"
+        },
         "text": "=🎯 New Job Posting!\n\n**{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate }}**\n\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobDescription }}\n\n**Requirements:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.requirements }}\n\n**Responsibilities:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.responsibilities }}\n\n**Compensation:** {{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.compensation }}\n\n**Application Process:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.applicationProcess }}\n\nReady to hire! 🚀",
-        "options": {}
+        "otherOptions": {}
       },
       "id": "slack-hiring-notification",
       "name": "Slack Hiring Notification",
@@ -321,12 +326,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.hiringTelegramChannel }}",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Hiring Request Trigger').item.json.body.hiringTelegramChannel }}",
         "text": "=🎯 New Job Posting!\n\n**{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobPostingTemplate }}**\n\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.jobDescription }}\n\n**Requirements:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.requirements }}\n\n**Responsibilities:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.responsibilities }}\n\n**Compensation:** {{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.compensation }}\n\n**Application Process:**\n{{ ($('Freelancer Job Posting').isExecuted ? $('Freelancer Job Posting') : $('Full-time Job Posting')).item.json.applicationProcess }}\n\nReady to hire! 🚀",
-        "options": {}
+        "additionalFields": {}
       },
       "id": "telegram-hiring-notification",
       "name": "Telegram Hiring Notification",
@@ -346,19 +350,19 @@
           "propertyValues": [
             {
               "key": "Team Size",
-              "textValue": "={{ $json.currentTeamSize }}"
+              "textValue": "={{ $('Hiring Request Trigger').item.json.body.currentTeamSize }}"
             },
             {
               "key": "Open Positions",
-              "textValue": "={{ $json.openPositions }}"
+              "textValue": "={{ $('Hiring Request Trigger').item.json.body.openPositions }}"
             },
             {
               "key": "Hiring Pipeline",
-              "textValue": "={{ $json.hiringPipeline }}"
+              "textValue": "={{ $('Hiring Request Trigger').item.json.body.hiringPipeline }}"
             },
             {
               "key": "Team Performance",
-              "textValue": "={{ $json.teamPerformance }}"
+              "textValue": "={{ $('Hiring Request Trigger').item.json.body.teamPerformance }}"
             },
             {
               "key": "Last Updated",
@@ -452,11 +456,6 @@
             "node": "Slack Hiring Notification",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Hiring Notification",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -465,7 +464,7 @@
       "main": [
         [
           {
-            "node": "Notion Team Dashboard",
+            "node": "Telegram Hiring Notification",
             "type": "main",
             "index": 0
           }

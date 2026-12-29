@@ -69,8 +69,8 @@
         40
       ],
       "parameters": {
-        "content": "## Legacy Building and Future Planning System\n\nAutomated workflow for Final Optimization phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## Legacy Building and Future Planning System\n\nAutomated workflow for Final Optimization phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `futurePlanning`, `impactLegacy`, `knowledgeLegacy`, `legacySlackChannel`, `legacyTelegramChannel`, `processLegacy`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -417,9 +417,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.legacySlackChannel }}",
-        "text": "=🏆 New Legacy Building Plan!\n\n**{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName }}**\n\n{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyDescription }}\n\n**Documentation:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $('Knowledge Legacy Data').item.json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
-        "options": {}
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Legacy Future Trigger').item.json.body.legacySlackChannel }}",
+          "mode": "id"
+        },
+        "text": "=🏆 New Legacy Building Plan!\n\n**{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName }}**\n\n{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyDescription }}\n\n**Documentation:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeDocumentation : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processStandardization : $('Future Planning Data').item.json.futureVision }}\n\n**Systems:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeSystems : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processDocumentation : $('Future Planning Data').item.json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeTransfer : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processSystems : $('Future Planning Data').item.json.marketFuture }}\n\n**Sustainability:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeSustainability : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processContinuity : $('Future Planning Data').item.json.businessFuture }}\n\n**Impact:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeImpact : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processImpact : $('Future Planning Data').item.json.futureScenarios }}\n\n**Timeline:** {{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeTimeline : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processTimeline : $('Future Planning Data').item.json.futureTimeline }}\n\nBuilding legacy! 🚀",
+        "otherOptions": {}
       },
       "id": "slack-legacy-plan",
       "name": "Slack Legacy Plan",
@@ -432,12 +437,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.legacyTelegramChannel }}",
-        "text": "=🏆 New Legacy Building Plan!\n\n**{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName }}**\n\n{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyDescription }}\n\n**Documentation:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeDocumentation || $json.processStandardization || $json.futureVision }}\n\n**Systems:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeSystems || $json.processDocumentation || $json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeTransfer || $json.processSystems || $json.marketFuture }}\n\n**Sustainability:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeSustainability || $json.processContinuity || $json.businessFuture }}\n\n**Impact:**\n{{ $('Knowledge Legacy Data').item.json.knowledgeImpact || $json.processImpact || $json.futureScenarios }}\n\n**Timeline:** {{ $('Knowledge Legacy Data').item.json.knowledgeTimeline || $json.processTimeline || $json.futureTimeline }}\n\nBuilding legacy! 🚀",
-        "options": {}
+        "operation": "sendMessage",
+        "chatId": "={{ $('Legacy Future Trigger').item.json.body.legacyTelegramChannel }}",
+        "text": "=🏆 New Legacy Building Plan!\n\n**{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyName }}**\n\n{{ ($('Future Planning Data').isExecuted ? $('Future Planning Data') : $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data') : $('Process Legacy Data')).item.json.legacyDescription }}\n\n**Documentation:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeDocumentation : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processStandardization : $('Future Planning Data').item.json.futureVision }}\n\n**Systems:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeSystems : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processDocumentation : $('Future Planning Data').item.json.technologyFuture }}\n\n**Transfer/Continuity:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeTransfer : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processSystems : $('Future Planning Data').item.json.marketFuture }}\n\n**Sustainability:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeSustainability : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processContinuity : $('Future Planning Data').item.json.businessFuture }}\n\n**Impact:**\n{{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeImpact : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processImpact : $('Future Planning Data').item.json.futureScenarios }}\n\n**Timeline:** {{ $('Knowledge Legacy Data').isExecuted ? $('Knowledge Legacy Data').item.json.knowledgeTimeline : $('Process Legacy Data').isExecuted ? $('Process Legacy Data').item.json.processTimeline : $('Future Planning Data').item.json.futureTimeline }}\n\nBuilding legacy! 🚀",
+        "additionalFields": {}
       },
       "id": "telegram-legacy-plan",
       "name": "Telegram Legacy Plan",
@@ -457,19 +461,19 @@
           "propertyValues": [
             {
               "key": "Knowledge Legacy",
-              "textValue": "={{ $json.knowledgeLegacy }}"
+              "textValue": "={{ $('Legacy Future Trigger').item.json.body.knowledgeLegacy }}"
             },
             {
               "key": "Process Legacy",
-              "textValue": "={{ $json.processLegacy }}"
+              "textValue": "={{ $('Legacy Future Trigger').item.json.body.processLegacy }}"
             },
             {
               "key": "Impact Legacy",
-              "textValue": "={{ $json.impactLegacy }}"
+              "textValue": "={{ $('Legacy Future Trigger').item.json.body.impactLegacy }}"
             },
             {
               "key": "Future Planning",
-              "textValue": "={{ $json.futurePlanning }}"
+              "textValue": "={{ $('Legacy Future Trigger').item.json.body.futurePlanning }}"
             },
             {
               "key": "Last Updated",
@@ -581,11 +585,6 @@
             "node": "Slack Legacy Plan",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Legacy Plan",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -594,7 +593,7 @@
       "main": [
         [
           {
-            "node": "Notion Legacy Dashboard",
+            "node": "Telegram Legacy Plan",
             "type": "main",
             "index": 0
           }

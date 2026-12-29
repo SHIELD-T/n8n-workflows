@@ -181,11 +181,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🎯 Advanced Business Strategy Update\n\nType: {{ $('Set Strategy Data').item.json.strategy_type }}\nPriority: {{ $('Set Strategy Data').item.json.strategy_priority }}\nStatus: {{ $('Set Strategy Data').item.json.strategy_status }}\nUpdated: {{ $('Set Strategy Data').item.json.strategy_timestamp }}\nNotes: {{ $('Set Strategy Data').item.json.strategy_notes }}",
         "otherOptions": {}
       },

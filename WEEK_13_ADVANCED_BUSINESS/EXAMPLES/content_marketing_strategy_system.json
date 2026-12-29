@@ -69,8 +69,8 @@
         40
       ],
       "parameters": {
-        "content": "## Content Marketing and Strategy Integration System\n\nAutomated workflow for Advanced Business phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## Content Marketing and Strategy Integration System\n\nAutomated workflow for Advanced Business phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `brandAwareness`, `contentEngagement`, `contentPublished`, `contentSlackChannel`, `contentTelegramChannel`, `leadGeneration`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -413,9 +413,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.contentSlackChannel }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Content Strategy Trigger').item.json.body.contentSlackChannel }}",
+          "mode": "id"
+        },
         "text": "=📝 New Content Strategy!\n\n**{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentTitle }}**\n\n**Type:** {{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentType }}\n**Length:** {{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentLength }}\n\n**Description:**\n{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentDescription }}\n\n**Topics:**\n{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentTopics }}\n\n**Keywords:** {{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.targetKeywords }}\n\n**Brand Alignment:**\n{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.brandAlignment }}\n\n**Distribution:**\n{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.distributionChannels }}\n\nReady to create! 🚀",
-        "options": {}
+        "otherOptions": {}
       },
       "id": "slack-content-strategy",
       "name": "Slack Content Strategy",
@@ -428,12 +433,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.contentTelegramChannel }}",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Content Strategy Trigger').item.json.body.contentTelegramChannel }}",
         "text": "=📝 New Content Strategy!\n\n**{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentTitle }}**\n\n**Type:** {{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentType }}\n**Length:** {{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentLength }}\n\n**Description:**\n{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentDescription }}\n\n**Topics:**\n{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.contentTopics }}\n\n**Keywords:** {{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.targetKeywords }}\n\n**Brand Alignment:**\n{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.brandAlignment }}\n\n**Distribution:**\n{{ ($('Case Study Content Data').isExecuted ? $('Case Study Content Data') : $('Educational Content Data').isExecuted ? $('Educational Content Data') : $('Thought Leadership Content Data')).item.json.distributionChannels }}\n\nReady to create! 🚀",
-        "options": {}
+        "additionalFields": {}
       },
       "id": "telegram-content-strategy",
       "name": "Telegram Content Strategy",
@@ -453,19 +457,19 @@
           "propertyValues": [
             {
               "key": "Content Published",
-              "textValue": "={{ $json.contentPublished }}"
+              "textValue": "={{ $('Content Strategy Trigger').item.json.body.contentPublished }}"
             },
             {
               "key": "Content Engagement",
-              "textValue": "={{ $json.contentEngagement }}"
+              "textValue": "={{ $('Content Strategy Trigger').item.json.body.contentEngagement }}"
             },
             {
               "key": "Lead Generation",
-              "textValue": "={{ $json.leadGeneration }}"
+              "textValue": "={{ $('Content Strategy Trigger').item.json.body.leadGeneration }}"
             },
             {
               "key": "Brand Awareness",
-              "textValue": "={{ $json.brandAwareness }}"
+              "textValue": "={{ $('Content Strategy Trigger').item.json.body.brandAwareness }}"
             },
             {
               "key": "Last Updated",
@@ -577,11 +581,6 @@
             "node": "Slack Content Strategy",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Content Strategy",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -590,7 +589,7 @@
       "main": [
         [
           {
-            "node": "Notion Content Dashboard",
+            "node": "Telegram Content Strategy",
             "type": "main",
             "index": 0
           }

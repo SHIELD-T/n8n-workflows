@@ -183,11 +183,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🎓 Graduation Achieved!\n\nStudent: {{ $('Graduation Achievement Trigger').item.json.body.student_name }}\nStatus: {{ $('Set Achievement Status').item.json.achievement_status }}\nAchieved: {{ $('Set Achievement Status').item.json.achievement_timestamp }}\nMessage: {{ $('Set Achievement Status').item.json.achievement_message }}",
         "otherOptions": {}
       },
@@ -237,11 +240,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=⚠️ Graduation Status Check\n\nStudent: {{ $('Graduation Achievement Trigger').item.json.body.student_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },

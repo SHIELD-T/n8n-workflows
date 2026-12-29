@@ -546,13 +546,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#optimization-reports",
-        "text": "={{ '⚡ Performance Optimization Completed\\nID: ' + $('Initialize Optimization').item.json.optimization_id + '\\nIntegrations: ' + $('Initialize Optimization').item.json.target_integrations.join(', ') + '\\nGoals: ' + $('Initialize Optimization').item.json.optimization_goals.join(', ') + '\\nProcessing Time: ' + $now.diffTo($('Initialize Optimization').item.json.start_time, 'milliseconds') + 'ms' }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#optimization-reports",
+          "mode": "name"
+        },
+        "text": "={{ '⚡ Performance Optimization Completed\\nID: ' + $('Initialize Optimization').item.json.optimization_id + '\\nIntegrations: ' + $('Initialize Optimization').item.json.target_integrations.join(', ') + '\\nGoals: ' + $('Initialize Optimization').item.json.optimization_goals.join(', ') + '\\nProcessing Time: ' + $now.diffTo($('Initialize Optimization').item.json.start_time, 'milliseconds') + 'ms' }}",
+        "otherOptions": {}
       },
       "name": "Send Optimization Report",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2660,
         300

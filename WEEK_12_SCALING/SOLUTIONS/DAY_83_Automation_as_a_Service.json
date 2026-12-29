@@ -175,11 +175,14 @@
         80
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#sla-alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sla-alerts",
+          "mode": "name"
+        },
         "text": "={{ 'SLA BREACH: success rate ' + $json.success_rate_pct + '% over last ' + $json.window_minutes + ' min (threshold ' + $json.sla_threshold_pct + '%). ' + $json.successful_runs + '/' + $json.total_runs + ' runs succeeded.' }}",
         "otherOptions": {}
       }

@@ -228,8 +228,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#api-errors",
-        "text": "={{ '🚨 API call failed with status ' + $json.http_status + '. Check credentials/params before retrying.' }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#api-errors",
+          "mode": "name"
+        },
+        "text": "={{ '🚨 API call failed with status ' + $json.http_status + '. Check credentials/params before retrying.' }}",
+        "otherOptions": {}
       }
     }
   ],

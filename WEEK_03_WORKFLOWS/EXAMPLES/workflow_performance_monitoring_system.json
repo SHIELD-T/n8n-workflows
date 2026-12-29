@@ -257,11 +257,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🚀 High Performance Workflow!\n\nWorkflow: {{ $('Performance Threshold Check').item.json.workflow_id }}\nExecution Time: {{ $('Performance Threshold Check').item.json.execution_time }}\nSuccess Rate: {{ $('Performance Threshold Check').item.json.success_rate }}%\nMonitored: {{ $('Performance Threshold Check').item.json.monitoring_timestamp }}\nNotes: {{ $('Performance Threshold Check').item.json.performance_notes }}",
         "otherOptions": {}
       },
@@ -276,11 +279,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=📊 Workflow Performance Update\n\nWorkflow: {{ $('Performance Threshold Check').item.json.workflow_id }}\nExecution Time: {{ $('Performance Threshold Check').item.json.execution_time }}\nSuccess Rate: {{ $('Performance Threshold Check').item.json.success_rate }}%\nMonitored: {{ $('Performance Threshold Check').item.json.monitoring_timestamp }}\nNotes: {{ $('Performance Threshold Check').item.json.performance_notes }}",
         "otherOptions": {}
       },

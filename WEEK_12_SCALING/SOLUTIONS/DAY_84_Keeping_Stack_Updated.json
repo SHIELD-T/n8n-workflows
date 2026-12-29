@@ -196,11 +196,14 @@
         280
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#automation-updates",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#automation-updates",
+          "mode": "name"
+        },
         "text": "={{ $json.digest_message }}",
         "otherOptions": {}
       }

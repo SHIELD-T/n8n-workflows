@@ -106,11 +106,14 @@
         140
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#billing-alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#billing-alerts",
+          "mode": "name"
+        },
         "text": "={{ 'OVERDUE INVOICE: ' + $json.client + ' \u2014 $' + $json.amount + ' \u2014 ' + $json.days_overdue + ' days past the 15-day payment terms (invoiced ' + $json.invoice_date + ').' }}",
         "otherOptions": {}
       }
@@ -163,11 +166,14 @@
         420
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#billing-alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#billing-alerts",
+          "mode": "name"
+        },
         "text": "={{ 'SCOPE CREEP: ' + $json.client + ' \u2014 billed ' + $json.hours_billed + 'h, actual ' + $json.hours_actual + 'h (' + $json.overage_pct + '% over). Re-scope or re-bill.' }}",
         "otherOptions": {}
       }

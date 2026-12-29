@@ -180,11 +180,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🎯 Client Acquisition Update\n\nClient: {{ $('Set Acquisition Data').item.json.client_id }}\nSource: {{ $('Set Acquisition Data').item.json.acquisition_source }}\nStatus: {{ $('Set Acquisition Data').item.json.acquisition_status }}\nAcquired: {{ $('Set Acquisition Data').item.json.acquisition_timestamp }}\nNotes: {{ $('Set Acquisition Data').item.json.acquisition_notes }}",
         "otherOptions": {}
       },

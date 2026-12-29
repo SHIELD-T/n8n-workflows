@@ -255,11 +255,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=⚡ High Impact Optimization!\n\nWorkflow: {{ $('Optimization Impact Check').item.json.workflow_id }}\nType: {{ $('Optimization Impact Check').item.json.optimization_type }}\nImprovement: {{ $('Optimization Impact Check').item.json.improvement_percentage }}%\nOptimized: {{ $('Optimization Impact Check').item.json.optimization_timestamp }}\nNotes: {{ $('Optimization Impact Check').item.json.optimization_notes }}",
         "otherOptions": {}
       },
@@ -274,11 +277,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🔧 Workflow Optimization Update\n\nWorkflow: {{ $('Optimization Impact Check').item.json.workflow_id }}\nType: {{ $('Optimization Impact Check').item.json.optimization_type }}\nImprovement: {{ $('Optimization Impact Check').item.json.improvement_percentage }}%\nOptimized: {{ $('Optimization Impact Check').item.json.optimization_timestamp }}\nNotes: {{ $('Optimization Impact Check').item.json.optimization_notes }}",
         "otherOptions": {}
       },

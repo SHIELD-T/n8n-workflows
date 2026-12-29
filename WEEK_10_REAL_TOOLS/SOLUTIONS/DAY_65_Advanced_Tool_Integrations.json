@@ -225,8 +225,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#integration-status",
-        "text": "={{ '✅ Integration chain healthy. Score: ' + $json.health_score + '. Weather: ' + $json.weather_temp + '°C, USD/EUR: ' + $json.usd_to_eur }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#integration-status",
+          "mode": "name"
+        },
+        "text": "={{ '✅ Integration chain healthy. Score: ' + $json.health_score + '. Weather: ' + $json.weather_temp + '°C, USD/EUR: ' + $json.usd_to_eur }}",
+        "otherOptions": {}
       }
     },
     {
@@ -241,8 +247,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#integration-status",
-        "text": "={{ '🚨 Integration chain degraded. Score: ' + $json.health_score + '. One or more of Service A/B/C failed.' }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#integration-status",
+          "mode": "name"
+        },
+        "text": "={{ '🚨 Integration chain degraded. Score: ' + $json.health_score + '. One or more of Service A/B/C failed.' }}",
+        "otherOptions": {}
       }
     }
   ],

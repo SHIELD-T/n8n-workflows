@@ -214,14 +214,17 @@
     },
     {
       "parameters": {
+        "resource": "message",
         "operation": "send",
-        "toEmail": "={{ $('Process Support Ticket').item.json.customer_email }}",
+        "sendTo": "={{ $('Process Support Ticket').item.json.customer_email }}",
         "subject": "={{ 'Support Ticket #' + $('Process Support Ticket').item.json.ticket_id + ' - ' + $('Process Support Ticket').item.json.subject }}",
-        "message": "={{ 'Hi ' + $('Process Support Ticket').item.json.customer_name + ',\\n\\nThank you for contacting our support team. We\\'ve received your ticket and will get back to you soon.\\n\\nTicket ID: ' + $('Process Support Ticket').item.json.ticket_id + '\\nSubject: ' + $('Process Support Ticket').item.json.subject + '\\nPriority: ' + $('Process Support Ticket').item.json.priority + '\\n\\nWe\\'ll update you on the progress.\\n\\nBest regards,\\nSupport Team' }}"
+        "emailType": "text",
+        "message": "={{ 'Hi ' + $('Process Support Ticket').item.json.customer_name + ',\\n\\nThank you for contacting our support team. We\\'ve received your ticket and will get back to you soon.\\n\\nTicket ID: ' + $('Process Support Ticket').item.json.ticket_id + '\\nSubject: ' + $('Process Support Ticket').item.json.subject + '\\nPriority: ' + $('Process Support Ticket').item.json.priority + '\\n\\nWe\\'ll update you on the progress.\\n\\nBest regards,\\nSupport Team' }}",
+        "options": {}
       },
       "name": "Send Ticket Confirmation",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1120,
         300
@@ -230,13 +233,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#support-tickets",
-        "text": "={{ '🎫 New Support Ticket\\nID: ' + $('Process Support Ticket').item.json.ticket_id + '\\nCustomer: ' + $('Process Support Ticket').item.json.customer_name + '\\nSubject: ' + $('Process Support Ticket').item.json.subject + '\\nPriority: ' + $('Process Support Ticket').item.json.priority + '\\nCategory: ' + $('Process Support Ticket').item.json.category + '\\nClassification: ' + $('Analyze Support Ticket').item.json.output[0].content[0].text.split('Classification: ')[1]?.split('\\n')[0] }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#support-tickets",
+          "mode": "name"
+        },
+        "text": "={{ '🎫 New Support Ticket\\nID: ' + $('Process Support Ticket').item.json.ticket_id + '\\nCustomer: ' + $('Process Support Ticket').item.json.customer_name + '\\nSubject: ' + $('Process Support Ticket').item.json.subject + '\\nPriority: ' + $('Process Support Ticket').item.json.priority + '\\nCategory: ' + $('Process Support Ticket').item.json.category + '\\nClassification: ' + $('Analyze Support Ticket').item.json.output[0].content[0].text.split('Classification: ')[1]?.split('\\n')[0] }}",
+        "otherOptions": {}
       },
       "name": "Notify Support Team",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1340,
         300
@@ -275,7 +285,7 @@
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         1780,
         300

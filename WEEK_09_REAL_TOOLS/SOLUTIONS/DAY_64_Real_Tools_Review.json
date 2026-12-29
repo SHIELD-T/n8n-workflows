@@ -151,7 +151,12 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#sales-leads",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales-leads",
+          "mode": "name"
+        },
         "text": "={{ '\ud83c\udfaf Portfolio demo lead: ' + $('Clean Lead Fields').item.json.name + ' (' + $('Clean Lead Fields').item.json.company + ') scored and stored.' }}",
         "otherOptions": {}
       }

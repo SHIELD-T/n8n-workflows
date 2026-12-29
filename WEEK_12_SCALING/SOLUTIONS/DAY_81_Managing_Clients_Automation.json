@@ -270,6 +270,7 @@
         "operation": "send",
         "sendTo": "={{ $('Route by Category').item.json.from }}",
         "subject": "={{ 'Re: ' + $('Route by Category').item.json.subject }}",
+        "emailType": "text",
         "message": "={{ $json.output[0].content[0].text }}",
         "options": {}
       }
@@ -284,11 +285,14 @@
         -60
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#billing-escalations",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#billing-escalations",
+          "mode": "name"
+        },
         "text": "={{ 'Billing message needs a human -> ' + $json.from + ': ' + $json.subject + ' - ' + $json.body }}",
         "otherOptions": {}
       }
@@ -303,11 +307,14 @@
         100
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#technical-escalations",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#technical-escalations",
+          "mode": "name"
+        },
         "text": "={{ 'Technical issue needs a human -> ' + $json.from + ': ' + $json.subject + ' - ' + $json.body }}",
         "otherOptions": {}
       }
@@ -322,11 +329,14 @@
         260
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#product-feature-requests",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#product-feature-requests",
+          "mode": "name"
+        },
         "text": "={{ 'Feature request logged -> ' + $json.from + ': ' + $json.subject + ' - ' + $json.body }}",
         "otherOptions": {}
       }
@@ -341,11 +351,14 @@
         420
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#support-escalations",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#support-escalations",
+          "mode": "name"
+        },
         "text": "={{ 'Classification uncertain, needs human review -> ' + $json.from + ': ' + $json.subject + ' - ' + $json.body }}",
         "otherOptions": {}
       }
@@ -479,11 +492,14 @@
         700
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#client-reports-test",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#client-reports-test",
+          "mode": "name"
+        },
         "text": "={{ $json.report_text }}",
         "otherOptions": {}
       }

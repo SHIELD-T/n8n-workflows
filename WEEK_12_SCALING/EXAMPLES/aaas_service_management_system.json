@@ -69,8 +69,8 @@
         40
       ],
       "parameters": {
-        "content": "## AaaS Service Management System\n\nAutomated workflow for Scaling phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## AaaS Service Management System\n\nAutomated workflow for Scaling phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `activeSubscriptions`, `annualRecurringRevenue`, `averageRevenuePerUser`, `churnRate`, `clientSlackChannel`, `clientTelegramChannel`, `customerLifetimeValue`, `monthlyRecurringRevenue`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -461,9 +461,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.clientSlackChannel }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('AaaS Service Trigger').item.json.body.clientSlackChannel }}",
+          "mode": "id"
+        },
         "text": "=🎉 New AaaS Service Available!\n\n**{{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.serviceName }}**\n\n{{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.serviceDescription }}\n\n**Features:**\n{{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.serviceFeatures }}\n\n**Pricing:**\nMonthly: ${{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.monthlyPrice }}\nAnnual: ${{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.annualPrice }} (2 months free)\nSetup: ${{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.setupFee }}\n\n**SLA:**\nUptime: {{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.slaUptime }}\nResponse: {{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.responseTime }}\nResolution: {{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.resolutionTime }}\n\n**Target:** {{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.targetMarket }}\n\nReady to scale! 🚀",
-        "options": {}
+        "otherOptions": {}
       },
       "id": "slack-service-notification",
       "name": "Slack Service Notification",
@@ -476,12 +481,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.clientTelegramChannel }}",
+        "operation": "sendMessage",
+        "chatId": "={{ $('AaaS Service Trigger').item.json.body.clientTelegramChannel }}",
         "text": "=🎉 New AaaS Service Available!\n\n**{{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.serviceName }}**\n\n{{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.serviceDescription }}\n\n**Features:**\n{{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.serviceFeatures }}\n\n**Pricing:**\nMonthly: ${{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.monthlyPrice }}\nAnnual: ${{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.annualPrice }} (2 months free)\nSetup: ${{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.setupFee }}\n\n**SLA:**\nUptime: {{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.slaUptime }}\nResponse: {{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.responseTime }}\nResolution: {{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.resolutionTime }}\n\n**Target:** {{ ($('Basic Service Data').isExecuted ? $('Basic Service Data') : $('Enterprise Service Data').isExecuted ? $('Enterprise Service Data') : $('Professional Service Data')).item.json.targetMarket }}\n\nReady to scale! 🚀",
-        "options": {}
+        "additionalFields": {}
       },
       "id": "telegram-service-notification",
       "name": "Telegram Service Notification",
@@ -501,27 +505,27 @@
           "propertyValues": [
             {
               "key": "Monthly Recurring Revenue",
-              "textValue": "={{ $json.monthlyRecurringRevenue }}"
+              "textValue": "={{ $('AaaS Service Trigger').item.json.body.monthlyRecurringRevenue }}"
             },
             {
               "key": "Annual Recurring Revenue",
-              "textValue": "={{ $json.annualRecurringRevenue }}"
+              "textValue": "={{ $('AaaS Service Trigger').item.json.body.annualRecurringRevenue }}"
             },
             {
               "key": "Active Subscriptions",
-              "textValue": "={{ $json.activeSubscriptions }}"
+              "textValue": "={{ $('AaaS Service Trigger').item.json.body.activeSubscriptions }}"
             },
             {
               "key": "Churn Rate",
-              "textValue": "={{ $json.churnRate }}"
+              "textValue": "={{ $('AaaS Service Trigger').item.json.body.churnRate }}"
             },
             {
               "key": "Customer Lifetime Value",
-              "textValue": "={{ $json.customerLifetimeValue }}"
+              "textValue": "={{ $('AaaS Service Trigger').item.json.body.customerLifetimeValue }}"
             },
             {
               "key": "Average Revenue Per User",
-              "textValue": "={{ $json.averageRevenuePerUser }}"
+              "textValue": "={{ $('AaaS Service Trigger').item.json.body.averageRevenuePerUser }}"
             },
             {
               "key": "Last Updated",
@@ -633,11 +637,6 @@
             "node": "Slack Service Notification",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Service Notification",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -646,7 +645,7 @@
       "main": [
         [
           {
-            "node": "Notion Revenue Dashboard",
+            "node": "Telegram Service Notification",
             "type": "main",
             "index": 0
           }

@@ -377,13 +377,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#data-sync-reports",
-        "text": "={{ '🔄 Data Sync Completed\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nStatus: ' + $json.validation_status }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#data-sync-reports",
+          "mode": "name"
+        },
+        "text": "={{ '🔄 Data Sync Completed\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nStatus: ' + $json.validation_status }}",
+        "otherOptions": {}
       },
       "name": "Send Sync Report",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2220,
         300

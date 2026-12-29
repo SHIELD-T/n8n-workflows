@@ -214,11 +214,14 @@
         -20
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#alerts",
+          "mode": "name"
+        },
         "text": "=🚨 API integration failed at {{ $json.error_time }}: {{ $json.error_message }}",
         "otherOptions": {}
       }
@@ -255,11 +258,14 @@
         140
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#alerts",
+          "mode": "name"
+        },
         "text": "=✅ Foundation project processed successfully at {{ $json.success_logged_at }}",
         "otherOptions": {}
       }

@@ -183,11 +183,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🎉 Final Project Completed!\n\nProject: {{ $('Final Project Completion Trigger').item.json.body.project_name }}\nStatus: {{ $('Set Completion Status').item.json.completion_status }}\nCompleted: {{ $('Set Completion Status').item.json.completion_timestamp }}\nMessage: {{ $('Set Completion Status').item.json.completion_message }}",
         "otherOptions": {}
       },
@@ -237,11 +240,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=⚠️ Final Project Status Check\n\nProject: {{ $('Final Project Completion Trigger').item.json.body.project_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },

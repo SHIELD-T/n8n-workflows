@@ -69,8 +69,8 @@
         40
       ],
       "parameters": {
-        "content": "## Market Expansion and Partnership Management System\n\nAutomated workflow for Advanced Business phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## Market Expansion and Partnership Management System\n\nAutomated workflow for Advanced Business phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `activePartnerships`, `businessSlackChannel`, `businessTelegramChannel`, `newPartnershipOpportunities`, `partnershipRevenue`, `partnershipSatisfaction`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -439,9 +439,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.businessSlackChannel }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Market Expansion Trigger').item.json.body.businessSlackChannel }}",
+          "mode": "id"
+        },
         "text": "=🎯 New Market Expansion Plan!\n\n**{{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketName }}**\n\n**Market Details:**\nSize: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketSize }}\nGrowth: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.growthRate }}\n\n**Strategy:**\nEntry: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.entryStrategy }}\nPricing: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.pricingModel }}\nBrand: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.brandPositioning }}\n\n**Partnership:**\n{{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.partnershipApproach }}\n\n**Timeline:** {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.timeline }}\n**Investment:** {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.investment }}\n\nReady to expand! 🚀",
-        "options": {}
+        "otherOptions": {}
       },
       "id": "slack-market-expansion",
       "name": "Slack Market Expansion",
@@ -454,12 +459,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.businessTelegramChannel }}",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Market Expansion Trigger').item.json.body.businessTelegramChannel }}",
         "text": "=🎯 New Market Expansion Plan!\n\n**{{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketName }}**\n\n**Market Details:**\nSize: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.marketSize }}\nGrowth: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.growthRate }}\n\n**Strategy:**\nEntry: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.entryStrategy }}\nPricing: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.pricingModel }}\nBrand: {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.brandPositioning }}\n\n**Partnership:**\n{{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.partnershipApproach }}\n\n**Timeline:** {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.timeline }}\n**Investment:** {{ ($('E-commerce Market Data').isExecuted ? $('E-commerce Market Data') : $('Healthcare Market Data').isExecuted ? $('Healthcare Market Data') : $('Real Estate Market Data')).item.json.investment }}\n\nReady to expand! 🚀",
-        "options": {}
+        "additionalFields": {}
       },
       "id": "telegram-market-expansion",
       "name": "Telegram Market Expansion",
@@ -479,19 +483,19 @@
           "propertyValues": [
             {
               "key": "Active Partnerships",
-              "textValue": "={{ $json.activePartnerships }}"
+              "textValue": "={{ $('Market Expansion Trigger').item.json.body.activePartnerships }}"
             },
             {
               "key": "Partnership Revenue",
-              "textValue": "={{ $json.partnershipRevenue }}"
+              "textValue": "={{ $('Market Expansion Trigger').item.json.body.partnershipRevenue }}"
             },
             {
               "key": "Partnership Satisfaction",
-              "textValue": "={{ $json.partnershipSatisfaction }}"
+              "textValue": "={{ $('Market Expansion Trigger').item.json.body.partnershipSatisfaction }}"
             },
             {
               "key": "New Partnership Opportunities",
-              "textValue": "={{ $json.newPartnershipOpportunities }}"
+              "textValue": "={{ $('Market Expansion Trigger').item.json.body.newPartnershipOpportunities }}"
             },
             {
               "key": "Last Updated",
@@ -603,11 +607,6 @@
             "node": "Slack Market Expansion",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Market Expansion",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -616,7 +615,7 @@
       "main": [
         [
           {
-            "node": "Notion Partnership Dashboard",
+            "node": "Telegram Market Expansion",
             "type": "main",
             "index": 0
           }

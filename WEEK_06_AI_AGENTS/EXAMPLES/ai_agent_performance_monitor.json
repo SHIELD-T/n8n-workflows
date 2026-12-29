@@ -185,11 +185,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🤖 AI Agent Performance Update\n\nAgent: {{ $('Set Performance Data').item.json.agent_id }}\nMetric: {{ $('Set Performance Data').item.json.performance_metric }}\nValue: {{ $('Set Performance Data').item.json.performance_value }}\nMonitored: {{ $('Set Performance Data').item.json.monitoring_timestamp }}\nNotes: {{ $('Set Performance Data').item.json.performance_notes }}",
         "otherOptions": {}
       },

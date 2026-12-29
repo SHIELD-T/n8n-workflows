@@ -282,11 +282,14 @@
         -80
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#content-review",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#content-review",
+          "mode": "name"
+        },
         "text": "={{ 'New draft ready for review \u2014 ' + $('Mark Drafted').item.json.format + ': ' + $('Mark Drafted').item.json.topic + '\\n\\n' + $('Mark Drafted').item.json.draft_text }}",
         "otherOptions": {}
       }

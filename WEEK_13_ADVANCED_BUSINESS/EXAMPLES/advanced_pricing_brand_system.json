@@ -69,8 +69,8 @@
         40
       ],
       "parameters": {
-        "content": "## Advanced Pricing and Brand Management System\n\nAutomated workflow for Advanced Business phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## Advanced Pricing and Brand Management System\n\nAutomated workflow for Advanced Business phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `brandAwareness`, `brandConsistency`, `brandPerformance`, `brandPositioning`, `businessSlackChannel`, `businessTelegramChannel`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -417,9 +417,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.businessSlackChannel }}",
-        "text": "=💰 New Pricing Strategy!\n\n**{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingModel }}**\n\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $('Value-Based Pricing Data').item.json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $('Value-Based Pricing Data').item.json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $('Value-Based Pricing Data').item.json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.brandAlignment }}\n\n**Target Market:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.targetMarket }}\n\nReady to optimize! 🚀",
-        "options": {}
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Pricing Brand Trigger').item.json.body.businessSlackChannel }}",
+          "mode": "id"
+        },
+        "text": "=💰 New Pricing Strategy!\n\n**{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingModel }}**\n\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $('Value-Based Pricing Data').isExecuted ? $('Value-Based Pricing Data').item.json.basicROI : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data').item.json.starterTier : $('Dynamic Pricing Data').item.json.marketPricing }}\n{{ $('Value-Based Pricing Data').isExecuted ? $('Value-Based Pricing Data').item.json.professionalROI : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data').item.json.professionalTier : $('Dynamic Pricing Data').item.json.demandPricing }}\n{{ $('Value-Based Pricing Data').isExecuted ? $('Value-Based Pricing Data').item.json.enterpriseROI : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data').item.json.enterpriseTier : $('Dynamic Pricing Data').item.json.competitivePricing }}\n\n**Brand Alignment:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.brandAlignment }}\n\n**Target Market:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.targetMarket }}\n\nReady to optimize! 🚀",
+        "otherOptions": {}
       },
       "id": "slack-pricing-strategy",
       "name": "Slack Pricing Strategy",
@@ -432,12 +437,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.businessTelegramChannel }}",
-        "text": "=💰 New Pricing Strategy!\n\n**{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingModel }}**\n\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $('Value-Based Pricing Data').item.json.basicROI || $json.starterTier || $json.marketPricing }}\n{{ $('Value-Based Pricing Data').item.json.professionalROI || $json.professionalTier || $json.demandPricing }}\n{{ $('Value-Based Pricing Data').item.json.enterpriseROI || $json.enterpriseTier || $json.competitivePricing }}\n\n**Brand Alignment:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.brandAlignment }}\n\n**Target Market:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.targetMarket }}\n\nReady to optimize! 🚀",
-        "options": {}
+        "operation": "sendMessage",
+        "chatId": "={{ $('Pricing Brand Trigger').item.json.body.businessTelegramChannel }}",
+        "text": "=💰 New Pricing Strategy!\n\n**{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingModel }}**\n\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.pricingDescription }}\n\n**Pricing Tiers:**\n{{ $('Value-Based Pricing Data').isExecuted ? $('Value-Based Pricing Data').item.json.basicROI : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data').item.json.starterTier : $('Dynamic Pricing Data').item.json.marketPricing }}\n{{ $('Value-Based Pricing Data').isExecuted ? $('Value-Based Pricing Data').item.json.professionalROI : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data').item.json.professionalTier : $('Dynamic Pricing Data').item.json.demandPricing }}\n{{ $('Value-Based Pricing Data').isExecuted ? $('Value-Based Pricing Data').item.json.enterpriseROI : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data').item.json.enterpriseTier : $('Dynamic Pricing Data').item.json.competitivePricing }}\n\n**Brand Alignment:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.brandAlignment }}\n\n**Target Market:**\n{{ ($('Dynamic Pricing Data').isExecuted ? $('Dynamic Pricing Data') : $('Tiered Pricing Data').isExecuted ? $('Tiered Pricing Data') : $('Value-Based Pricing Data')).item.json.targetMarket }}\n\nReady to optimize! 🚀",
+        "additionalFields": {}
       },
       "id": "telegram-pricing-strategy",
       "name": "Telegram Pricing Strategy",
@@ -457,19 +461,19 @@
           "propertyValues": [
             {
               "key": "Brand Awareness",
-              "textValue": "={{ $json.brandAwareness }}"
+              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.brandAwareness }}"
             },
             {
               "key": "Brand Consistency",
-              "textValue": "={{ $json.brandConsistency }}"
+              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.brandConsistency }}"
             },
             {
               "key": "Brand Positioning",
-              "textValue": "={{ $json.brandPositioning }}"
+              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.brandPositioning }}"
             },
             {
               "key": "Brand Performance",
-              "textValue": "={{ $json.brandPerformance }}"
+              "textValue": "={{ $('Pricing Brand Trigger').item.json.body.brandPerformance }}"
             },
             {
               "key": "Last Updated",
@@ -581,11 +585,6 @@
             "node": "Slack Pricing Strategy",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Pricing Strategy",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -594,7 +593,7 @@
       "main": [
         [
           {
-            "node": "Notion Brand Dashboard",
+            "node": "Telegram Pricing Strategy",
             "type": "main",
             "index": 0
           }

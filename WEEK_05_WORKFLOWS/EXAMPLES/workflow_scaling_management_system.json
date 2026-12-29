@@ -180,11 +180,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=📈 Workflow Scaling Update\n\nWorkflow: {{ $('Set Scaling Data').item.json.workflow_id }}\nAction: {{ $('Set Scaling Data').item.json.scaling_action }}\nFactor: {{ $('Set Scaling Data').item.json.scaling_factor }}\nScaled: {{ $('Set Scaling Data').item.json.scaling_timestamp }}\nNotes: {{ $('Set Scaling Data').item.json.scaling_notes }}",
         "otherOptions": {}
       },

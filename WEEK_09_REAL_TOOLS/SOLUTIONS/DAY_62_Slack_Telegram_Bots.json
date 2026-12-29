@@ -159,10 +159,19 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $('Extract Slack Message Fields').item.json.channel_id }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Extract Slack Message Fields').item.json.channel_id }}",
+          "mode": "id"
+        },
         "text": "={{ JSON.parse($json.output[0].content[0].text).reply }}",
         "otherOptions": {
-          "thread_ts": "={{ $('Extract Slack Message Fields').item.json.thread_ts }}"
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Extract Slack Message Fields').item.json.thread_ts }}"
+            }
+          }
         }
       }
     },
@@ -521,7 +530,7 @@
             "Platform": "Telegram",
             "User": "={{ $('Telegram Bot Trigger').item.json.message.from.username }}",
             "Message": "={{ $('Telegram Bot Trigger').item.json.message.text }}",
-            "Response": "={{ $json.text }}",
+            "Response": "={{ $json.result.text }}",
             "Logged At": "={{ $now.toISO() }}"
           }
         }

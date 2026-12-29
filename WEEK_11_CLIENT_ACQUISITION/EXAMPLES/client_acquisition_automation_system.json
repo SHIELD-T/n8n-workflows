@@ -227,14 +227,17 @@
     },
     {
       "parameters": {
+        "resource": "message",
         "operation": "send",
-        "toEmail": "={{ $('Process Lead Data').item.json.email }}",
+        "sendTo": "={{ $('Process Lead Data').item.json.email }}",
         "subject": "={{ 'Automation Opportunity for ' + $('Process Lead Data').item.json.company_name }}",
-        "message": "={{ 'Hi ' + $('Process Lead Data').item.json.contact_name + ',\\n\\nI noticed ' + $('Process Lead Data').item.json.company_name + ' is in the ' + $('Process Lead Data').item.json.industry + ' industry, and I believe there\\'s a significant opportunity to automate your processes and save your team valuable time.\\n\\nBased on your company size and industry, I\\'ve helped similar businesses save 10+ hours per week through automation.\\n\\nWould you be interested in a brief 15-minute call to discuss how automation could benefit ' + $('Process Lead Data').item.json.company_name + '?\\n\\nBest regards,\\n[Your Name]' }}"
+        "emailType": "text",
+        "message": "={{ 'Hi ' + $('Process Lead Data').item.json.contact_name + ',\\n\\nI noticed ' + $('Process Lead Data').item.json.company_name + ' is in the ' + $('Process Lead Data').item.json.industry + ' industry, and I believe there\\'s a significant opportunity to automate your processes and save your team valuable time.\\n\\nBased on your company size and industry, I\\'ve helped similar businesses save 10+ hours per week through automation.\\n\\nWould you be interested in a brief 15-minute call to discuss how automation could benefit ' + $('Process Lead Data').item.json.company_name + '?\\n\\nBest regards,\\n[Your Name]' }}",
+        "options": {}
       },
       "name": "Send Initial Outreach",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1120,
         300
@@ -243,13 +246,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#sales-leads",
-        "text": "={{ '🎯 New Lead Generated\\nCompany: ' + $('Process Lead Data').item.json.company_name + '\\nContact: ' + $('Process Lead Data').item.json.contact_name + '\\nIndustry: ' + $('Process Lead Data').item.json.industry + '\\nCompany Size: ' + $('Process Lead Data').item.json.company_size + '\\nPain Points: ' + $('Process Lead Data').item.json.pain_points + '\\nLead ID: ' + $('Process Lead Data').item.json.lead_id }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales-leads",
+          "mode": "name"
+        },
+        "text": "={{ '🎯 New Lead Generated\\nCompany: ' + $('Process Lead Data').item.json.company_name + '\\nContact: ' + $('Process Lead Data').item.json.contact_name + '\\nIndustry: ' + $('Process Lead Data').item.json.industry + '\\nCompany Size: ' + $('Process Lead Data').item.json.company_size + '\\nPain Points: ' + $('Process Lead Data').item.json.pain_points + '\\nLead ID: ' + $('Process Lead Data').item.json.lead_id }}",
+        "otherOptions": {}
       },
       "name": "Notify Sales Team",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1340,
         300
@@ -289,7 +299,7 @@
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         1780,
         300

@@ -283,7 +283,7 @@
             {
               "id": "collect-agent-results-5",
               "name": "slack_message_ts",
-              "value": "={{ $('Post Plan to Slack').item.json.ts }}",
+              "value": "={{ $('Post Plan to Slack').item.json.message_timestamp }}",
               "type": "string"
             }
           ]

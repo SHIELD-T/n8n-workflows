@@ -182,11 +182,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🧠 AI Agent Learning Update\n\nAgent: {{ $('Set Learning Data').item.json.agent_id }}\nTask: {{ $('Set Learning Data').item.json.learning_task }}\nProgress: {{ $('Set Learning Data').item.json.learning_progress }}\nLearned: {{ $('Set Learning Data').item.json.learning_timestamp }}\nNotes: {{ $('Set Learning Data').item.json.learning_notes }}",
         "otherOptions": {}
       },

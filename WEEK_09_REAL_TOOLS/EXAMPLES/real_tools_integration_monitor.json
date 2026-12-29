@@ -183,11 +183,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🔧 Real Tools Integration Update\n\nTool: {{ $('Set Integration Data').item.json.tool_name }}\nStatus: {{ $('Set Integration Data').item.json.integration_status }}\nMetric: {{ $('Set Integration Data').item.json.integration_metric }}\nIntegrated: {{ $('Set Integration Data').item.json.integration_timestamp }}\nNotes: {{ $('Set Integration Data').item.json.integration_notes }}",
         "otherOptions": {}
       },

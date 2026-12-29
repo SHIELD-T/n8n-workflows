@@ -69,8 +69,8 @@
         40
       ],
       "parameters": {
-        "content": "## Financial Optimization and Performance Tracking\n\nAutomated workflow for Final Optimization phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## Financial Optimization and Performance Tracking\n\nAutomated workflow for Final Optimization phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `cashFlowImprovement`, `costReduction`, `financialSlackChannel`, `financialTelegramChannel`, `profitabilityIncrease`, `revenueGrowth`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -417,9 +417,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.financialSlackChannel }}",
-        "text": "=💰 New Financial Optimization Plan!\n\n**{{ ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationName }}**\n\n{{ ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationDescription }}\n\n**Current Metrics:**\n{{ $('Revenue Optimization Data').item.json.currentRevenueMetrics || $json.currentCostMetrics || $json.currentCashFlowMetrics }}\n\n**Optimization Goals:**\n{{ $('Revenue Optimization Data').item.json.revenueOptimizationGoals || $json.costOptimizationGoals || $json.cashFlowOptimizationGoals }}\n\n**Strategies:**\n{{ $('Revenue Optimization Data').item.json.revenueOptimizationStrategies || $json.costOptimizationStrategies || $json.cashFlowOptimizationStrategies }}\n\n**Expected Improvements:**\n{{ $('Revenue Optimization Data').item.json.expectedRevenueImprovements || $json.expectedCostImprovements || $json.expectedCashFlowImprovements }}\n\n**Timeline:** {{ $('Revenue Optimization Data').item.json.revenueImplementationTimeline || $json.costImplementationTimeline || $json.cashFlowImplementationTimeline }}\n\nReady to optimize! 🚀",
-        "options": {}
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Financial Optimization Trigger').item.json.body.financialSlackChannel }}",
+          "mode": "id"
+        },
+        "text": "=💰 New Financial Optimization Plan!\n\n**{{ ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationName }}**\n\n{{ ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationDescription }}\n\n**Current Metrics:**\n{{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.currentRevenueMetrics : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.currentCostMetrics : $('Cash Flow Optimization Data').item.json.currentCashFlowMetrics }}\n\n**Optimization Goals:**\n{{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.revenueOptimizationGoals : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.costOptimizationGoals : $('Cash Flow Optimization Data').item.json.cashFlowOptimizationGoals }}\n\n**Strategies:**\n{{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.revenueOptimizationStrategies : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.costOptimizationStrategies : $('Cash Flow Optimization Data').item.json.cashFlowOptimizationStrategies }}\n\n**Expected Improvements:**\n{{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.expectedRevenueImprovements : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.expectedCostImprovements : $('Cash Flow Optimization Data').item.json.expectedCashFlowImprovements }}\n\n**Timeline:** {{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.revenueImplementationTimeline : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.costImplementationTimeline : $('Cash Flow Optimization Data').item.json.cashFlowImplementationTimeline }}\n\nReady to optimize! 🚀",
+        "otherOptions": {}
       },
       "id": "slack-financial-plan",
       "name": "Slack Financial Plan",
@@ -432,12 +437,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.financialTelegramChannel }}",
-        "text": "=💰 New Financial Optimization Plan!\n\n**{{ ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationName }}**\n\n{{ ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationDescription }}\n\n**Current Metrics:**\n{{ $('Revenue Optimization Data').item.json.currentRevenueMetrics || $json.currentCostMetrics || $json.currentCashFlowMetrics }}\n\n**Optimization Goals:**\n{{ $('Revenue Optimization Data').item.json.revenueOptimizationGoals || $json.costOptimizationGoals || $json.cashFlowOptimizationGoals }}\n\n**Strategies:**\n{{ $('Revenue Optimization Data').item.json.revenueOptimizationStrategies || $json.costOptimizationStrategies || $json.cashFlowOptimizationStrategies }}\n\n**Expected Improvements:**\n{{ $('Revenue Optimization Data').item.json.expectedRevenueImprovements || $json.expectedCostImprovements || $json.expectedCashFlowImprovements }}\n\n**Timeline:** {{ $('Revenue Optimization Data').item.json.revenueImplementationTimeline || $json.costImplementationTimeline || $json.cashFlowImplementationTimeline }}\n\nReady to optimize! 🚀",
-        "options": {}
+        "operation": "sendMessage",
+        "chatId": "={{ $('Financial Optimization Trigger').item.json.body.financialTelegramChannel }}",
+        "text": "=💰 New Financial Optimization Plan!\n\n**{{ ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationName }}**\n\n{{ ($('Cash Flow Optimization Data').isExecuted ? $('Cash Flow Optimization Data') : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data') : $('Revenue Optimization Data')).item.json.financialOptimizationDescription }}\n\n**Current Metrics:**\n{{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.currentRevenueMetrics : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.currentCostMetrics : $('Cash Flow Optimization Data').item.json.currentCashFlowMetrics }}\n\n**Optimization Goals:**\n{{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.revenueOptimizationGoals : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.costOptimizationGoals : $('Cash Flow Optimization Data').item.json.cashFlowOptimizationGoals }}\n\n**Strategies:**\n{{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.revenueOptimizationStrategies : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.costOptimizationStrategies : $('Cash Flow Optimization Data').item.json.cashFlowOptimizationStrategies }}\n\n**Expected Improvements:**\n{{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.expectedRevenueImprovements : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.expectedCostImprovements : $('Cash Flow Optimization Data').item.json.expectedCashFlowImprovements }}\n\n**Timeline:** {{ $('Revenue Optimization Data').isExecuted ? $('Revenue Optimization Data').item.json.revenueImplementationTimeline : $('Cost Optimization Data').isExecuted ? $('Cost Optimization Data').item.json.costImplementationTimeline : $('Cash Flow Optimization Data').item.json.cashFlowImplementationTimeline }}\n\nReady to optimize! 🚀",
+        "additionalFields": {}
       },
       "id": "telegram-financial-plan",
       "name": "Telegram Financial Plan",
@@ -457,19 +461,19 @@
           "propertyValues": [
             {
               "key": "Revenue Growth",
-              "textValue": "={{ $json.revenueGrowth }}"
+              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.revenueGrowth }}"
             },
             {
               "key": "Cost Reduction",
-              "textValue": "={{ $json.costReduction }}"
+              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.costReduction }}"
             },
             {
               "key": "Cash Flow Improvement",
-              "textValue": "={{ $json.cashFlowImprovement }}"
+              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.cashFlowImprovement }}"
             },
             {
               "key": "Profitability Increase",
-              "textValue": "={{ $json.profitabilityIncrease }}"
+              "textValue": "={{ $('Financial Optimization Trigger').item.json.body.profitabilityIncrease }}"
             },
             {
               "key": "Last Updated",
@@ -581,11 +585,6 @@
             "node": "Slack Financial Plan",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Financial Plan",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -594,7 +593,7 @@
       "main": [
         [
           {
-            "node": "Notion Financial Dashboard",
+            "node": "Telegram Financial Plan",
             "type": "main",
             "index": 0
           }

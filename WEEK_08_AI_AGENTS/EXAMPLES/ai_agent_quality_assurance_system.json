@@ -182,11 +182,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=✅ AI Agent Quality Update\n\nAgent: {{ $('Set Quality Data').item.json.agent_id }}\nMetric: {{ $('Set Quality Data').item.json.quality_metric }}\nScore: {{ $('Set Quality Data').item.json.quality_score }}\nAssessed: {{ $('Set Quality Data').item.json.quality_timestamp }}\nNotes: {{ $('Set Quality Data').item.json.quality_notes }}",
         "otherOptions": {}
       },

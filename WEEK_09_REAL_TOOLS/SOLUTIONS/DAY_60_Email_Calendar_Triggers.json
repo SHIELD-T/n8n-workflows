@@ -246,7 +246,12 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#urgent-inbox",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#urgent-inbox",
+          "mode": "name"
+        },
         "text": "={{ '\ud83d\udea8 Urgent email from ' + $json.email_from + '\\nSubject: ' + $json.email_subject + '\\nSummary: ' + $json.ai_summary }}",
         "otherOptions": {}
       }
@@ -358,6 +363,7 @@
         "operation": "send",
         "sendTo": "={{ ($json.attendees || []).map(a => a.email).join(',') }}",
         "subject": "={{ 'Reminder: ' + $json.summary }}",
+        "emailType": "text",
         "message": "={{ 'This is a reminder for \\'' + $json.summary + '\\'.\\nStart: ' + $json.start.dateTime + '\\nEnd: ' + $json.end.dateTime }}",
         "options": {}
       }

@@ -192,8 +192,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#api-errors",
-        "text": "={{ '⚠️ Primary API failed after retries. Fallback API was used instead.' }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#api-errors",
+          "mode": "name"
+        },
+        "text": "={{ '⚠️ Primary API failed after retries. Fallback API was used instead.' }}",
+        "otherOptions": {}
       }
     },
     {

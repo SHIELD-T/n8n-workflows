@@ -378,13 +378,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#integration-reports",
-        "text": "={{ '🔗 Advanced Integration Orchestration Completed\\nID: ' + $('Initialize Orchestration System').item.json.orchestration_id + '\\nServices: ' + $('Initialize Orchestration System').item.json.services.join(', ') + '\\nQuality Score: ' + $('Data Transformation Pipeline').item.json.data_quality_score + '\\nProcessing Time: ' + $now.diffTo($('Initialize Orchestration System').item.json.start_time, 'milliseconds') + 'ms' }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#integration-reports",
+          "mode": "name"
+        },
+        "text": "={{ '🔗 Advanced Integration Orchestration Completed\\nID: ' + $('Initialize Orchestration System').item.json.orchestration_id + '\\nServices: ' + $('Initialize Orchestration System').item.json.services.join(', ') + '\\nQuality Score: ' + $('Data Transformation Pipeline').item.json.data_quality_score + '\\nProcessing Time: ' + $now.diffTo($('Initialize Orchestration System').item.json.start_time, 'milliseconds') + 'ms' }}",
+        "otherOptions": {}
       },
       "name": "Send Integration Report",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2440,
         300

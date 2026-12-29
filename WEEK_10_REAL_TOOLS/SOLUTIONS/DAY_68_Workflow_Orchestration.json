@@ -156,8 +156,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#leads",
-        "text": "={{ 'New lead processed: ' + $json.name }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#leads",
+          "mode": "name"
+        },
+        "text": "={{ 'New lead processed: ' + $json.name }}",
+        "otherOptions": {}
       }
     },
     {
@@ -183,8 +189,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#sales",
-        "text": "={{ '🔥 High-score lead ready for follow-up: ' + $json.name + ' (score ' + $json.lead_score + ')' }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales",
+          "mode": "name"
+        },
+        "text": "={{ '🔥 High-score lead ready for follow-up: ' + $json.name + ' (score ' + $json.lead_score + ')' }}",
+        "otherOptions": {}
       }
     },
     {

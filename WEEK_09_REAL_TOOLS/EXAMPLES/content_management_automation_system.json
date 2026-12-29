@@ -229,14 +229,17 @@
     },
     {
       "parameters": {
+        "resource": "message",
         "operation": "send",
-        "toEmail": "={{ $('Process Content Data').item.json.author }}",
+        "sendTo": "={{ $('Process Content Data').item.json.author }}",
         "subject": "={{ 'Content Created: ' + $('Process Content Data').item.json.title }}",
-        "message": "={{ 'Hi ' + $('Process Content Data').item.json.author + ',\\n\\nYour content has been created and is ready for review.\\n\\nTitle: ' + $('Process Content Data').item.json.title + '\\nType: ' + $('Process Content Data').item.json.content_type + '\\nCategory: ' + $('Process Content Data').item.json.category + '\\n\\nContent ID: ' + $('Process Content Data').item.json.content_id + '\\n\\nPlease review and approve the content.\\n\\nBest regards,\\nContent Management System' }}"
+        "emailType": "text",
+        "message": "={{ 'Hi ' + $('Process Content Data').item.json.author + ',\\n\\nYour content has been created and is ready for review.\\n\\nTitle: ' + $('Process Content Data').item.json.title + '\\nType: ' + $('Process Content Data').item.json.content_type + '\\nCategory: ' + $('Process Content Data').item.json.category + '\\n\\nContent ID: ' + $('Process Content Data').item.json.content_id + '\\n\\nPlease review and approve the content.\\n\\nBest regards,\\nContent Management System' }}",
+        "options": {}
       },
       "name": "Send Content Notification",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1340,
         300
@@ -245,13 +248,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#content-updates",
-        "text": "={{ '📝 New Content Created\\nTitle: ' + $('Process Content Data').item.json.title + '\\nType: ' + $('Process Content Data').item.json.content_type + '\\nAuthor: ' + $('Process Content Data').item.json.author + '\\nCategory: ' + $('Process Content Data').item.json.category + '\\nContent ID: ' + $('Process Content Data').item.json.content_id }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#content-updates",
+          "mode": "name"
+        },
+        "text": "={{ '📝 New Content Created\\nTitle: ' + $('Process Content Data').item.json.title + '\\nType: ' + $('Process Content Data').item.json.content_type + '\\nAuthor: ' + $('Process Content Data').item.json.author + '\\nCategory: ' + $('Process Content Data').item.json.category + '\\nContent ID: ' + $('Process Content Data').item.json.content_id }}",
+        "otherOptions": {}
       },
       "name": "Notify Content Team",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1560,
         300
@@ -290,7 +300,7 @@
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         2000,
         300

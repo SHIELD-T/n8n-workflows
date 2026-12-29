@@ -246,14 +246,17 @@
     },
     {
       "parameters": {
+        "resource": "message",
         "operation": "send",
-        "toEmail": "={{ $('Process Business Data').item.json.business_name }}",
+        "sendTo": "={{ $('Process Business Data').item.json.business_name }}",
         "subject": "={{ 'Business Development Opportunity for ' + $('Process Business Data').item.json.business_name }}",
-        "message": "={{ 'Hi,\\n\\nWe\\'re excited to explore business development opportunities with ' + $('Process Business Data').item.json.business_name + '!\\n\\nBusiness Details:\\n- Business ID: ' + $('Process Business Data').item.json.business_id + '\\n- Industry: ' + $('Process Business Data').item.json.industry + '\\n- Growth Stage: ' + $('Process Business Data').item.json.growth_stage + '\\n- Automation Needs: ' + $('Process Business Data').item.json.automation_needs + '\\n\\nWe\\'ll analyze your business and provide recommendations for growth and automation.\\n\\nBest regards,\\nBusiness Development Team' }}"
+        "emailType": "text",
+        "message": "={{ 'Hi,\\n\\nWe\\'re excited to explore business development opportunities with ' + $('Process Business Data').item.json.business_name + '!\\n\\nBusiness Details:\\n- Business ID: ' + $('Process Business Data').item.json.business_id + '\\n- Industry: ' + $('Process Business Data').item.json.industry + '\\n- Growth Stage: ' + $('Process Business Data').item.json.growth_stage + '\\n- Automation Needs: ' + $('Process Business Data').item.json.automation_needs + '\\n\\nWe\\'ll analyze your business and provide recommendations for growth and automation.\\n\\nBest regards,\\nBusiness Development Team' }}",
+        "options": {}
       },
       "name": "Send Business Email",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1340,
         300
@@ -262,13 +265,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#business-development",
-        "text": "={{ '📈 New Business Development Opportunity\\nBusiness: ' + $('Process Business Data').item.json.business_name + '\\nType: ' + $('Process Business Data').item.json.business_type + '\\nIndustry: ' + $('Process Business Data').item.json.industry + '\\nSize: ' + $('Process Business Data').item.json.business_size + '\\nRevenue: ' + $('Process Business Data').item.json.revenue + '\\nGrowth Stage: ' + $('Process Business Data').item.json.growth_stage + '\\nBusiness ID: ' + $('Process Business Data').item.json.business_id }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#business-development",
+          "mode": "name"
+        },
+        "text": "={{ '📈 New Business Development Opportunity\\nBusiness: ' + $('Process Business Data').item.json.business_name + '\\nType: ' + $('Process Business Data').item.json.business_type + '\\nIndustry: ' + $('Process Business Data').item.json.industry + '\\nSize: ' + $('Process Business Data').item.json.business_size + '\\nRevenue: ' + $('Process Business Data').item.json.revenue + '\\nGrowth Stage: ' + $('Process Business Data').item.json.growth_stage + '\\nBusiness ID: ' + $('Process Business Data').item.json.business_id }}",
+        "otherOptions": {}
       },
       "name": "Notify Business Team",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1560,
         300
@@ -283,7 +293,7 @@
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         1780,
         300

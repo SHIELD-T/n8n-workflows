@@ -72,8 +72,8 @@
         40
       ],
       "parameters": {
-        "content": "## Business System Optimization and Performance Monitoring\n\nAutomated workflow for Final Optimization phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## Business System Optimization and Performance Monitoring\n\nAutomated workflow for Final Optimization phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `activeOptimizations`, `costReductions`, `efficiencyGains`, `optimizationSlackChannel`, `optimizationTelegramChannel`, `performanceImprovements`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -420,9 +420,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.optimizationSlackChannel }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Optimization Trigger').item.json.body.optimizationSlackChannel }}",
+          "mode": "id"
+        },
         "text": "=🚀 New Optimization Plan!\n\n**{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationName }}**\n\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationDescription }}\n\n**Current Performance:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.currentPerformance }}\n\n**Optimization Goals:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationGoals }}\n\n**Strategies:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.expectedImprovements }}\n\n**Timeline:** {{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.implementationTimeline }}\n\nReady to optimize! 🚀",
-        "options": {}
+        "otherOptions": {}
       },
       "id": "slack-optimization-plan",
       "name": "Slack Optimization Plan",
@@ -435,12 +440,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.optimizationTelegramChannel }}",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Optimization Trigger').item.json.body.optimizationTelegramChannel }}",
         "text": "=🚀 New Optimization Plan!\n\n**{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationName }}**\n\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationDescription }}\n\n**Current Performance:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.currentPerformance }}\n\n**Optimization Goals:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationGoals }}\n\n**Strategies:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.optimizationStrategies }}\n\n**Expected Improvements:**\n{{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.expectedImprovements }}\n\n**Timeline:** {{ ($('Client Optimization Data').isExecuted ? $('Client Optimization Data') : $('Financial Optimization Data').isExecuted ? $('Financial Optimization Data') : $('Workflow Optimization Data')).item.json.implementationTimeline }}\n\nReady to optimize! 🚀",
-        "options": {}
+        "additionalFields": {}
       },
       "id": "telegram-optimization-plan",
       "name": "Telegram Optimization Plan",
@@ -460,19 +464,19 @@
           "propertyValues": [
             {
               "key": "Active Optimizations",
-              "textValue": "={{ $json.activeOptimizations }}"
+              "textValue": "={{ $('Optimization Trigger').item.json.body.activeOptimizations }}"
             },
             {
               "key": "Performance Improvements",
-              "textValue": "={{ $json.performanceImprovements }}"
+              "textValue": "={{ $('Optimization Trigger').item.json.body.performanceImprovements }}"
             },
             {
               "key": "Efficiency Gains",
-              "textValue": "={{ $json.efficiencyGains }}"
+              "textValue": "={{ $('Optimization Trigger').item.json.body.efficiencyGains }}"
             },
             {
               "key": "Cost Reductions",
-              "textValue": "={{ $json.costReductions }}"
+              "textValue": "={{ $('Optimization Trigger').item.json.body.costReductions }}"
             },
             {
               "key": "Last Updated",
@@ -584,11 +588,6 @@
             "node": "Slack Optimization Plan",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Optimization Plan",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -597,7 +596,7 @@
       "main": [
         [
           {
-            "node": "Notion Optimization Dashboard",
+            "node": "Telegram Optimization Plan",
             "type": "main",
             "index": 0
           }

@@ -296,7 +296,12 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#system-alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#system-alerts",
+          "mode": "name"
+        },
         "text": "={{ '\u26a0\ufe0f Airtable store failed for lead ' + $('Parse Lead Enrichment').item.json.lead_id + ' (' + $('Parse Lead Enrichment').item.json.name + '). Investigate the Airtable credential/base before retrying.' }}",
         "otherOptions": {}
       }
@@ -315,6 +320,7 @@
         "operation": "send",
         "sendTo": "={{ $('Parse Lead Enrichment').item.json.email }}",
         "subject": "={{ 'Welcome, ' + $('Parse Lead Enrichment').item.json.name + '!' }}",
+        "emailType": "text",
         "message": "={{ 'Hi ' + $('Parse Lead Enrichment').item.json.name + ',\\n\\nThanks for reaching out! We received your message and will follow up within 24 hours.' }}",
         "options": {}
       }
@@ -331,7 +337,12 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#sales-leads",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales-leads",
+          "mode": "name"
+        },
         "text": "={{ '\ud83c\udfaf New lead: ' + $('Parse Lead Enrichment').item.json.name + ' (' + $('Parse Lead Enrichment').item.json.company + ')\\nScore: ' + $('Parse Lead Enrichment').item.json.lead_score + '\\nIndustry: ' + $('Parse Lead Enrichment').item.json.industry }}",
         "otherOptions": {}
       }

@@ -180,11 +180,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=⚡ Final Optimization Update\n\nType: {{ $('Set Optimization Data').item.json.optimization_type }}\nImpact: {{ $('Set Optimization Data').item.json.optimization_impact }}\nStatus: {{ $('Set Optimization Data').item.json.optimization_status }}\nOptimized: {{ $('Set Optimization Data').item.json.optimization_timestamp }}\nNotes: {{ $('Set Optimization Data').item.json.optimization_notes }}",
         "otherOptions": {}
       },
