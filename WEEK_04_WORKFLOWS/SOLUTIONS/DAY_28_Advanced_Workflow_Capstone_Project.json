@@ -18,7 +18,7 @@
         -340
       ],
       "parameters": {
-        "content": "## Day 28 Solution: Advanced Workflow Capstone Project\n\nMulti-Channel Data Processing System capstone: Webhook + Schedule -> shared init -> 3 parallel ingestion branches -> validate -> transform (data_quality_score) -> Split In Batches (size 3) -> batch performance metrics -> monitoring bundle -> retry-protected integration call -> final system report. Credentials needed: None — jsonplaceholder.typicode.com covers every HTTP call; a Slack Bot Token can replace the mocked notification step if desired.\n\nSee DAILY_TASKS/DAY_28_Advanced_Workflow_Capstone_Project.md.",
+        "content": "## Day 28 Solution: Advanced Workflow Capstone Project\n\nMulti-Channel Data Processing System capstone: Webhook + Schedule -> shared init -> 3 parallel ingestion branches -> Merge (waits for all 3) -> validate -> transform (data_quality_score) -> Split In Batches (size 3) -> batch performance metrics -> monitoring bundle -> retry-protected integration call -> final system report. Credentials needed: None — jsonplaceholder.typicode.com covers every HTTP call; a Slack Bot Token can replace the mocked notification step if desired.\n\nSee DAILY_TASKS/DAY_28_Advanced_Workflow_Capstone_Project.md.",
         "height": 320,
         "width": 560
       }
@@ -79,7 +79,11 @@
             },
             {
               "name": "start_time",
-              "value": "={{ $now }}"
+              "value": "={{ $now.toISO() }}"
+            },
+            {
+              "name": "payload",
+              "value": "={{ $json.body ? $json.body.data : 'scheduled run' }}"
             }
           ]
         }
@@ -134,12 +138,26 @@
       }
     },
     {
+      "id": "merge1",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
+      }
+    },
+    {
       "id": "set3",
       "name": "Merge Ingestion Branches",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        800,
+        1040,
         300
       ],
       "parameters": {
@@ -147,11 +165,12 @@
           "assignments": [
             {
               "name": "data",
-              "value": "={{ { branch1: $('Ingestion Branch 1').item.json, branch2: $('Ingestion Branch 2').item.json, file_data: $('Ingestion Branch 3').item.json.file_data } }}"
+              "value": "={{ { payload: $('Initialize Advanced Processing').first().json.payload, branch1: $('Ingestion Branch 1').first().json, branch2: $('Ingestion Branch 2').first().json, file_data: $('Ingestion Branch 3').first().json.file_data } }}"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "if1",
@@ -159,18 +178,31 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1040,
+        1280,
         300
       ],
       "parameters": {
         "conditions": {
-          "string": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.data.branch1 || $json.data.file_data }}",
-              "operation": "isNotEmpty"
+              "id": "if1-1",
+              "leftValue": "={{ $json.data.payload }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
             }
-          ]
-        }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       }
     },
     {
@@ -179,7 +211,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1280,
+        1520,
         220
       ],
       "parameters": {
@@ -199,7 +231,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1520,
+        1760,
         220
       ],
       "parameters": {
@@ -213,7 +245,7 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        1760,
+        2000,
         220
       ],
       "parameters": {
@@ -227,7 +259,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2000,
+        2240,
         220
       ],
       "parameters": {
@@ -239,7 +271,7 @@
             },
             {
               "name": "batch_processing_time",
-              "value": "={{ $now.diff($('Initialize Advanced Processing').item.json.start_time, 'milliseconds') }}"
+              "value": "={{ $now.diffTo($('Initialize Advanced Processing').first().json.start_time, 'milliseconds') }}"
             }
           ]
         }
@@ -251,7 +283,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2240,
+        2480,
         220
       ],
       "parameters": {
@@ -259,7 +291,7 @@
           "assignments": [
             {
               "name": "performance_metrics",
-              "value": "={{ { processing_id: $('Initialize Advanced Processing').item.json.processing_id, batch_id: $json.batch_id, processing_time: $json.batch_processing_time, data_quality_score: $('Complex Data Transformation').item.json.transformed_data.data_quality_score } }}"
+              "value": "={{ { processing_id: $('Initialize Advanced Processing').first().json.processing_id, batch_id: $json.batch_id, processing_time: $json.batch_processing_time, data_quality_score: $('Complex Data Transformation').first().json.transformed_data.data_quality_score } }}"
             }
           ]
         }
@@ -271,22 +303,19 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2480,
+        2720,
         220
       ],
       "parameters": {
         "method": "POST",
         "url": "https://jsonplaceholder.typicode.com/posts",
         "sendBody": true,
-        "bodyContentType": "json",
-        "jsonBody": "={{ { processing_id: $('Initialize Advanced Processing').item.json.processing_id, batch_id: $json.performance_metrics.batch_id, transformed_data: $('Complex Data Transformation').item.json.transformed_data, performance_metrics: $json.performance_metrics } }}",
-        "options": {
-          "retry": {
-            "maxTries": 3,
-            "waitBetweenTries": 2000
-          }
-        }
-      }
+        "specifyBody": "json",
+        "jsonBody": "={{ { processing_id: $('Initialize Advanced Processing').first().json.processing_id, batch_id: $json.performance_metrics.batch_id, transformed_data: $('Complex Data Transformation').first().json.transformed_data, performance_metrics: $json.performance_metrics } }}"
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
     },
     {
       "id": "set7",
@@ -294,7 +323,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2720,
+        2960,
         220
       ],
       "parameters": {
@@ -302,7 +331,7 @@
           "assignments": [
             {
               "name": "system_report",
-              "value": "={{ { processing_id: $('Initialize Advanced Processing').item.json.processing_id, sources: $('Initialize Advanced Processing').item.json.data_sources, quality_score: $('Complex Data Transformation').item.json.transformed_data.data_quality_score, integration_status: 'success', completed_at: $now } }}"
+              "value": "={{ { processing_id: $('Initialize Advanced Processing').first().json.processing_id, sources: $('Initialize Advanced Processing').first().json.data_sources, quality_score: $('Complex Data Transformation').first().json.transformed_data.data_quality_score, integration_status: 'success', completed_at: $now } }}"
             }
           ]
         }
@@ -314,7 +343,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1280,
+        1520,
         420
       ],
       "parameters": {
@@ -322,7 +351,7 @@
           "assignments": [
             {
               "name": "error",
-              "value": "No usable data across the 3 ingestion branches"
+              "value": "The request had no data in it"
             }
           ]
         }
@@ -377,7 +406,7 @@
       "main": [
         [
           {
-            "node": "Merge Ingestion Branches",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -388,14 +417,25 @@
       "main": [
         [
           {
-            "node": "Merge Ingestion Branches",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
     },
     "Ingestion Branch 3": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
       "main": [
         [
           {
