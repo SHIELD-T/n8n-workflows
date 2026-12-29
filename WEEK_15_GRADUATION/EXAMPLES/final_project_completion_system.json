@@ -162,7 +162,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "getAll",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "options": {
           "filter": {
             "property": "Project Status",
@@ -187,8 +187,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "=🎉 Final Project Completed!\n\nProject: {{ $json.project_name }}\nStatus: {{ $('Set Completion Status').item.json.completion_status }}\nCompleted: {{ $('Set Completion Status').item.json.completion_timestamp }}\nMessage: {{ $('Set Completion Status').item.json.completion_message }}",
+        "channel": "#your-channel",
+        "text": "=🎉 Final Project Completed!\n\nProject: {{ $('Final Project Completion Trigger').item.json.body.project_name }}\nStatus: {{ $('Set Completion Status').item.json.completion_status }}\nCompleted: {{ $('Set Completion Status').item.json.completion_timestamp }}\nMessage: {{ $('Set Completion Status').item.json.completion_message }}",
         "otherOptions": {}
       },
       "id": "send-completion-notification",
@@ -241,8 +241,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "=⚠️ Final Project Status Check\n\nProject: {{ $json.project_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
+        "channel": "#your-channel",
+        "text": "=⚠️ Final Project Status Check\n\nProject: {{ $('Final Project Completion Trigger').item.json.body.project_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },
       "id": "send-error-notification",

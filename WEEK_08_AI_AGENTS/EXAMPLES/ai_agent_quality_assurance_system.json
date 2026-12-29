@@ -144,7 +144,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "AI Agent Quality Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -186,7 +186,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=✅ AI Agent Quality Update\n\nAgent: {{ $('Set Quality Data').item.json.agent_id }}\nMetric: {{ $('Set Quality Data').item.json.quality_metric }}\nScore: {{ $('Set Quality Data').item.json.quality_score }}\nAssessed: {{ $('Set Quality Data').item.json.quality_timestamp }}\nNotes: {{ $('Set Quality Data').item.json.quality_notes }}",
         "otherOptions": {}
       },

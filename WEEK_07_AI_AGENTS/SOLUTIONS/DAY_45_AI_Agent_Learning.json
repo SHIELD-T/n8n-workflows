@@ -94,19 +94,19 @@
             {
               "id": "process-learning-data-1",
               "name": "training_data",
-              "value": "={{ $json.training_data || 'Sample training data for learning' }}",
+              "value": "={{ $('Learning Agent System').item.json.body.training_data || 'Sample training data for learning' }}",
               "type": "string"
             },
             {
               "id": "process-learning-data-2",
               "name": "performance_metrics",
-              "value": "={{ $json.metrics || { 'accuracy': 75, 'efficiency': 80, 'satisfaction': 4.0 } }}",
+              "value": "={{ $('Learning Agent System').item.json.body.metrics || { 'accuracy': 75, 'efficiency': 80, 'satisfaction': 4.0 } }}",
               "type": "object"
             },
             {
               "id": "process-learning-data-3",
               "name": "learning_objectives",
-              "value": "={{ $json.objectives || ['improve_accuracy', 'increase_efficiency', 'enhance_satisfaction'] }}",
+              "value": "={{ $('Learning Agent System').item.json.body.objectives || ['improve_accuracy', 'increase_efficiency', 'enhance_satisfaction'] }}",
               "type": "array"
             }
           ]
@@ -206,7 +206,7 @@
             {
               "id": "compute-improvement-5",
               "name": "trend_direction",
-              "value": "={{ $json.learning_improvement > 0 ? 'improving' : ($json.learning_improvement < 0 ? 'declining' : 'flat') }}",
+              "value": "={{ Math.round(($('Process Learning Data').item.json.performance_metrics.accuracy - ($json.history.length ? $json.history.reduce((sum, item) => sum + (item.accuracy || 0), 0) / $json.history.length : $('Process Learning Data').item.json.performance_metrics.accuracy)) * 100) / 100 > 0 ? 'improving' : (Math.round(($('Process Learning Data').item.json.performance_metrics.accuracy - ($json.history.length ? $json.history.reduce((sum, item) => sum + (item.accuracy || 0), 0) / $json.history.length : $('Process Learning Data').item.json.performance_metrics.accuracy)) * 100) / 100 < 0 ? 'declining' : 'flat') }}",
               "type": "string"
             }
           ]

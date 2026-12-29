@@ -177,7 +177,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "High Performance Workflow",
         "propertiesUi": {
           "propertyValues": [
@@ -219,7 +219,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Workflow Performance Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -261,7 +261,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🚀 High Performance Workflow!\n\nWorkflow: {{ $('Performance Threshold Check').item.json.workflow_id }}\nExecution Time: {{ $('Performance Threshold Check').item.json.execution_time }}\nSuccess Rate: {{ $('Performance Threshold Check').item.json.success_rate }}%\nMonitored: {{ $('Performance Threshold Check').item.json.monitoring_timestamp }}\nNotes: {{ $('Performance Threshold Check').item.json.performance_notes }}",
         "otherOptions": {}
       },
@@ -280,7 +280,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=📊 Workflow Performance Update\n\nWorkflow: {{ $('Performance Threshold Check').item.json.workflow_id }}\nExecution Time: {{ $('Performance Threshold Check').item.json.execution_time }}\nSuccess Rate: {{ $('Performance Threshold Check').item.json.success_rate }}%\nMonitored: {{ $('Performance Threshold Check').item.json.monitoring_timestamp }}\nNotes: {{ $('Performance Threshold Check').item.json.performance_notes }}",
         "otherOptions": {}
       },

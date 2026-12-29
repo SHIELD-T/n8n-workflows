@@ -162,7 +162,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "getAll",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "options": {
           "filter": {
             "property": "Portfolio Status",
@@ -187,8 +187,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "=🎨 Portfolio Finalized!\n\nPortfolio: {{ $json.portfolio_name }}\nStatus: {{ $('Set Finalization Status').item.json.finalization_status }}\nFinalized: {{ $('Set Finalization Status').item.json.finalization_timestamp }}\nMessage: {{ $('Set Finalization Status').item.json.finalization_message }}",
+        "channel": "#your-channel",
+        "text": "=🎨 Portfolio Finalized!\n\nPortfolio: {{ $('Portfolio Finalization Trigger').item.json.body.portfolio_name }}\nStatus: {{ $('Set Finalization Status').item.json.finalization_status }}\nFinalized: {{ $('Set Finalization Status').item.json.finalization_timestamp }}\nMessage: {{ $('Set Finalization Status').item.json.finalization_message }}",
         "otherOptions": {}
       },
       "id": "send-finalization-notification",
@@ -241,8 +241,8 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
-        "text": "=⚠️ Portfolio Status Check\n\nPortfolio: {{ $json.portfolio_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
+        "channel": "#your-channel",
+        "text": "=⚠️ Portfolio Status Check\n\nPortfolio: {{ $('Portfolio Finalization Trigger').item.json.body.portfolio_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },
       "id": "send-error-notification",

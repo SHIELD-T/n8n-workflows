@@ -352,7 +352,7 @@
           "conditions": [
             {
               "id": "if3-1",
-              "leftValue": "={{ $json.body.type }}",
+              "leftValue": "={{ $json.body?.type }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -362,7 +362,7 @@
             },
             {
               "id": "if3-2",
-              "leftValue": "={{ $json.body.data }}",
+              "leftValue": "={{ $json.body?.data }}",
               "rightValue": "",
               "operator": {
                 "type": "string",
@@ -393,13 +393,13 @@
             {
               "id": "set5-1",
               "name": "processed_type",
-              "value": "={{ $json.body.type }}",
+              "value": "={{ $json.body?.type }}",
               "type": "string"
             },
             {
               "id": "set5-2",
               "name": "processed_data",
-              "value": "={{ $json.body.data }}",
+              "value": "={{ $json.body?.data }}",
               "type": "string"
             }
           ]

@@ -142,7 +142,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Client Acquisition Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -184,7 +184,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🎯 Client Acquisition Update\n\nClient: {{ $('Set Acquisition Data').item.json.client_id }}\nSource: {{ $('Set Acquisition Data').item.json.acquisition_source }}\nStatus: {{ $('Set Acquisition Data').item.json.acquisition_status }}\nAcquired: {{ $('Set Acquisition Data').item.json.acquisition_timestamp }}\nNotes: {{ $('Set Acquisition Data').item.json.acquisition_notes }}",
         "otherOptions": {}
       },

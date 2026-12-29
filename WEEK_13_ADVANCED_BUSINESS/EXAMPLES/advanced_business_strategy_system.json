@@ -143,7 +143,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Advanced Business Strategy Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -185,7 +185,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🎯 Advanced Business Strategy Update\n\nType: {{ $('Set Strategy Data').item.json.strategy_type }}\nPriority: {{ $('Set Strategy Data').item.json.strategy_priority }}\nStatus: {{ $('Set Strategy Data').item.json.strategy_status }}\nUpdated: {{ $('Set Strategy Data').item.json.strategy_timestamp }}\nNotes: {{ $('Set Strategy Data').item.json.strategy_notes }}",
         "otherOptions": {}
       },

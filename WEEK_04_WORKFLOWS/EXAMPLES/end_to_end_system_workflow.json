@@ -148,7 +148,7 @@
             {
               "id": "input-data-collection-1",
               "name": "input_data",
-              "value": "={{ $json.data || 'Sample input data' }}",
+              "value": "={{ $('End-to-End System Trigger').item.json.body.data || 'Sample input data' }}",
               "type": "string"
             },
             {

@@ -142,7 +142,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Scaling Operations Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -184,7 +184,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=📈 Scaling Operations Update\n\nOperation: {{ $('Set Scaling Data').item.json.operation_type }}\nFactor: {{ $('Set Scaling Data').item.json.scaling_factor }}\nStatus: {{ $('Set Scaling Data').item.json.scaling_status }}\nScaled: {{ $('Set Scaling Data').item.json.scaling_timestamp }}\nNotes: {{ $('Set Scaling Data').item.json.scaling_notes }}",
         "otherOptions": {}
       },

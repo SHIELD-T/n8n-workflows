@@ -142,7 +142,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Workflow Scaling Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -184,7 +184,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=📈 Workflow Scaling Update\n\nWorkflow: {{ $('Set Scaling Data').item.json.workflow_id }}\nAction: {{ $('Set Scaling Data').item.json.scaling_action }}\nFactor: {{ $('Set Scaling Data').item.json.scaling_factor }}\nScaled: {{ $('Set Scaling Data').item.json.scaling_timestamp }}\nNotes: {{ $('Set Scaling Data').item.json.scaling_notes }}",
         "otherOptions": {}
       },

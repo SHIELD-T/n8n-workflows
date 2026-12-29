@@ -158,7 +158,7 @@
       ],
       "parameters": {
         "mode": "runOnceForAllItems",
-        "jsCode": "return items[0].json.cleaned_data.map(r => ({ json: r }));"
+        "jsCode": "return $('Clean and Validate Data').first().json.cleaned_data.map(r => ({ json: r }));"
       }
     },
     {

@@ -418,13 +418,13 @@
             {
               "id": "analyze-maintenance-results-3",
               "name": "maintenance_success_rate",
-              "value": "={{ Math.round(($json.successful_tasks / $json.total_tasks) * 100) }}",
+              "value": "={{ Math.round(([$json.log_cleanup_result, $json.cache_clear_result, $json.database_optimization_result, $json.workflow_health_result, $json.performance_monitoring_result].filter(result => result === 'success').length / 5) * 100) }}",
               "type": "number"
             },
             {
               "id": "analyze-maintenance-results-4",
               "name": "maintenance_status",
-              "value": "={{ $json.maintenance_success_rate >= 80 ? 'success' : 'partial_success' }}",
+              "value": "={{ Math.round(([$json.log_cleanup_result, $json.cache_clear_result, $json.database_optimization_result, $json.workflow_health_result, $json.performance_monitoring_result].filter(result => result === 'success').length / 5) * 100) >= 80 ? 'success' : 'partial_success' }}",
               "type": "string"
             }
           ]

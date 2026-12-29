@@ -214,7 +214,7 @@
             {
               "id": "transform-to-csv-format-3",
               "name": "csv_content",
-              "value": "={{ $json.csv_headers + '\\n' + $json.csv_rows }}",
+              "value": "={{ 'id,name,email,age\\n' + $json.cleaned_data.map(item => `${item.id},${item.name},${item.email},${item.age}`).join('\\n') }}",
               "type": "string"
             }
           ]
@@ -228,6 +228,20 @@
       ]
     },
     {
+      "id": "split-items",
+      "name": "Split Cleaned to Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $('Clean and Validate Data').first().json.cleaned_data.map(r => ({ json: r }));"
+      }
+    },
+    {
       "name": "Process Individual Records",
       "type": "n8n-nodes-base.splitInBatches",
       "parameters": {
@@ -237,7 +251,7 @@
       "id": "process-individual-records",
       "typeVersion": 3,
       "position": [
-        1920,
+        2140,
         300
       ]
     },
@@ -265,7 +279,7 @@
       "id": "enhance-record-data",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         300
       ]
     },
@@ -278,13 +292,13 @@
             {
               "id": "generate-final-csv-1",
               "name": "final_csv",
-              "value": "id,name,email,age,age_group,processed_at\\n{{ $json.enhanced_record.id }},{{ $json.enhanced_record.name }},{{ $json.enhanced_record.email }},{{ $json.enhanced_record.age }},{{ $json.enhanced_record.age_group }},{{ $json.enhanced_record.processed_at }}",
+              "value": "={{ 'id,name,email,age,age_group,processed_at\\n' + $input.all().map(i => i.json.enhanced_record).map(r => [r.id, r.name, r.email, r.age, r.age_group, r.processed_at].join(',')).join('\\n') }}",
               "type": "string"
             },
             {
               "id": "generate-final-csv-2",
               "name": "csv_filename",
-              "value": "processed_data_{{ $now.format('yyyyMMddHHmmss') }}.csv",
+              "value": "=processed_data_{{ $now.format('yyyyMMddHHmmss') }}.csv",
               "type": "string"
             },
             {
@@ -299,9 +313,10 @@
       "id": "generate-final-csv",
       "typeVersion": 3.4,
       "position": [
-        1680,
+        1900,
         480
-      ]
+      ],
+      "executeOnce": true
     },
     {
       "name": "Handle Validation Error",
@@ -388,7 +403,7 @@
       "main": [
         [
           {
-            "node": "Process Individual Records",
+            "node": "Split Cleaned to Items",
             "type": "main",
             "index": 0
           }
@@ -414,6 +429,17 @@
       ]
     },
     "Enhance Record Data": {
+      "main": [
+        [
+          {
+            "node": "Process Individual Records",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Cleaned to Items": {
       "main": [
         [
           {

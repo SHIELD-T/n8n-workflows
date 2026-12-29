@@ -147,7 +147,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "AI Agent Performance Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -189,7 +189,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🤖 AI Agent Performance Update\n\nAgent: {{ $('Set Performance Data').item.json.agent_id }}\nMetric: {{ $('Set Performance Data').item.json.performance_metric }}\nValue: {{ $('Set Performance Data').item.json.performance_value }}\nMonitored: {{ $('Set Performance Data').item.json.monitoring_timestamp }}\nNotes: {{ $('Set Performance Data').item.json.performance_notes }}",
         "otherOptions": {}
       },

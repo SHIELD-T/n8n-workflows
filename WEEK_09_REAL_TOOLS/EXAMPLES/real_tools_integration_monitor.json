@@ -145,7 +145,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Real Tools Integration Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -187,7 +187,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🔧 Real Tools Integration Update\n\nTool: {{ $('Set Integration Data').item.json.tool_name }}\nStatus: {{ $('Set Integration Data').item.json.integration_status }}\nMetric: {{ $('Set Integration Data').item.json.integration_metric }}\nIntegrated: {{ $('Set Integration Data').item.json.integration_timestamp }}\nNotes: {{ $('Set Integration Data').item.json.integration_notes }}",
         "otherOptions": {}
       },

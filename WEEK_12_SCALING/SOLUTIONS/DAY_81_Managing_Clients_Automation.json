@@ -74,7 +74,7 @@
             },
             {
               "role": "user",
-              "content": "={{ 'Subject: ' + $json.body.subject + '\\n\\nBody: ' + $json.body }}"
+              "content": "={{ 'Subject: ' + $json.body.subject + '\\n\\nBody: ' + $json.body.body }}"
             }
           ]
         },
@@ -95,7 +95,7 @@
       ],
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const valid = ['faq', 'billing', 'technical_issue', 'feature_request'];\nconst raw = (item.json.message && item.json.message.content ? item.json.message.content : '')\n  .toString().trim().toLowerCase().replace(/[^a-z_]/g, '');\nconst category = valid.includes(raw) ? raw : 'uncertain';\nreturn { json: { ...($('Client Support Webhook').item.json), category } };"
+        "jsCode": "const valid = ['faq', 'billing', 'technical_issue', 'feature_request'];\nconst raw = (item.json.message && item.json.message.content ? item.json.message.content : '')\n  .toString().trim().toLowerCase().replace(/[^a-z_]/g, '');\nconst category = valid.includes(raw) ? raw : 'uncertain';\nreturn { json: { ...($('Client Support Webhook').item.json.body), category } };"
       }
     },
     {

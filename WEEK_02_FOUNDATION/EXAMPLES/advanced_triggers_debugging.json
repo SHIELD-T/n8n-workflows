@@ -144,6 +144,12 @@
               "name": "processing_mode",
               "value": "advanced",
               "type": "string"
+            },
+            {
+              "id": "initialize-advanced-processing-data",
+              "name": "data",
+              "value": "={{ $json.body?.data || 'default_data' }}",
+              "type": "string"
             }
           ]
         }

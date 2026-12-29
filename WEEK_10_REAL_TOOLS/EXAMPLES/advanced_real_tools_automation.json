@@ -142,7 +142,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Advanced Real Tools Automation Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -184,7 +184,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🚀 Advanced Real Tools Automation\n\nType: {{ $('Set Automation Data').item.json.automation_type }}\nTools: {{ $('Set Automation Data').item.json.tool_count }}\nComplexity: {{ $('Set Automation Data').item.json.automation_complexity }}\nAutomated: {{ $('Set Automation Data').item.json.automation_timestamp }}\nNotes: {{ $('Set Automation Data').item.json.automation_notes }}",
         "otherOptions": {}
       },

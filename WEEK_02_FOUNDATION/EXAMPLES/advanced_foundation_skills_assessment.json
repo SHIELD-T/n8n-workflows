@@ -174,7 +174,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Advanced Skills Assessment",
         "propertiesUi": {
           "propertyValues": [
@@ -216,7 +216,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Skills Assessment Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -258,7 +258,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🏆 Advanced Skills Achieved!\n\nStudent: {{ $('Skill Level Check').item.json.student_id }}\nSkill: {{ $('Skill Level Check').item.json.skill_category }}\nLevel: {{ $('Skill Level Check').item.json.skill_level }}\nAssessed: {{ $('Skill Level Check').item.json.assessment_timestamp }}\nNotes: {{ $('Skill Level Check').item.json.assessment_notes }}",
         "otherOptions": {}
       },
@@ -277,7 +277,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=📊 Skills Assessment Update\n\nStudent: {{ $('Skill Level Check').item.json.student_id }}\nSkill: {{ $('Skill Level Check').item.json.skill_category }}\nLevel: {{ $('Skill Level Check').item.json.skill_level }}\nAssessed: {{ $('Skill Level Check').item.json.assessment_timestamp }}\nNotes: {{ $('Skill Level Check').item.json.assessment_notes }}",
         "otherOptions": {}
       },

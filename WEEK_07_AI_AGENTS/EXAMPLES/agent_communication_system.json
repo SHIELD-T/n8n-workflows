@@ -208,31 +208,31 @@
             {
               "id": "process-communication-message-1",
               "name": "sender_agent",
-              "value": "={{ $json.sender || 'agent_1' }}",
+              "value": "={{ $('Agent Communication System').item.json.body.sender || 'agent_1' }}",
               "type": "string"
             },
             {
               "id": "process-communication-message-2",
               "name": "receiver_agent",
-              "value": "={{ $json.receiver || 'agent_2' }}",
+              "value": "={{ $('Agent Communication System').item.json.body.receiver || 'agent_2' }}",
               "type": "string"
             },
             {
               "id": "process-communication-message-3",
               "name": "message_type",
-              "value": "={{ $json.message_type || 'request' }}",
+              "value": "={{ $('Agent Communication System').item.json.body.message_type || 'request' }}",
               "type": "string"
             },
             {
               "id": "process-communication-message-4",
               "name": "message_content",
-              "value": "={{ $json.content || 'Please process this data and provide analysis.' }}",
+              "value": "={{ $('Agent Communication System').item.json.body.content || 'Please process this data and provide analysis.' }}",
               "type": "string"
             },
             {
               "id": "process-communication-message-5",
               "name": "message_priority",
-              "value": "={{ $json.priority || 'normal' }}",
+              "value": "={{ $('Agent Communication System').item.json.body.priority || 'normal' }}",
               "type": "string"
             }
           ]

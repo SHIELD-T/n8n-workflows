@@ -142,7 +142,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Graduation Achievement Celebration",
         "propertiesUi": {
           "propertyValues": [
@@ -184,7 +184,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🎓 Graduation Achievement Celebration!\n\nStudent: {{ $('Set Celebration Data').item.json.student_id }}\nAchievement: {{ $('Set Celebration Data').item.json.achievement_type }}\nLevel: {{ $('Set Celebration Data').item.json.achievement_level }}\nCelebrated: {{ $('Set Celebration Data').item.json.celebration_timestamp }}\nNotes: {{ $('Set Celebration Data').item.json.celebration_notes }}",
         "otherOptions": {}
       },

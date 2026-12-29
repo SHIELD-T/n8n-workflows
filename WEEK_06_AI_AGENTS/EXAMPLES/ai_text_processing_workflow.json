@@ -167,19 +167,19 @@
             {
               "id": "process-input-text-1",
               "name": "input_text",
-              "value": "={{ $json.text || 'This is a sample text for AI processing and analysis.' }}",
+              "value": "={{ $('AI Text Processing Workflow').item.json.body.text || 'This is a sample text for AI processing and analysis.' }}",
               "type": "string"
             },
             {
               "id": "process-input-text-2",
               "name": "text_length",
-              "value": "={{ ($json.text || 'This is a sample text for AI processing and analysis.').length }}",
+              "value": "={{ ($('AI Text Processing Workflow').item.json.body.text || 'This is a sample text for AI processing and analysis.').length }}",
               "type": "number"
             },
             {
               "id": "process-input-text-3",
               "name": "analysis_type",
-              "value": "={{ $json.analysis_type || 'comprehensive' }}",
+              "value": "={{ $('AI Text Processing Workflow').item.json.body.analysis_type || 'comprehensive' }}",
               "type": "string"
             }
           ]

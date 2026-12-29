@@ -94,7 +94,7 @@
             {
               "id": "process-complex-request-1",
               "name": "complex_request",
-              "value": "={{ $json.request || 'Analyze market trends, research competitors, and provide strategic recommendations for AI automation business.' }}",
+              "value": "={{ $('Advanced AI Agent Orchestrator').item.json.body.request || 'Analyze market trends, research competitors, and provide strategic recommendations for AI automation business.' }}",
               "type": "string"
             },
             {

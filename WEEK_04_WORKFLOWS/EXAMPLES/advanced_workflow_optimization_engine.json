@@ -175,7 +175,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "High Impact Optimization",
         "propertiesUi": {
           "propertyValues": [
@@ -217,7 +217,7 @@
         "nodeCredentialType": "notionApi",
         "resource": "database",
         "operation": "create",
-        "databaseId": "={{ $json.database_id }}",
+        "databaseId": "your_database_id",
         "title": "Workflow Optimization Entry",
         "propertiesUi": {
           "propertyValues": [
@@ -259,7 +259,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=⚡ High Impact Optimization!\n\nWorkflow: {{ $('Optimization Impact Check').item.json.workflow_id }}\nType: {{ $('Optimization Impact Check').item.json.optimization_type }}\nImprovement: {{ $('Optimization Impact Check').item.json.improvement_percentage }}%\nOptimized: {{ $('Optimization Impact Check').item.json.optimization_timestamp }}\nNotes: {{ $('Optimization Impact Check').item.json.optimization_notes }}",
         "otherOptions": {}
       },
@@ -278,7 +278,7 @@
         "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "={{ $json.slack_channel }}",
+        "channel": "#your-channel",
         "text": "=🔧 Workflow Optimization Update\n\nWorkflow: {{ $('Optimization Impact Check').item.json.workflow_id }}\nType: {{ $('Optimization Impact Check').item.json.optimization_type }}\nImprovement: {{ $('Optimization Impact Check').item.json.improvement_percentage }}%\nOptimized: {{ $('Optimization Impact Check').item.json.optimization_timestamp }}\nNotes: {{ $('Optimization Impact Check').item.json.optimization_notes }}",
         "otherOptions": {}
       },
