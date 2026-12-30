@@ -72,7 +72,7 @@
             {
               "id": "set1-1",
               "name": "input_data",
-              "value": "={{ $json.body?.data || 'scheduled-run' }}",
+              "value": "={{ $json.body ? ($json.body.data || '') : 'scheduled-run' }}",
               "type": "string"
             },
             {
@@ -181,7 +181,7 @@
             {
               "id": "set2-1",
               "name": "complexity_score",
-              "value": "={{ Math.round(($json.length || 1) * 1.5) }}",
+              "value": "={{ Math.round($input.all().length * 1.5) }}",
               "type": "number"
             },
             {
@@ -209,12 +209,13 @@
             {
               "id": "set3-1",
               "name": "report",
-              "value": "=Processing Type: {{ $('Advanced Data Processing').item.json.processing_type }}\\nComplexity Score: {{ $json.complexity_score }}\\nProcessing Time: {{ $json.processing_time }}ms\\nGenerated At: {{ $now }}",
+              "value": "=Processing Type: {{ $('Advanced Data Processing').item.json.processing_type }}\nComplexity Score: {{ $json.complexity_score }}\nProcessing Time: {{ $json.processing_time }}ms\nGenerated At: {{ $now }}",
               "type": "string"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "set4",

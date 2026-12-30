@@ -138,36 +138,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Scaling Operations Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Operation Type",
-              "textValue": "={{ $json.operation_type }}"
+              "key": "Operation Type|rich_text",
+              "textContent": "={{ $json.operation_type }}"
             },
             {
-              "key": "Scaling Factor",
-              "textValue": "={{ $json.scaling_factor }}"
+              "key": "Scaling Factor|rich_text",
+              "textContent": "={{ $json.scaling_factor }}"
             },
             {
-              "key": "Scaling Status",
-              "textValue": "={{ $json.scaling_status }}"
+              "key": "Scaling Status|rich_text",
+              "textContent": "={{ $json.scaling_status }}"
             },
             {
-              "key": "Scaling Date",
-              "dateValue": "={{ $json.scaling_timestamp }}"
+              "key": "Scaling Date|date",
+              "date": "={{ $json.scaling_timestamp }}"
             },
             {
-              "key": "Scaling Notes",
-              "textValue": "={{ $json.scaling_notes }}"
+              "key": "Scaling Notes|rich_text",
+              "textContent": "={{ $json.scaling_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-scaling-entry",
       "name": "Create Scaling Entry",
@@ -180,11 +183,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=📈 Scaling Operations Update\n\nOperation: {{ $('Set Scaling Data').item.json.operation_type }}\nFactor: {{ $('Set Scaling Data').item.json.scaling_factor }}\nStatus: {{ $('Set Scaling Data').item.json.scaling_status }}\nScaled: {{ $('Set Scaling Data').item.json.scaling_timestamp }}\nNotes: {{ $('Set Scaling Data').item.json.scaling_notes }}",
         "otherOptions": {}
       },

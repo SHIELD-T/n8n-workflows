@@ -112,28 +112,35 @@
     {
       "id": "ai-troubleshoot-call",
       "name": "AI Troubleshoot Call",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         740,
         260
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a diagnostic AI agent. Respond directly and concisely to the user's message."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ $json.body.user_message }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 400
@@ -158,7 +165,7 @@
           "conditions": [
             {
               "id": "cond-ai-response-nonempty",
-              "leftValue": "={{ $json.choices && $json.choices[0] && $json.choices[0].message && $json.choices[0].message.content && $json.choices[0].message.content.length > 0 }}",
+              "leftValue": "={{ !!$json.output?.[0]?.content?.[0]?.text }}",
               "rightValue": true,
               "operator": {
                 "type": "boolean",
@@ -239,7 +246,7 @@
             {
               "id": "success-response-3",
               "name": "ai_response",
-              "value": "={{ $json.choices[0].message.content }}",
+              "value": "={{ $json.output[0].content[0].text }}",
               "type": "string"
             }
           ]

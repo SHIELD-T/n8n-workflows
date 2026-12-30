@@ -128,28 +128,35 @@
     {
       "id": "15d69bc4-9ad7-495a-85cf-da5172118ae1",
       "name": "Summarize Digest",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         800,
         280
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You summarize a raw list of changelog/forum entries from n8n, OpenAI, and r/n8n into a short daily digest. For each entry worth mentioning, write 2-3 lines: what changed, and whether it's relevant to node types this course uses (mention specifically if it touches the OpenAI node, Slack node, Airtable node, Google Sheets node, Webhook node, or Schedule Trigger). Skip entries with no relevance. If nothing is relevant, say so plainly."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ $json.digest_input }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 500
@@ -171,7 +178,7 @@
             {
               "id": "dd96e12a-b329-4823-8d4d-8f8519f54afd",
               "name": "digest_message",
-              "value": "={{ 'Daily Stack Digest \u2014 ' + $now.toFormat('yyyy-MM-dd') + '\\n\\n' + $json.message.content }}",
+              "value": "={{ 'Daily Stack Digest \u2014 ' + $now.toFormat('yyyy-MM-dd') + '\\n\\n' + $json.output[0].content[0].text }}",
               "type": "string"
             }
           ]
@@ -189,11 +196,14 @@
         280
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#automation-updates",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#automation-updates",
+          "mode": "name"
+        },
         "text": "={{ $json.digest_message }}",
         "otherOptions": {}
       }

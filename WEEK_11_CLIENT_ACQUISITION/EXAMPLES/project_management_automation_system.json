@@ -157,25 +157,33 @@
     },
     {
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a project management specialist that analyzes projects and generates management strategies."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Analyze this project for management:\\nProject: ' + $json.project_name + '\\nClient: ' + $json.client_name + '\\nType: ' + $json.project_type + '\\nScope: ' + $json.project_scope + '\\nBudget: ' + $json.budget + '\\nTimeline: ' + $json.timeline + '\\nTeam: ' + $json.team_members + '\\n\\nGenerate: project management strategy, risk assessment, resource allocation, and success metrics.' }}"
             }
           ]
-        }
+        },
+        "builtInTools": {},
+        "options": {}
       },
       "name": "AI Project Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         680,
         300
@@ -185,25 +193,37 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Projects",
-        "fields": {
-          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
-          "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
-          "Client Name": "={{ $('Process Project Data').item.json.client_name }}",
-          "Project Type": "={{ $('Process Project Data').item.json.project_type }}",
-          "Project Scope": "={{ $('Process Project Data').item.json.project_scope }}",
-          "Budget": "={{ $('Process Project Data').item.json.budget }}",
-          "Timeline": "={{ $('Process Project Data').item.json.timeline }}",
-          "Team Members": "={{ $('Process Project Data').item.json.team_members }}",
-          "AI Analysis": "={{ $json.choices[0].message.content }}",
-          "Status": "Active",
-          "Created At": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Projects",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
+            "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
+            "Client Name": "={{ $('Process Project Data').item.json.client_name }}",
+            "Project Type": "={{ $('Process Project Data').item.json.project_type }}",
+            "Project Scope": "={{ $('Process Project Data').item.json.project_scope }}",
+            "Budget": "={{ $('Process Project Data').item.json.budget }}",
+            "Timeline": "={{ $('Process Project Data').item.json.timeline }}",
+            "Team Members": "={{ $('Process Project Data').item.json.team_members }}",
+            "AI Analysis": "={{ $json.output[0].content[0].text }}",
+            "Status": "Active",
+            "Created At": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Project Data",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         900,
         300
@@ -212,24 +232,59 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
-        "fields": {
-          "Title": "={{ 'Project: ' + $('Process Project Data').item.json.project_name }}",
-          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
-          "Client": "={{ $('Process Project Data').item.json.client_name }}",
-          "Type": "={{ $('Process Project Data').item.json.project_type }}",
-          "Budget": "={{ $('Process Project Data').item.json.budget }}",
-          "Timeline": "={{ $('Process Project Data').item.json.timeline }}",
-          "Team": "={{ $('Process Project Data').item.json.team_members }}",
-          "Priority": "High",
-          "Status": "Active",
-          "Created At": "={{ $now }}"
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "title": "={{ 'Project: ' + $('Process Project Data').item.json.project_name }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Project ID|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.project_id }}"
+            },
+            {
+              "key": "Client|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.client_name }}"
+            },
+            {
+              "key": "Type|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.project_type }}"
+            },
+            {
+              "key": "Budget|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.budget }}"
+            },
+            {
+              "key": "Timeline|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.timeline }}"
+            },
+            {
+              "key": "Team|rich_text",
+              "textContent": "={{ $('Process Project Data').item.json.team_members }}"
+            },
+            {
+              "key": "Priority|rich_text",
+              "textContent": "High"
+            },
+            {
+              "key": "Status|rich_text",
+              "textContent": "Active"
+            },
+            {
+              "key": "Created At|date",
+              "date": "={{ $now }}"
+            }
+          ]
+        },
+        "options": {}
       },
       "name": "Create Project Task",
       "type": "n8n-nodes-base.notion",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         1120,
         300
@@ -238,14 +293,17 @@
     },
     {
       "parameters": {
+        "resource": "message",
         "operation": "send",
-        "toEmail": "={{ $('Process Project Data').item.json.client_name }}",
+        "sendTo": "={{ $('Process Project Data').item.json.client_name }}",
         "subject": "={{ 'Project Started: ' + $('Process Project Data').item.json.project_name }}",
-        "message": "={{ 'Hi,\\n\\nWe\\'re excited to start working on your ' + $('Process Project Data').item.json.project_name + ' project!\\n\\nProject Details:\\n- Project ID: ' + $('Process Project Data').item.json.project_id + '\\n- Project Type: ' + $('Process Project Data').item.json.project_type + '\\n- Timeline: ' + $('Process Project Data').item.json.timeline + '\\n- Team: ' + $('Process Project Data').item.json.team_members + '\\n\\nWe\\'ll keep you updated on progress and will be in touch soon with the first milestone.\\n\\nBest regards,\\nProject Team' }}"
+        "emailType": "text",
+        "message": "={{ 'Hi,\\n\\nWe\\'re excited to start working on your ' + $('Process Project Data').item.json.project_name + ' project!\\n\\nProject Details:\\n- Project ID: ' + $('Process Project Data').item.json.project_id + '\\n- Project Type: ' + $('Process Project Data').item.json.project_type + '\\n- Timeline: ' + $('Process Project Data').item.json.timeline + '\\n- Team: ' + $('Process Project Data').item.json.team_members + '\\n\\nWe\\'ll keep you updated on progress and will be in touch soon with the first milestone.\\n\\nBest regards,\\nProject Team' }}",
+        "options": {}
       },
       "name": "Send Project Start Email",
       "type": "n8n-nodes-base.gmail",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1340,
         300
@@ -254,13 +312,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#project-updates",
-        "text": "={{ '🚀 New Project Started\\nProject: ' + $('Process Project Data').item.json.project_name + '\\nClient: ' + $('Process Project Data').item.json.client_name + '\\nType: ' + $('Process Project Data').item.json.project_type + '\\nBudget: ' + $('Process Project Data').item.json.budget + '\\nTimeline: ' + $('Process Project Data').item.json.timeline + '\\nTeam: ' + $('Process Project Data').item.json.team_members + '\\nProject ID: ' + $('Process Project Data').item.json.project_id }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#project-updates",
+          "mode": "name"
+        },
+        "text": "={{ '🚀 New Project Started\\nProject: ' + $('Process Project Data').item.json.project_name + '\\nClient: ' + $('Process Project Data').item.json.client_name + '\\nType: ' + $('Process Project Data').item.json.project_type + '\\nBudget: ' + $('Process Project Data').item.json.budget + '\\nTimeline: ' + $('Process Project Data').item.json.timeline + '\\nTeam: ' + $('Process Project Data').item.json.team_members + '\\nProject ID: ' + $('Process Project Data').item.json.project_id }}",
+        "otherOptions": {}
       },
       "name": "Notify Project Team",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         1560,
         300
@@ -275,7 +340,7 @@
       },
       "name": "Send Telegram Alert",
       "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1,
+      "typeVersion": 1.2,
       "position": [
         1780,
         300
@@ -285,20 +350,32 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Project Milestones",
-        "fields": {
-          "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
-          "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
-          "Milestone": "Project Initiation",
-          "Status": "Completed",
-          "Completion Date": "={{ $now }}",
-          "Notes": "Project successfully initiated and team notified"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Project Milestones",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Project ID": "={{ $('Process Project Data').item.json.project_id }}",
+            "Project Name": "={{ $('Process Project Data').item.json.project_name }}",
+            "Milestone": "Project Initiation",
+            "Status": "Completed",
+            "Completion Date": "={{ $now }}",
+            "Notes": "Project successfully initiated and team notified"
+          }
+        },
+        "options": {}
       },
       "name": "Log Project Milestone",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2000,
         300

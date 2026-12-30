@@ -315,25 +315,33 @@
     },
     {
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a data synchronization specialist that analyzes sync results and generates insights."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Analyze this data sync process:\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nResolution: ' + $('Resolve Data Conflicts').item.json.conflict_resolution_strategy + '\\nValidation: ' + $json.validation_status + '\\n\\nGenerate: sync insights, performance analysis, and optimization recommendations.' }}"
             }
           ]
-        }
+        },
+        "builtInTools": {},
+        "options": {}
       },
       "name": "AI Sync Analysis",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         1780,
         300
@@ -343,24 +351,36 @@
     {
       "parameters": {
         "operation": "create",
-        "base": "your_base_id",
-        "table": "Data Sync Log",
-        "fields": {
-          "Sync ID": "={{ $('Initialize Sync Process').item.json.sync_id }}",
-          "Sync Type": "={{ $('Initialize Sync Process').item.json.sync_type }}",
-          "Source System": "={{ $('Initialize Sync Process').item.json.source_system }}",
-          "Target Systems": "={{ $('Initialize Sync Process').item.json.target_systems.join(', ') }}",
-          "Conflicts": "={{ $('Resolve Data Conflicts').item.json.conflicts.length }}",
-          "Resolution Strategy": "={{ $('Resolve Data Conflicts').item.json.conflict_resolution_strategy }}",
-          "Validation Status": "={{ $json.validation_status }}",
-          "AI Analysis": "={{ $json.choices[0].message.content }}",
-          "Status": "Completed",
-          "Timestamp": "={{ $now }}"
-        }
+        "base": {
+          "__rl": true,
+          "value": "your_base_id",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "Data Sync Log",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Sync ID": "={{ $('Initialize Sync Process').item.json.sync_id }}",
+            "Sync Type": "={{ $('Initialize Sync Process').item.json.sync_type }}",
+            "Source System": "={{ $('Initialize Sync Process').item.json.source_system }}",
+            "Target Systems": "={{ $('Initialize Sync Process').item.json.target_systems.join(', ') }}",
+            "Conflicts": "={{ $('Resolve Data Conflicts').item.json.conflicts.length }}",
+            "Resolution Strategy": "={{ $('Resolve Data Conflicts').item.json.conflict_resolution_strategy }}",
+            "Validation Status": "={{ $('⚠️ Validate Sync Results (placeholder)').item.json.validation_status }}",
+            "AI Analysis": "={{ $json.output[0].content[0].text }}",
+            "Status": "Completed",
+            "Timestamp": "={{ $now }}"
+          }
+        },
+        "options": {}
       },
       "name": "Store Sync Results",
       "type": "n8n-nodes-base.airtable",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2000,
         300
@@ -369,13 +389,20 @@
     },
     {
       "parameters": {
-        "operation": "postMessage",
-        "channel": "#data-sync-reports",
-        "text": "={{ '🔄 Data Sync Completed\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nStatus: ' + $json.validation_status }}"
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#data-sync-reports",
+          "mode": "name"
+        },
+        "text": "={{ '🔄 Data Sync Completed\\nSync ID: ' + $('Initialize Sync Process').item.json.sync_id + '\\nSource: ' + $('Initialize Sync Process').item.json.source_system + '\\nTargets: ' + $('Initialize Sync Process').item.json.target_systems.join(', ') + '\\nConflicts: ' + $('Resolve Data Conflicts').item.json.conflicts.length + '\\nStatus: ' + $('⚠️ Validate Sync Results (placeholder)').item.json.validation_status }}",
+        "otherOptions": {}
       },
       "name": "Send Sync Report",
       "type": "n8n-nodes-base.slack",
-      "typeVersion": 1,
+      "typeVersion": 2.1,
       "position": [
         2220,
         300

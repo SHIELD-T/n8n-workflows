@@ -48,7 +48,7 @@
         280
       ],
       "parameters": {
-        "content": "## Model LinkedIn Post (finished piece from this pipeline)\n\n\"I spent 3 hours this week rebuilding a client's lead-routing workflow because their old one silently failed for 6 weeks. No alerts, no logs, nothing.\n\nThe fix wasn't clever \u2014 it was one Slack alert node on the failure path. That's it.\n\nIf your automation doesn't tell you when it breaks, it's not automation. It's a liability with extra steps.\"",
+        "content": "## Model LinkedIn Post (finished piece from this pipeline)\n\n\"I broke one of my own practice workflows on purpose this week, to see how I'd find out. I didn't. No alert, no message, nothing.\n\nThe fix was one Slack step on the failure path.\n\nIf you run automations, try it: switch off something they depend on and time how long it takes you to notice.\"\n\nWrite only what really happened to you. Don't invent a client story.",
         "height": 240,
         "width": 480
       }
@@ -149,28 +149,35 @@
     {
       "id": "3df8fa5f-a93e-4c7b-8d35-4d6b9b2219b3",
       "name": "Draft Content Piece",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         800,
         -80
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are a ghostwriter for an automation agency. Write a first-pass draft in the requested format, grounded in the given real topic (a client question or objection) \u2014 no generic industry-trend filler, be specific and concrete."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Format: ' + $json.format + '\\nTopic: ' + $json.topic }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.6,
           "maxTokens": 700
@@ -216,7 +223,7 @@
             {
               "id": "8ba4c38f-82f6-482a-ac81-4951467a92b6",
               "name": "draft_text",
-              "value": "={{ $json.message.content }}",
+              "value": "={{ $json.output[0].content[0].text }}",
               "type": "string"
             },
             {
@@ -275,11 +282,14 @@
         -80
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#content-review",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#content-review",
+          "mode": "name"
+        },
         "text": "={{ 'New draft ready for review \u2014 ' + $('Mark Drafted').item.json.format + ': ' + $('Mark Drafted').item.json.topic + '\\n\\n' + $('Mark Drafted').item.json.draft_text }}",
         "otherOptions": {}
       }

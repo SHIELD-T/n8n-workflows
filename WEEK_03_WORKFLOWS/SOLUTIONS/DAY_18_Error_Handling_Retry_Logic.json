@@ -1,6 +1,6 @@
 {
   "name": "Day 18 Solution: Error Handling and Retry Logic",
-  "description": "HTTP Request with retry + Continue On Fail, followed by an IF check on $json.error routing to distinct success/failure Set nodes.",
+  "description": "HTTP Request with retry + On Error: Continue, followed by an IF check on $json.error routing to distinct success/failure Set nodes.",
   "tags": [
     "week-03",
     "day-18",
@@ -18,7 +18,7 @@
         -320
       ],
       "parameters": {
-        "content": "## Day 18 Solution: Error Handling and Retry Logic\n\nManual -> Set (config with an unreachable URL) -> HTTP Request (retry x3, Continue On Fail) -> IF checks $json.error -> failure Set node vs success Set node. Swap the URL in 'Set API Configuration' to jsonplaceholder to exercise the success path. Credentials needed: None — jsonplaceholder.typicode.com is free/no-auth for the success-path test.\n\nSee DAILY_TASKS/DAY_18_Error_Handling_Retry_Logic.md.",
+        "content": "## Day 18 Solution: Error Handling and Retry Logic\n\nManual -> Set (config with an unreachable URL) -> HTTP Request (retry x3, On Error: Continue) -> IF checks $json.error -> failure Set node vs success Set node. Swap the URL in 'Set API Configuration' to jsonplaceholder to exercise the success path. Credentials needed: None — jsonplaceholder.typicode.com is free/no-auth for the success-path test.\n\nSee DAILY_TASKS/DAY_18_Error_Handling_Retry_Logic.md.",
         "height": 300,
         "width": 500
       }
@@ -103,12 +103,12 @@
         "url": "={{ $json.api_url }}",
         "options": {
           "timeout": 10000
-        },
-        "onError": "continueRegularOutput"
+        }
       },
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 2000
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "id": "if1",
@@ -160,7 +160,7 @@
             {
               "id": "set2-1",
               "name": "error_notification",
-              "value": "={{ 'API request failed after ' + $('Set API Configuration').item.json.max_retries + ' retries: ' + ($json.error ? $json.error.message : 'unknown error') }}",
+              "value": "={{ 'API request failed after ' + $('Set API Configuration').item.json.max_retries + ' tries: ' + ($json.error.message || $json.error) }}",
               "type": "string"
             }
           ]

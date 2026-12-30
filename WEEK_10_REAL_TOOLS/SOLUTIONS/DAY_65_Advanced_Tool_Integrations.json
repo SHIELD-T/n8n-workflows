@@ -18,8 +18,8 @@
         -260
       ],
       "parameters": {
-        "content": "## Day 65 Solution: Advanced Tool Integrations\n\nChains 3 real, free, keyless public APIs so each call depends on the previous one's output, then scores overall integration health and branches on it.\n\n**Credentials needed:** Slack (from Week 9). No API keys needed for the 3 chained services below.\n\nSee `DAILY_TASKS/DAY_65_Advanced_Tool_Integrations.md` for the full lesson.",
-        "height": 200,
+        "content": "## Day 65 Solution: Advanced Tool Integrations\n\nChains 3 real, free, keyless public APIs so each call depends on the previous one's output, then scores overall integration health and branches on it.\n\n**Credentials needed:** Slack (from Week 9). No API keys needed for the 3 chained services below.\n\nSee `DAILY_TASKS/DAY_65_Advanced_Tool_Integrations.md` for the full lesson.\n\nEach failed service takes 20 off the score, so one failure gives 80. The healthy line is 90, which means a single failure sends the alert. Each call has On Error set to Continue so the score is still worked out when one fails.\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one.",
+        "height": 280,
         "width": 340
       }
     },
@@ -73,7 +73,8 @@
             }
           }
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "svcB",
@@ -86,7 +87,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://api.exchangerate.host/latest",
+        "url": "https://api.frankfurter.dev/v1/latest",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
@@ -96,7 +97,7 @@
             },
             {
               "name": "temp_check",
-              "value": "={{ $('Service A - Weather').item.json.current_weather.temperature }}"
+              "value": "={{ $('Service A - Weather').item.json.current_weather?.temperature }}"
             }
           ]
         },
@@ -107,7 +108,8 @@
             }
           }
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "svcC",
@@ -120,7 +122,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://api.quotable.io/random",
+        "url": "https://dummyjson.com/quotes/random",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
@@ -137,7 +139,8 @@
             }
           }
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "score1",
@@ -154,7 +157,7 @@
             {
               "id": "score1-1",
               "name": "health_score",
-              "value": "={{ 100 - ($('Service A - Weather').item.json.current_weather ? 0 : 20) - ($('Service B - Exchange Rate').item.json.rates ? 0 : 20) - ($('Service C - Quote').item.json.content ? 0 : 20) }}",
+              "value": "={{ 100 - ($('Service A - Weather').item.json.current_weather ? 0 : 20) - ($('Service B - Exchange Rate').item.json.rates ? 0 : 20) - ($('Service C - Quote').item.json.quote ? 0 : 20) }}",
               "type": "number"
             },
             {
@@ -172,7 +175,7 @@
             {
               "id": "score1-4",
               "name": "quote",
-              "value": "={{ $('Service C - Quote').item.json.content }}",
+              "value": "={{ $('Service C - Quote').item.json.quote }}",
               "type": "string"
             }
           ]
@@ -199,7 +202,7 @@
             {
               "id": "if1-1",
               "leftValue": "={{ $json.health_score }}",
-              "rightValue": 70,
+              "rightValue": 90,
               "operator": {
                 "type": "number",
                 "operation": "gte"
@@ -225,8 +228,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#integration-status",
-        "text": "={{ '✅ Integration chain healthy. Score: ' + $json.health_score + '. Weather: ' + $json.weather_temp + '°C, USD/EUR: ' + $json.usd_to_eur }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#integration-status",
+          "mode": "name"
+        },
+        "text": "={{ '✅ Integration chain healthy. Score: ' + $json.health_score + '. Weather: ' + $json.weather_temp + '°C, USD/EUR: ' + $json.usd_to_eur }}",
+        "otherOptions": {}
       }
     },
     {
@@ -241,8 +250,27 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#integration-status",
-        "text": "={{ '🚨 Integration chain degraded. Score: ' + $json.health_score + '. One or more of Service A/B/C failed.' }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#integration-status",
+          "mode": "name"
+        },
+        "text": "={{ '🚨 Integration chain degraded. Score: ' + $json.health_score + '. One or more of Service A/B/C failed.' }}",
+        "otherOptions": {}
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        280
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -314,6 +342,17 @@
         [
           {
             "node": "Slack Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Service A - Weather",
             "type": "main",
             "index": 0
           }

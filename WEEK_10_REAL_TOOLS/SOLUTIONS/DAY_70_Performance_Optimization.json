@@ -18,8 +18,8 @@
         -300
       ],
       "parameters": {
-        "content": "## Day 70 Solution: Performance Optimization\n\nTop chain: caching pattern — checks a stored timestamp before deciding whether to re-call a slow API. Bottom chain: Split In Batches for per-item processing instead of one call per item.\n\n**Credentials needed:** Airtable (Week 9, for the cache record and comparison table).\n\nSee `DAILY_TASKS/DAY_70_Performance_Optimization.md`.",
-        "height": 200,
+        "content": "## Day 70 Solution: Performance Optimization\n\nTop chain: caching pattern — checks a stored timestamp before deciding whether to re-call a slow API. Bottom chain: Split In Batches for per-item processing instead of one call per item.\n\n**Credentials needed:** Airtable (Week 9, for the cache record and comparison table).\n\nSee `DAILY_TASKS/DAY_70_Performance_Optimization.md`.\n\nThe `Cache` table needs `Name`, `Value` (long text) and `Cached At` (date with time). The first run finds no record and creates it.\n\n25 practice items go out as 3 calls instead of 25. The two timings are examples: type in the ones you measured.",
+        "height": 280,
         "width": 360
       }
     },
@@ -46,12 +46,21 @@
       "parameters": {
         "operation": "search",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Cache"
-        }
-      }
+          "__rl": true,
+          "value": "Cache",
+          "mode": "id"
+        },
+        "filterByFormula": "={Name} = 'usd_rates'",
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
+      },
+      "alwaysOutputData": true
     },
     {
       "id": "cacheFresh",
@@ -71,12 +80,13 @@
           },
           "conditions": [
             {
-              "id": "cacheFresh-1",
-              "leftValue": "={{ $json.cached_at }}",
-              "rightValue": "={{ $now.minus(10, 'minutes') }}",
+              "id": "cache-fresh-1",
+              "leftValue": "={{ !!$json['Cached At'] && new Date($json['Cached At']).getTime() > $now.minus(10, 'minutes').toMillis() }}",
+              "rightValue": "",
               "operator": {
-                "type": "dateTime",
-                "operation": "after"
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
               }
             }
           ],
@@ -100,10 +110,16 @@
         "assignments": {
           "assignments": [
             {
-              "id": "useCache-1",
+              "id": "use-cached-value-1",
               "name": "source",
               "value": "cache",
               "type": "string"
+            },
+            {
+              "id": "use-cached-value-2",
+              "name": "rates",
+              "value": "={{ JSON.parse($json.Value) }}",
+              "type": "object"
             }
           ]
         }
@@ -120,7 +136,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://api.exchangerate.host/latest",
+        "url": "https://api.frankfurter.dev/v1/latest?base=USD",
         "options": {
           "response": {
             "response": {
@@ -140,13 +156,29 @@
         180
       ],
       "parameters": {
-        "operation": "update",
+        "operation": "upsert",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Cache"
-        }
+          "__rl": true,
+          "value": "Cache",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "usd_rates",
+            "Value": "={{ JSON.stringify($json.rates) }}",
+            "Cached At": "={{ $now.toISO() }}"
+          },
+          "matchingColumns": [
+            "Name"
+          ]
+        },
+        "options": {}
       }
     },
     {
@@ -166,11 +198,12 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        500,
+        750,
         380
       ],
       "parameters": {
-        "batchSize": 10
+        "batchSize": 10,
+        "options": {}
       }
     },
     {
@@ -179,15 +212,15 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        750,
-        380
+        1250,
+        480
       ],
       "parameters": {
         "method": "POST",
         "url": "https://httpbin.org/post",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { items: $items().map(i => i.json) } }}"
+        "jsonBody": "={{ { items: $json.items } }}"
       }
     },
     {
@@ -196,38 +229,21 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1000,
-        380
+        1250,
+        340
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "comparison-1",
-              "name": "workflow_name",
-              "value": "Day 66 Weather/News Integration",
-              "type": "string"
-            },
-            {
-              "id": "comparison-2",
-              "name": "baseline_ms",
-              "value": 4200,
-              "type": "number"
-            },
-            {
-              "id": "comparison-3",
-              "name": "optimized_ms",
-              "value": 1800,
-              "type": "number"
-            },
-            {
-              "id": "comparison-4",
+              "id": "before-after-comparison-1",
               "name": "improvement_pct",
-              "value": "={{ Math.round((1 - 1800/4200) * 100) }}",
+              "value": "={{ Math.round((1 - $json.optimized_ms / $json.baseline_ms) * 100) }}",
               "type": "number"
             }
           ]
-        }
+        },
+        "includeOtherFields": true
       }
     },
     {
@@ -236,18 +252,94 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        1250,
-        380
+        1500,
+        340
       ],
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Performance Log"
+          "__rl": true,
+          "value": "Performance Log",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Workflow": "={{ $json.workflow_name }}",
+            "Before (ms)": "={{ $json.baseline_ms }}",
+            "After (ms)": "={{ $json.optimized_ms }}",
+            "Improvement %": "={{ $json.improvement_pct }}"
+          }
         }
       }
+    },
+    {
+      "id": "make-25-practice-items",
+      "name": "Make 25 Practice Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        380
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return Array.from({ length: 25 }, (_, i) => ({ json: { id: i + 1, name: 'Item ' + (i + 1) } }));"
+      }
+    },
+    {
+      "id": "bundle-batch-into-one-item",
+      "name": "Bundle Batch into One Item",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1000,
+        480
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// 10 items in, 1 item out, so the next step makes one call for the whole batch\nreturn [{ json: { items: $input.all().map(i => i.json) } }];"
+      }
+    },
+    {
+      "id": "my-timings-replace",
+      "name": "My Timings (replace)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1000,
+        340
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "my-timings-replace-1",
+              "name": "workflow_name",
+              "value": "EXAMPLE - replace with your workflow",
+              "type": "string"
+            },
+            {
+              "id": "my-timings-replace-2",
+              "name": "baseline_ms",
+              "value": 4200,
+              "type": "number"
+            },
+            {
+              "id": "my-timings-replace-3",
+              "name": "optimized_ms",
+              "value": 1800,
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "executeOnce": true
     }
   ],
   "connections": {
@@ -306,7 +398,7 @@
       "main": [
         [
           {
-            "node": "Split In Batches (10 at a time)",
+            "node": "Make 25 Practice Items",
             "type": "main",
             "index": 0
           }
@@ -317,14 +409,14 @@
       "main": [
         [
           {
-            "node": "Before/After Comparison",
+            "node": "My Timings (replace)",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Bulk API Call per Batch",
+            "node": "Bundle Batch into One Item",
             "type": "main",
             "index": 0
           }
@@ -347,6 +439,39 @@
         [
           {
             "node": "Log Comparison to Airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make 25 Practice Items": {
+      "main": [
+        [
+          {
+            "node": "Split In Batches (10 at a time)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bundle Batch into One Item": {
+      "main": [
+        [
+          {
+            "node": "Bulk API Call per Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "My Timings (replace)": {
+      "main": [
+        [
+          {
+            "node": "Before/After Comparison",
             "type": "main",
             "index": 0
           }

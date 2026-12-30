@@ -11,7 +11,7 @@ No new video today — this is a consolidation day for everything from Days 71-7
 
 ## 🛠️ Build It: Step-by-Step
 1. Open whatever you produced on Days 71-77 (niche research, service packages, portfolio draft, outreach messages, proposal/contract templates) and lay it all in one folder or doc.
-2. Cut it down to a single one-page "Client Acquisition Kit": your chosen niche, the specific pain point you solve, your 3-tier pricing (from Day 72), one portfolio piece with a real or realistic before/after number, and your outreach message template.
+2. Cut it down to a single one-page "Client Acquisition Kit": your chosen niche, the specific pain point you solve, your 3-tier pricing (from Day 73), one portfolio piece with a real or realistic before/after number, and your outreach message template.
 3. Reference `WEEK_11_CLIENT_ACQUISITION/EXAMPLES/client_acquisition_automation_system.json` for a working n8n automation you can point to as proof you can actually build what you're pitching — import it and confirm it still runs.
 4. Send your outreach message to 3 real contacts (a former colleague, someone in your target niche, a warm connection) — not a hypothetical "I would send this to..." Real send, even if it's low-stakes.
 5. Log every reply (or non-reply after 48 hours) in a simple tracker: contact, date sent, response, next action.

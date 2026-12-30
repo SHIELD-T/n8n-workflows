@@ -29,7 +29,7 @@ Whichever form tool you use (Tally/Typeform/Google Forms) — free tier is enoug
 
 ## 🐛 Common Pitfalls
 - **Scope so vague it can't be quoted** — "automation setup" isn't a product; a buyer needs to know exactly which integrations and how many workflows are included before they'll pay a fixed price.
-- **Underpricing based on your first, fastest delivery** — the first time you build something is usually faster than average due to familiarity; price around a realistic repeat-delivery time, not your best case.
+- **Guessing the price from one delivery** — the first time you build something is usually the slowest, because you're working everything out. Time the second or third delivery and price from that, with some room for surprises.
 - **No excluded-scope list** — without stating what's NOT included, every client will ask for "just one more thing" for free; write the boundary down now.
 
 ## 🏭 Industry Track Application

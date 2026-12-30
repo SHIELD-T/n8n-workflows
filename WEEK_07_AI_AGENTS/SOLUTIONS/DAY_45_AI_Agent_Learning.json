@@ -123,7 +123,7 @@
         300
       ],
       "parameters": {
-        "operation": "list",
+        "operation": "search",
         "base": {
           "__rl": true,
           "value": "your_base_id",
@@ -137,7 +137,8 @@
         "returnAll": false,
         "limit": 5,
         "options": {}
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "id": "sticky-learning-services",
@@ -216,28 +217,35 @@
     {
       "id": "adaptive-behavior-update",
       "name": "Adaptive Behavior Update",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         1440,
-        300
+        500
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are an AI learning system that analyzes real performance history and generates one concrete, actionable adaptive behavior update for the next run. Do not give generic advice like 'keep improving' — name a specific change."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Training data: ' + $('Process Learning Data').item.json.training_data + '\\n\\nCurrent metrics: ' + JSON.stringify($('Process Learning Data').item.json.performance_metrics) + '\\n\\nHistorical runs used for comparison: ' + $json.history_count + '\\n\\nAverage historical accuracy: ' + $json.avg_historical_accuracy + '\\n\\nComputed improvement delta: ' + $json.learning_improvement + ' (' + $json.trend_direction + ')\\n\\nPropose one specific, testable behavior change for the next run and justify it using these real numbers.' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 500
@@ -259,7 +267,7 @@
             {
               "id": "generate-learning-report-1",
               "name": "learning_report",
-              "value": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"learning_type\": $('Initialize Learning System').item.json.learning_type, \"start_time\": $('Initialize Learning System').item.json.start_time, \"training_data\": $('Process Learning Data').item.json.training_data, \"performance_metrics\": $('Process Learning Data').item.json.performance_metrics, \"learning_objectives\": $('Process Learning Data').item.json.learning_objectives, \"history_count\": $('Compute Improvement').item.json.history_count, \"avg_historical_accuracy\": $('Compute Improvement').item.json.avg_historical_accuracy, \"learning_improvement\": $('Compute Improvement').item.json.learning_improvement, \"trend_direction\": $('Compute Improvement').item.json.trend_direction, \"adaptive_updates\": $json.message.content, \"processing_time\": $now.diffTo($('Initialize Learning System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"learning_type\": $('Initialize Learning System').item.json.learning_type, \"start_time\": $('Initialize Learning System').item.json.start_time, \"training_data\": $('Process Learning Data').item.json.training_data, \"performance_metrics\": $('Process Learning Data').item.json.performance_metrics, \"learning_objectives\": $('Process Learning Data').item.json.learning_objectives, \"history_count\": $('Compute Improvement').item.json.history_count, \"avg_historical_accuracy\": $('Compute Improvement').item.json.avg_historical_accuracy, \"learning_improvement\": $('Compute Improvement').item.json.learning_improvement, \"trend_direction\": $('Compute Improvement').item.json.trend_direction, \"adaptive_updates\": $json.output[0].content[0].text, \"processing_time\": $now.diffTo($('Initialize Learning System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -329,8 +337,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        600
+        1200,
+        740
       ],
       "parameters": {
         "assignments": {
@@ -338,13 +346,13 @@
             {
               "id": "handle-learning-error-1",
               "name": "learning_error",
-              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"learning_failed\", \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"message\": \"AI agent learning failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-learning-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"message\": \"AI agent learning workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -371,11 +379,6 @@
             "node": "Process Learning Data",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Learning Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -396,6 +399,13 @@
         [
           {
             "node": "Consolidate Learning History",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Learning Error",
             "type": "main",
             "index": 0
           }

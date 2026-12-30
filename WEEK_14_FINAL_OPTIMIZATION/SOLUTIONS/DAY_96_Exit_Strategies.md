@@ -7,8 +7,8 @@
 ### Valuation Snapshot
 
 - **Current MRR:** (fill in your real number, e.g. $2,400/mo)
-- **Valuation method:** 3-5x annual recurring revenue is typical for small automation agencies at this scale (alternatively 1-3x annual revenue, or 3-5x annual profit).
-- **Estimated valuation range:** e.g. $2,400 MRR × 12 = $28,800 ARR → $86,400-$144,000 range at 3-5x ARR.
+- **Valuation method:** the lesson's two rules of thumb for a small service business: 1-3x annual revenue, or 3-5x annual profit.
+- **Estimated valuation range:** e.g. $2,400 a month × 12 = $28,800 a year → $28,800-$86,400 at 1-3x revenue. With a 50% profit margin, profit is $14,400 → $43,200-$72,000 at 3-5x profit. Real buyers may offer less, so treat this as a range to discuss.
 - **Biggest valuation risk:** Client concentration — over 50% of MRR from one client.
 - **One action to increase valuation:** Document and templatize the top 3 client workflows so they're not dependent on undocumented tribal knowledge.
 

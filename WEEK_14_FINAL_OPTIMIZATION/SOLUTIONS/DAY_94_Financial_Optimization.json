@@ -18,8 +18,8 @@
         -560
       ],
       "parameters": {
-        "content": "## Day 94 Solution: Financial Optimization\n\nTwo real automated checks, both off one weekly Schedule Trigger:\n\n**1) Overdue invoices** \u2014 Google Sheets read of the invoice tracker -> Code node flags any unpaid invoice older than the 15-day payment terms -> Slack alerts only if the flag actually trips (an empty result sends nothing, which is correct).\n\n**2) Scope-creep detector** \u2014 Google Sheets read of the time-tracking sheet -> Code node flags any client where actual hours exceed billed hours by more than 20% -> Slack alerts.\n\nA separate Manual Trigger branch computes the real gross-margin snapshot from revenue/cost inputs with the math shown in the expression itself, not a hardcoded percentage.\n\n**Credentials needed to run this for real:** Google Sheets (or Airtable) for both tracking sheets; Slack API for alerts.\n\n**Matches:** `DAILY_TASKS/DAY_94_Financial_Optimization.md`",
-        "height": 380,
+        "content": "## Day 94 Solution: Financial Optimization\n\nTwo real automated checks, both off one weekly Schedule Trigger:\n\n**1) Overdue invoices** \u2014 Google Sheets read of the invoice tracker -> Code node flags any unpaid invoice older than the 15-day payment terms -> Slack alerts only if the flag actually trips (an empty result sends nothing, which is correct).\n\n**2) Scope-creep detector** \u2014 Google Sheets read of the time-tracking sheet -> Code node flags any client where actual hours exceed billed hours by more than 20% -> Slack alerts.\n\nA separate Manual Trigger branch computes the real gross-margin snapshot from revenue/cost inputs with the math shown in the expression itself, not a hardcoded percentage.\n\n**Credentials needed to run this for real:** Google Sheets (or Airtable) for both tracking sheets; Slack API for alerts.\n\n**Matches:** `DAILY_TASKS/DAY_94_Financial_Optimization.md`\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one. It runs the snapshot branch.",
+        "height": 460,
         "width": 520
       }
     },
@@ -33,7 +33,7 @@
         -140
       ],
       "parameters": {
-        "content": "## Financial Health Snapshot (5 lines)\n\n1. Monthly revenue: $6,400 (2 retainer clients + 1 AaaS Professional tier).\n2. Monthly cost: $2,850 (my time at $75/hr x ~30hrs + $300 tool subscriptions).\n3. Gross margin: see `Compute Financial Health Snapshot` node output \u2014 computed, not quoted from memory.\n4. Cost I could realistically cut: the $89/mo duplicate AI-writing tool now that the Day 90 OpenAI drafting pipeline replaces it.\n5. Pricing change that moves margin most: moving the remaining Basic-tier client to Professional (Day 83 tiers) \u2014 same workload, higher price, ~$400/mo margin gain.",
+        "content": "## Financial Health Snapshot (5 lines)\n\n*Made-up practice numbers, not real results. Put your own into `My Numbers (replace)`.*\n\n1. Monthly revenue: $6,400 (2 retainer clients + 1 AaaS Professional tier).\n2. Monthly cost: $2,550 (my time at $75/hr x ~30hrs + $300 tool subscriptions).\n3. Gross margin: see `Compute Financial Health Snapshot` node output \u2014 computed, not quoted from memory.\n4. Cost I could realistically cut: the $89/mo duplicate AI-writing tool now that the Day 90 OpenAI drafting pipeline replaces it.\n5. Pricing change that moves margin most: moving the remaining Basic-tier client to Professional (Day 83 tiers) \u2014 same workload, higher price, ~$400/mo margin gain.",
         "height": 260,
         "width": 480
       }
@@ -106,11 +106,14 @@
         140
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#billing-alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#billing-alerts",
+          "mode": "name"
+        },
         "text": "={{ 'OVERDUE INVOICE: ' + $json.client + ' \u2014 $' + $json.amount + ' \u2014 ' + $json.days_overdue + ' days past the 15-day payment terms (invoiced ' + $json.invoice_date + ').' }}",
         "otherOptions": {}
       }
@@ -163,11 +166,14 @@
         420
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#billing-alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#billing-alerts",
+          "mode": "name"
+        },
         "text": "={{ 'SCOPE CREEP: ' + $json.client + ' \u2014 billed ' + $json.hours_billed + 'h, actual ' + $json.hours_actual + 'h (' + $json.overage_pct + '% over). Re-scope or re-bill.' }}",
         "otherOptions": {}
       }
@@ -189,46 +195,22 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        80,
+        320,
         660
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "34e7bb5b-a8fc-498f-99a2-7b6e20e2a5a1",
-              "name": "monthly_revenue",
-              "value": 6400,
-              "type": "number"
-            },
-            {
-              "id": "abfa6209-3d93-442c-a1b2-3fedf7301e4b",
-              "name": "monthly_hours_worked",
-              "value": 30,
-              "type": "number"
-            },
-            {
-              "id": "d577da17-4fbf-4b9a-ad25-67d963f77010",
-              "name": "hourly_rate",
-              "value": 75,
-              "type": "number"
-            },
-            {
-              "id": "21178ea7-20c3-4a9e-a920-7a77aca9499c",
-              "name": "tool_subscription_cost",
-              "value": 300,
-              "type": "number"
-            },
-            {
               "id": "9861392d-fde7-4477-8d6a-3c8943c8cf7e",
               "name": "monthly_cost",
-              "value": "={{ ($json.monthly_hours_worked ?? 30) * ($json.hourly_rate ?? 75) + ($json.tool_subscription_cost ?? 300) }}",
+              "value": "={{ $json.monthly_hours_worked * $json.hourly_rate + $json.tool_subscription_cost }}",
               "type": "number"
             },
             {
               "id": "d4515b60-d62b-427b-96a1-164ce3088458",
               "name": "gross_margin_pct",
-              "value": "={{ Math.round(((6400 - (30 * 75 + 300)) / 6400) * 1000) / 10 }}",
+              "value": "={{ Math.round(($json.monthly_revenue - ($json.monthly_hours_worked * $json.hourly_rate + $json.tool_subscription_cost)) / $json.monthly_revenue * 1000) / 10 }}",
               "type": "number"
             },
             {
@@ -245,7 +227,61 @@
             }
           ]
         },
-        "options": {}
+        "options": {},
+        "includeOtherFields": true
+      }
+    },
+    {
+      "id": "my-numbers-replace",
+      "name": "My Numbers (replace)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        80,
+        660
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "my-numbers-replace-1",
+              "name": "monthly_revenue",
+              "value": 6400,
+              "type": "number"
+            },
+            {
+              "id": "my-numbers-replace-2",
+              "name": "monthly_hours_worked",
+              "value": 30,
+              "type": "number"
+            },
+            {
+              "id": "my-numbers-replace-3",
+              "name": "hourly_rate",
+              "value": 75,
+              "type": "number"
+            },
+            {
+              "id": "my-numbers-replace-4",
+              "name": "tool_subscription_cost",
+              "value": 300,
+              "type": "number"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -160,
+        840
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -314,7 +350,29 @@
       "main": [
         [
           {
+            "node": "My Numbers (replace)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "My Numbers (replace)": {
+      "main": [
+        [
+          {
             "node": "Compute Financial Health Snapshot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "My Numbers (replace)",
             "type": "main",
             "index": 0
           }

@@ -4,11 +4,11 @@
 
 ## Model Answer
 
-**Target market:** Healthcare automation (patient intake, appointment reminders, claims processing)
-**Market size:** ~$2.5B globally, 15% annual growth — but sized down to a realistic reachable segment: local/regional healthcare clinics, not the global figure.
-**Entry strategy:** Partner with 2-3 mid-size healthcare IT consultancies rather than selling direct — they already have HIPAA-compliant client relationships.
-**Key risk:** HIPAA compliance for any patient data touched by a workflow — n8n self-hosted with a BAA-covered host is a prerequisite, not an afterthought.
-**First move:** One pilot workflow (appointment-reminder automation) with one existing healthcare contact, priced at cost to get a case study.
+**Target market:** Home services (missed-call text-back, booking reminders, review requests)
+**Market size:** counted, not quoted: search Google Maps for HVAC, plumbing and electrical firms in your area and write down how many you could actually contact this quarter.
+**Entry strategy:** Sell direct to owners first, then add one referral partner who already serves them (Day 87).
+**Key risk:** customer phone numbers and texting rules. Get consent before texting and honour every opt-out.
+**First move:** One pilot workflow (missed-call text-back) with one existing home-services contact, priced at cost to get a case study.
 
 ### Vertical Scoring (1-5 scale)
 

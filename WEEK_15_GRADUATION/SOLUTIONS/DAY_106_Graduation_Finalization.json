@@ -19,8 +19,8 @@
         -280
       ],
       "parameters": {
-        "content": "## Day 106 Solution: GRADUATION DAY\n\nThe final workflow of the course. Chains the Week 5, 8, 13, and 14 capstone solutions and produces a completion record.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_106_Graduation_Finalization.md`.",
-        "height": 180,
+        "content": "## Day 106 Solution: GRADUATION DAY\n\nThe final workflow of the course. Chains the Week 5, 8, 13, and 14 capstone solutions and produces a completion record.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_106_Graduation_Finalization.md`.\n\n**After importing:** open each Execute Workflow step and choose the workflow from the dropdown. The IDs in this file are placeholders. Every workflow you call needs a 'When Executed by Another Workflow' trigger, and if you run this from a published trigger, publish the called ones too.\n\nThe Week 8 capstone makes a small number of paid AI calls each time it runs.",
+        "height": 260,
         "width": 380
       }
     },
@@ -41,16 +41,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        600,
-        60
+        840,
+        -30
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_35_ID",
           "mode": "list",
           "cachedResultName": "Day 35 Solution"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "callWeek8",
@@ -58,16 +60,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        600,
-        160
+        840,
+        130
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_57_ID",
           "mode": "list",
           "cachedResultName": "Day 57 Solution"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "callWeek13",
@@ -75,16 +79,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        600,
-        260
+        840,
+        290
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_92_ID",
           "mode": "list",
           "cachedResultName": "Day 92 Solution: Next Quarter Plan"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "callWeek14",
@@ -92,16 +98,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        600,
-        360
+        840,
+        450
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_99_ID",
           "mode": "list",
           "cachedResultName": "Day 99 Solution: Business Snapshot and Handoff Note"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "certificate",
@@ -109,7 +117,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        900,
+        1320,
         210
       ],
       "parameters": {
@@ -134,6 +142,12 @@
               "type": "number"
             },
             {
+              "id": "certificate-5",
+              "name": "capstone_runs",
+              "value": "={{ { 'Week 5': !$('Call Week 5 Capstone').first().json.error ? 'ok' : 'failed', 'Week 8': !$('Call Week 8 Capstone').first().json.error ? 'ok' : 'failed', 'Week 13': !$('Call Week 13 Capstone').first().json.error ? 'ok' : 'failed', 'Week 14': !$('Call Week 14 Capstone').first().json.error ? 'ok' : 'failed' } }}",
+              "type": "object"
+            },
+            {
               "id": "certificate-4",
               "name": "graduated_at",
               "value": "={{ $now.toISO() }}",
@@ -141,11 +155,103 @@
             }
           ]
         }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "practice-data",
+      "name": "Practice Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        600,
+        210
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "practice-data-1",
+              "name": "body",
+              "value": "={{ { items: [{ text: 'Graduation day check' }] } }}",
+              "type": "object"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wait-for-all-branches",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1080,
+        210
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
       }
     }
   ],
   "connections": {
     "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Practice Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Week 5 Capstone": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Week 8 Capstone": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Call Week 13 Capstone": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Call Week 14 Capstone": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "Practice Data": {
       "main": [
         [
           {
@@ -171,40 +277,7 @@
         ]
       ]
     },
-    "Call Week 5 Capstone": {
-      "main": [
-        [
-          {
-            "node": "Generate Completion Record",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Call Week 8 Capstone": {
-      "main": [
-        [
-          {
-            "node": "Generate Completion Record",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Call Week 13 Capstone": {
-      "main": [
-        [
-          {
-            "node": "Generate Completion Record",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Call Week 14 Capstone": {
+    "Wait for All Branches": {
       "main": [
         [
           {

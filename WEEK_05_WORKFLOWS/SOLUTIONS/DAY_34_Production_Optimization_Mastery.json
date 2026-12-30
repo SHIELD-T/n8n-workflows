@@ -18,8 +18,8 @@
         -340
       ],
       "parameters": {
-        "content": "## Day 34 Solution: Production Optimization Mastery\n\nWebhook -> Code (weighted 0-100 optimization score, guarded against divide-by-zero) -> IF score<80 -> 4 real Set-node fixes (trim/dedupe/round/flag) -> both branches converge on Generate Optimization Report. Test with a bad-metrics and a good-metrics payload to see the 4 nodes execute vs skip. Credentials needed: None.\n\nSee DAILY_TASKS/DAY_34_Production_Optimization_Mastery.md.",
-        "height": 320,
+        "content": "## Day 34 Solution: Production Optimization Mastery\n\nWebhook -> Code (weighted 0-100 optimization score, guarded against divide-by-zero) -> IF score<80 -> 4 real Set-node fixes (trim/dedupe/round/flag) -> both branches converge on Generate Optimization Report. Test with a bad-metrics and a good-metrics payload to see the 4 nodes execute vs skip. Credentials needed: None.\n\nSee DAILY_TASKS/DAY_34_Production_Optimization_Mastery.md.\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one. It expects the same data the webhook gets, inside a `body` field.",
+        "height": 400,
         "width": 540
       }
     },
@@ -200,6 +200,19 @@
           ]
         }
       }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        380
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
     }
   ],
   "connections": {
@@ -281,6 +294,17 @@
         [
           {
             "node": "Generate Optimization Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Compute Optimization Score",
             "type": "main",
             "index": 0
           }

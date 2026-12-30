@@ -18,8 +18,8 @@
         -300
       ],
       "parameters": {
-        "content": "## Day 69 Solution: Error Handling for Integrations\n\nPrimary API call has retry enabled (see the node's Settings tab: Retry On Fail = true, Max Tries = 3). If it still fails, a fallback API is called. Every failure is logged; Slack is only alerted on fallback or total failure.\n\n**Credentials needed:** Slack, Airtable (Week 9). Primary/fallback APIs here are real and keyless.\n\nSee `DAILY_TASKS/DAY_69_Error_Handling_Integrations.md`.",
-        "height": 220,
+        "content": "## Day 69 Solution: Error Handling for Integrations\n\nPrimary API call has retry enabled (see the node's Settings tab: Retry On Fail = true, Max Tries = 3). If it still fails, a fallback API is called. Every failure is logged; Slack is only alerted on fallback or total failure.\n\n**Credentials needed:** Slack, Airtable (Week 9). Primary/fallback APIs here are real and keyless.\n\nSee `DAILY_TASKS/DAY_69_Error_Handling_Integrations.md`.\n\nBoth API calls have On Error set to Continue. Without it, the first failed call would stop the workflow and the fallback would never run.",
+        "height": 300,
         "width": 360
       }
     },
@@ -73,7 +73,8 @@
       },
       "retryOnFail": true,
       "maxTries": 3,
-      "waitBetweenTries": 2000
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "id": "statusCheck",
@@ -159,7 +160,8 @@
             }
           }
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "logError",
@@ -167,18 +169,33 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        1500,
+        1750,
         320
       ],
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Error Log"
+          "__rl": true,
+          "value": "Error Log",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Service": "={{ $json.service }}",
+            "Error": "={{ $json.error_message }}",
+            "Tries": "={{ $json.tries }}",
+            "Fallback Worked": "={{ $json.fallback_worked }}",
+            "Logged At": "={{ $now.toISO() }}"
+          }
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "slackFallbackAlert",
@@ -186,14 +203,20 @@
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.1,
       "position": [
-        1750,
+        2000,
         320
       ],
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#api-errors",
-        "text": "={{ '⚠️ Primary API failed after retries. Fallback API was used instead.' }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#api-errors",
+          "mode": "name"
+        },
+        "text": "={{ $('Describe Failure').item.json.fallback_worked ? '⚠️ Primary API failed after 3 tries. The fallback API was used instead.' : '🚨 Primary API and fallback API both failed. No weather data this run.' }}",
+        "otherOptions": {}
       }
     },
     {
@@ -206,6 +229,46 @@
         100
       ],
       "parameters": {}
+    },
+    {
+      "id": "describe-failure",
+      "name": "Describe Failure",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1500,
+        320
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "describe-failure-1",
+              "name": "service",
+              "value": "Open-Meteo weather",
+              "type": "string"
+            },
+            {
+              "id": "describe-failure-2",
+              "name": "error_message",
+              "value": "={{ $('Primary API Call (Retry Enabled)').item.json.error?.message || $('Primary API Call (Retry Enabled)').item.json.error || 'The answer had no weather in it' }}",
+              "type": "string"
+            },
+            {
+              "id": "describe-failure-3",
+              "name": "tries",
+              "value": 3,
+              "type": "number"
+            },
+            {
+              "id": "describe-failure-4",
+              "name": "fallback_worked",
+              "value": "={{ !!$json.current_condition }}",
+              "type": "boolean"
+            }
+          ]
+        }
+      }
     }
   ],
   "connections": {
@@ -264,7 +327,7 @@
       "main": [
         [
           {
-            "node": "Log to Error Log",
+            "node": "Describe Failure",
             "type": "main",
             "index": 0
           }
@@ -276,6 +339,17 @@
         [
           {
             "node": "Slack Fallback Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Describe Failure": {
+      "main": [
+        [
+          {
+            "node": "Log to Error Log",
             "type": "main",
             "index": 0
           }

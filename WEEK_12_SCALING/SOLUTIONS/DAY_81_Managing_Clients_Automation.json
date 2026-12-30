@@ -56,28 +56,35 @@
     {
       "id": "7879aba5-bc19-45cd-8e9e-2de46f757061",
       "name": "Classify Message",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         40,
         40
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You classify inbound client support messages for an automation agency. Reply with exactly one word, lowercase, no punctuation: faq, billing, technical_issue, or feature_request. Use 'faq' only for questions matching these known topics: accessing the dashboard, pausing/resuming a workflow, changing notification destinations, or reading the weekly report. Anything about invoices, charges, or payment is 'billing'. Anything about a workflow erroring, failing, or behaving unexpectedly is 'technical_issue'. Requests for new capabilities are 'feature_request'. If truly unsure, reply 'uncertain'."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Subject: ' + $json.body.subject + '\\n\\nBody: ' + $json.body.body }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.1,
           "maxTokens": 10
@@ -95,7 +102,7 @@
       ],
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const valid = ['faq', 'billing', 'technical_issue', 'feature_request'];\nconst raw = (item.json.message && item.json.message.content ? item.json.message.content : '')\n  .toString().trim().toLowerCase().replace(/[^a-z_]/g, '');\nconst category = valid.includes(raw) ? raw : 'uncertain';\nreturn { json: { ...($('Client Support Webhook').item.json.body), category } };"
+        "jsCode": "const valid = ['faq', 'billing', 'technical_issue', 'feature_request'];\nconst raw = (item.json.output?.[0]?.content?.[0]?.text || '')\n  .toString().trim().toLowerCase().replace(/[^a-z_]/g, '');\nconst category = valid.includes(raw) ? raw : 'uncertain';\nreturn { json: { ...($('Client Support Webhook').item.json.body), category } };"
       }
     },
     {
@@ -206,36 +213,42 @@
           ]
         },
         "options": {
-          "fallbackOutput": "extra",
-          "looseTypeValidation": true
+          "fallbackOutput": "extra"
         }
       }
     },
     {
       "id": "14ccc2db-75b6-4b7f-964d-29ee9589d7a2",
       "name": "Draft FAQ Reply",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         800,
         -220
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are the support auto-reply for an automation agency. Answer ONLY using this real FAQ content, in a friendly 2-4 sentence reply. Dashboard access: go to app.lane-automation.example, sign in with your account email, dashboard loads on the Overview tab. Pause/resume a workflow: open the workflow, use the arrow next to Publish top-right (Unpublish pauses, Publish resumes); pausing keeps history. Change alert destination: Settings -> Notifications -> update destination -> Save. Reading the weekly report: success rate is % of error-free runs, executions is total runs, the bottom note flags anything unusual. If the question doesn't match these topics, say you'll have a teammate follow up instead of guessing."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ $json.subject + ': ' + $json.body }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 300
@@ -256,7 +269,8 @@
         "operation": "send",
         "sendTo": "={{ $('Route by Category').item.json.from }}",
         "subject": "={{ 'Re: ' + $('Route by Category').item.json.subject }}",
-        "message": "={{ $json.message.content }}",
+        "emailType": "text",
+        "message": "={{ $json.output[0].content[0].text }}",
         "options": {}
       }
     },
@@ -270,11 +284,14 @@
         -60
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#billing-escalations",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#billing-escalations",
+          "mode": "name"
+        },
         "text": "={{ 'Billing message needs a human -> ' + $json.from + ': ' + $json.subject + ' - ' + $json.body }}",
         "otherOptions": {}
       }
@@ -289,11 +306,14 @@
         100
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#technical-escalations",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#technical-escalations",
+          "mode": "name"
+        },
         "text": "={{ 'Technical issue needs a human -> ' + $json.from + ': ' + $json.subject + ' - ' + $json.body }}",
         "otherOptions": {}
       }
@@ -308,11 +328,14 @@
         260
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#product-feature-requests",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#product-feature-requests",
+          "mode": "name"
+        },
         "text": "={{ 'Feature request logged -> ' + $json.from + ': ' + $json.subject + ' - ' + $json.body }}",
         "otherOptions": {}
       }
@@ -327,11 +350,14 @@
         420
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#support-escalations",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#support-escalations",
+          "mode": "name"
+        },
         "text": "={{ 'Classification uncertain, needs human review -> ' + $json.from + ': ' + $json.subject + ' - ' + $json.body }}",
         "otherOptions": {}
       }
@@ -397,28 +423,35 @@
     {
       "id": "6bdba50d-ebf2-4485-a6bf-b9c43bded229",
       "name": "Generate Observation",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         520,
         700
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You write one plain-English sentence observing a client's weekly automation performance from real numbers. No filler, no generic praise, cite the actual numbers given."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Total executions: ' + $json.total_executions + ', successful: ' + $json.successful + ', failed: ' + $json.failed + ', success rate: ' + $json.success_rate_pct + '%' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.4,
           "maxTokens": 120
@@ -440,7 +473,7 @@
             {
               "id": "737b9c5c-2028-4bc5-9793-4df8b782894b",
               "name": "report_text",
-              "value": "={{ 'Weekly Automation Report\\n\\nExecutions run: ' + $('Compute Report Metrics').item.json.total_executions + '\\nSuccessful: ' + $('Compute Report Metrics').item.json.successful + '\\nFailed: ' + $('Compute Report Metrics').item.json.failed + '\\nSuccess rate: ' + $('Compute Report Metrics').item.json.success_rate_pct + '%\\n\\nObservation: ' + $json.message.content }}",
+              "value": "={{ 'Weekly Automation Report\\n\\nExecutions run: ' + $('Compute Report Metrics').item.json.total_executions + '\\nSuccessful: ' + $('Compute Report Metrics').item.json.successful + '\\nFailed: ' + $('Compute Report Metrics').item.json.failed + '\\nSuccess rate: ' + $('Compute Report Metrics').item.json.success_rate_pct + '%\\n\\nObservation: ' + $json.output[0].content[0].text }}",
               "type": "string"
             }
           ]
@@ -458,11 +491,14 @@
         700
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#client-reports-test",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#client-reports-test",
+          "mode": "name"
+        },
         "text": "={{ $json.report_text }}",
         "otherOptions": {}
       }

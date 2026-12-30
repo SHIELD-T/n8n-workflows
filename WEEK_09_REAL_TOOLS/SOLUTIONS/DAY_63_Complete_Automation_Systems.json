@@ -124,28 +124,35 @@
     {
       "id": "score-enrich-lead",
       "name": "Score & Enrich Lead",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         680,
         460
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4o-mini",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You score and enrich inbound leads. Respond ONLY with strict JSON: {\"lead_score\": number (1-10), \"industry\": string, \"recommended_action\": string}."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Name: ' + $json.name + '\\nCompany: ' + $json.company + '\\nMessage: ' + $json.message }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 250
@@ -191,19 +198,19 @@
             {
               "id": "parse-lead-enrichment-5",
               "name": "lead_score",
-              "value": "={{ JSON.parse($json.choices[0].message.content).lead_score }}",
+              "value": "={{ JSON.parse($json.output[0].content[0].text).lead_score }}",
               "type": "string"
             },
             {
               "id": "parse-lead-enrichment-6",
               "name": "industry",
-              "value": "={{ JSON.parse($json.choices[0].message.content).industry }}",
+              "value": "={{ JSON.parse($json.output[0].content[0].text).industry }}",
               "type": "string"
             },
             {
               "id": "parse-lead-enrichment-7",
               "name": "recommended_action",
-              "value": "={{ JSON.parse($json.choices[0].message.content).recommended_action }}",
+              "value": "={{ JSON.parse($json.output[0].content[0].text).recommended_action }}",
               "type": "string"
             }
           ]
@@ -289,7 +296,12 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#system-alerts",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#system-alerts",
+          "mode": "name"
+        },
         "text": "={{ '\u26a0\ufe0f Airtable store failed for lead ' + $('Parse Lead Enrichment').item.json.lead_id + ' (' + $('Parse Lead Enrichment').item.json.name + '). Investigate the Airtable credential/base before retrying.' }}",
         "otherOptions": {}
       }
@@ -308,6 +320,7 @@
         "operation": "send",
         "sendTo": "={{ $('Parse Lead Enrichment').item.json.email }}",
         "subject": "={{ 'Welcome, ' + $('Parse Lead Enrichment').item.json.name + '!' }}",
+        "emailType": "text",
         "message": "={{ 'Hi ' + $('Parse Lead Enrichment').item.json.name + ',\\n\\nThanks for reaching out! We received your message and will follow up within 24 hours.' }}",
         "options": {}
       }
@@ -324,7 +337,12 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#sales-leads",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales-leads",
+          "mode": "name"
+        },
         "text": "={{ '\ud83c\udfaf New lead: ' + $('Parse Lead Enrichment').item.json.name + ' (' + $('Parse Lead Enrichment').item.json.company + ')\\nScore: ' + $('Parse Lead Enrichment').item.json.lead_score + '\\nIndustry: ' + $('Parse Lead Enrichment').item.json.industry }}",
         "otherOptions": {}
       }
@@ -358,7 +376,8 @@
               "selectValue": "To Do"
             }
           ]
-        }
+        },
+        "options": {}
       }
     },
     {

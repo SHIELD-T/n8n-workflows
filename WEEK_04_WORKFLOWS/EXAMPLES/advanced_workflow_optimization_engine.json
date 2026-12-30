@@ -171,36 +171,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "High Impact Optimization",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Workflow ID",
-              "textValue": "={{ $json.workflow_id }}"
+              "key": "Workflow ID|rich_text",
+              "textContent": "={{ $json.workflow_id }}"
             },
             {
-              "key": "Optimization Type",
-              "textValue": "={{ $json.optimization_type }}"
+              "key": "Optimization Type|rich_text",
+              "textContent": "={{ $json.optimization_type }}"
             },
             {
-              "key": "Improvement Percentage",
-              "textValue": "={{ $json.improvement_percentage }}"
+              "key": "Improvement Percentage|rich_text",
+              "textContent": "={{ $json.improvement_percentage }}"
             },
             {
-              "key": "Optimization Date",
-              "dateValue": "={{ $json.optimization_timestamp }}"
+              "key": "Optimization Date|date",
+              "date": "={{ $json.optimization_timestamp }}"
             },
             {
-              "key": "Optimization Notes",
-              "textValue": "={{ $json.optimization_notes }}"
+              "key": "Optimization Notes|rich_text",
+              "textContent": "={{ $json.optimization_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-high-impact-optimization",
       "name": "Create High Impact Optimization",
@@ -213,36 +216,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Workflow Optimization Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Workflow ID",
-              "textValue": "={{ $json.workflow_id }}"
+              "key": "Workflow ID|rich_text",
+              "textContent": "={{ $json.workflow_id }}"
             },
             {
-              "key": "Optimization Type",
-              "textValue": "={{ $json.optimization_type }}"
+              "key": "Optimization Type|rich_text",
+              "textContent": "={{ $json.optimization_type }}"
             },
             {
-              "key": "Improvement Percentage",
-              "textValue": "={{ $json.improvement_percentage }}"
+              "key": "Improvement Percentage|rich_text",
+              "textContent": "={{ $json.improvement_percentage }}"
             },
             {
-              "key": "Optimization Date",
-              "dateValue": "={{ $json.optimization_timestamp }}"
+              "key": "Optimization Date|date",
+              "date": "={{ $json.optimization_timestamp }}"
             },
             {
-              "key": "Optimization Notes",
-              "textValue": "={{ $json.optimization_notes }}"
+              "key": "Optimization Notes|rich_text",
+              "textContent": "={{ $json.optimization_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-optimization-entry",
       "name": "Create Optimization Entry",
@@ -255,11 +261,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=⚡ High Impact Optimization!\n\nWorkflow: {{ $('Optimization Impact Check').item.json.workflow_id }}\nType: {{ $('Optimization Impact Check').item.json.optimization_type }}\nImprovement: {{ $('Optimization Impact Check').item.json.improvement_percentage }}%\nOptimized: {{ $('Optimization Impact Check').item.json.optimization_timestamp }}\nNotes: {{ $('Optimization Impact Check').item.json.optimization_notes }}",
         "otherOptions": {}
       },
@@ -274,11 +283,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🔧 Workflow Optimization Update\n\nWorkflow: {{ $('Optimization Impact Check').item.json.workflow_id }}\nType: {{ $('Optimization Impact Check').item.json.optimization_type }}\nImprovement: {{ $('Optimization Impact Check').item.json.improvement_percentage }}%\nOptimized: {{ $('Optimization Impact Check').item.json.optimization_timestamp }}\nNotes: {{ $('Optimization Impact Check').item.json.optimization_notes }}",
         "otherOptions": {}
       },

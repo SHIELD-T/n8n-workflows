@@ -138,36 +138,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Learning Progress Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Student ID",
-              "textValue": "={{ $json.student_id }}"
+              "key": "Student ID|rich_text",
+              "textContent": "={{ $json.student_id }}"
             },
             {
-              "key": "Lesson Completed",
-              "textValue": "={{ $json.lesson_completed }}"
+              "key": "Lesson Completed|rich_text",
+              "textContent": "={{ $json.lesson_completed }}"
             },
             {
-              "key": "Completion Date",
-              "dateValue": "={{ $json.completion_timestamp }}"
+              "key": "Completion Date|date",
+              "date": "={{ $json.completion_timestamp }}"
             },
             {
-              "key": "Progress Percentage",
+              "key": "Progress Percentage|number",
               "numberValue": "={{ $json.progress_percentage }}"
             },
             {
-              "key": "Learning Notes",
-              "textValue": "={{ $json.learning_notes }}"
+              "key": "Learning Notes|rich_text",
+              "textContent": "={{ $json.learning_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-progress-entry",
       "name": "Create Progress Entry",
@@ -212,11 +215,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🎉 Foundation Week Complete!\n\nStudent: {{ $('Set Progress Data').item.json.student_id }}\nLesson: {{ $('Set Progress Data').item.json.lesson_completed }}\nProgress: {{ $('Set Progress Data').item.json.progress_percentage }}%\nCompleted: {{ $('Set Progress Data').item.json.completion_timestamp }}\nNotes: {{ $('Set Progress Data').item.json.learning_notes }}",
         "otherOptions": {}
       },
@@ -231,11 +237,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=📚 Learning Progress Update\n\nStudent: {{ $('Set Progress Data').item.json.student_id }}\nLesson: {{ $('Set Progress Data').item.json.lesson_completed }}\nProgress: {{ $('Set Progress Data').item.json.progress_percentage }}%\nUpdated: {{ $('Set Progress Data').item.json.completion_timestamp }}\nNotes: {{ $('Set Progress Data').item.json.learning_notes }}",
         "otherOptions": {}
       },

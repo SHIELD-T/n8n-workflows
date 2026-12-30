@@ -70,8 +70,8 @@
         40
       ],
       "parameters": {
-        "content": "## Workflow Template Management System\n\nAutomated workflow for Scaling phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Discord Bot Token / Webhook\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.",
-        "height": 300,
+        "content": "## Workflow Template Management System\n\nAutomated workflow for Scaling phase learning objectives with intelligent processing and error handling.\n\n**Credentials needed before running:**\n- Discord Bot Token / Webhook\n- Notion API integration (internal integration token)\n- Slack OAuth2 / Slack API token\n- Telegram Bot API token\n\n**How to use:** Import into n8n, add the credentials above under *Credentials*, then run manually (or trigger it) to test.\n\n**Also send these in the request body:** `clientDiscordChannel`, `clientSlackChannel`, `clientTelegramChannel`. The channel IDs are required; anything else you leave out shows as blank.",
+        "height": 420,
         "width": 420
       }
     },
@@ -337,42 +337,47 @@
     },
     {
       "parameters": {
+        "resource": "databasePage",
         "operation": "create",
-        "resource": "page",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "={{ $json.templateName }} - Template Details",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Template ID",
-              "textValue": "={{ $json.templateId }}"
+              "key": "Template ID|rich_text",
+              "textContent": "={{ $json.templateId }}"
             },
             {
-              "key": "Description",
-              "textValue": "={{ $json.templateDescription }}"
+              "key": "Description|rich_text",
+              "textContent": "={{ $json.templateDescription }}"
             },
             {
-              "key": "Features",
-              "textValue": "={{ $json.templateFeatures }}"
+              "key": "Features|rich_text",
+              "textContent": "={{ $json.templateFeatures }}"
             },
             {
-              "key": "Price",
-              "textValue": "=${{ $json.templatePrice }}"
+              "key": "Price|rich_text",
+              "textContent": "=${{ $json.templatePrice }}"
             },
             {
-              "key": "Setup Time",
-              "textValue": "={{ $json.setupTime }}"
+              "key": "Setup Time|rich_text",
+              "textContent": "={{ $json.setupTime }}"
             },
             {
-              "key": "Customization Options",
-              "textValue": "={{ $json.customizationOptions }}"
+              "key": "Customization Options|rich_text",
+              "textContent": "={{ $json.customizationOptions }}"
             },
             {
-              "key": "Status",
-              "textValue": "Available"
+              "key": "Status|rich_text",
+              "textContent": "Available"
             },
             {
-              "key": "Last Updated",
-              "textValue": "={{ new Date().toISOString() }}"
+              "key": "Last Updated|rich_text",
+              "textContent": "={{ new Date().toISOString() }}"
             }
           ]
         },
@@ -392,9 +397,14 @@
         "authentication": "oAuth2",
         "resource": "message",
         "operation": "post",
-        "chatId": "={{ $json.clientSlackChannel }}",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Template Request Trigger').item.json.body.clientSlackChannel }}",
+          "mode": "id"
+        },
         "text": "=🎉 New Template Available!\n\n**{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateName }}**\n\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateDescription }}\n\n**Features:**\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateFeatures }}\n\n**Price:** ${{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templatePrice }}\n**Setup Time:** {{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.setupTime }}\n\n**Customization Options:**\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.customizationOptions }}\n\nReady to deploy! 🚀",
-        "options": {}
+        "otherOptions": {}
       },
       "id": "slack-template-notification",
       "name": "Slack Template Notification",
@@ -407,12 +417,11 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.clientTelegramChannel }}",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Template Request Trigger').item.json.body.clientTelegramChannel }}",
         "text": "=🎉 New Template Available!\n\n**{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateName }}**\n\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateDescription }}\n\n**Features:**\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateFeatures }}\n\n**Price:** ${{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templatePrice }}\n**Setup Time:** {{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.setupTime }}\n\n**Customization Options:**\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.customizationOptions }}\n\nReady to deploy! 🚀",
-        "options": {}
+        "additionalFields": {}
       },
       "id": "telegram-template-notification",
       "name": "Telegram Template Notification",
@@ -425,17 +434,26 @@
     },
     {
       "parameters": {
-        "authentication": "oAuth2",
         "resource": "message",
-        "operation": "post",
-        "chatId": "={{ $json.clientDiscordChannel }}",
-        "text": "=🎉 New Template Available!\n\n**{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateName }}**\n\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateDescription }}\n\n**Features:**\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateFeatures }}\n\n**Price:** ${{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templatePrice }}\n**Setup Time:** {{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.setupTime }}\n\n**Customization Options:**\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.customizationOptions }}\n\nReady to deploy! 🚀",
+        "operation": "send",
+        "guildId": {
+          "__rl": true,
+          "value": "your_server_id",
+          "mode": "id"
+        },
+        "sendTo": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Template Request Trigger').item.json.body.clientDiscordChannel }}",
+          "mode": "id"
+        },
+        "content": "=🎉 New Template Available!\n\n**{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateName }}**\n\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateDescription }}\n\n**Features:**\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templateFeatures }}\n\n**Price:** ${{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.templatePrice }}\n**Setup Time:** {{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.setupTime }}\n\n**Customization Options:**\n{{ ($('Content Management Template Data').isExecuted ? $('Content Management Template Data') : $('Customer Support Template Data').isExecuted ? $('Customer Support Template Data') : $('Lead Gen Template Data')).item.json.customizationOptions }}\n\nReady to deploy! 🚀",
         "options": {}
       },
       "id": "discord-template-notification",
       "name": "Discord Template Notification",
       "type": "n8n-nodes-base.discord",
-      "typeVersion": 1.1,
+      "typeVersion": 2,
       "position": [
         1120,
         800
@@ -534,16 +552,6 @@
             "node": "Slack Template Notification",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Telegram Template Notification",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Discord Template Notification",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -552,7 +560,7 @@
       "main": [
         [
           {
-            "node": "Template Response",
+            "node": "Telegram Template Notification",
             "type": "main",
             "index": 0
           }
@@ -563,7 +571,7 @@
       "main": [
         [
           {
-            "node": "Template Response",
+            "node": "Discord Template Notification",
             "type": "main",
             "index": 0
           }

@@ -29,7 +29,7 @@ Parties (Lane Automation Co. and Client) — Scope of work (per proposal) — Pa
 
 ### Objection Responses
 
-- **"Too expensive"** — "Most clients make this back in the first month from recovered jobs alone — want me to walk through the math for your call volume?"
+- **"Too expensive"** — "Fair. Let's check it against your own numbers: how many calls do you miss in a week, and what's a typical job worth? If it doesn't pay for itself on paper, you shouldn't buy it."
 - **"I need to think about it"** — "Totally fair, it's your business. What's the one thing that would make this a clear yes for you?"
 - **"Can you do it faster/cheaper?"** — "I could cut scope to hit that price — here's exactly what would drop off the Starter tier if we did."
 

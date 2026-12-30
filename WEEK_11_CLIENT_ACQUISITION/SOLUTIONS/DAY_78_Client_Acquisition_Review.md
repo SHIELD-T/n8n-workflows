@@ -7,9 +7,9 @@
 ### One-Page Client Acquisition Kit
 
 - **Niche:** HVAC & Home Services Contractors
-- **Pain point:** Missed calls and slow lead follow-up cost 15-20% of potential jobs
+- **Pain point:** Missed calls and slow lead follow-up lose jobs (ask each prospect for their own missed-call count)
 - **Pricing (Day 73):** Starter $600-900 | Growth $1,800-2,800 + $350-500/mo | Pro $3,500+ + $800-1,200/mo
-- **Portfolio proof piece:** Missed-Call Text-Back workflow — before/after: 0% to ~15% callback recovery (training-project numbers, honestly labeled)
+- **Portfolio proof piece:** Missed-Call Text-Back workflow — before/after: missed callers get no reply → missed callers get a text within a minute (training project, honestly labeled)
 - **Outreach template (Day 75):** subject "Quick question about [Company]'s after-hours call handling" / hook / value prop / CTA
 
 **EXAMPLES reference:** `WEEK_11_CLIENT_ACQUISITION/EXAMPLES/client_acquisition_automation_system.json` imported into n8n and re-run successfully as proof of build capability.

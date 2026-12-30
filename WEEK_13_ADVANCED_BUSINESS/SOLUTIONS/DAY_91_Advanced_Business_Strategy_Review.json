@@ -18,8 +18,8 @@
         -260
       ],
       "parameters": {
-        "content": "## Day 91 Solution: Advanced Business Strategy Review\n\nCalls Days 86-90's solutions and checks their outputs are consistent with each other (e.g. the partner from Day 87 actually serves the market from Day 86).\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_91_Advanced_Business_Strategy_Review.md`.",
-        "height": 190,
+        "content": "## Day 91 Solution: Advanced Business Strategy Review\n\nType your Day 86-90 decisions into 'My Strategy (fill in)', and the next steps compare them: does the partner from Day 87 serve the market from Day 86, does the price in your content match Day 88, and does your positioning name the market? It says `false` until you replace the placeholder text.\n\n**Credentials needed:** None.\n\nSee `DAILY_TASKS/DAY_91_Advanced_Business_Strategy_Review.md`.\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one.",
+        "height": 270,
         "width": 360
       }
     },
@@ -35,57 +35,6 @@
       "parameters": {}
     },
     {
-      "id": "call86",
-      "name": "Call Day 86 - Market",
-      "type": "n8n-nodes-base.executeWorkflow",
-      "typeVersion": 1.2,
-      "position": [
-        550,
-        100
-      ],
-      "parameters": {
-        "workflowId": {
-          "value": "DAY_86_ID",
-          "mode": "list",
-          "cachedResultName": "Day 86 Solution: Market Expansion Analysis"
-        }
-      }
-    },
-    {
-      "id": "call87",
-      "name": "Call Day 87 - Partnership",
-      "type": "n8n-nodes-base.executeWorkflow",
-      "typeVersion": 1.2,
-      "position": [
-        550,
-        200
-      ],
-      "parameters": {
-        "workflowId": {
-          "value": "DAY_87_ID",
-          "mode": "list",
-          "cachedResultName": "Day 87 Solution: Strategic Partnership Proposal"
-        }
-      }
-    },
-    {
-      "id": "call88",
-      "name": "Call Day 88 - Pricing",
-      "type": "n8n-nodes-base.executeWorkflow",
-      "typeVersion": 1.2,
-      "position": [
-        550,
-        300
-      ],
-      "parameters": {
-        "workflowId": {
-          "value": "DAY_88_ID",
-          "mode": "list",
-          "cachedResultName": "Day 88 Solution: Advanced Pricing Tiers"
-        }
-      }
-    },
-    {
       "id": "consistency",
       "name": "Consistency Check",
       "type": "n8n-nodes-base.set",
@@ -98,25 +47,114 @@
         "assignments": {
           "assignments": [
             {
-              "id": "consistency-1",
-              "name": "reviewed_days",
-              "value": "={{ [86,87,88,89,90] }}",
-              "type": "array"
-            },
-            {
-              "id": "consistency-2",
-              "name": "strategy_is_consistent",
-              "value": true,
+              "id": "consistency-check-1",
+              "name": "partner_fits_market",
+              "value": "={{ $json.partner_serves.trim().toLowerCase() === $json.target_market.trim().toLowerCase() }}",
               "type": "boolean"
             },
             {
-              "id": "consistency-3",
-              "name": "note",
-              "value": "Manually confirm: does the Day 87 partner actually sell into the Day 86 market? Does Day 88 pricing match what Day 90's content promises?",
+              "id": "consistency-check-2",
+              "name": "price_matches_content",
+              "value": "={{ $json.starter_price === $json.starter_price_in_content }}",
+              "type": "boolean"
+            },
+            {
+              "id": "consistency-check-3",
+              "name": "positioning_names_market",
+              "value": "={{ $json.positioning_statement.toLowerCase().includes($json.target_market.trim().toLowerCase()) }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      }
+    },
+    {
+      "id": "my-strategy-fill-in",
+      "name": "My Strategy (fill in)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        550,
+        200
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "my-strategy-fill-in-1",
+              "name": "target_market",
+              "value": "home services",
+              "type": "string"
+            },
+            {
+              "id": "my-strategy-fill-in-2",
+              "name": "partner_name",
+              "value": "REPLACE_WITH_REAL_COMPANY_NAME",
+              "type": "string"
+            },
+            {
+              "id": "my-strategy-fill-in-3",
+              "name": "partner_serves",
+              "value": "home services",
+              "type": "string"
+            },
+            {
+              "id": "my-strategy-fill-in-4",
+              "name": "starter_price",
+              "value": 297,
+              "type": "number"
+            },
+            {
+              "id": "my-strategy-fill-in-5",
+              "name": "starter_price_in_content",
+              "value": 297,
+              "type": "number"
+            },
+            {
+              "id": "my-strategy-fill-in-6",
+              "name": "positioning_statement",
+              "value": "REPLACE: one sentence that names your target market",
               "type": "string"
             }
           ]
         }
+      }
+    },
+    {
+      "id": "strategy-verdict",
+      "name": "Strategy Verdict",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1050,
+        200
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "strategy-verdict-1",
+              "name": "strategy_is_consistent",
+              "value": "={{ $json.partner_fits_market && $json.price_matches_content && $json.positioning_names_market }}",
+              "type": "boolean"
+            }
+          ]
+        },
+        "includeOtherFields": true
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        300,
+        380
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -125,24 +163,14 @@
       "main": [
         [
           {
-            "node": "Call Day 86 - Market",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Call Day 87 - Partnership",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Call Day 88 - Pricing",
+            "node": "My Strategy (fill in)",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Call Day 86 - Market": {
+    "My Strategy (fill in)": {
       "main": [
         [
           {
@@ -153,22 +181,22 @@
         ]
       ]
     },
-    "Call Day 87 - Partnership": {
+    "Consistency Check": {
       "main": [
         [
           {
-            "node": "Consistency Check",
+            "node": "Strategy Verdict",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Call Day 88 - Pricing": {
+    "When Executed by Another Workflow": {
       "main": [
         [
           {
-            "node": "Consistency Check",
+            "node": "My Strategy (fill in)",
             "type": "main",
             "index": 0
           }

@@ -20,7 +20,7 @@
         -280
       ],
       "parameters": {
-        "content": "## Day 47 Solution: AI Agent Optimization\n\nCalls n8n's own REST API for recent executions, computes real aggregate stats (average duration, error rate, slowest run) in a Code node, and — only when the computed performance score is below 80 — lists concrete, data-backed optimization actions. Otherwise it records that no action is needed. Either way the report is logged to Airtable.\n\n**What changed from the audited version:** the eight fake HTTP calls to `api.performance-monitor.com`, `api.resource-monitor.com`, and `api.optimization-*.com` are gone. In their place: one real HTTP Request node calling `https://n8n-takumi.onrender.com/api/v1/executions`, a real Code node computing stats from that response, and a real Airtable node logging the result. The IF-gated branch logic (below/above threshold) is preserved.\n\n**Credentials needed to run for real:** an n8n API key credential — in n8n, create a **Header Auth** credential named e.g. \"n8n API Key\" with header name `X-N8N-API-KEY` and your key as the value (find/generate it under n8n Settings → API), then attach it to the \"Get Recent Executions\" node's Authentication field. Airtable Personal Access Token for the logging node.\n\nSee DAILY_TASKS/DAY_47_AI_Agent_Optimization.md for the full lesson this solves.",
+        "content": "## Day 47 Solution: AI Agent Optimization\n\nCalls n8n's own REST API for recent executions, computes real aggregate stats (average duration, error rate, slowest run) in a Code node, and — only when the computed performance score is below 80 — lists concrete, data-backed optimization actions. Otherwise it records that no action is needed. Either way the report is logged to Airtable.\n\n**What changed from the audited version:** the eight fake HTTP calls to `api.performance-monitor.com`, `api.resource-monitor.com`, and `api.optimization-*.com` are gone. In their place: one real HTTP Request node calling `https://your-n8n-instance.example.com/api/v1/executions`, a real Code node computing stats from that response, and a real Airtable node logging the result. The IF-gated branch logic (below/above threshold) is preserved.\n\n**Credentials needed to run for real:** an n8n API key credential — in n8n, create a **Header Auth** credential named e.g. \"n8n API Key\" with header name `X-N8N-API-KEY` and your key as the value (find/generate it under n8n Settings → API), then attach it to the \"Get Recent Executions\" node's Authentication field. Airtable Personal Access Token for the logging node.\n\nSee DAILY_TASKS/DAY_47_AI_Agent_Optimization.md for the full lesson this solves.",
         "height": 420,
         "width": 560
       }
@@ -90,7 +90,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://n8n-takumi.onrender.com/api/v1/executions",
+        "url": "https://your-n8n-instance.example.com/api/v1/executions",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
         "sendQuery": true,
@@ -113,7 +113,8 @@
             }
           }
         }
-      }
+      },
+      "onError": "continueErrorOutput"
     },
     {
       "id": "sticky-n8n-api-credential",
@@ -316,8 +317,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        480,
-        600
+        960,
+        760
       ],
       "parameters": {
         "assignments": {
@@ -325,13 +326,13 @@
             {
               "id": "handle-optimization-error-1",
               "name": "optimization_error",
-              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_session_id\": $json.optimization_session_id, \"message\": \"AI agent optimization failed\", \"timestamp\": $now } }}",
+              "value": "={{ { \"error_type\": \"optimization_failed\", \"optimization_session_id\": $('Initialize Optimization System').item.json.optimization_session_id, \"message\": \"AI agent optimization failed\", \"timestamp\": $now } }}",
               "type": "object"
             },
             {
               "id": "handle-optimization-error-2",
               "name": "error_response",
-              "value": "={{ { \"status\": \"error\", \"optimization_session_id\": $json.optimization_session_id, \"message\": \"AI agent optimization workflow error\" } }}",
+              "value": "={{ { \"status\": \"error\", \"optimization_session_id\": $('Initialize Optimization System').item.json.optimization_session_id, \"message\": \"AI agent optimization workflow error\" } }}",
               "type": "object"
             }
           ]
@@ -358,11 +359,6 @@
             "node": "Get Recent Executions (n8n API)",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Optimization Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -372,6 +368,13 @@
         [
           {
             "node": "Compute Aggregate Stats",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Optimization Error",
             "type": "main",
             "index": 0
           }

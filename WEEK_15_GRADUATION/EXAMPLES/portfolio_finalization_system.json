@@ -158,19 +158,18 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "getAll",
-        "databaseId": "your_database_id",
-        "options": {
-          "filter": {
-            "property": "Portfolio Status",
-            "select": {
-              "equals": "Finalized"
-            }
-          }
-        }
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
+        "returnAll": false,
+        "limit": 10,
+        "filterType": "json",
+        "filterJson": "{\"property\": \"Portfolio Status\", \"select\": {\"equals\": \"Finalized\"}}",
+        "options": {}
       },
       "id": "update-portfolio-database",
       "name": "Update Portfolio Database",
@@ -183,11 +182,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🎨 Portfolio Finalized!\n\nPortfolio: {{ $('Portfolio Finalization Trigger').item.json.body.portfolio_name }}\nStatus: {{ $('Set Finalization Status').item.json.finalization_status }}\nFinalized: {{ $('Set Finalization Status').item.json.finalization_timestamp }}\nMessage: {{ $('Set Finalization Status').item.json.finalization_message }}",
         "otherOptions": {}
       },
@@ -237,11 +239,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=⚠️ Portfolio Status Check\n\nPortfolio: {{ $('Portfolio Finalization Trigger').item.json.body.portfolio_name }}\nStatus: {{ $json.error_status }}\nChecked: {{ $json.error_timestamp }}\nMessage: {{ $json.error_message }}",
         "otherOptions": {}
       },

@@ -140,36 +140,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "AI Agent Learning Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Agent ID",
-              "textValue": "={{ $json.agent_id }}"
+              "key": "Agent ID|rich_text",
+              "textContent": "={{ $json.agent_id }}"
             },
             {
-              "key": "Learning Task",
-              "textValue": "={{ $json.learning_task }}"
+              "key": "Learning Task|rich_text",
+              "textContent": "={{ $json.learning_task }}"
             },
             {
-              "key": "Learning Progress",
-              "textValue": "={{ $json.learning_progress }}"
+              "key": "Learning Progress|rich_text",
+              "textContent": "={{ $json.learning_progress }}"
             },
             {
-              "key": "Learning Date",
-              "dateValue": "={{ $json.learning_timestamp }}"
+              "key": "Learning Date|date",
+              "date": "={{ $json.learning_timestamp }}"
             },
             {
-              "key": "Learning Notes",
-              "textValue": "={{ $json.learning_notes }}"
+              "key": "Learning Notes|rich_text",
+              "textContent": "={{ $json.learning_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-learning-entry",
       "name": "Create Learning Entry",
@@ -182,11 +185,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🧠 AI Agent Learning Update\n\nAgent: {{ $('Set Learning Data').item.json.agent_id }}\nTask: {{ $('Set Learning Data').item.json.learning_task }}\nProgress: {{ $('Set Learning Data').item.json.learning_progress }}\nLearned: {{ $('Set Learning Data').item.json.learning_timestamp }}\nNotes: {{ $('Set Learning Data').item.json.learning_notes }}",
         "otherOptions": {}
       },

@@ -18,8 +18,8 @@
         -520
       ],
       "parameters": {
-        "content": "## Day 93 Solution: Business System Optimization\n\nTwo chains: **(1) Event logging** \u2014 a Webhook logs a real timestamp every time a client hits an onboarding stage (signed_up, workflow_deployed, first_successful_run) into Airtable. **(2) Analysis** \u2014 a weekly Schedule Trigger reads that log, a Code node computes the real time-between-stages per client and flags the slowest stage, and Slack sends the bottleneck report.\n\nBottleneck picked for today: **client onboarding** (worst measured real number vs. workflow delivery/billing/support, per Day 93's step 1-2 instruction to measure rather than guess).\n\n**Credentials needed to run this for real:** Airtable (or Google Sheets) for the stage log; Slack API for the report.\n\n**Matches:** `DAILY_TASKS/DAY_93_Business_System_Optimization.md`",
-        "height": 400,
+        "content": "## Day 93 Solution: Business System Optimization\n\nTwo chains: **(1) Event logging** \u2014 a Webhook logs a real timestamp every time a client hits an onboarding stage (signed_up, workflow_deployed, first_successful_run) into Airtable. **(2) Analysis** \u2014 a weekly Schedule Trigger reads that log, a Code node computes the real time-between-stages per client and flags the slowest stage, and Slack sends the bottleneck report.\n\nBottleneck picked for today: **client onboarding** (worst measured real number vs. workflow delivery/billing/support, per Day 93's step 1-2 instruction to measure rather than guess).\n\n**Credentials needed to run this for real:** Airtable (or Google Sheets) for the stage log; Slack API for the report.\n\n**Matches:** `DAILY_TASKS/DAY_93_Business_System_Optimization.md`\n\n**Called from another workflow:** the 'When Executed by Another Workflow' trigger lets an orchestrator start this one. It runs the weekly analysis.",
+        "height": 480,
         "width": 500
       }
     },
@@ -235,13 +235,29 @@
         560
       ],
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#ops-optimization",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ops-optimization",
+          "mode": "name"
+        },
         "text": "={{ 'Bottleneck analysis (' + $json.clients_analyzed + ' clients): slowest stage is ' + $json.slowest_stage + ' at ' + $json.baseline_avg_hours + 'h avg. Fix applied: ' + $json.fix_applied + '. Projected after: ' + $json.after_avg_hours + 'h.' }}",
         "otherOptions": {}
+      }
+    },
+    {
+      "id": "when-executed-by-another-workflow",
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -160,
+        740
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
       }
     }
   ],
@@ -306,6 +322,17 @@
         [
           {
             "node": "Send Bottleneck Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Fetch Stage Log",
             "type": "main",
             "index": 0
           }

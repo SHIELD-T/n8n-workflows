@@ -8,13 +8,15 @@
 
 **5 Workflow Showcases**
 
-1. **Lead Capture & CRM Sync** — Problem: leads sat unread for a day. Tools: Tally, Airtable, Slack. Outcome: response time cut from 24 hrs to <5 min.
-2. **Missed-Call Text-Back** — Problem: unanswered calls became lost jobs. Tools: Twilio webhook, Airtable. Outcome: ~15% of previously lost calls recovered.
-3. **Review Request Automation** — Problem: only 14 Google reviews after 8 years. Tools: n8n scheduler, Gmail/SMS, Google review link. Outcome: 3x review volume in 60 days.
-4. **AI Ticket Triage** — Problem: support inbox took hours to sort. Tools: OpenAI classification, Slack routing. Outcome: 80% less manual triage time.
+1. **Lead Capture & CRM Sync** — Problem: leads sat unread for a day. Tools: Tally, Airtable, Slack. Outcome (projected): the team hears about a new lead within minutes instead of the next day.
+2. **Missed-Call Text-Back** — Problem: unanswered calls became lost jobs. Tools: Twilio webhook, Airtable. Outcome (projected): every missed caller gets a text back within a minute.
+3. **Review Request Automation** — Problem: happy customers are never asked for a Google review. Tools: n8n scheduler, Gmail/SMS, Google review link. Outcome (projected): every finished job gets one polite review request.
+4. **AI Ticket Triage** — Problem: support inbox took hours to sort. Tools: OpenAI classification, Slack routing. Outcome (projected): each ticket reaches the right channel without anyone sorting it.
 5. **Weekly Ops Report** — Problem: owner had no visibility without asking staff. Tools: Airtable, scheduled email. Outcome: automatic Monday 8am summary.
 
-**Case Study (labeled honestly):** *Training project* — "Coastal Air HVAC" scenario, built to demonstrate the missed-call recovery workflow. Projected 6 hrs/week saved on manual callback logging. Not a paid client engagement — labeled as such.
+All five are training projects, so the outcomes say what the workflow is built to do. Replace them with measured numbers once a real client has used it.
+
+**Case Study (labeled honestly):** *Training project* — "Coastal Air HVAC" scenario, built to demonstrate the missed-call recovery workflow. Projected saving, from an assumed 6 hrs/week spent on manual callback logging. Not a paid client engagement — labeled as such.
 
 **Services section:** Day 73's 3-tier pricing table pasted in full.
 

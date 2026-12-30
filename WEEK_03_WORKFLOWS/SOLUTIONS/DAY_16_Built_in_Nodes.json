@@ -18,7 +18,7 @@
         -300
       ],
       "parameters": {
-        "content": "## Day 16 Solution: Built-in Nodes Mastery\n\nManual -> Set (config) -> HTTP Request (GET posts) -> IF check array not empty -> Split In Batches (size from config) -> Set (process batch) -> IF batch_size>0 -> Set (handle empty). Credentials needed: None needed to test the logic — jsonplaceholder.typicode.com is free/no-auth.\n\nSee DAILY_TASKS/DAY_16_Built_in_Nodes.md.",
+        "content": "## Day 16 Solution: Built-in Nodes Mastery\n\nManual -> Set (config) -> HTTP Request (GET posts) -> IF check each item is not empty (Never Error is on, so a bad address gives one empty item instead of stopping) -> Split In Batches (size from config) -> Set (process batch) -> IF batch_size>0 -> Set (handle empty). Credentials needed: None needed to test the logic — jsonplaceholder.typicode.com is free/no-auth.\n\nSee DAILY_TASKS/DAY_16_Built_in_Nodes.md.",
         "height": 280,
         "width": 500
       }
@@ -73,7 +73,14 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "={{ $json.api_url }}"
+        "url": "={{ $json.api_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
       }
     },
     {
@@ -121,7 +128,7 @@
         80
       ],
       "parameters": {
-        "batchSize": 5,
+        "batchSize": "={{ $('Set API Configuration').first().json.batch_size }}",
         "options": {}
       }
     },
@@ -140,7 +147,7 @@
             {
               "id": "set2-1",
               "name": "batch_size",
-              "value": "={{ $json.length || 1 }}",
+              "value": "={{ $input.all().length }}",
               "type": "number"
             },
             {
@@ -172,7 +179,7 @@
           "conditions": [
             {
               "id": "if2-1",
-              "leftValue": "={{ $('Set API Configuration').item.json.batch_size }}",
+              "leftValue": "={{ $json.batch_size }}",
               "rightValue": 0,
               "operator": {
                 "type": "number",
@@ -286,13 +293,7 @@
     },
     "Split Data into Batches": {
       "main": [
-        [
-          {
-            "node": "Check Batch Content",
-            "type": "main",
-            "index": 0
-          }
-        ],
+        [],
         [
           {
             "node": "Process Each Batch",
@@ -306,7 +307,7 @@
       "main": [
         [
           {
-            "node": "Split Data into Batches",
+            "node": "Check Batch Content",
             "type": "main",
             "index": 0
           }
@@ -315,10 +316,27 @@
     },
     "Check Batch Content": {
       "main": [
-        [],
+        [
+          {
+            "node": "Split Data into Batches",
+            "type": "main",
+            "index": 0
+          }
+        ],
         [
           {
             "node": "Handle Empty Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Empty Batch": {
+      "main": [
+        [
+          {
+            "node": "Split Data into Batches",
             "type": "main",
             "index": 0
           }

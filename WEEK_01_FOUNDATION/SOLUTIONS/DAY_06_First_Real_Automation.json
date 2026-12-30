@@ -94,7 +94,7 @@
             {
               "id": "set2-1",
               "name": "telegram_message",
-              "value": "=*Name:* {{ $json.name }}\\n*Email:* {{ $json.email }}\\n*Message:* {{ $json.message }}\\n*Submitted:* {{ $json.submitted_at }}",
+              "value": "=*Name:* {{ $json.name }}\n*Email:* {{ $json.email }}\n*Message:* {{ $json.message }}\n*Submitted:* {{ $json.submitted_at }}",
               "type": "string"
             }
           ]

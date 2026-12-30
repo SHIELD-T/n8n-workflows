@@ -250,7 +250,8 @@
       "position": [
         960,
         300
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "name": "⚠️ Supervised Learning (placeholder)",
@@ -267,7 +268,8 @@
       "position": [
         960,
         480
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "name": "⚠️ Unsupervised Learning (placeholder)",
@@ -284,7 +286,8 @@
       "position": [
         960,
         660
-      ]
+      ],
+      "onError": "continueErrorOutput"
     },
     {
       "id": "merge-all",
@@ -343,30 +346,37 @@
     },
     {
       "name": "Adaptive Behavior Update",
-      "type": "n8n-nodes-base.openAi",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "system",
               "content": "You are an AI learning system that analyzes learning results and generates adaptive behavior updates."
             },
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Learning Results:\\nReinforcement: ' + $json.reinforcement_results + '\\nSupervised: ' + $json.supervised_results + '\\nUnsupervised: ' + $json.unsupervised_results + '\\n\\nGenerate adaptive behavior updates and optimization recommendations.' }}"
             }
           ]
         },
+        "builtInTools": {},
         "options": {
           "temperature": 0.3,
           "maxTokens": 500
         }
       },
       "id": "adaptive-behavior-update",
-      "typeVersion": 1.3,
+      "typeVersion": 2,
       "position": [
         1660,
         300
@@ -381,7 +391,7 @@
             {
               "id": "generate-learning-report-1",
               "name": "learning_report",
-              "value": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"learning_type\": $('Initialize Learning System').item.json.learning_type, \"start_time\": $('Initialize Learning System').item.json.start_time, \"training_data\": $('Process Learning Data').item.json.training_data, \"performance_metrics\": $('Process Learning Data').item.json.performance_metrics, \"learning_objectives\": $('Process Learning Data').item.json.learning_objectives, \"reinforcement_results\": $('Analyze Learning Results').item.json.reinforcement_results, \"supervised_results\": $('Analyze Learning Results').item.json.supervised_results, \"unsupervised_results\": $('Analyze Learning Results').item.json.unsupervised_results, \"learning_improvement\": $('Analyze Learning Results').item.json.learning_improvement, \"adaptive_updates\": $json.choices[0].message.content, \"processing_time\": $now.diffTo($('Initialize Learning System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
+              "value": "={{ { \"learning_session_id\": $('Initialize Learning System').item.json.learning_session_id, \"learning_type\": $('Initialize Learning System').item.json.learning_type, \"start_time\": $('Initialize Learning System').item.json.start_time, \"training_data\": $('Process Learning Data').item.json.training_data, \"performance_metrics\": $('Process Learning Data').item.json.performance_metrics, \"learning_objectives\": $('Process Learning Data').item.json.learning_objectives, \"reinforcement_results\": $('Analyze Learning Results').item.json.reinforcement_results, \"supervised_results\": $('Analyze Learning Results').item.json.supervised_results, \"unsupervised_results\": $('Analyze Learning Results').item.json.unsupervised_results, \"learning_improvement\": $('Analyze Learning Results').item.json.learning_improvement, \"adaptive_updates\": $json.output[0].content[0].text, \"processing_time\": $now.diffTo($('Initialize Learning System').item.json.start_time, 'milliseconds'), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -438,8 +448,8 @@
       "name": "Handle Learning Error",
       "type": "n8n-nodes-base.set",
       "position": [
-        500,
-        300
+        1200,
+        920
       ],
       "parameters": {
         "assignments": {
@@ -503,11 +513,6 @@
             "node": "⚠️ Unsupervised Learning (placeholder)",
             "type": "main",
             "index": 0
-          },
-          {
-            "node": "Handle Learning Error",
-            "type": "main",
-            "index": 0
           }
         ]
       ]
@@ -517,6 +522,13 @@
         [
           {
             "node": "Wait for All Branches",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Handle Learning Error",
             "type": "main",
             "index": 0
           }
@@ -531,6 +543,13 @@
             "type": "main",
             "index": 1
           }
+        ],
+        [
+          {
+            "node": "Handle Learning Error",
+            "type": "main",
+            "index": 0
+          }
         ]
       ]
     },
@@ -541,6 +560,13 @@
             "node": "Wait for All Branches",
             "type": "main",
             "index": 2
+          }
+        ],
+        [
+          {
+            "node": "Handle Learning Error",
+            "type": "main",
+            "index": 0
           }
         ]
       ]

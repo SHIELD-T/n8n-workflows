@@ -12,12 +12,12 @@
 
 ## 🛠️ Build It: Step-by-Step
 1. Manual Trigger → Set node "Set API Configuration" with `api_url` = `https://jsonplaceholder.typicode.com/posts`, `batch_size` = 5.
-2. Add HTTP Request node "Fetch Data via HTTP": Method GET, URL = `{{ $json.api_url }}`, Response Format JSON. Execute and confirm the output panel shows an array of ~100 post objects.
-3. Add IF node "Check Data Validity": condition — array `{{ $json }}` is not empty. Leave the false branch for now; you'll wire an error handler there in step 6.
-4. Add SplitInBatches node "Split Data into Batches": batchSize = `{{ $('Set API Configuration').item.json.batch_size }}`. This turns the ~100-item array into batches of 5.
-5. After the batch loop, add a Set node "Process Each Batch" capturing `batch_size` = `{{ $json.length }}` and `batch_id` = `{{ $now.format('yyyyMMddHHmmss') }}`.
-6. Add a second IF node "Check Batch Content": number condition `{{ $json.batch_size }}` larger than 0. Wire its false branch to a Set node "Handle Empty Batch" with `warning_message` = "Batch contains no data".
-7. Execute the whole workflow and confirm in Execution History that SplitInBatches ran multiple times (once per batch of 5) — check its output count across iterations.
+2. Add HTTP Request node "Fetch Data via HTTP": Method GET, URL = `{{ $json.api_url }}`, Response Format JSON. Under **Options → Response**, turn on **Never Error**, so a bad address gives you an empty answer to check instead of stopping the workflow. Execute and confirm the output panel shows 100 items: n8n turns the list from the API into one item per post.
+3. Add IF node "Check Data Validity": condition — object `{{ $json }}` is not empty. It checks each post. On the false branch, add a Set node "Handle Invalid Response" with `error` = "API response was empty or invalid".
+4. Add SplitInBatches node "Split Data into Batches": batchSize = `{{ $('Set API Configuration').first().json.batch_size }}`. This hands out the 100 items 5 at a time.
+5. On the node's **loop** output, add a Set node "Process Each Batch" capturing `batch_size` = `{{ $input.all().length }}` and `batch_id` = `{{ $now.format('yyyyMMddHHmmss') }}`.
+6. Add a second IF node "Check Batch Content": number condition `{{ $json.batch_size }}` larger than 0. Wire its false branch to a Set node "Handle Empty Batch" with `warning_message` = "Batch contains no data". Connect the true branch, and the Set node on the false branch, back into "Split Data into Batches". That return line is what makes it a loop.
+7. Execute the whole workflow and confirm in Execution History that "Process Each Batch" ran 20 times (100 posts, 5 at a time).
 8. Test the first IF node's false path deliberately: temporarily change the HTTP Request URL to `https://jsonplaceholder.typicode.com/invalid-endpoint` and confirm the empty response routes to your error-handling branch instead of the success path.
 
 **Stuck?** Import `WEEK_03_WORKFLOWS/EXAMPLES/conditional_processing_workflow.json` (Menu → Import from File in n8n) to see a working IF-based branching pattern with dedicated success/error paths, then compare it to your "Check Data Validity" branch.
@@ -32,9 +32,9 @@ None — JSONPlaceholder is a free public test API with no authentication requir
 - [ ] You can state, in your own words, when you'd use SplitInBatches instead of processing all items at once
 
 ## 🐛 Common Pitfalls
-- **SplitInBatches needs a loop-back connection** in older n8n versions to process every batch — check that its connections form a loop back to itself, not a single pass-through.
-- **Array IF conditions check the array itself, not item fields** — an array containing one empty object still passes "isNotEmpty."
-- **Renaming a node breaks references silently** — `{{ $('Set API Configuration').item.json.batch_size }}` fails if you've since renamed that node.
+- **SplitInBatches needs a loop-back connection** to process every batch. Without it you get the first 5 posts and nothing more.
+- **`$json` is one item, never the whole list** — `{{ $json.length }}` on a post is empty. Use `{{ $input.all().length }}` to count what came in.
+- **Renaming a node breaks references silently** — `{{ $('Set API Configuration').first().json.batch_size }}` fails if you've since renamed that node.
 
 ## 🏭 Industry Track Application
 Create Alex's inventory management system using all four core nodes: HTTP Request to pull stock levels from a (mock) supplier API, IF to flag items below a reorder threshold, Set to format the reorder request, and SplitInBatches to process the flagged items in batches of 3 so you don't overwhelm the supplier's API.

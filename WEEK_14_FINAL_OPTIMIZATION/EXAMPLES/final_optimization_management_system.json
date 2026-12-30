@@ -138,36 +138,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Final Optimization Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Optimization Type",
-              "textValue": "={{ $json.optimization_type }}"
+              "key": "Optimization Type|rich_text",
+              "textContent": "={{ $json.optimization_type }}"
             },
             {
-              "key": "Optimization Impact",
-              "textValue": "={{ $json.optimization_impact }}"
+              "key": "Optimization Impact|rich_text",
+              "textContent": "={{ $json.optimization_impact }}"
             },
             {
-              "key": "Optimization Status",
-              "textValue": "={{ $json.optimization_status }}"
+              "key": "Optimization Status|rich_text",
+              "textContent": "={{ $json.optimization_status }}"
             },
             {
-              "key": "Optimization Date",
-              "dateValue": "={{ $json.optimization_timestamp }}"
+              "key": "Optimization Date|date",
+              "date": "={{ $json.optimization_timestamp }}"
             },
             {
-              "key": "Optimization Notes",
-              "textValue": "={{ $json.optimization_notes }}"
+              "key": "Optimization Notes|rich_text",
+              "textContent": "={{ $json.optimization_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-optimization-entry",
       "name": "Create Optimization Entry",
@@ -180,11 +183,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=⚡ Final Optimization Update\n\nType: {{ $('Set Optimization Data').item.json.optimization_type }}\nImpact: {{ $('Set Optimization Data').item.json.optimization_impact }}\nStatus: {{ $('Set Optimization Data').item.json.optimization_status }}\nOptimized: {{ $('Set Optimization Data').item.json.optimization_timestamp }}\nNotes: {{ $('Set Optimization Data').item.json.optimization_notes }}",
         "otherOptions": {}
       },

@@ -18,8 +18,8 @@
         -340
       ],
       "parameters": {
-        "content": "## Day 26 Solution: Monitoring & Maintenance\n\nSchedule (every 5 min) -> Set (init) -> HTTP Request (todos, stand-in for workflow health) -> Set (health_score from completed ratio) -> Set (simulated execution metrics, edit failed_executions to test both paths) -> Set (combine into overall_health) -> IF needs_attention -> Set (alert message). Credentials needed: None to complete as described; a Slack Bot Token only if you wire a real Slack alert.\n\nSee DAILY_TASKS/DAY_26_Monitoring_Maintenance.md.",
-        "height": 320,
+        "content": "## Day 26 Solution: Monitoring & Maintenance\n\nSchedule (every 5 min) -> Set (init) -> HTTP Request (todos, stand-in for workflow health) -> Set (health_score from completed ratio) -> Set (simulated execution metrics, edit failed_executions to test both paths) -> Set (combine into overall_health) -> IF needs_attention -> Set (alert message). Credentials needed: None to complete as described; a Slack Bot Token only if you wire a real Slack alert.\n\nSee DAILY_TASKS/DAY_26_Monitoring_Maintenance.md.\n\nAbout 45% of the practice to-dos are marked done, so this file counts a health score above 40 as healthy. For real workflows you would set that line much higher, such as 80.",
+        "height": 400,
         "width": 520
       }
     },
@@ -98,14 +98,15 @@
         "assignments": {
           "assignments": [
             {
-              "id": "set2-1",
+              "id": "analyze-workflow-status-1",
               "name": "health_score",
-              "value": "={{ Math.round(($json.filter(t => t.completed).length / $json.length) * 100) }}",
+              "value": "={{ Math.round($('Check Workflow Health').all().filter(t => t.json.completed).length / $('Check Workflow Health').all().length * 100) }}",
               "type": "number"
             }
           ]
         }
-      }
+      },
+      "executeOnce": true
     },
     {
       "id": "set3",
@@ -120,21 +121,15 @@
         "assignments": {
           "assignments": [
             {
-              "id": "set3-1",
+              "id": "analyze-execution-metrics-1",
               "name": "total_executions",
               "value": 50,
               "type": "number"
             },
             {
-              "id": "set3-2",
+              "id": "analyze-execution-metrics-2",
               "name": "failed_executions",
               "value": 2,
-              "type": "number"
-            },
-            {
-              "id": "set3-3",
-              "name": "success_rate",
-              "value": "={{ Math.round((50 - 2) / 50 * 100) }}",
               "type": "number"
             }
           ]
@@ -147,16 +142,28 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1280,
+        1520,
         160
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "set4-1",
+              "id": "generate-health-report-1",
+              "name": "health_score",
+              "value": "={{ $('Analyze Workflow Status').item.json.health_score }}",
+              "type": "number"
+            },
+            {
+              "id": "generate-health-report-2",
+              "name": "success_rate",
+              "value": "={{ $json.success_rate }}",
+              "type": "number"
+            },
+            {
+              "id": "generate-health-report-3",
               "name": "overall_health",
-              "value": "={{ $('Analyze Workflow Status').item.json.health_score > 80 && $json.success_rate > 90 ? 'healthy' : 'needs_attention' }}",
+              "value": "={{ $('Analyze Workflow Status').item.json.health_score > 40 && $json.success_rate > 90 ? 'healthy' : 'needs_attention' }}",
               "type": "string"
             }
           ]
@@ -169,7 +176,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1520,
+        1760,
         160
       ],
       "parameters": {
@@ -203,7 +210,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1760,
+        2000,
         160
       ],
       "parameters": {
@@ -212,8 +219,30 @@
             {
               "id": "set5-1",
               "name": "alert_message",
-              "value": "={{ '⚠️ System needs attention. Health score: ' + $('Analyze Workflow Status').item.json.health_score + ', Success rate: ' + $('Analyze Execution Metrics').item.json.success_rate + '%' }}",
+              "value": "={{ '⚠️ System needs attention. Health score: ' + $json.health_score + ', Success rate: ' + $json.success_rate + '%' }}",
               "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "calculate-success-rate",
+      "name": "Calculate Success Rate",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1280,
+        160
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "calculate-success-rate-1",
+              "name": "success_rate",
+              "value": "={{ $json.total_executions > 0 ? Math.round(($json.total_executions - $json.failed_executions) / $json.total_executions * 100) : 0 }}",
+              "type": "number"
             }
           ]
         }
@@ -269,7 +298,7 @@
       "main": [
         [
           {
-            "node": "Generate Health Report",
+            "node": "Calculate Success Rate",
             "type": "main",
             "index": 0
           }
@@ -292,6 +321,17 @@
         [
           {
             "node": "Send Alert Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Success Rate": {
+      "main": [
+        [
+          {
+            "node": "Generate Health Report",
             "type": "main",
             "index": 0
           }

@@ -65,7 +65,7 @@ Each imported workflow includes sticky notes on the canvas listing exactly which
   - **`README.md`** — the week's objectives, daily breakdown, and project goal
   - **`DAILY_TASKS/*.md`** — one file per day with concrete, step-by-step "Build It" instructions and video links
   - **`EXAMPLES/*.json`** — importable n8n workflows referenced by that week's lessons
-  - **`SOLUTIONS/*.json`** — one working answer-key workflow per daily task, matching that day's filename (e.g. `DAILY_TASKS/DAY_05_*.md` → `SOLUTIONS/DAY_05_*.json`). Attempt the day's "Build It" steps yourself first, then import the matching solution to check your work. A few nodes call clearly-labeled placeholder endpoints (⚠️ sticky notes flag these) where a real external service isn't available for a course context — swap in your own when you connect real accounts.
+  - **`SOLUTIONS/*.json`** — one answer key per daily task, matching that day's filename (e.g. `DAILY_TASKS/DAY_05_*.md` → `SOLUTIONS/DAY_05_*.json`). 81 days have an importable workflow; the other 25 are writing or planning days, so their answer key is a `.md` file of notes. Attempt the day's "Build It" steps yourself first, then import the matching solution to check your work. A few nodes call clearly-labeled placeholder endpoints (⚠️ sticky notes flag these) where a real external service isn't available for a course context — swap in your own when you connect real accounts.
 - Work through `DAILY_TASKS` in order, importing the matching `EXAMPLES` workflow when a lesson points you to one, and using `SOLUTIONS` to check your work.
 
 ---
@@ -110,7 +110,7 @@ python3 -m http.server 8000   # then open http://localhost:8000
 | **Daily Tasks** | 106 | Detailed daily instructions (Week 8 runs 8 days; every other week runs 7) |
 | **YouTube Videos** | 18 curated videos | Linked throughout the 106 daily lessons (17 videos + 1 playlist) |
 | **Example Workflows** | 60 | Ready-to-use n8n workflows (4 per week) |
-| **Solution Workflows** | 106 | One answer-key workflow per daily task |
+| **Solutions** | 106 | One answer key per daily task: 81 importable workflows and 25 written notes |
 | **README Files** | 15 | Weekly overviews and objectives |
 | **Course Duration** | 15 weeks | 3+ months of comprehensive learning |
 

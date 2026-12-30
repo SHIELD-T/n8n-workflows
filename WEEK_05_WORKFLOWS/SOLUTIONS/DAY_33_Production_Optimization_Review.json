@@ -18,8 +18,8 @@
         -360
       ],
       "parameters": {
-        "content": "## Day 33 Solution: Production Optimization Review\n\nOrchestrator with two entry points (Webhook + Schedule for testing) calling your Day 29/30/31 workflows via Execute Workflow nodes, then aggregating overall_production_health and posting the report to webhook.site. Select each Execute Workflow node's target from the dropdown by name after importing all four Week 5 solution files into your instance. Credentials needed: None — this orchestrates workflows you already built.\n\nSee DAILY_TASKS/DAY_33_Production_Optimization_Review.md.",
-        "height": 340,
+        "content": "## Day 33 Solution: Production Optimization Review\n\nOrchestrator with two entry points (Webhook + Schedule for testing) calling your Day 29/30/31 workflows via Execute Workflow nodes, then aggregating overall_production_health and posting the report to webhook.site. Select each Execute Workflow node's target from the dropdown by name after importing all four Week 5 solution files into your instance. Credentials needed: None — this orchestrates workflows you already built.\n\nSee DAILY_TASKS/DAY_33_Production_Optimization_Review.md.\n\nEach called workflow must have a 'When Executed by Another Workflow' trigger; the Day 29-31 files have one. `body` in Initialize Production System is the practice data they receive. A sub-workflow that fails is reported as `failed` instead of stopping this one.",
+        "height": 420,
         "width": 560
       }
     },
@@ -80,6 +80,12 @@
               "name": "system_version",
               "value": "5.0-production",
               "type": "string"
+            },
+            {
+              "id": "set1-3",
+              "name": "body",
+              "value": "={{ { version: '5.0', load_percentage: 50, cpu_percentage: 40, memory_percentage: 50, disk_percentage: 30, network_latency_ms: 40, avg_response_time_ms: 200 } }}",
+              "type": "object"
             }
           ]
         }
@@ -102,7 +108,8 @@
           "mode": "list",
           "cachedResultName": "Day 29 Solution: Production Workflow Deployment Strategies"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "exec2",
@@ -121,7 +128,8 @@
           "mode": "list",
           "cachedResultName": "Day 30 Solution: Scaling Automation Systems"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "exec3",
@@ -140,7 +148,8 @@
           "mode": "list",
           "cachedResultName": "Day 31 Solution: Workflow Optimization & Maintenance"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "merge-all",
@@ -169,10 +178,16 @@
         "assignments": {
           "assignments": [
             {
-              "id": "set2-1",
+              "id": "analyze-production-status-1",
               "name": "overall_production_health",
-              "value": "={{ ($('Execute: Production Deployment Pipeline').first() && $('Execute: Scalable Load Handler').first() && $('Execute: Automated Maintenance Sweep').first()) ? 'excellent' : 'needs_attention' }}",
+              "value": "={{ !$('Execute: Production Deployment Pipeline').first().json.error && !$('Execute: Scalable Load Handler').first().json.error && !$('Execute: Automated Maintenance Sweep').first().json.error ? 'excellent' : 'needs_attention' }}",
               "type": "string"
+            },
+            {
+              "id": "analyze-production-status-2",
+              "name": "sub_workflows",
+              "value": "={{ { deployment: !$('Execute: Production Deployment Pipeline').first().json.error ? 'ok' : 'failed', scaling: !$('Execute: Scalable Load Handler').first().json.error ? 'ok' : 'failed', maintenance: !$('Execute: Automated Maintenance Sweep').first().json.error ? 'ok' : 'failed' } }}",
+              "type": "object"
             }
           ]
         }
@@ -193,7 +208,7 @@
         "url": "https://webhook.site/your-unique-id",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ { system_id: $('Initialize Production System').item.json.system_id, overall_production_health: $json.overall_production_health } }}"
+        "jsonBody": "={{ { system_id: $('Initialize Production System').first().json.system_id, overall_production_health: $json.overall_production_health, sub_workflows: $json.sub_workflows } }}"
       }
     }
   ],

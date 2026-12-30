@@ -18,8 +18,8 @@
         -320
       ],
       "parameters": {
-        "content": "## Day 68 Solution: Workflow Orchestration\n\nThis one file contains 5 worker chains (each starting with 'When Executed by Another Workflow') plus one Orchestrator chain that calls them sequentially, in parallel, and conditionally via Execute Workflow nodes.\n\n**Important:** after importing, each Execute Workflow node's workflow reference must be reselected from the dropdown in your instance (workflow IDs aren't portable between instances).\n\n**Credentials needed:** Airtable, Slack, OpenAI (all from Week 9).\n\nTo test the failure-handling requirement: point 'Worker - Log to Airtable' at an invalid base ID and re-run the Orchestrator.\n\nSee `DAILY_TASKS/DAY_68_Workflow_Orchestration.md`.",
-        "height": 260,
+        "content": "## Day 68 Solution: Workflow Orchestration\n\nThis one file shows 5 worker chains (each starting with 'When Executed by Another Workflow') plus one Orchestrator chain that calls them one after another, side by side, and conditionally via Execute Workflow nodes.\n\n**Important:** after importing, each Execute Workflow node's workflow reference must be reselected from the dropdown in your instance (workflow IDs aren't portable between instances).\n\n**Credentials needed:** Airtable, Slack, OpenAI (all from Week 9).\n\nTo test the failure-handling requirement: point 'Worker - Log to Airtable' at an invalid base ID and re-run the Orchestrator.\n\nSee `DAILY_TASKS/DAY_68_Workflow_Orchestration.md`.\n\n**Split it up before running:** n8n allows only one 'When Executed by Another Workflow' trigger in a workflow. Copy each worker chain into its own new workflow, then point the orchestrator's steps at those five workflows.\n\nn8n runs the two side-by-side calls one after the other, so the Merge step waits for both. Without it, the steps after it would run twice and sales would get two messages.",
+        "height": 340,
         "width": 380
       }
     },
@@ -32,7 +32,9 @@
         250,
         100
       ],
-      "parameters": {}
+      "parameters": {
+        "inputSource": "passthrough"
+      }
     },
     {
       "id": "w1set",
@@ -59,7 +61,8 @@
               "type": "number"
             }
           ]
-        }
+        },
+        "includeOtherFields": true
       }
     },
     {
@@ -71,29 +74,38 @@
         250,
         260
       ],
-      "parameters": {}
+      "parameters": {
+        "inputSource": "passthrough"
+      }
     },
     {
       "id": "w2ai",
       "name": "Enrich Lead via AI",
-      "type": "n8n-nodes-base.openAi",
-      "typeVersion": 1.3,
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2,
       "position": [
         500,
         260
       ],
       "parameters": {
-        "resource": "chat",
-        "operation": "create",
-        "model": "gpt-4",
-        "messages": {
+        "resource": "text",
+        "operation": "response",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "id"
+        },
+        "responses": {
           "values": [
             {
+              "type": "text",
               "role": "user",
               "content": "={{ 'Summarize this lead in one sentence: ' + JSON.stringify($json) }}"
             }
           ]
-        }
+        },
+        "builtInTools": {},
+        "options": {}
       }
     },
     {
@@ -105,7 +117,9 @@
         250,
         420
       ],
-      "parameters": {}
+      "parameters": {
+        "inputSource": "passthrough"
+      }
     },
     {
       "id": "w3airtable",
@@ -119,10 +133,25 @@
       "parameters": {
         "operation": "create",
         "base": {
-          "value": "YOUR_BASE_ID"
+          "__rl": true,
+          "value": "YOUR_BASE_ID",
+          "mode": "id"
         },
         "table": {
-          "value": "Lead Interactions"
+          "__rl": true,
+          "value": "Lead Interactions",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $json.name }}",
+            "Email": "={{ $json.email }}",
+            "Company": "={{ $json.company }}",
+            "Lead Score": "={{ $json.lead_score }}",
+            "Summary": "={{ $json.enrichment }}",
+            "Logged At": "={{ $now.toISO() }}"
+          }
         }
       }
     },
@@ -135,7 +164,9 @@
         250,
         580
       ],
-      "parameters": {}
+      "parameters": {
+        "inputSource": "passthrough"
+      }
     },
     {
       "id": "w4slack",
@@ -149,8 +180,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#leads",
-        "text": "={{ 'New lead processed: ' + $json.name }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#leads",
+          "mode": "name"
+        },
+        "text": "={{ 'New lead processed: ' + $json.name }}",
+        "otherOptions": {}
       }
     },
     {
@@ -162,7 +199,9 @@
         250,
         740
       ],
-      "parameters": {}
+      "parameters": {
+        "inputSource": "passthrough"
+      }
     },
     {
       "id": "w5slack",
@@ -176,8 +215,14 @@
       "parameters": {
         "resource": "message",
         "operation": "post",
-        "channel": "#sales",
-        "text": "={{ '🔥 High-score lead ready for follow-up: ' + $json.name + ' (score ' + $json.lead_score + ')' }}"
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#sales",
+          "mode": "name"
+        },
+        "text": "={{ '🔥 High-score lead ready for follow-up: ' + $json.name + ' (score ' + $json.lead_score + ')' }}",
+        "otherOptions": {}
       }
     },
     {
@@ -197,16 +242,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1150,
+        1400,
         400
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "WORKER_VALIDATE_LEAD_ID",
           "mode": "list",
           "cachedResultName": "Worker - Validate Lead Trigger"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "orchW2",
@@ -214,16 +261,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1400,
+        1650,
         400
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "WORKER_ENRICH_LEAD_ID",
           "mode": "list",
           "cachedResultName": "Worker - Enrich Lead Trigger"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "orchW3",
@@ -231,16 +280,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1650,
+        2150,
         300
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "WORKER_LOG_AIRTABLE_ID",
           "mode": "list",
           "cachedResultName": "Worker - Log to Airtable Trigger"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "orchW4",
@@ -248,16 +299,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1650,
+        2150,
         500
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "WORKER_SLACK_UPDATE_ID",
           "mode": "list",
           "cachedResultName": "Worker - Post Slack Update Trigger"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "orchIf",
@@ -265,7 +318,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        1900,
+        2900,
         400
       ],
       "parameters": {
@@ -278,7 +331,7 @@
           "conditions": [
             {
               "id": "orchIf-1",
-              "leftValue": "={{ $('Call Validate Lead').item.json.lead_score }}",
+              "leftValue": "={{ $json.lead_score }}",
               "rightValue": 70,
               "operator": {
                 "type": "number",
@@ -299,16 +352,18 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2150,
+        3150,
         320
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "WORKER_NOTIFY_SALES_ID",
           "mode": "list",
           "cachedResultName": "Worker - Notify Sales Trigger"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "orchSkip",
@@ -316,7 +371,7 @@
       "type": "n8n-nodes-base.noOp",
       "typeVersion": 1,
       "position": [
-        2150,
+        3150,
         480
       ],
       "parameters": {}
@@ -327,26 +382,26 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2400,
+        3400,
         400
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "orchSummary-1",
-              "name": "workers_run",
-              "value": "={{ ['Validate Lead','Enrich Lead','Log to Airtable','Post Slack Update'] }}",
-              "type": "array"
+              "id": "aggregate-run-summary-1",
+              "name": "worker_results",
+              "value": "={{ { 'Validate Lead': !$('Call Validate Lead').first().json.error ? 'ok' : 'failed', 'Enrich Lead': !$('Call Enrich Lead').first().json.error ? 'ok' : 'failed', 'Log to Airtable': !$('Call Log to Airtable').first().json.error ? 'ok' : 'failed', 'Post Slack Update': !$('Call Post Slack Update').first().json.error ? 'ok' : 'failed', 'Notify Sales': $('Call Notify Sales (Conditional)').isExecuted ? ($('Call Notify Sales (Conditional)').first().json.error ? 'failed' : 'ok') : 'skipped' } }}",
+              "type": "object"
             },
             {
-              "id": "orchSummary-2",
+              "id": "aggregate-run-summary-2",
               "name": "sales_notified",
-              "value": "={{ $('Lead Score Above Threshold?').item.json !== undefined }}",
+              "value": "={{ $('Call Notify Sales (Conditional)').isExecuted && !$('Call Notify Sales (Conditional)').first().json.error }}",
               "type": "boolean"
             },
             {
-              "id": "orchSummary-3",
+              "id": "aggregate-run-summary-3",
               "name": "run_completed_at",
               "value": "={{ $now.toISO() }}",
               "type": "string"
@@ -354,6 +409,163 @@
           ]
         }
       }
+    },
+    {
+      "id": "return-summary",
+      "name": "Return Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        750,
+        260
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "return-summary-1",
+              "name": "enrichment",
+              "value": "={{ $json.output[0].content[0].text }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sample-lead",
+      "name": "Sample Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1150,
+        400
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "sample-lead-1",
+              "name": "name",
+              "value": "Jane Doe",
+              "type": "string"
+            },
+            {
+              "id": "sample-lead-2",
+              "name": "email",
+              "value": "jane@example.com",
+              "type": "string"
+            },
+            {
+              "id": "sample-lead-3",
+              "name": "company",
+              "value": "Example Ltd",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "add-summary-to-lead",
+      "name": "Add Summary to Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1900,
+        400
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "add-summary-to-lead-1",
+              "name": "name",
+              "value": "={{ $('Call Validate Lead').first().json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "add-summary-to-lead-2",
+              "name": "email",
+              "value": "={{ $('Call Validate Lead').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "add-summary-to-lead-3",
+              "name": "company",
+              "value": "={{ $('Call Validate Lead').first().json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "add-summary-to-lead-4",
+              "name": "lead_score",
+              "value": "={{ $('Call Validate Lead').first().json.lead_score }}",
+              "type": "number"
+            },
+            {
+              "id": "add-summary-to-lead-5",
+              "name": "enrichment",
+              "value": "={{ $json.enrichment || 'No summary: ' + ($json.error || 'the AI step returned nothing') }}",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "wait-for-both",
+      "name": "Wait for Both",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2400,
+        400
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      }
+    },
+    {
+      "id": "lead-and-results-so-far",
+      "name": "Lead and Results So Far",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2650,
+        400
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "lead-and-results-so-far-1",
+              "name": "name",
+              "value": "={{ $('Call Validate Lead').first().json.name }}",
+              "type": "string"
+            },
+            {
+              "id": "lead-and-results-so-far-2",
+              "name": "email",
+              "value": "={{ $('Call Validate Lead').first().json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "lead-and-results-so-far-3",
+              "name": "company",
+              "value": "={{ $('Call Validate Lead').first().json.company }}",
+              "type": "string"
+            },
+            {
+              "id": "lead-and-results-so-far-4",
+              "name": "lead_score",
+              "value": "={{ $('Call Validate Lead').first().json.lead_score }}",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "executeOnce": true
     }
   ],
   "connections": {
@@ -416,7 +628,7 @@
       "main": [
         [
           {
-            "node": "Call Validate Lead",
+            "node": "Sample Lead",
             "type": "main",
             "index": 0
           }
@@ -438,12 +650,7 @@
       "main": [
         [
           {
-            "node": "Call Log to Airtable",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Call Post Slack Update",
+            "node": "Add Summary to Lead",
             "type": "main",
             "index": 0
           }
@@ -454,7 +661,7 @@
       "main": [
         [
           {
-            "node": "Lead Score Above Threshold?",
+            "node": "Wait for Both",
             "type": "main",
             "index": 0
           }
@@ -465,9 +672,9 @@
       "main": [
         [
           {
-            "node": "Lead Score Above Threshold?",
+            "node": "Wait for Both",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
@@ -506,6 +713,66 @@
         [
           {
             "node": "Aggregate Run Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Enrich Lead via AI": {
+      "main": [
+        [
+          {
+            "node": "Return Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Lead": {
+      "main": [
+        [
+          {
+            "node": "Call Validate Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Summary to Lead": {
+      "main": [
+        [
+          {
+            "node": "Call Log to Airtable",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Call Post Slack Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for Both": {
+      "main": [
+        [
+          {
+            "node": "Lead and Results So Far",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead and Results So Far": {
+      "main": [
+        [
+          {
+            "node": "Lead Score Above Threshold?",
             "type": "main",
             "index": 0
           }

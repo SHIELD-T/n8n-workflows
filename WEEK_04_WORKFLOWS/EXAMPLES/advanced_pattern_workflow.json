@@ -330,7 +330,7 @@
       "id": "loop-through-results",
       "typeVersion": 3,
       "position": [
-        2140,
+        1880,
         300
       ]
     },
@@ -364,7 +364,7 @@
       "id": "process-each-result",
       "typeVersion": 3.4,
       "position": [
-        1900,
+        2120,
         300
       ]
     },
@@ -377,7 +377,7 @@
             {
               "id": "final-processing-1",
               "name": "final_result",
-              "value": "={{ { \"processing_id\": $('Initialize Advanced Processing').item.json.processing_id, \"pattern_type\": $('Initialize Advanced Processing').item.json.pattern_type, \"total_branches\": $('Aggregate Results').item.json.total_branches, \"aggregated_data\": $('Aggregate Results').item.json.aggregated_data, \"current_result\": $json.current_result, \"completed_at\": $now } }}",
+              "value": "={{ { \"processing_id\": $('Initialize Advanced Processing').first().json.processing_id, \"pattern_type\": $('Initialize Advanced Processing').first().json.pattern_type, \"total_branches\": $('Aggregate Results').first().json.total_branches, \"aggregated_data\": $('Aggregate Results').first().json.aggregated_data, \"processed_results\": $('Loop Through Results').all(0).map(i => i.json.current_result), \"completed_at\": $now } }}",
               "type": "object"
             },
             {
@@ -392,9 +392,24 @@
       "id": "final-processing",
       "typeVersion": 3.4,
       "position": [
-        1900,
+        2120,
         480
-      ]
+      ],
+      "executeOnce": true
+    },
+    {
+      "id": "split-results-to-items",
+      "name": "Split Results to Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1640,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One item per branch result, so the loop below really runs three times\nreturn Object.values($input.first().json.aggregated_data).map(r => ({ json: r }));"
+      }
     }
   ],
   "connections": {
@@ -500,7 +515,7 @@
       "main": [
         [
           {
-            "node": "Loop Through Results",
+            "node": "Split Results to Items",
             "type": "main",
             "index": 0
           }
@@ -541,6 +556,17 @@
         [
           {
             "node": "Aggregate Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Results to Items": {
+      "main": [
+        [
+          {
+            "node": "Loop Through Results",
             "type": "main",
             "index": 0
           }

@@ -138,36 +138,39 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "notionApi",
-        "resource": "database",
+        "resource": "databasePage",
         "operation": "create",
-        "databaseId": "your_database_id",
+        "databaseId": {
+          "__rl": true,
+          "value": "your_database_id",
+          "mode": "id"
+        },
         "title": "Client Acquisition Entry",
         "propertiesUi": {
           "propertyValues": [
             {
-              "key": "Client ID",
-              "textValue": "={{ $json.client_id }}"
+              "key": "Client ID|rich_text",
+              "textContent": "={{ $json.client_id }}"
             },
             {
-              "key": "Acquisition Source",
-              "textValue": "={{ $json.acquisition_source }}"
+              "key": "Acquisition Source|rich_text",
+              "textContent": "={{ $json.acquisition_source }}"
             },
             {
-              "key": "Acquisition Status",
-              "textValue": "={{ $json.acquisition_status }}"
+              "key": "Acquisition Status|rich_text",
+              "textContent": "={{ $json.acquisition_status }}"
             },
             {
-              "key": "Acquisition Date",
-              "dateValue": "={{ $json.acquisition_timestamp }}"
+              "key": "Acquisition Date|date",
+              "date": "={{ $json.acquisition_timestamp }}"
             },
             {
-              "key": "Acquisition Notes",
-              "textValue": "={{ $json.acquisition_notes }}"
+              "key": "Acquisition Notes|rich_text",
+              "textContent": "={{ $json.acquisition_notes }}"
             }
           ]
-        }
+        },
+        "options": {}
       },
       "id": "create-acquisition-entry",
       "name": "Create Acquisition Entry",
@@ -180,11 +183,14 @@
     },
     {
       "parameters": {
-        "authentication": "predefinedCredentialType",
-        "nodeCredentialType": "slackApi",
         "resource": "message",
         "operation": "post",
-        "channel": "#your-channel",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#your-channel",
+          "mode": "name"
+        },
         "text": "=🎯 Client Acquisition Update\n\nClient: {{ $('Set Acquisition Data').item.json.client_id }}\nSource: {{ $('Set Acquisition Data').item.json.acquisition_source }}\nStatus: {{ $('Set Acquisition Data').item.json.acquisition_status }}\nAcquired: {{ $('Set Acquisition Data').item.json.acquisition_timestamp }}\nNotes: {{ $('Set Acquisition Data').item.json.acquisition_notes }}",
         "otherOptions": {}
       },

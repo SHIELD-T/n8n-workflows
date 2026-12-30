@@ -18,8 +18,8 @@
         -260
       ],
       "parameters": {
-        "content": "## Day 71 Solution: Real Tools Review\n\nRe-runs each Week 10 workflow via Execute Workflow, then a Sticky Note below holds the model Week 10 summary and portfolio notes you'd otherwise write by hand.\n\n**Credentials needed:** None new.\n\nSee `DAILY_TASKS/DAY_71_Real_Tools_Review.md`.",
-        "height": 160,
+        "content": "## Day 71 Solution: Real Tools Review\n\nRe-runs the Day 65, 66 and 67 workflows via Execute Workflow (Days 68-70 start by hand, so run those yourself), then a Sticky Note below holds the model Week 10 summary and portfolio notes you'd otherwise write by hand.\n\n**Credentials needed:** None new.\n\nSee `DAILY_TASKS/DAY_71_Real_Tools_Review.md`.\n\n**After importing:** open each Execute Workflow step and choose the workflow from the dropdown. The IDs in this file are placeholders. Every workflow you call needs a 'When Executed by Another Workflow' trigger, and if you run this from a published trigger, publish the called ones too.",
+        "height": 240,
         "width": 340
       }
     },
@@ -56,15 +56,17 @@
       "typeVersion": 1.2,
       "position": [
         550,
-        20
+        -60
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_65_ID",
           "mode": "list",
           "cachedResultName": "Day 65 Solution: 3-Service Dependency Chain"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "call66",
@@ -77,11 +79,13 @@
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_66_ID",
           "mode": "list",
           "cachedResultName": "Day 66 Solution: Weather + News API Integration with Error Handling"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "call67",
@@ -90,15 +94,17 @@
       "typeVersion": 1.2,
       "position": [
         550,
-        180
+        260
       ],
       "parameters": {
         "workflowId": {
+          "__rl": true,
           "value": "DAY_67_ID",
           "mode": "list",
           "cachedResultName": "Day 67 Solution: Airtable <-> Notion Bidirectional Sync"
         }
-      }
+      },
+      "onError": "continueRegularOutput"
     },
     {
       "id": "collect",
@@ -106,32 +112,53 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        800,
+        1050,
         100
       ],
       "parameters": {
         "assignments": {
           "assignments": [
             {
-              "id": "collect-1",
-              "name": "week_10_days_rerun",
-              "value": "={{ [65,66,67,68,69,70] }}",
-              "type": "array"
+              "id": "collect-re-run-results-1",
+              "name": "rerun_results",
+              "value": "={{ { 'Day 65': !$('Re-run Day 65').first().json.error ? 'ok' : 'failed', 'Day 66': !$('Re-run Day 66').first().json.error ? 'ok' : 'failed', 'Day 67': !$('Re-run Day 67').first().json.error ? 'ok' : 'failed' } }}",
+              "type": "object"
             },
             {
-              "id": "collect-2",
-              "name": "all_passed",
-              "value": true,
+              "id": "collect-re-run-results-2",
+              "name": "all_ran_without_error",
+              "value": "={{ !$('Re-run Day 65').first().json.error && !$('Re-run Day 66').first().json.error && !$('Re-run Day 67').first().json.error }}",
               "type": "boolean"
             },
             {
-              "id": "collect-3",
-              "name": "portfolio_candidate_exported_at",
+              "id": "collect-re-run-results-3",
+              "name": "still_to_run_by_hand",
+              "value": "={{ [68, 69, 70] }}",
+              "type": "array"
+            },
+            {
+              "id": "collect-re-run-results-4",
+              "name": "checked_at",
               "value": "={{ $now.toISO() }}",
               "type": "string"
             }
           ]
         }
+      },
+      "executeOnce": true
+    },
+    {
+      "id": "wait-for-all-branches",
+      "name": "Wait for All Branches",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        100
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 3
       }
     }
   ],
@@ -161,7 +188,7 @@
       "main": [
         [
           {
-            "node": "Collect Re-run Results",
+            "node": "Wait for All Branches",
             "type": "main",
             "index": 0
           }
@@ -172,14 +199,25 @@
       "main": [
         [
           {
-            "node": "Collect Re-run Results",
+            "node": "Wait for All Branches",
             "type": "main",
-            "index": 0
+            "index": 1
           }
         ]
       ]
     },
     "Re-run Day 67": {
+      "main": [
+        [
+          {
+            "node": "Wait for All Branches",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Wait for All Branches": {
       "main": [
         [
           {
